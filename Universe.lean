@@ -138,6 +138,7 @@ import Universe.Angle
 import Universe.Recovery
 import Universe.Composition
 import Universe.Dynamics
+import Universe.Effects
 import Universe.Epistemology
 import Universe.Evaluation
 import Universe.Interaction

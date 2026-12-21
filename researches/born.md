@@ -6,7 +6,7 @@ Nota della tappa M5 di `plans/roadmap.md`. Dice dove sta la regola di Born nel n
 
 Nel nucleo il peso di un esito è il modulo quadro di un'ampiezza: `columnBorn`, `bornPair`, `bornOct`. È una definizione. `projector_born` dice che coincide con `⟨ψ|Π₀|ψ⟩`. `pointer_born` sposta la definizione dal sistema all'apparato, ma non la deriva: il peso dell'apparato è ancora un modulo quadro.
 
-Ciò che i teoremi mostrano è la coerenza della scelta. I pesi sommano a `1` (`ground_prob_sum`), non cambiano sotto `Φ` (`literal_evolution_norm`), non cambiano sotto un cambio di base (`conj_born`), e un apparato lontano non li sposta (`no_signalling_any_0`).
+Ciò che i teoremi mostrano è la coerenza della scelta. I pesi sommano a `1` (`ground_prob_sum`). La loro somma è conservata da `Φ` (`literal_evolution_norm`). I pesi restano invariati se stato e base ruotano insieme (`conj_born`), e un apparato lontano non li sposta (`no_signalling_any_0`).
 
 ## Che cosa si deriva altrove
 
@@ -22,7 +22,17 @@ Ciò che i teoremi mostrano è la coerenza della scelta. I pesi sommano a `1` (`
 
 Il teorema di Gleason chiede l'analisi su uno spazio di dimensione almeno 3 e una misura su tutti i sottospazi. Senza Mathlib è fuori portata. La versione di Busch è algebrica: lineare negli effetti, normalizzata, positiva. La sua prova ricava la linearità sui coefficienti razionali e la estende ai reali per continuità, e nel nucleo la continuità non c'è. La versione di Caves, Fuchs, Manne e Renes sugli spazi su campi razionali non ha bisogno di quel passo: è la più vicina a un nucleo i cui coefficienti sono razionali di Gauss.
 
-Una versione che si può enunciare qui: ogni funzione additiva sugli effetti diagonali di un qubit, con coefficienti razionali, normalizzata a `1`, è il modulo quadro sui due vettori di base. È un teorema di algebra lineare su `ℚ`, alla portata di Lean. Non sarebbe la regola di Born derivata, ma la sua unicità in un caso finito. È un candidato per dopo la 1.0, non un criterio della roadmap.
+## Effetti diagonali razionali
+
+`Universe.Effects` considera una funzione razionale `f(x,y)` sull'effetto diagonale di entrate `x,y ∈ [0,1]`. Si richiede additività solo quando la somma è ancora un effetto. Per ogni razionale dell'intervallo, `ray` ricava la linearità su un asse sommando copie di `1/d`, dove `d` è il denominatore. `diagonal` combina i due assi.
+
+Con `f(1,1) = 1` resta libero il parametro `p = f(1,0)`. Anche imponendo valori fra zero e uno esistono due assegnazioni distinte, `f(x,y) = x` e `g(x,y) = y` (`nonunique`). Una volta fissato il valore di un proiettore, `calibrated` dimostra
+
+```
+f(x,y) = x p + y (1 − p).
+```
+
+Per lo stato campione si **assume** `p = 9/25`. Il peso complementare e tutti gli effetti diagonali seguono da questa ipotesi (`reference_point`). Restano aperti il legame fra lo stato e la calibrazione e il caso di effetti non diagonali. Le prove sono indipendenti dalle scelte interpretative della misura.
 
 ## Fonti
 
