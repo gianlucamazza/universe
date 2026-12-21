@@ -146,6 +146,7 @@ import Universe.Ontology
 import Universe.Points
 import Universe.Qubit
 import Universe.Qubits
+import Universe.Reduced
 import Universe.Quotient
 import Universe.Ring
 import Universe.Series
