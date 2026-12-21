@@ -37,28 +37,50 @@ The model does not simulate our universe, and it does not try to. It is a labora
 
 ### Glossary
 
-| Term            | Meaning here                                                                                         |
-| --------------- | ---------------------------------------------------------------------------------------------------- |
-| qubit           | the simplest quantum system: two amplitudes `α`, `β`, with `\|α\|² + \|β\|²` the total probability   |
-| `X`, `Φ`, `Obs` | the states, the law of motion, the observation                                                       |
-| `U`             | one step of the law of motion, a 2×2 complex matrix                                                  |
-| `c`, `s`        | the cosine and sine of the rotation angle, kept as symbols with `c² + s² = 1`                        |
-| `n`             | the rotation axis, a unit vector                                                                     |
-| Born weight     | the probability of an outcome, the squared modulus of an amplitude                                   |
-| entanglement    | a state of two systems that cannot be written as one state for each                                  |
-| apparatus       | a qubit that interacts with the system and records it                                                |
-| partial trace   | the state of one part of a composite system, with the other part ignored                             |
-| decoherence     | the loss of the off-diagonal terms of that state once the system is recorded                         |
-| purity          | `1` for a state known exactly, below `1` for a mixture                                               |
-| free ring       | polynomials with no rule imposed: an identity there holds for every value of the symbols             |
-| `gC`, `gN`      | the two rules `c² + s² − 1` and `nx² + ny² + nz² − 1`                                                |
-| `gA`            | the rule that the amplitudes are normalized, `\|α\|² + \|β\|² − 1`                                   |
-| `δ`             | the single defect `gC + s² gN` that pays for unitarity                                               |
-| ideal           | everything that vanishes once some rules hold; "in the ideal `(gC, gN)`" means "zero on the circle"  |
-| cofactors       | the receipt of a proof: they show exactly how an identity follows from the rules                     |
-| `3/5`, `4/5`    | a rational point on the circle, the 3-4-5 triangle, where every prediction becomes an exact fraction |
-| `C_N`, `S_N`    | the partial sums of the cosine and sine series up to degree `N`, exact rationals for rational `φ`    |
-| `r_N`           | the proved bound on how far `(C_N, S_N)` is from the circle                                          |
+The words of quantum mechanics, as this model uses them:
+
+| Term             | In plain words                                                                                                         |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| qubit            | the simplest quantum system, with two possible outcomes, `0` and `1`                                                   |
+| amplitude        | one of the two numbers `α`, `β` that describe a qubit; complex numbers, not probabilities                              |
+| Born weight      | the probability of an outcome: the squared size of its amplitude, `\|α\|²` or `\|β\|²`                                 |
+| superposition    | a state with both amplitudes nonzero: neither outcome is settled yet                                                   |
+| `X`, `Φ`, `Obs`  | the three ingredients of the model: the states, the law of motion, the observation                                     |
+| `U`              | one step of the law of motion, a 2×2 matrix that turns the amplitudes                                                  |
+| unitary          | a step that never changes the total probability, `U†U = I`; every law of motion here is one                            |
+| Hamiltonian      | the energy of the system, which generates the law of motion                                                            |
+| `c`, `s`         | the cosine and sine of the angle the state is turned by, kept as letters with `c² + s² = 1`                            |
+| `n`              | the axis the state is turned about, a vector of length one                                                             |
+| entanglement     | two systems linked so that neither has a state of its own                                                              |
+| `CNOT`           | the gate that copies a qubit's `0` or `1` into a second qubit that starts at `0`; on a superposition it entangles them |
+| apparatus, probe | a qubit that interacts with the system and keeps a record of it                                                        |
+| fan-out          | several apparatuses copying the same system                                                                            |
+| reduced state    | what one part of a larger system looks like on its own; the partial trace computes it                                  |
+| coherence        | the off-diagonal entries of the reduced state: the "both at once" part                                                 |
+| decoherence      | the loss of coherence once the system has been recorded somewhere else                                                 |
+| purity           | `1` for a state known exactly, less than `1` for a mixture of possibilities                                            |
+| linear entropy   | `1 − purity`: how mixed a state is                                                                                     |
+| no-signalling    | acting on one part cannot change the odds seen on another part                                                         |
+| projector, `Π₀`  | the question "is the outcome `0`?" written as a matrix                                                                 |
+| effect           | a more general yes/no question, answered with a weight between `0` and `1`                                             |
+| overlap          | how much a probe's response resembles doing nothing: `1` leaves no record, `0` is a perfect record                     |
+| Wigner's friend  | an observer (the friend) who is in turn observed by another (Wigner)                                                   |
+
+The words of the proofs:
+
+| Term         | In plain words                                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------------------------- |
+| certificate  | the Python program `python -m universe`, which recomputes every claim with exact fractions                          |
+| Lean         | a proof assistant: a program that checks every step of a mathematical proof                                         |
+| free ring    | polynomials with no rule imposed: an identity there holds for every value of the letters                            |
+| `gC`, `gN`   | the two rules `c² + s² − 1` and `nx² + ny² + nz² − 1`: the angle is on the circle, the axis has length one          |
+| `gA`         | the rule that the amplitudes are normalized, `\|α\|² + \|β\|² − 1`                                                  |
+| `δ`          | the single defect `gC + s² gN`: `U†U − I`, `UU† − I` and `det U − 1` are built from it, so all vanish on the circle |
+| ideal        | everything that is zero once some rules hold; "in the ideal `(gC, gN)`" means "zero on the circle"                  |
+| cofactors    | the receipt of a proof: they show exactly how an identity follows from the rules                                    |
+| `3/5`, `4/5` | a point on the circle from the 3-4-5 triangle, where every prediction becomes an exact fraction                     |
+| `C_N`, `S_N` | the cosine and sine series cut off at degree `N`: exact fractions when the angle `φ` is a fraction                  |
+| `r_N`        | the proved bound on how far `(C_N, S_N)` can be from the circle                                                     |
 
 ## Getting started
 
@@ -97,6 +119,8 @@ The README is in English. The notes in `papers/` and `researches/`, the docstrin
 
 ## How the proofs work
 
+**In short.** Every claim is turned into "this expression equals zero". The model has two rules, `c² + s² = 1` (the angle lies on the circle) and `|n| = 1` (the axis has length one). A proof is a receipt that shows how to build the expression out of those rules, so anyone can check it by multiplying it out, with no trust and no approximation.
+
 The universe is the triple `(X, Φ, Obs)`. `X` is a finite-dimensional state space. `Φ` is `exp(−i φ n·σ)`, written in closed form as `U = c I − i s H` with `H = n·σ`; `c` and `s` stay symbols, bound only by `c² + s² = 1` and `|n| = 1`. `expCoeff_hamiltonian` is what licenses that closed form: `H² = I`, so the series of `exp` collapses to cosine and sine. Two representations are the same universe when an isomorphism commutes with `Φ` and `Obs`.
 
 A statement is a polynomial identity. It is proved when its left side minus its right side reduces to zero under the rules, and the proof keeps the **cofactors**: the free-ring expansion `p = Σ fᵢ gᵢ` that rebuilds the polynomial from the rules. Python exhibits those cofactors and checks the expansion. Lean proves the same identities for every polynomial over a monomial of eighteen named exponents (`c s nx ny nz` for the law, eight for the amplitudes of two qubits, `c2 s2` for a second time step, `mx my mz` for a second axis). States of `n` qubits do not widen it: they are trees of polynomials, and their theorems hold for every state. `Universe.Dynamics.reduce_complete` is the converse: membership in `(gC, gN)` means every coefficient of the remainder is zero. Cofactors are a witness, and they are not unique. Neither certificate is extracted from the other.
@@ -112,6 +136,8 @@ The statements separate by the rules they need:
 The rational point `c = 3/5`, `s = 4/5`, `n = eₓ` turns those polynomials into fractions: `δ` evaluates to zero there, and `9/25`, `16/25` are the squares of `3/5`, `4/5`.
 
 ## One qubit
+
+**In short.** A qubit is a pair of numbers, its amplitudes, whose squares give the odds of its two outcomes. The law of motion turns this pair without changing its total length, so the odds always add up to 1. At the angle whose cosine is `3/5` and sine `4/5`, every prediction is an exact fraction: `9/25` for one outcome, `16/25` for the other.
 
 `U†U − I`, `UU† − I` and `det U − 1` lie in `(gC, gN)` with the same cofactors `gC + s² gN`. `literal_sandwich` gives the literal modulus `‖Uψ‖²` and the sandwich `ψ†(U†U)ψ` the same coefficients for every matrix, so `literal_evolution_norm` and `literal_sphere` carry the ideal memberships onto `‖Uψ‖² − ‖ψ‖²` and `‖Uψ‖² − 1`. Python reduces those polynomials, and the sphere line uses `certify_extra` to add `gA` next to the two rules of the ring.
 
@@ -143,6 +169,8 @@ The rational point `c = 3/5`, `s = 4/5`, `n = eₓ` turns those polynomials into
 
 ## Several qubits
 
+**In short.** Two qubits together are described by four numbers, three by eight, `n` qubits by `2ⁿ`: one for each combination of outcomes. Evolving one qubit does not change the odds of the others, and the order in which you group the qubits does not matter. These facts are proved for every number of qubits at once, not checked one size at a time.
+
 The cell of `|i⟩ ⊗ |k⟩` is `2·i + k`. `kronecker_ui_gen` is `(U ⊗ I)(|ψ⟩ ⊗ |φ⟩) = (U|ψ⟩) ⊗ |φ⟩` for every second factor, and `marginal_left_gen` multiplies the Born weights by `‖φ‖²`; on a generic factor that scale is removed by the cofactor of `gA`. Python compares the case `|φ⟩ = |0⟩`, where the scale is the constant `1`.
 
 Three qubits can be grouped two ways. `tensor_assoc` says the two groupings are the same eight amplitudes, and `tensor_assoc_ui` and `tensor_assoc_ui_right` say that evolving the first factor commutes with the grouping. `tensor_assoc_obs` gives the two groupings the same Born weights.
@@ -165,6 +193,8 @@ The two- and three-qubit structures are the cases `n = 2` and `n = 3`: their no-
 ![Any number of qubits: a state is a tree, and a gate on qubit k mixes pairs of leaves](papers/figures/qubits.svg)
 
 ## The observer inside
+
+**In short.** To observe a qubit, let a second qubit copy it. After the copy the two are linked (entangled). Looked at on its own, the first qubit loses its "both at once" part, and the copy shows exactly the odds the textbook rule predicts. Two copies never disagree, and acting on a copy afterwards sends no signal to the system. Nothing about measurement is assumed: it follows from the copy. With a second observer, Wigner, an observation can still be undone, but only until someone copies the record.
 
 **Entanglement.** `CNOT` swaps the cells `|10⟩` and `|11⟩`. On `|ψ⟩ ⊗ |0⟩` it gives `α|00⟩ + β|11⟩`. The determinant `a₀a₃ − a₁a₂` of every product state is the zero polynomial (`product_det`); after `CNOT` it is `α β`, which at the rational point is `−12/25 i`. So `CNOT(Φ|0⟩ ⊗ |0⟩)` is not a product (`point_not_product`).
 
@@ -196,6 +226,8 @@ The two- and three-qubit structures are the cases `n = 2` and `n = 3`: their no-
 
 ## Towards 2.0
 
+**In short.** Once a system has been recorded, what can an observer inside the model get back? If every record can be undone, everything comes back. If even one perfect record stays out of reach, the system's "both at once" part is gone. Weak records erase it only partly, by one factor per record. And the rule that turns an observation into a probability needs one calibration: additivity alone does not fix it.
+
 The first 2.0 batch asks what an observer inside the model can recover from the records. These results are proved in Lean and reproduced by the Python tests; they are not yet lines of the certificate.
 
 **The whole reduced state is local.** A gate with `U†U = I` on another qubit leaves all four entries of a qubit's reduced state unchanged, coherences included, for every `n` (`no_signalling_full`). The negative control selects one probe outcome with `Π₀`. The resulting matrix has trace `369/625`, the probability of that outcome. Its changed diagonal describes an unnormalized branch and does not imply signalling.
@@ -215,6 +247,8 @@ The first 2.0 batch asks what an observer inside the model can recover from the 
 ![Diagonal effects: additivity fixes the response once one projector is calibrated](papers/figures/effetti.svg)
 
 ## What is proved
+
+**In short.** How to read the tables: each row is one fact. "Python" says how the certificate checks it, "Lean" names the theorems that prove it. A fact with both has been verified twice, by programs that share no code.
 
 Every row is a line of the certificate, a Lean theorem, or both. "certificate" means `python -m universe`.
 
