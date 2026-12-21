@@ -155,6 +155,7 @@ import Universe.Epistemology
 import Universe.Evaluation
 import Universe.Interaction
 import Universe.Records
+import Universe.PartialRecovery
 import Universe.Observer
 import Universe.Ontology
 import Universe.Points
