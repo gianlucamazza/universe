@@ -6,7 +6,7 @@ A tiny quantum universe in which every law is a proved theorem.
 
 ## In plain words
 
-Quantum mechanics describes a world with three ingredients: the states it can be in, the rule by which those states change in time, and what can be observed. This repository builds the smallest such world, a single qubit and then a few qubits together, and proves every statement about it **exactly**. There are no floating-point numbers, no approximations, and no "it looked right in a simulation".
+Quantum mechanics describes a world with three ingredients: the states it can be in, the rule by which those states change in time, and what can be observed. This repository starts with one qubit and builds up to systems of qubits. The kernel uses **exact arithmetic**. For continuous time it computes finite series and proves bounds on the circle and composition errors.
 
 Every result is checked twice, by two independent implementations:
 
@@ -155,7 +155,7 @@ The cell of `|i⟩ ⊗ |j⟩ ⊗ |k⟩` is `4·i + 2·j + k` in both constructio
 
 **Any number of qubits.** A state of `n` qubits is a perfect binary tree (`QState n`): the root splits on the first qubit, and the `2ⁿ` leaves are the amplitudes, in the cell order above. A gate on qubit `k` (`applyAt`) mixes the leaves that differ only in that bit, so each pair is one qubit, and every proof is an induction on the tree. For every `n` and every state:
 
-- a gate on any qubit keeps the norm, modulo `(gC, gN)` (`norm_applyAt`), and leaves the Born weights of every other qubit unchanged (`no_signalling_at`);
+- the evolution on any qubit keeps the norm, modulo `(gC, gN)` (`norm_applyAt`), and leaves the Born weights of every other qubit unchanged (`no_signalling_at`);
 - gates on different qubits commute (`applyAt_comm`);
 - the state of one qubit, the partial trace over the others (`reduceAt`), has its Born weights on the diagonal (`reduceAt_diag`), and on a product state it is `‖rest‖² |ψ⟩⟨ψ|` (`reduceAt_product`);
 - `n` observers coupled to one system give `α|0…0⟩ + β|1…1⟩` (`fanout_ghz`), every pair of them agrees (`fanout_agree`), and the system decoheres to its Born weights (`fanout_decoherence`).
@@ -198,19 +198,19 @@ The two- and three-qubit structures are the cases `n = 2` and `n = 3`: their no-
 
 The first 2.0 batch asks what an observer inside the model can recover from the records. These results are proved in Lean and reproduced by the Python tests; they are not yet lines of the certificate.
 
-**The whole reduced state is local.** A gate with `U†U = I` on another qubit leaves all four entries of a qubit's reduced state unchanged, coherences included, for every `n` (`no_signalling_full`). A projection is not an isometry, and it moves the diagonal: that is the negative control.
+**The whole reduced state is local.** A gate with `U†U = I` on another qubit leaves all four entries of a qubit's reduced state unchanged, coherences included, for every `n` (`no_signalling_full`). The negative control selects one probe outcome with `Π₀`. The resulting matrix has trace `369/625`, the probability of that outcome. Its changed diagonal describes an unnormalized branch and does not imply signalling.
 
-![The whole reduced state is local: a unitary on the probe changes nothing of the system, a projection moves its diagonal](papers/figures/ridotto.svg)
+![A unitary on the probe preserves the system’s reduced state. Selecting outcome zero gives an unnormalized branch.](papers/figures/ridotto.svg)
 
 **Partial probes.** Fresh probes that each answer `(u, v)` on branch 1 multiply the system's coherence by `conj(u₁ ⋯ uₙ)`, for any list, complex overlaps included (`Records.coherence`); normalized answers keep the diagonal (`Records.diagonal`). One probe is the Hamiltonian interaction already in the model (`one_record`).
 
 ![Fresh partial probes: each one multiplies the coherence by its overlap, 12/25 · (3/5)ⁿ](papers/figures/sonde.svg)
 
-**Partial access.** Copy the system into perfect records, then undo the `CNOT` of the records you can reach. Undoing all of them restores the state (`full_access`); one record left behind leaves the system diagonal (`one_missing`), with linear entropy `2|α|²|β|²` (`linear_entropy`).
+**Partial access.** Copy the basis value of a normalized system into perfect records, then undo the `CNOT` of the records you can reach. Undoing all of them restores the state (`full_access`); one record left behind leaves the system diagonal (`one_missing`), with linear entropy `2|α|²|β|²` (`linear_entropy`).
 
 ![Partial access to three perfect records: only undoing every record gives the coherence back](papers/figures/accesso.svg)
 
-**Effects need a calibration.** On rational diagonal effects, additivity makes the response linear, `x p + y (1 − p)` (`Effects.diagonal`), but normalization leaves `p` free: two assignments satisfy every assumption and disagree on `Π₀` (`nonunique`). Calibrating one projector fixes all of them (`calibrated`).
+**Effects need a calibration.** On rational diagonal effects, additivity gives `f(x, y) = x f(1, 0) + y f(0, 1)` (`Effects.diagonal`). With `f(1, 1) = 1`, the two coefficients sum to one. The responses `x` and `y` both qualify and disagree on `Π₀` (`nonunique`). Setting `f(1, 0) = p` then fixes the response `x p + y (1 − p)` (`calibrated`).
 
 ![Diagonal effects: additivity fixes the response once one projector is calibrated](papers/figures/effetti.svg)
 
@@ -268,7 +268,7 @@ Every row is a line of the certificate, a Lean theorem, or both. "certificate" m
 | `(U ⊗ I)(\|ψ⟩ ⊗ \|φ⟩) = (U\|ψ⟩) ⊗ \|φ⟩`, marginal `‖φ‖² · P(U\|ψ⟩)`                                               | certificate on `\|φ⟩ = \|0⟩`              | `Universe.Composition.kronecker_ui_gen`, `Universe.Composition.marginal_left_gen`                                                                          |
 | `(I ⊗ U)(\|ψ⟩ ⊗ \|φ⟩)` has marginal `‖ψ‖² · P(U\|φ⟩)`                                                             | certificate on `\|ψ⟩ = \|0⟩`              | `Universe.Composition.kronecker_iu_gen`, `Universe.Composition.marginal_right_gen`                                                                         |
 | The two groupings of three qubits are the same state, before and after `U`                                        | `tensor_index`, amplitudes, `(U ⊗ I ⊗ I)` | `Universe.Ontology.tensorIndexAssoc`, `Universe.Composition.tensor_assoc`, `Universe.Composition.tensor_assoc_ui`, `Universe.Composition.tensor_assoc_obs` |
-| `n` qubits, every `n`: a gate keeps the norm and no other qubit's weights move; gates on different qubits commute | certificate, `n ≤ 4`                      | `Universe.Qubits.norm_applyAt`, `Universe.Qubits.no_signalling_at`, `Universe.Qubits.applyAt_comm`                                                         |
+| `n` qubits, every `n`: unitary action preserves norm and other qubits' weights; gates on different qubits commute | certificate, `n ≤ 4`                      | `Universe.Qubits.norm_applyAt`, `Universe.Qubits.no_signalling_at`, `Universe.Qubits.applyAt_comm`                                                         |
 | `n` qubits: the state of one qubit, its diagonal, and a product                                                   | certificate, `n ≤ 4`                      | `Universe.Qubits.reduceAt_diag`, `Universe.Qubits.reduceAt_product`                                                                                        |
 | `n` observers: `α\|0…0⟩ + β\|1…1⟩`, every pair agrees, the system decoheres                                       | certificate, `n ≤ 5`                      | `Universe.Qubits.fanout_ghz`, `Universe.Qubits.fanout_agree`, `Universe.Qubits.fanout_decoherence`                                                         |
 
@@ -302,7 +302,7 @@ Proved in Lean and reproduced by the Python tests; not yet lines of the certific
 | Undoing every record restores the state; one record left leaves the system diagonal, with linear entropy `2\|α\|²\|β\|²`       | `universe.recovery.undo_records`, tests                                     | `Universe.Redundancy.reversible`, `Universe.Redundancy.full_access`, `Universe.Redundancy.one_missing`, `Universe.Redundancy.linear_entropy`          |
 | Undoing the friend and the copy in reverse order restores any three-qubit state; the control phase is compensated by `+i`      | tests                                                                       | `Universe.Recovery.restore_all_records`, `Universe.Recovery.phased_twice`, `Universe.Recovery.compensate_control`, `Universe.Recovery.restore_phased` |
 | Successive tail bounds need not halve: at `φ = 3/4`, `r₂/r₁ = 11/16`                                                           | tests                                                                       | `Universe.Recovery.remainder_counterexample`                                                                                                          |
-| Additive rational diagonal effects are `x p + y (1 − p)` once one projector is calibrated; normalization alone leaves `p` free | `universe.effects.diagonal_weight`, tests                                   | `Universe.Effects.ray`, `Universe.Effects.diagonal`, `Universe.Effects.calibrated`, `Universe.Effects.nonunique`, `Universe.Effects.reference_point`  |
+| Additivity and normalization give `x p + y (1 − p)` on rational diagonal effects. Calibration of one basis projector fixes `p` | `universe.effects.diagonal_weight`, tests                                   | `Universe.Effects.ray`, `Universe.Effects.diagonal`, `Universe.Effects.calibrated`, `Universe.Effects.nonunique`, `Universe.Effects.reference_point`  |
 
 ## Further reading
 

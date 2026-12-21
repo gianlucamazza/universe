@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img">
-  <title>The whole reduced state is local: a gate on another qubit changes none of its four entries</title>
-  <desc>A system ψ = (3/5, −4i/5) is coupled to a probe by a partial record with overlap 3/5, then a gate acts on the probe alone. The system's reduced state is (9/25, 36/125 i; −36/125 i, 16/25) before, and the same after the unitary U, coherences included, while the probe's own weights move from 369/625, 256/625 to 2809/15625, 12816/15625. A projection Π₀ is not an isometry: it moves the system's diagonal entry 16/25 to 144/625.</desc>
+  <title>A unitary on the probe (U†U = I) preserves the entire reduced state of the system</title>
+  <desc>A system ψ = (3/5, −4i/5) is coupled to a probe by a partial record with overlap 3/5, then a gate acts on the probe alone. The system's reduced state is (9/25, 36/125 i; −36/125 i, 16/25) before, and the same after the unitary U, coherences included, while the probe's own weights move from 369/625, 256/625 to 2809/15625, 12816/15625. Selecting outcome Π₀ changes the diagonal entry 16/25 to 144/625 in the unnormalized branch of trace 369/625.</desc>
   <rect width="920" height="480" fill="#faf8f4"/>
   <style>
     text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
@@ -62,16 +62,16 @@
     <text class="num accent" x="0" y="178">12816/15625</text>
   </g>
   <g transform="translate(730 70)">
-    <text class="head mid" x="88" y="0">after Π₀</text>
+    <text class="head mid" x="88" y="0">Π₀ branch</text>
     <path class="bracket" d="M 6 30 h -6 v 76 h 6 M 170 30 h 6 v 76 h -6"/>
     <text class="num" x="14" y="60">9/25</text><text class="num" x="100" y="60">36/125 i</text>
     <text class="num" x="14" y="88">−36/125 i</text><text class="num accent" x="100" y="88">144/625</text>
     <text class="tiny muted" x="0" y="140">probe weights</text>
     <text class="num accent" x="0" y="160">369/625, 0</text>
   </g>
-  <text class="small" x="350" y="300">The unitary changes the probe and nothing of the system.</text>
-  <text class="small" x="350" y="324">The projection is not an isometry: the diagonal moves.</text>
-  <text class="tiny muted" x="350" y="346">the negative control of the tests; Π₀ = diag(1, 0), no renormalization</text>
+  <text class="small" x="350" y="300">U changes the probe weights and preserves the system’s reduced state.</text>
+  <text class="small" x="350" y="324">Π₀ selects one outcome. Its unnormalized branch has trace 369/625.</text>
+  <text class="tiny muted" x="350" y="346">Π₀ = diag(1, 0) fails the isometry condition. The other outcome is omitted.</text>
 
   <line x1="36" y1="430" x2="884" y2="430" stroke="#b8b0a2" stroke-width="1"/>
   <text class="tiny muted" x="36" y="456">ψ = (3/5, −4i/5), U the evolution at c = 3/5, s = 4/5, n = eₓ · exact entries of the system's reduced state</text>
