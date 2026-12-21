@@ -133,6 +133,18 @@ due qubit differiscono, e `fanout_decoherence` rende il sistema
 diagonale con `bornPair`, per `n ≥ 2`.
 `Universe.Points` è la tabella dei punti razionali. Ogni voce è il
 membro sinistro del teorema che la dimostra. `lake exe points` la stampa.
+I moduli seguenti sono il primo lotto verso la 2.0 e non entrano ancora nel
+certificato. `Universe.Reduced.no_signalling_full` dice che una porta con
+`U†U = I` su un altro qubit lascia invariate tutte e quattro le entrate dello
+stato ridotto. `Universe.Records.coherence` moltiplica la coerenza per il
+prodotto degli overlap di sonde fresche, e `Universe.Records.diagonal` conserva
+la diagonale con risposte normalizzate. `Universe.Redundancy.full_access`
+ripristina lo stato invertendo ogni registro, `one_missing` lascia il sistema
+diagonale con una sola copia residua, e `linear_entropy` vale `2|α|²|β|²`.
+`Universe.Recovery` raccoglie il controesempio sulle code e i circuiti di
+ripristino. `Universe.Effects.calibrated` fissa gli effetti diagonali additivi
+con un proiettore calibrato, e `nonunique` mostra che la normalizzazione non
+basta. La libreria `Contracts` fissa tipo e assiomi di ogni affermazione.
 -/
 import Universe.Angle
 import Universe.Recovery
