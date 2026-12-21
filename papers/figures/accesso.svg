@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img">
+  <title>Partial access to perfect records: only undoing every record gives the coherence back</title>
+  <desc>A system α|0⟩ + β|1⟩ is copied into three perfect records by a fan-out of CNOT gates. Each of the eight access masks undoes the CNOT of the accessible records. At α = 3/5, β = −4i/5: with every record undone the system is pure again, with coherence 12/25 i and purity 1. With any record left behind the reduced state is diag(9/25, 16/25), purity 337/625 and linear entropy 288/625 = 2|α|²|β|².</desc>
+  <rect width="920" height="520" fill="#faf8f4"/>
+  <style>
+    text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
+    .cell { fill: #fffdf8; stroke: #b8b0a2; stroke-width: 1.2; }
+    .full { fill: #fffdf8; stroke: #8c3a2f; stroke-width: 2.2; }
+    .on { fill: #8c3a2f; }
+    .off { fill: #faf8f4; stroke: #1a1814; stroke-width: 1.2; }
+    .head { font-size: 18px; }
+    .small { font-size: 15px; }
+    .tiny { font-size: 13px; }
+    .muted { fill: #6b6458; }
+    .accent { fill: #8c3a2f; }
+    .mid { text-anchor: middle; }
+    .num { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; }
+    .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+  </style>
+
+  <text class="head" x="36" y="44">undo the records you can reach</text>
+  <text class="tiny muted" x="36" y="64">three perfect records of α = 3/5, β = −4i/5 · filled square: the record is undone · each cell shows the system's reduced state</text>
+
+  <!-- cell template: 200 × 150; mask squares at top, matrix below -->
+  <!-- row 1 -->
+  <g transform="translate(36 90)">
+    <rect class="full" width="200" height="150"/>
+    <rect class="on" x="16" y="16" width="16" height="16"/><rect class="on" x="38" y="16" width="16" height="16"/><rect class="on" x="60" y="16" width="16" height="16"/>
+    <text class="tiny accent" x="88" y="29">all undone</text>
+    <text class="num" x="24" y="70">9/25</text><text class="num accent" x="104" y="70">12/25 i</text>
+    <text class="num accent" x="24" y="94">−12/25 i</text><text class="num" x="104" y="94">16/25</text>
+    <text class="tiny" x="16" y="132">purity 1: the state is back</text>
+  </g>
+  <g transform="translate(252 90)">
+    <rect class="cell" width="200" height="150"/>
+    <rect class="on" x="16" y="16" width="16" height="16"/><rect class="on" x="38" y="16" width="16" height="16"/><rect class="off" x="60" y="16" width="16" height="16"/>
+    <text class="num" x="24" y="70">9/25</text><text class="num" x="104" y="70">0</text>
+    <text class="num" x="24" y="94">0</text><text class="num" x="104" y="94">16/25</text>
+    <text class="tiny muted" x="16" y="132">purity 337/625</text>
+  </g>
+  <g transform="translate(468 90)">
+    <rect class="cell" width="200" height="150"/>
+    <rect class="on" x="16" y="16" width="16" height="16"/><rect class="off" x="38" y="16" width="16" height="16"/><rect class="on" x="60" y="16" width="16" height="16"/>
+    <text class="num" x="24" y="70">9/25</text><text class="num" x="104" y="70">0</text>
+    <text class="num" x="24" y="94">0</text><text class="num" x="104" y="94">16/25</text>
+    <text class="tiny muted" x="16" y="132">purity 337/625</text>
+  </g>
+  <g transform="translate(684 90)">
+    <rect class="cell" width="200" height="150"/>
+    <rect class="off" x="16" y="16" width="16" height="16"/><rect class="on" x="38" y="16" width="16" height="16"/><rect class="on" x="60" y="16" width="16" height="16"/>
+    <text class="num" x="24" y="70">9/25</text><text class="num" x="104" y="70">0</text>
+    <text class="num" x="24" y="94">0</text><text class="num" x="104" y="94">16/25</text>
+    <text class="tiny muted" x="16" y="132">purity 337/625</text>
+  </g>
+  <!-- row 2 -->
+  <g transform="translate(36 256)">
+    <rect class="cell" width="200" height="150"/>
+    <rect class="on" x="16" y="16" width="16" height="16"/><rect class="off" x="38" y="16" width="16" height="16"/><rect class="off" x="60" y="16" width="16" height="16"/>
+    <text class="num" x="24" y="70">9/25</text><text class="num" x="104" y="70">0</text>
+    <text class="num" x="24" y="94">0</text><text class="num" x="104" y="94">16/25</text>
+    <text class="tiny muted" x="16" y="132">purity 337/625</text>
+  </g>
+  <g transform="translate(252 256)">
+    <rect class="cell" width="200" height="150"/>
+    <rect class="off" x="16" y="16" width="16" height="16"/><rect class="on" x="38" y="16" width="16" height="16"/><rect class="off" x="60" y="16" width="16" height="16"/>
+    <text class="num" x="24" y="70">9/25</text><text class="num" x="104" y="70">0</text>
+    <text class="num" x="24" y="94">0</text><text class="num" x="104" y="94">16/25</text>
+    <text class="tiny muted" x="16" y="132">purity 337/625</text>
+  </g>
+  <g transform="translate(468 256)">
+    <rect class="cell" width="200" height="150"/>
+    <rect class="off" x="16" y="16" width="16" height="16"/><rect class="off" x="38" y="16" width="16" height="16"/><rect class="on" x="60" y="16" width="16" height="16"/>
+    <text class="num" x="24" y="70">9/25</text><text class="num" x="104" y="70">0</text>
+    <text class="num" x="24" y="94">0</text><text class="num" x="104" y="94">16/25</text>
+    <text class="tiny muted" x="16" y="132">purity 337/625</text>
+  </g>
+  <g transform="translate(684 256)">
+    <rect class="cell" width="200" height="150"/>
+    <rect class="off" x="16" y="16" width="16" height="16"/><rect class="off" x="38" y="16" width="16" height="16"/><rect class="off" x="60" y="16" width="16" height="16"/>
+    <text class="tiny muted" x="88" y="29">none undone</text>
+    <text class="num" x="24" y="70">9/25</text><text class="num" x="104" y="70">0</text>
+    <text class="num" x="24" y="94">0</text><text class="num" x="104" y="94">16/25</text>
+    <text class="tiny muted" x="16" y="132">purity 337/625</text>
+  </g>
+
+  <line x1="36" y1="430" x2="884" y2="430" stroke="#b8b0a2" stroke-width="1"/>
+  <text class="small" x="36" y="458">One record left behind is enough: the system is diagonal, with linear entropy 1 − purity = 2|α|²|β|² = 288/625.</text>
+  <text class="lemma" x="36" y="482">Redundancy.full_access, Redundancy.one_missing, Redundancy.linear_entropy, Redundancy.reversible</text>
+  <text class="tiny muted" x="36" y="504">for every number of records and every mask; the recovery is this circuit, not every possible channel</text>
+</svg>

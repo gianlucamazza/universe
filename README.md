@@ -234,6 +234,26 @@ The two- and three-qubit structures are the cases `n = 2` and `n = 3`: their no-
 
 ![Wigner's friend: undoing the friend restores coherence before the copy, not after](papers/figures/wigner.svg)
 
+## Towards 2.0
+
+The first 2.0 batch asks what an observer inside the model can recover from the records. These results are proved in Lean and reproduced by the Python tests; they are not yet lines of the certificate.
+
+**The whole reduced state is local.** A gate with `U†U = I` on another qubit leaves all four entries of a qubit's reduced state unchanged, coherences included, for every `n` (`no_signalling_full`). A projection is not an isometry, and it moves the diagonal: that is the negative control.
+
+![The whole reduced state is local: a unitary on the probe changes nothing of the system, a projection moves its diagonal](papers/figures/ridotto.svg)
+
+**Partial probes.** Fresh probes that each answer `(u, v)` on branch 1 multiply the system's coherence by `conj(u₁ ⋯ uₙ)`, for any list, complex overlaps included (`Records.coherence`); normalized answers keep the diagonal (`Records.diagonal`). One probe is the Hamiltonian interaction already in the model (`one_record`).
+
+![Fresh partial probes: each one multiplies the coherence by its overlap, 12/25 · (3/5)ⁿ](papers/figures/sonde.svg)
+
+**Partial access.** Copy the system into perfect records, then undo the `CNOT` of the records you can reach. Undoing all of them restores the state (`full_access`); one record left behind leaves the system diagonal (`one_missing`), with linear entropy `2|α|²|β|²` (`linear_entropy`).
+
+![Partial access to three perfect records: only undoing every record gives the coherence back](papers/figures/accesso.svg)
+
+**Effects need a calibration.** On rational diagonal effects, additivity makes the response linear, `x p + y (1 − p)` (`Effects.diagonal`), but normalization leaves `p` free: two assignments satisfy every assumption and disagree on `Π₀` (`nonunique`). Calibrating one projector fixes all of them (`calibrated`).
+
+![Diagonal effects: additivity fixes the response once one projector is calibrated](papers/figures/effetti.svg)
+
 ## What is proved
 
 Every row is a line of the certificate, a Lean theorem, or both. "certificate" means `python -m universe`.

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" role="img">
   <title>Continuous time: the partial sums of cosine and sine walk onto the unit circle</title>
-  <desc>Left: the points (C_N(1), S_N(1)) for N = 0 to 8 in the plane. Each degree moves one coordinate: cosine on even degrees, sine on odd ones, so the path is a staircase that closes on the point of the unit circle at angle 1. Right: for each N, the exact gap C_N² + S_N² − 1 and the proved bound r_N(1) = Σ_{m=N+1}^{2N} 2ᵐ/m!; the gap stays inside the bound and the bound goes to zero.</desc>
+  <desc>Left: the points (C_N(1), S_N(1)) for N = 0 to 8 in the plane. Each degree moves one coordinate: cosine on even degrees, sine on odd ones, so the path is a staircase that closes on the point of the unit circle at angle 1. Right: for each N, the exact gap C_N² + S_N² − 1 and the proved bound r_N(1) = Σ_{m=N+1}^{2N} 2ᵐ/m!; the gap stays inside the bound and the bound goes to zero. Animated: the walk is drawn one degree per second and the matching row of the table is highlighted.</desc>
   <rect width="920" height="540" fill="#faf8f4"/>
   <style>
     text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
@@ -16,6 +16,43 @@
     .end { text-anchor: end; }
     .num { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; }
     .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+    /* Animation: the walk is drawn degree by degree, one second each, and the
+       row of the table lights up with it. Without animation, or with reduced
+       motion, the figure is the complete static picture. */
+    .row { fill: #efe7d8; fill-opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .walk { stroke-dasharray: 100; animation: draw 10s linear infinite; }
+      .d1 { animation: d1 10s linear infinite; }
+      .d2 { animation: d2 10s linear infinite; }
+      .d3 { animation: d3 10s linear infinite; }
+      .d4 { animation: d4 10s linear infinite; }
+      .d8 { animation: d8 10s linear infinite; }
+      .row { animation: row 10s linear infinite; }
+    }
+    @keyframes draw {
+      0% { stroke-dashoffset: 100; }
+      10% { stroke-dashoffset: 41.8; }
+      20% { stroke-dashoffset: 12.71; }
+      30% { stroke-dashoffset: 3.01; }
+      40% { stroke-dashoffset: 0.58; }
+      50% { stroke-dashoffset: 0.1; }
+      60% { stroke-dashoffset: 0.02; }
+      70%, 100% { stroke-dashoffset: 0; }
+    }
+    @keyframes d1 { 0%, 9.9% { fill-opacity: 0; } 10%, 100% { fill-opacity: 1; } }
+    @keyframes d2 { 0%, 19.9% { fill-opacity: 0; } 20%, 100% { fill-opacity: 1; } }
+    @keyframes d3 { 0%, 29.9% { fill-opacity: 0; } 30%, 100% { fill-opacity: 1; } }
+    @keyframes d4 { 0%, 39.9% { fill-opacity: 0; } 40%, 100% { fill-opacity: 1; } }
+    @keyframes d8 { 0%, 79.9% { stroke-opacity: 0; } 80%, 100% { stroke-opacity: 1; } }
+    @keyframes row {
+      0%, 29.9% { fill-opacity: 0; transform: translateY(0); }
+      30%, 39.9% { fill-opacity: 1; transform: translateY(0); }
+      40%, 49.9% { fill-opacity: 1; transform: translateY(26px); }
+      50%, 59.9% { fill-opacity: 1; transform: translateY(52px); }
+      60%, 69.9% { fill-opacity: 1; transform: translateY(78px); }
+      70%, 79.9% { fill-opacity: 1; transform: translateY(104px); }
+      80%, 100% { fill-opacity: 1; transform: translateY(130px); }
+    }
   </style>
 
   <text class="head" x="36" y="44">the partial sums walk onto the circle</text>
@@ -33,15 +70,15 @@
   <text class="tiny muted" x="128" y="420">φ = 1</text>
 
   <!-- the staircase: even degrees move C, odd degrees move S -->
-  <polyline class="walk" points="380,460 380,160 230,160 230,210 242.5,210 242.5,207.5 242.1,207.5 242.1,207.6"/>
+  <polyline class="walk" pathLength="100" points="380,460 380,160 230,160 230,210 242.5,210 242.5,207.5 242.1,207.5 242.1,207.6"/>
   <g fill="#8c3a2f">
     <circle cx="380" cy="460" r="4.5"/>
-    <circle cx="380" cy="160" r="4.5"/>
-    <circle cx="230" cy="160" r="4.5"/>
-    <circle cx="230" cy="210" r="4.5"/>
-    <circle cx="242.5" cy="210" r="3.5"/>
+    <circle class="d1" cx="380" cy="160" r="4.5"/>
+    <circle class="d2" cx="230" cy="160" r="4.5"/>
+    <circle class="d3" cx="230" cy="210" r="4.5"/>
+    <circle class="d4" cx="242.5" cy="210" r="3.5"/>
   </g>
-  <circle cx="242.1" cy="207.6" r="7" fill="none" stroke="#1a1814" stroke-width="1.2"/>
+  <circle class="d8" cx="242.1" cy="207.6" r="7" fill="none" stroke="#1a1814" stroke-width="1.2"/>
   <g class="tiny">
     <text x="390" y="452">N = 0</text>
     <text x="390" y="156">N = 1</text>
@@ -60,6 +97,7 @@
     <text x="720" y="100">r_N(1)</text>
   </g>
   <line class="axis" x1="500" y1="110" x2="880" y2="110" style="stroke-width:1"/>
+  <rect class="row" x="494" y="117" width="390" height="24"/>
   <g class="num">
     <text x="500" y="134">3</text><text x="540" y="134">−1/18</text><text x="720" y="134">46/45</text>
     <text x="500" y="160">4</text><text x="540" y="160">−7/576</text><text x="720" y="160">122/315</text>

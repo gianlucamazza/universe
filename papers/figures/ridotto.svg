@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 480" role="img">
+  <title>The whole reduced state is local: a gate on another qubit changes none of its four entries</title>
+  <desc>A system ψ = (3/5, −4i/5) is coupled to a probe by a partial record with overlap 3/5, then a gate acts on the probe alone. The system's reduced state is (9/25, 36/125 i; −36/125 i, 16/25) before, and the same after the unitary U, coherences included, while the probe's own weights move from 369/625, 256/625 to 2809/15625, 12816/15625. A projection Π₀ is not an isometry: it moves the system's diagonal entry 16/25 to 144/625.</desc>
+  <rect width="920" height="480" fill="#faf8f4"/>
+  <style>
+    text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
+    .wire { stroke: #1a1814; stroke-width: 1.6; fill: none; }
+    .gate { fill: #fffdf8; stroke: #1a1814; stroke-width: 1.6; }
+    .bracket { stroke: #1a1814; stroke-width: 1.4; fill: none; }
+    .head { font-size: 18px; }
+    .big { font-size: 21px; }
+    .small { font-size: 15px; }
+    .tiny { font-size: 13px; }
+    .muted { fill: #6b6458; }
+    .accent { fill: #8c3a2f; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .num { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; }
+    .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+  </style>
+
+  <!-- circuit -->
+  <text class="head" x="36" y="44">act on the other qubit</text>
+  <text class="big end" x="100" y="117">ψ</text>
+  <text class="tiny muted end" x="100" y="136">system</text>
+  <text class="big end" x="100" y="207">|0⟩</text>
+  <text class="tiny muted end" x="100" y="226">probe</text>
+  <line class="wire" x1="112" y1="110" x2="320" y2="110"/>
+  <line class="wire" x1="112" y1="200" x2="152" y2="200"/>
+  <line class="wire" x1="196" y1="200" x2="232" y2="200"/>
+  <line class="wire" x1="276" y1="200" x2="320" y2="200"/>
+  <line class="wire" x1="174" y1="110" x2="174" y2="178"/>
+  <circle cx="174" cy="110" r="6.5" fill="#1a1814"/>
+  <rect class="gate" x="152" y="178" width="44" height="44"/>
+  <text class="big mid" x="174" y="208">V</text>
+  <rect class="gate" x="232" y="178" width="44" height="44"/>
+  <text class="big mid" x="254" y="208">W</text>
+  <text class="tiny muted mid" x="174" y="248">record, u = 3/5</text>
+  <text class="tiny muted mid" x="254" y="268">W = U or Π₀</text>
+  <text class="small" x="36" y="320">if U†U = I modulo (gC, gN), all four</text>
+  <text class="small" x="36" y="340">entries stay, coherences included,</text>
+  <text class="small" x="36" y="360">for every n and every pair of qubits</text>
+  <text class="lemma" x="36" y="384">Reduced.no_signalling_full</text>
+  <text class="lemma" x="36" y="404">Reduced.preserve_braket</text>
+
+  <!-- three matrices -->
+  <g transform="translate(350 70)">
+    <text class="head mid" x="88" y="0">before</text>
+    <path class="bracket" d="M 6 30 h -6 v 76 h 6 M 170 30 h 6 v 76 h -6"/>
+    <text class="num" x="14" y="60">9/25</text><text class="num" x="100" y="60">36/125 i</text>
+    <text class="num" x="14" y="88">−36/125 i</text><text class="num" x="100" y="88">16/25</text>
+    <text class="tiny muted" x="0" y="140">probe weights</text>
+    <text class="num" x="0" y="160">369/625, 256/625</text>
+  </g>
+  <g transform="translate(540 70)">
+    <text class="head mid" x="88" y="0">after U</text>
+    <path class="bracket" d="M 6 30 h -6 v 76 h 6 M 170 30 h 6 v 76 h -6"/>
+    <text class="num" x="14" y="60">9/25</text><text class="num" x="100" y="60">36/125 i</text>
+    <text class="num" x="14" y="88">−36/125 i</text><text class="num" x="100" y="88">16/25</text>
+    <text class="tiny muted" x="0" y="140">probe weights</text>
+    <text class="num accent" x="0" y="160">2809/15625,</text>
+    <text class="num accent" x="0" y="178">12816/15625</text>
+  </g>
+  <g transform="translate(730 70)">
+    <text class="head mid" x="88" y="0">after Π₀</text>
+    <path class="bracket" d="M 6 30 h -6 v 76 h 6 M 170 30 h 6 v 76 h -6"/>
+    <text class="num" x="14" y="60">9/25</text><text class="num" x="100" y="60">36/125 i</text>
+    <text class="num" x="14" y="88">−36/125 i</text><text class="num accent" x="100" y="88">144/625</text>
+    <text class="tiny muted" x="0" y="140">probe weights</text>
+    <text class="num accent" x="0" y="160">369/625, 0</text>
+  </g>
+  <text class="small" x="350" y="300">The unitary changes the probe and nothing of the system.</text>
+  <text class="small" x="350" y="324">The projection is not an isometry: the diagonal moves.</text>
+  <text class="tiny muted" x="350" y="346">the negative control of the tests; Π₀ = diag(1, 0), no renormalization</text>
+
+  <line x1="36" y1="430" x2="884" y2="430" stroke="#b8b0a2" stroke-width="1"/>
+  <text class="tiny muted" x="36" y="456">ψ = (3/5, −4i/5), U the evolution at c = 3/5, s = 4/5, n = eₓ · exact entries of the system's reduced state</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img">
+  <title>Fresh partial probes: each one multiplies the system's coherence by its overlap</title>
+  <desc>Left: a system qubit ψ and three fresh probes in |0⟩, each coupled by a controlled gate V. On branch 0 every probe stays in |0⟩; on branch 1 it answers with (u, v), the first column of V. Right: at α = 3/5, β = −4i/5 and identical probes with u = 3/5, the modulus of the coherence ρ₀₁ after n probes is 12/25 · (3/5)ⁿ: 12/25, 36/125, 108/625, 324/3125, 972/15625, 2916/78125. The diagonal stays 9/25, 16/25 for every n.</desc>
+  <rect width="920" height="500" fill="#faf8f4"/>
+  <style>
+    text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
+    .wire { stroke: #1a1814; stroke-width: 1.6; fill: none; }
+    .gate { fill: #fffdf8; stroke: #1a1814; stroke-width: 1.6; }
+    .bar { fill: #8c3a2f; }
+    .base { stroke: #1a1814; stroke-width: 1.4; }
+    .guide { stroke: #b8b0a2; stroke-width: 1; stroke-dasharray: 4 4; }
+    .head { font-size: 18px; }
+    .big { font-size: 21px; }
+    .small { font-size: 15px; }
+    .tiny { font-size: 13px; }
+    .muted { fill: #6b6458; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+  </style>
+
+  <!-- circuit -->
+  <text class="head" x="36" y="44">fresh probes, one overlap each</text>
+  <text class="big end" x="100" y="117">ψ</text>
+  <text class="tiny muted end" x="100" y="136">system</text>
+  <g class="big end">
+    <text x="100" y="187">|0⟩</text>
+    <text x="100" y="237">|0⟩</text>
+    <text x="100" y="287">|0⟩</text>
+  </g>
+  <line class="wire" x1="112" y1="110" x2="400" y2="110"/>
+  <line class="wire" x1="112" y1="180" x2="400" y2="180"/>
+  <line class="wire" x1="112" y1="230" x2="400" y2="230"/>
+  <line class="wire" x1="112" y1="280" x2="400" y2="280"/>
+  <g>
+    <line class="wire" x1="170" y1="110" x2="170" y2="162"/>
+    <circle cx="170" cy="110" r="6.5" fill="#1a1814"/>
+    <rect class="gate" x="150" y="162" width="40" height="36"/>
+    <text class="small mid" x="170" y="186">V₁</text>
+    <line class="wire" x1="250" y1="110" x2="250" y2="212"/>
+    <circle cx="250" cy="110" r="6.5" fill="#1a1814"/>
+    <rect class="gate" x="230" y="212" width="40" height="36"/>
+    <text class="small mid" x="250" y="236">V₂</text>
+    <line class="wire" x1="330" y1="110" x2="330" y2="262"/>
+    <circle cx="330" cy="110" r="6.5" fill="#1a1814"/>
+    <rect class="gate" x="310" y="262" width="40" height="36"/>
+    <text class="small mid" x="330" y="286">V₃</text>
+  </g>
+  <text class="small" x="36" y="340">branch 0 leaves every probe in |0⟩;</text>
+  <text class="small" x="36" y="360">branch 1 answers (uₖ, vₖ), the first column of Vₖ</text>
+  <text class="small" x="36" y="394">ρ₀₁ = α conj(β) · conj(u₁ ⋯ uₙ), any list, complex too</text>
+  <text class="lemma" x="36" y="414">Records.coherence, Records.one_record</text>
+  <text class="small" x="36" y="440">normalized answers keep the diagonal</text>
+  <text class="lemma" x="36" y="460">Records.diagonal</text>
+
+  <!-- bars: baseline y = 380, 400 px per unit -->
+  <text class="head" x="470" y="44">|ρ₀₁| after n probes</text>
+  <text class="tiny muted" x="470" y="64">identical probes, u = 3/5 · α = 3/5, β = −4i/5</text>
+  <line class="guide" x1="470" y1="188" x2="884" y2="188"/>
+  <line class="base" x1="470" y1="380" x2="884" y2="380"/>
+  <rect class="bar" x="486" y="188" width="44" height="192"/>
+  <rect class="bar" x="552" y="264.8" width="44" height="115.2"/>
+  <rect class="bar" x="618" y="310.9" width="44" height="69.1"/>
+  <rect class="bar" x="684" y="338.5" width="44" height="41.5"/>
+  <rect class="bar" x="750" y="355.1" width="44" height="24.9"/>
+  <rect class="bar" x="816" y="365.1" width="44" height="14.9"/>
+  <g class="tiny mid">
+    <text x="508" y="180">12/25</text>
+    <text x="574" y="256">36/125</text>
+    <text x="640" y="302">108/625</text>
+    <text x="706" y="330">324/3125</text>
+    <text x="772" y="347">972/15625</text>
+    <text x="838" y="357">2916/78125</text>
+  </g>
+  <g class="small mid">
+    <text x="508" y="402">0</text>
+    <text x="574" y="402">1</text>
+    <text x="640" y="402">2</text>
+    <text x="706" y="402">3</text>
+    <text x="772" y="402">4</text>
+    <text x="838" y="402">5</text>
+  </g>
+  <text class="tiny muted mid" x="677" y="422">n</text>
+  <text class="lemma" x="470" y="448">Records.repeated_coherence</text>
+  <text class="tiny muted" x="470" y="470">ρ₀₀ = 9/25 and ρ₁₁ = 16/25 at every n · u = 0 is a perfect record, u = 1 no coupling</text>
+</svg>
