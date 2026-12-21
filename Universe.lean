@@ -180,3 +180,4 @@ import Universe.Ring
 import Universe.Redundancy
 import Universe.Series
 import Universe.Symmetry
+import Universe.FragmentCriterion
