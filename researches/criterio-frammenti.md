@@ -24,7 +24,7 @@ In [Lean](../Universe/FragmentCriterion.lean), `decoder_iff` collega proiezioni 
 
 Come corollario, il costo minimo è sia la dimensione minima di un insieme che interseca tutti i frammenti perfetti, sia la minima distanza di Hamming tra i due supporti. Il massimo numero R di frammenti perfetti disgiunti dà un limite inferiore. L'uguaglianza può fallire.
 
-Fissiamo u = ∣000⟩. Con v = ∣001⟩ basta un sito. Con v = (∣011⟩ + 2∣101⟩ + 2∣110⟩)/3 ogni coppia è perfetta e nessun singolo sito lo è. In entrambi i casi R = 1. Nel secondo occorrono due siti e, persino con tre, il massimo guadagno è 2/3. Identificare la fase è quindi possibile anche se il recupero integrale è fuori portata.
+Fissiamo u = ∣000⟩. Con v = ∣001⟩ basta un sito. Con v = (∣011⟩ + 2∣101⟩ + 2∣110⟩)/3 ogni coppia è perfetta e nessun singolo sito lo è. In entrambi i casi R = 1. Nel secondo occorrono due siti e, persino con tre, il massimo guadagno con soli flip è 2/3. Con soli flip, identificare la fase è quindi possibile anche se il recupero integrale è fuori portata. Con porte arbitrarie sui tre siti il recupero è invece integrale: la riflessione di Householder che scambia v e ∣000⟩ ha entrate razionali, e controllata dal sistema porta la visibilità a 1.
 
 [Python](../universe/fragment_criterion.py) trova una maschera tramite un indice delle proiezioni nascoste. [I test](../tests/test_fragment_criterion.py) confrontano separatamente proiezioni, sovrapposizioni per tutte le maschere e testimone prodotto. I 49.319 casi comprendono tutte le coppie ordinate di supporti non vuoti fino a due siti e tutte le coppie disgiunte a tre siti, per ogni accesso. I vettori indicatori servono a verificare la positività. Il caso a tre ampiezze è normalizzato.
 
