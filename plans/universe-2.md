@@ -1,0 +1,34 @@
+# Towards Universe 2.0
+
+## Research question
+
+Which observations can an internal observer recover from a specified subset of the records? A statement of recoverability must specify the initial apparatus state, the allowed operations, who controls the records, and the observable being restored. Distinguish a recovered diagonal, a recovered density matrix, and a restored global state.
+
+## First review batch
+
+These are independently reviewable proposals against the 1.0 baseline. They can be merged in any order. Review the corrections before interpreting the new results. The release version stays at 1.0.0 until the release criteria below are met.
+
+| Change                                                   | Result to review                                                                                                                    | Boundary to check                                                                                               |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| [#15](https://github.com/gianlucamazza/universe/pull/15) | Exact tail counterexample, control phase compensation, complete three-qubit reversal                                                | A bound on consecutive terms inside a sum does not imply the same bound on successive sums.                     |
+| [#16](https://github.com/gianlucamazza/universe/pull/16) | All four reduced entries are invariant under a remote local isometry                                                                | Distinct sites and U†U = I modulo the model constraints are required. A projection provides a negative control. |
+| [#17](https://github.com/gianlucamazza/universe/pull/17) | Coherence for a finite sequence of independent partial probes                                                                       | The upper entry uses conjugated overlaps. Diagonal conservation needs normalized responses.                     |
+| [#18](https://github.com/gianlucamazza/universe/pull/18) | Full access restores the state. Any residual perfect record leaves a diagonal system with linear entropy 2pq for normalized inputs. | Applies to undoing the accessible CNOTs of a perfect fan-out. Other recovery channels require their own proofs. |
+| [#19](https://github.com/gianlucamazza/universe/pull/19) | Reviewed Lean propositions and axiom checks for the 1.0 certificate                                                                 | A fixed theorem type cannot certify the Python implementation or the physical interpretation.                   |
+| [#20](https://github.com/gianlucamazza/universe/pull/20) | Additivity on rational diagonal effects fixes the response given a projector calibration                                            | Normalization alone leaves one parameter free. The calibration is a hypothesis.                                 |
+
+## Next milestones
+
+1. **Connect partial probes to partial access.** Define a circuit with fresh probes and controlled local isometries. Prove that reversing any accessible subset leaves the product of overlaps of the inaccessible probes. Deduce both existing limiting cases. Include empty, heterogeneous, complex, zero-overlap and fully accessible lists. Check every mask through five probes against explicit gates in Python.
+2. **Quantify accessible information.** For two disjoint fragments define a decoding task in the pointer basis. Prove perfect agreement for perfect copies and exhibit a partial probe for which the same decoder fails. Derive a purity formula for arbitrary complex overlaps. Keep linear entropy distinct from von Neumann entropy and specify the input normalization. Treat quantum Darwinism as a research direction until an information measure and a redundancy threshold are defined and tested.
+3. **Strengthen the measurement assumptions.** For rational non-diagonal effects, identify which calibration data remain free. Supply either a uniqueness proof under explicit additional hypotheses or two assignments satisfying all stated assumptions and disagreeing on a concrete effect. Preserve the diagonal counterexample as a regression.
+4. **Publish the evidence.** Promote accepted results into the executable certificate, the reviewed type contracts and the rational-points table together. Derive the point values independently in both implementations. Keep the 1.0 keys stable and verify that changing a theorem type, a mapping or a printed value fails a check.
+
+## Release criteria
+
+- Each milestone has a reviewed Lean proof or an explicitly scoped negative result, a Python reproduction and a note listing hypotheses.
+- Both Python versions in the workflow pass from fresh environments. The pinned Lean toolchain builds with warnings treated as errors. Check the transitive axiom dependencies of every new public result.
+- The combined branch passes the entire workflow and all exact point comparisons. Individual pull requests passing separately are insufficient evidence of integration.
+- Review external claims, update the formal note, then synchronize version metadata and the citation file in a dedicated release change.
+
+Internal clocks, emergent geometry, general POVMs and selection of a single outcome remain exploratory. They are outside the release criteria above.
