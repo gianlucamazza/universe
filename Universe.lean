@@ -162,6 +162,8 @@ import Universe.Effects
 import Universe.Epistemology
 import Universe.Evaluation
 import Universe.Identifiability
+import Universe.Interference
+import Universe.FragmentBudget
 import Universe.Interaction
 import Universe.Records
 import Universe.PartialRecovery
