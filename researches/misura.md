@@ -14,7 +14,7 @@ Il problema della misura è la distanza fra queste due cose. Un laboratorio regi
 
 ## Che cosa aggiunge Wigner
 
-`friend_undone` e `copy_irreversible` rendono esatto un punto di Wigner. Per Wigner, l'amico che ha misurato è un sistema quantistico. Finché nessuno ha copiato il registro dell'amico, un unitario sul laboratorio restituisce la coerenza `α β̄`: la misura dell'amico non è un fatto per Wigner. Dopo `cnot12` la stessa operazione lascia il sistema diagonale.
+`friend_undone` e `copy_irreversible` rendono esatto un punto di Wigner. Per Wigner, l'amico che ha misurato è un sistema quantistico. Finché nessuno ha copiato il registro dell'amico, un unitario sul laboratorio restituisce la coerenza `α β̄`: la misura dell'amico non è un fatto per Wigner. Dopo `cnot12` la stessa operazione lascia il sistema diagonale. Con accesso a entrambi i registri si può invertire prima la copia e poi la misura. `Universe.Recovery.restore_all_records` lo dimostra per ogni stato dei tre qubit.
 
 Nel nucleo, dunque, «la misura è avvenuta» non è una proprietà del sistema. È una relazione fra il sistema e le copie del registro. Frauchiger e Renner (2018) mostrano che estendere questo ragionamento a più agenti, con ipotesi apparentemente innocue, porta a una contraddizione. Bong e coautori (2020) ne danno un teorema no-go con ipotesi esplicite. Proietti e coautori (2019) lo verificano su fotoni.
 

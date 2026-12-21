@@ -135,6 +135,7 @@ diagonale con `bornPair`, per `n ≥ 2`.
 membro sinistro del teorema che la dimostra. `lake exe points` la stampa.
 -/
 import Universe.Angle
+import Universe.Recovery
 import Universe.Composition
 import Universe.Dynamics
 import Universe.Epistemology
