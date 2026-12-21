@@ -8,10 +8,12 @@ A tiny quantum universe in which every law is a proved theorem.
 
 Quantum mechanics describes a world with three ingredients: the states it can be in, the rule by which those states change in time, and what can be observed. This repository builds the smallest such world, a single qubit and then a few qubits together, and proves every statement about it **exactly**. There are no floating-point numbers, no approximations, and no "it looked right in a simulation".
 
-The two implementations cross-check the certificate at different levels. Python checks finite samples for some statements that Lean proves for arbitrary inputs.
+Every result is checked twice, by two independent implementations:
 
-- a Python program recomputes it with exact fractions and fails if anything is off;
+- a Python program, the certificate, recomputes it with exact fractions and fails if anything is off;
 - a Lean 4 proof is checked by a machine.
+
+They check at different levels: Python checks finite samples of some statements that Lean proves for arbitrary inputs.
 
 ![Map of the project: states, law and observation, each law checked by Python and by Lean](papers/figures/mappa.svg)
 
@@ -19,44 +21,17 @@ The two implementations cross-check the certificate at different levels. Python 
 
 ### Where it is going
 
-1. **One qubit in time.** It evolves without losing probability, and the measurement probabilities add up to 1. Done.
-2. **Several qubits together.** Two systems combine into one, and the order in which three are grouped does not matter. Done.
-3. **The observer inside.** Measurement used to be an _axiom_: the model was told from outside what an observation returns. Now a second qubit, an _apparatus_, interacts with the system through a `CNOT` gate, and the rest is proved. Done:
-   - the interaction entangles the system and an initially blank apparatus when both input amplitudes are nonzero;
-   - the apparatus reads exactly the probabilities the axiom assumed, and the system, seen alone, loses its coherence;
-   - two apparatuses on the same system never disagree, whatever the order in which they look;
-   - local evolution of the apparatus preserves the system's marginal weights.
+Version 1.0 is complete; what "complete" means here is in [`plans/roadmap.md`](plans/roadmap.md). Each step has its own section below.
 
-   What this settles and what it does not is in [`researches/osservatore.md`](researches/osservatore.md).
-
-4. **Dynamics of measurement.** The pieces the model still took for granted are now proved too. Done:
-   - the interaction is not a hand-written gate: it comes from a Hamiltonian, and at the flip point an extra control phase recovers `CNOT`;
-   - measurement comes in degrees, from no coupling to a perfect one;
-   - reading the apparatus updates the system by the textbook rule, and a second reading repeats the first;
-   - energy is conserved, two steps of time make one step, and a change of basis gives the same universe;
-   - two rotations about different axes make one rotation, and their order matters.
-
-5. **An observer on an observer.** Wigner reads a friend who has read the system. Done:
-   - reading the friend is reading the system, and the two never disagree;
-   - after copying the record, undoing the friend alone leaves the system diagonal. Undoing the copy first restores reversibility;
-   - local evolution on the friend or Wigner preserves the system's marginal weights.
-
-6. **Any number of qubits.** The structural theorems hold for `n` qubits, for every `n`, not for two and three separately. Done: the model's local evolution on one qubit keeps the norm and changes no other qubit's weights; gates on different qubits commute; `n` observers on one system all agree, and the system decoheres.
-
-7. **Continuous time.** The symbols `c`, `s` are tied to an angle `φ`, as far as that goes without real numbers. Done: for every rational `φ` and every `N`, the partial sums `C_N(φ)`, `S_N(φ)` of the cosine and sine series miss the circle by an explicit tail with a proved bound `r_N(φ)` on the circle defect, the law `φ₁ + φ₂` holds up to a bound of the same kind, and the qubit at angle `φ` has Born weights `C_N²` and `S_N²`.
-
-8. **Two kernels, one set of numbers.** Every rational point the Python certificate prints is also printed by Lean, from the same terms its theorems are about, and a test compares them. Done.
-
-   What "complete" means here, and how version 1.0 meets it, is [`plans/roadmap.md`](plans/roadmap.md).
-
-9. **Towards 2.0: what an internal observer can recover.** The first review batch is merged. It is proved in Lean and reproduced in Python tests, but it is not yet in the certificate:
-   - a gate on another qubit leaves all four entries of a qubit's reduced state unchanged, coherences included;
-   - fresh partial probes multiply the system's coherence by the product of their overlaps;
-   - undoing every record restores the state, and a single perfect record left behind leaves the system diagonal with linear entropy `2|α|²|β|²`;
-   - additive rational diagonal effects are fixed once one projector is calibrated, and normalization alone does not fix them;
-   - every certificate claim is pinned to a reviewed Lean proposition, with its axioms checked.
-
-   The open questions and the release criteria are in [`plans/universe-2.md`](plans/universe-2.md).
+1. **One qubit in time.** It evolves without losing probability, and the measurement probabilities add up to 1.
+2. **Several qubits together.** Two systems combine into one, and the order in which three are grouped does not matter.
+3. **The observer inside.** Measurement is no longer an axiom: an apparatus qubit interacts with the system, and its reading, decoherence and agreement between observers are proved.
+4. **Dynamics of measurement.** The interaction comes from a Hamiltonian, measurement comes in degrees, the update rule is a theorem, and energy, time composition and change of basis behave as they should.
+5. **An observer on an observer.** Wigner reads a friend who has read the system; undoing the friend helps only before the record is copied.
+6. **Any number of qubits.** The structural theorems hold for every `n`.
+7. **Continuous time.** The angle enters through the cosine and sine series, with an explicit, proved bound on the error.
+8. **Two kernels, one set of numbers.** Every rational point the Python certificate prints is also printed by Lean, and a test compares them.
+9. **Towards 2.0.** What an observer inside the model can recover from the records: the first batch is proved, not yet in the certificate. See [Towards 2.0](#towards-20) and [`plans/universe-2.md`](plans/universe-2.md).
 
 The model does not simulate our universe, and it does not try to. It is a laboratory where the parts of a physical theory can be made exact one at a time.
 
@@ -85,8 +60,6 @@ The model does not simulate our universe, and it does not try to. It is a labora
 | `C_N`, `S_N`    | the partial sums of the cosine and sine series up to degree `N`, exact rationals for rational `φ`    |
 | `r_N`           | the proved bound on how far `(C_N, S_N)` is from the circle                                          |
 
-See the [2.0 research plan](plans/universe-2.md) for the open proposals, assumptions and release criteria.
-
 ## Getting started
 
 Requirements: Python 3.11 or later, and Lean 4 through [elan](https://github.com/leanprover/elan) (the version is pinned in `lean-toolchain`). The model uses no Mathlib or numerical libraries. For local checks install the Python development group and Prettier 3.8.1, or use npx for Prettier.
@@ -99,7 +72,7 @@ lake exe points           # the rational points, as Lean computes them
 ./check.sh                # every gate, as in CI
 ```
 
-`python -m universe` exits 0 only when every line holds. An algebraic identity holds when the remainder is zero and the free-ring cofactors rebuild the original polynomial. The angle lines hold when the addition law, the circle identity and its bound match on the rationals they check, when the truncated group law stays within the exponential tail, when the remainder is at most twice its first term under `2|x| ≤ (N + 2) / 2`, and when, along `e_x`, the Born weights of `U|0⟩` at `(C_N(φ), S_N(φ))` are the squares of those sums and add to `1` within `r_N`. It prints 82 lines, each marked `[dimostrato]`. `lake build` typechecks the library `Universe` and the library `Contracts`, which checks the type and the axioms of every theorem the certificate cites (see [`plans/contracts.md`](plans/contracts.md)).
+`python -m universe` exits 0 only when every line holds: an algebraic identity holds when the remainder is zero and the free-ring cofactors rebuild the original polynomial, and the angle lines when their bounds hold on the rationals they check. It prints 82 lines, each marked `[dimostrato]`. `lake build` typechecks the library `Universe` and the library `Contracts`, which checks the type and the axioms of every theorem the certificate cites (see [`plans/contracts.md`](plans/contracts.md)).
 
 **Two kernels, one set of numbers.** The kernels never call each other; their numbers meet in `points.txt`, one line `key re im` per rational point, 95 of them. `lake exe points` prints it from `Universe.Points.table`, where every entry is a `def` whose body is the left-hand side of a point theorem, tied to it by `example : entry = value := theorem`: the printed number is the proved one. `universe/points.py` builds the same table from the values the certificate computes for its own lines, and `tests/test_points.py` compares the two as exact fractions. Every rational result the certificate prints is a key; only the inputs `1/2` and `4/5` are not. The file is generated, never edited.
 
@@ -176,20 +149,7 @@ Three qubits can be grouped two ways. `tensor_assoc` says the two groupings are 
 
 ![The two parenthesizations and U on the first factor](papers/figures/quadrato.svg)
 
-The cell of `|i⟩ ⊗ |j⟩ ⊗ |k⟩` is `4·i + 2·j + k`, in both constructions:
-
-| cell | i   | j   | k   | amplitude |
-| ---- | --- | --- | --- | --------- |
-| 0    | 0   | 0   | 0   | ψ₀ φ₀ χ₀  |
-| 1    | 0   | 0   | 1   | ψ₀ φ₀ χ₁  |
-| 2    | 0   | 1   | 0   | ψ₀ φ₁ χ₀  |
-| 3    | 0   | 1   | 1   | ψ₀ φ₁ χ₁  |
-| 4    | 1   | 0   | 0   | ψ₁ φ₀ χ₀  |
-| 5    | 1   | 0   | 1   | ψ₁ φ₀ χ₁  |
-| 6    | 1   | 1   | 0   | ψ₁ φ₁ χ₀  |
-| 7    | 1   | 1   | 1   | ψ₁ φ₁ χ₁  |
-
-Three copies of evolved `|0⟩` at the rational point fill the eight cells: each bit `0` contributes `9/25`, each bit `1` contributes `16/25`, and the eight weights sum to 1.
+The cell of `|i⟩ ⊗ |j⟩ ⊗ |k⟩` is `4·i + 2·j + k` in both constructions. Three copies of evolved `|0⟩` at the rational point fill the eight cells: each bit `0` contributes `9/25`, each bit `1` contributes `16/25`, and the eight weights sum to 1.
 
 ![Eight cells of three copies of evolved ground state](papers/figures/celle.svg)
 
@@ -351,20 +311,13 @@ Proved in Lean and reproduced by the Python tests; not yet lines of the certific
 - [`researches/associazione.md`](researches/associazione.md): the three-qubit associativity.
 - [`researches/osservatore.md`](researches/osservatore.md): what the observer construction settles, and what it does not.
 - [`researches/monomio.md`](researches/monomio.md): why the Lean monomial keeps named exponents instead of a parameter.
-- [`plans/observer-inside.md`](plans/observer-inside.md): the plan that built the observer, phase by phase.
-- [`plans/parametric-mono.md`](plans/parametric-mono.md): a wider Lean monomial.
-- [`plans/no-outside.md`](plans/no-outside.md): removing what the model still takes from outside: the interaction, perfect measurement, time composition, conservation, change of basis.
-- [`plans/axes.md`](plans/axes.md): rotations about different axes, and why their order matters.
-- [`plans/wigner.md`](plans/wigner.md): an observer on an observer, and when a measurement can be undone.
-- [`plans/n-qubits.md`](plans/n-qubits.md): every number of qubits, with no wider monomial.
-- [`plans/roadmap.md`](plans/roadmap.md): the road to 1.0, and what "complete" means here.
-- [`plans/continuous-time.md`](plans/continuous-time.md): the angle through the cosine and sine series, with explicit tails.
-- [`plans/bridge.md`](plans/bridge.md): the rational points both kernels print.
-- [`plans/contracts.md`](plans/contracts.md): how to review a certificate line against its Lean contract.
-- [`plans/universe-2.md`](plans/universe-2.md): the 2.0 research question, the first review batch and the release criteria.
 - [`researches/misura.md`](researches/misura.md): the kernel gives the Born pair, never one outcome.
 - [`researches/born.md`](researches/born.md): where the Born rule comes from, and what deriving it would cost here.
 - [`researches/distanza.md`](researches/distanza.md): how far the kernel is from our universe.
+- [`plans/roadmap.md`](plans/roadmap.md): the road to 1.0, and what "complete" means here.
+- [`plans/contracts.md`](plans/contracts.md): how to review a certificate line against its Lean contract.
+- [`plans/universe-2.md`](plans/universe-2.md): the 2.0 research question, the first review batch and the release criteria.
+- [`plans/`](plans/): the finished work plans, one per step of the roadmap.
 
 ## License
 
