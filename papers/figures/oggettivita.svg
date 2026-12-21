@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img">
+  <title>Decoherence is not objectivity: copies and parity leave the same system, but only copies can be read alone</title>
+  <desc>A system α|0⟩ + β|1⟩ writes its pointer bit into two disjoint registers, L and R. Copies write |00⟩ or |11⟩; parity writes h(|00⟩ + |11⟩) or h(|01⟩ + |10⟩) with h = (1+i)/2. Both leave the system diag(9/25, 16/25) with coherence 0 at α = 3/5, β = −4i/5. With copies, each register alone reads the bit with error 0. With parity, each register alone errs with weight 1/2 and only the XOR of both readings gives the bit.</desc>
+  <rect width="920" height="520" fill="#faf8f4"/>
+  <style>
+    text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
+    .base { stroke: #1a1814; stroke-width: 1.4; }
+    .guide { stroke: #b8b0a2; stroke-width: 1; stroke-dasharray: 4 4; }
+    .bar { fill: #8c3a2f; }
+    .box { fill: #fffdf8; stroke: #b8b0a2; stroke-width: 1.2; }
+    .head { font-size: 18px; }
+    .small { font-size: 15px; }
+    .tiny { font-size: 13px; }
+    .muted { fill: #6b6458; }
+    .accent { fill: #8c3a2f; }
+    .mid { text-anchor: middle; }
+    .num { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; }
+    .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+  </style>
+
+  <text class="head" x="36" y="44">the same decoherence, two kinds of record</text>
+  <text class="tiny muted" x="36" y="64">the system writes its pointer bit into two disjoint registers, L and R · α = 3/5, β = −4i/5</text>
+
+  <!-- shared: the system -->
+  <rect class="box" x="36" y="86" width="848" height="56"/>
+  <text class="small" x="52" y="111">In both cases the system alone is diag(9/25, 16/25), coherence 0, purity 337/625:</text>
+  <text class="small" x="52" y="131">decoherence cannot tell them apart.</text>
+  <text class="lemma" x="700" y="131">Objectivity.system</text>
+
+  <!-- copies -->
+  <g transform="translate(36 170)">
+    <text class="head" x="0" y="0">copies</text>
+    <text class="num" x="0" y="28">bit 0 → |00⟩</text>
+    <text class="num" x="0" y="48">bit 1 → |11⟩</text>
+    <text class="small muted" x="0" y="78">error of reading the bit</text>
+    <text class="small muted" x="0" y="96">from one register alone</text>
+    <line class="guide" x1="200" y1="40" x2="400" y2="40"/>
+    <line class="base" x1="200" y1="200" x2="400" y2="200"/>
+    <text class="tiny muted" x="196" y="44" text-anchor="end">1/2</text>
+    <text class="num accent mid" x="250" y="192">0</text>
+    <text class="num accent mid" x="350" y="192">0</text>
+    <text class="small mid" x="250" y="222">L alone</text>
+    <text class="small mid" x="350" y="222">R alone</text>
+    <text class="small" x="0" y="270">each observer reads the bit by itself,</text>
+    <text class="small" x="0" y="290">and the two always agree</text>
+    <text class="lemma" x="0" y="314">Objectivity.copies_agree</text>
+  </g>
+
+  <line x1="460" y1="160" x2="460" y2="490" stroke="#b8b0a2" stroke-width="1"/>
+
+  <!-- parity -->
+  <g transform="translate(496 170)">
+    <text class="head" x="0" y="0">parity</text>
+    <text class="num" x="0" y="28">bit 0 → h(|00⟩ + |11⟩)</text>
+    <text class="num" x="0" y="48">bit 1 → h(|01⟩ + |10⟩)</text>
+    <text class="tiny muted" x="0" y="70">h = (1 + i)/2</text>
+    <line class="guide" x1="200" y1="40" x2="388" y2="40"/>
+    <line class="base" x1="200" y1="200" x2="388" y2="200"/>
+    <rect class="bar" x="226" y="40" width="48" height="160"/>
+    <rect class="bar" x="314" y="40" width="48" height="160"/>
+    <text class="num accent mid" x="250" y="32">1/2</text>
+    <text class="num accent mid" x="338" y="32">1/2</text>
+    <text class="small mid" x="250" y="222">L alone</text>
+    <text class="small mid" x="338" y="222">R alone</text>
+    <text class="small" x="0" y="270">each register alone looks the same for both</text>
+    <text class="small" x="0" y="290">bits; only L XOR R gives it, with error 0</text>
+    <text class="lemma" x="0" y="314">same_fragment, no_local_decoder, joint_parity</text>
+  </g>
+
+  <text class="tiny muted" x="36" y="506">an operational criterion for this pair of registers: each observer, alone, decodes the bit without error for both values</text>
+</svg>

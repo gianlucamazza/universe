@@ -145,6 +145,14 @@ diagonale con una sola copia residua, e `linear_entropy` vale `2|α|²|β|²`.
 ripristino. `Universe.Effects.calibrated` fissa gli effetti diagonali additivi
 con un proiettore calibrato, e `nonunique` mostra che la normalizzazione non
 basta. La libreria `Contracts` fissa tipo e assiomi di ogni affermazione.
+`Universe.PartialRecovery.reduced_formula` unisce sonde e accesso: dopo aver
+invertito le sole sonde accessibili, la coerenza conserva gli overlap delle
+inaccessibili, e `purity_formula` ne dà la purezza per ogni lista e maschera.
+`Universe.Objectivity.system` dà lo stesso sistema per copie e parità;
+`copies_agree` legge il bit da ciascun registro, `no_local_decoder` lo esclude
+per la parità, che si legge solo con `joint_parity`.
+`Universe.Identifiability.adaptive_equal` rende una fase invisibile a ogni
+protocollo che legge un'uscita per prova; `reconstruct` la ricava da `XX` e `XY`.
 -/
 import Universe.Angle
 import Universe.Recovery

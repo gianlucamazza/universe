@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img">
+  <title>A hidden phase: invisible to each output alone, read off exactly by joint correlations</title>
+  <desc>The isometry maps a|0⟩ + b|1⟩ to a|00⟩ + b z|11⟩ for a unit phase z. With the balanced input a = b = (1+i)/2, each output alone is diag(1/2, 1/2) for every z, and no adaptive protocol that reads one output per fresh trial can tell two phases apart. The joint correlations give z itself: XX = Re z and XY = Im z, so z is the point (XX, XY) of the unit circle. z = +i and z = −i share XX = 0 and differ in XY, +1 against −1. Animated: z turns around the circle while the local view stays the same; static with reduced motion.</desc>
+  <rect width="920" height="500" fill="#faf8f4"/>
+  <style>
+    text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
+    .axis { stroke: #1a1814; stroke-width: 1.4; fill: none; }
+    .circle { fill: none; stroke: #1a1814; stroke-width: 1.6; }
+    .point { fill: #8c3a2f; }
+    .box { fill: #fffdf8; stroke: #b8b0a2; stroke-width: 1.2; }
+    .head { font-size: 18px; }
+    .label { font-size: 17px; }
+    .small { font-size: 15px; }
+    .tiny { font-size: 13px; }
+    .muted { fill: #6b6458; }
+    .accent { fill: #8c3a2f; }
+    .mid { text-anchor: middle; }
+    .num { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; }
+    .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+    /* Animation only with no-preference for motion; otherwise, and where
+       CSS animation is unavailable, the figure is the static picture. */
+    @media (prefers-reduced-motion: no-preference) {
+      .mover { transform-box: view-box; transform-origin: 240px 270px;
+               animation: turn 12s linear infinite; fill-opacity: 1; }
+    }
+    @keyframes turn { 0% { transform: rotate(0deg); } 100% { transform: rotate(-360deg); } }
+  </style>
+
+  <text class="head" x="36" y="44">the phase z: (XX, XY) on the circle</text>
+  <text class="tiny muted" x="36" y="64">a|0⟩ + b|1⟩ ↦ a|00⟩ + b z|11⟩, with a = b = (1 + i)/2</text>
+
+  <!-- circle: centre (240, 270), radius 150 -->
+  <line class="axis" x1="60" y1="270" x2="420" y2="270"/>
+  <line class="axis" x1="240" y1="450" x2="240" y2="96"/>
+  <circle class="circle" cx="240" cy="270" r="150"/>
+  <text class="label" x="426" y="294">XX = Re z</text>
+  <text class="label" x="250" y="100">XY = Im z</text>
+  <circle class="point" cx="390" cy="270" r="5.5"/>
+  <circle class="point" cx="240" cy="120" r="5.5"/>
+  <circle class="point" cx="240" cy="420" r="5.5"/>
+  <circle class="point mover" cx="390" cy="270" r="8" fill-opacity="0" stroke="#faf8f4" stroke-width="2"/>
+  <text class="small" x="398" y="256">z = 1 · (1, 0)</text>
+  <text class="small" x="230" y="112" text-anchor="end">z = +i · (0, +1)</text>
+  <text class="small" x="230" y="446" text-anchor="end">z = −i · (0, −1)</text>
+
+  <!-- right column -->
+  <rect class="box" x="520" y="90" width="364" height="130"/>
+  <text class="head" x="536" y="118">one output at a time</text>
+  <text class="small" x="536" y="146">each output alone is diag(1/2, 1/2),</text>
+  <text class="small" x="536" y="166">whatever z is; adaptive protocols too</text>
+  <text class="lemma" x="536" y="196">local_equal, adaptive_equal</text>
+
+  <rect class="box" x="520" y="240" width="364" height="130"/>
+  <text class="head" x="536" y="268">both outputs together</text>
+  <text class="small" x="536" y="296">XX and XY give z exactly</text>
+  <text class="lemma" x="536" y="322">reconstruct, identifiable</text>
+  <text class="small" x="536" y="350">±i: same XX = 0, XY = +1 vs −1</text>
+
+  <text class="lemma" x="520" y="400">Identifiability.witness</text>
+  <text class="tiny muted" x="520" y="424">two phases with identical local paths</text>
+  <text class="tiny muted" x="520" y="442">and different joint correlations</text>
+
+  <text class="tiny muted" x="36" y="486">one fresh preparation per trial for local access; the joint values are expectations, a finite experiment needs a statistical bound</text>
+</svg>

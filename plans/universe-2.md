@@ -17,6 +17,17 @@ These are independently reviewable proposals against the 1.0 baseline. They can 
 | [#19](https://github.com/gianlucamazza/universe/pull/19) | Reviewed Lean propositions and axiom checks for the 1.0 certificate                                                                 | A fixed theorem type cannot certify the Python implementation or the physical interpretation.                   |
 | [#20](https://github.com/gianlucamazza/universe/pull/20) | Additivity on rational diagonal effects fixes the response given a projector calibration                                            | Normalization alone leaves one parameter free. The calibration is a hypothesis.                                 |
 
+## Status
+
+| Milestone                                   | State                                                                                                                      | Evidence                                                                                                                       |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| 1. Connect partial probes to partial access | done                                                                                                                       | `Universe.PartialRecovery`, [`researches/recuperabilita.md`](../researches/recuperabilita.md)                                  |
+| 2. Quantify accessible information          | in part: two-fragment decoding and the purity formula are done; an information measure and a redundancy threshold are open | `Universe.Objectivity`, `Universe.PartialRecovery.purity_formula`, [`researches/oggettivita.md`](../researches/oggettivita.md) |
+| 3. Strengthen the measurement assumptions   | open: the diagonal case is done, non-diagonal effects are not                                                              | `Universe.Effects`                                                                                                             |
+| 4. Publish the evidence                     | open: no 2.0 result is yet in the certificate, the contracts or the points table                                           | —                                                                                                                              |
+
+Every theorem of the 2.0 modules depends only on `propext`, `Classical.choice` and `Quot.sound`, the axioms the contracts allow. The identifiability experiment, outside the milestones, is in `Universe.Identifiability` and [`researches/identificabilita.md`](../researches/identificabilita.md).
+
 ## Next milestones
 
 1. **Connect partial probes to partial access.** Define a circuit with fresh probes and controlled local isometries. Prove that reversing any accessible subset leaves the product of overlaps of the inaccessible probes. Deduce both existing limiting cases. Include empty, heterogeneous, complex, zero-overlap and fully accessible lists. Check every mask through five probes against explicit gates in Python.
