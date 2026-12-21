@@ -161,3 +161,19 @@ def fanout(psi: State, n: int) -> State:
     for target in range(1, n):
         state = cnot_from_0(n, target, ring).apply(state)
     return state
+
+
+def reduced_gap(state: State, gate: Operator, observed: int, acted: int) -> Operator:
+    """Differenza delle quattro entrate dopo una porta su un altro qubit.
+
+    Universe.Reduced.no_signalling_full richiede U†U = I nel quoziente.
+    La differenza resta ispezionabile anche per una porta non unitaria.
+    """
+    n = _qubit_count(state.dim)
+    if gate.n != 2 or gate.ring is not state.ring:
+        raise ValueError("porta locale incompatibile")
+    if observed == acted:
+        raise ValueError("i due qubit devono essere distinti")
+    before = reduce_at(state, observed)
+    after = on_qubit(gate, acted, n).apply(state)
+    return reduce_at(after, observed) - before
