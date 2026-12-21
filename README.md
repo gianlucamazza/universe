@@ -76,9 +76,11 @@ The model does not simulate our universe, and it does not try to. It is a labora
 | `C_N`, `S_N`    | the partial sums of the cosine and sine series up to degree `N`, exact rationals for rational `φ`    |
 | `r_N`           | the proved bound on how far `(C_N, S_N)` is from the circle                                          |
 
+See the [2.0 research plan](plans/universe-2.md) for the open proposals, assumptions and release criteria.
+
 ## Getting started
 
-Requirements: Python 3.11 or later, and Lean 4 through [elan](https://github.com/leanprover/elan) (the version is pinned in `lean-toolchain`). There are no other dependencies: no Mathlib, no numerical libraries.
+Requirements: Python 3.11 or later, and Lean 4 through [elan](https://github.com/leanprover/elan) (the version is pinned in `lean-toolchain`). The model uses no Mathlib or numerical libraries. For local checks install the Python development group and Prettier 3.8.1, or use npx for Prettier.
 
 ```sh
 pip install -e . --group dev   # pytest, pinned ruff and mypy (pip ≥ 25.1)
@@ -92,7 +94,7 @@ lake exe points           # the rational points, as Lean computes them
 
 **Two kernels, one set of numbers.** The kernels never call each other; their numbers meet in `points.txt`, one line `key re im` per rational point, 95 of them. `lake exe points` prints it from `Universe.Points.table`, where every entry is a `def` whose body is the left-hand side of a point theorem, tied to it by `example : entry = value := theorem`: the printed number is the proved one. `universe/points.py` builds the same table from the values the certificate computes for its own lines, and `tests/test_points.py` compares the two as exact fractions. Every rational result the certificate prints is a key; only the inputs `1/2` and `4/5` are not. The file is generated, never edited.
 
-`./check.sh` runs every gate of CI locally: ruff (pinned 0.17.0, recommended rule set), mypy on `universe/`, prettier on the Markdown, the unit tests in `tests/`, the certificate, `lake build --wfail` (warnings fail the build; `autoImplicit` is off), and `lake exe points | diff - points.txt`. Three tests guard the documentation: `tests/test_lean_citations.py` fails when Python or the docs cite a `Universe.*` name that Lean does not declare, `tests/test_doc_counts.py` fails when a doc quotes the wrong number of certificate lines, and `tests/test_lean_map.py` fails unless every certificate line is mapped, in `universe/lean_map.py`, to Lean theorems that exist. GitHub Actions runs the same gates on every push, with actions pinned by commit SHA and kept current by Dependabot.
+`./check.sh` runs every gate of CI locally: Ruff from the development group, mypy on `universe/`, prettier on the Markdown, the unit tests in `tests/`, the certificate, `lake build --wfail` (warnings fail the build; `autoImplicit` is off), and `lake exe points | diff - points.txt`. Three tests guard the documentation: `tests/test_lean_citations.py` fails when Python or the docs cite a `Universe.*` name that Lean does not declare, `tests/test_doc_counts.py` fails when a doc quotes the wrong number of certificate lines, and `tests/test_lean_map.py` fails unless every certificate line is mapped, in `universe/lean_map.py`, to Lean theorems that exist. GitHub Actions runs the same gates on every push, with actions pinned by commit SHA and kept current by Dependabot.
 
 ## Repository layout
 
