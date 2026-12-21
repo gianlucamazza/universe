@@ -168,6 +168,7 @@ import Universe.PartialRecovery
 import Universe.Observer
 import Universe.Ontology
 import Universe.Objectivity
+import Universe.RecordReversal
 import Universe.Points
 import Universe.Qubit
 import Universe.Qubits
