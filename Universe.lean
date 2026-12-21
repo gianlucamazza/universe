@@ -153,6 +153,14 @@ inaccessibili, e `purity_formula` ne dà la purezza per ogni lista e maschera.
 per la parità, che si legge solo con `joint_parity`.
 `Universe.Identifiability.adaptive_equal` rende una fase invisibile a ogni
 protocollo che legge un'uscita per prova; `reconstruct` la ricava da `XX` e `XY`.
+`Universe.FragmentCriterion.identification_iff` caratterizza, per ampiezze
+non negative e soli flip controllati, l'accesso che identifica la fase.
+`Universe.LocalRecovery.parseval` lo estende ad ampiezze complesse e a operatori
+qualsiasi sui siti accessibili: la somma dei `|segnale|²` sulle stringhe di Pauli
+è `2^k Σ|G|²`, con `G` la matrice di Gram del resto. `recovery_iff` e
+`identification_iff` danno il criterio esatto, `best_string` il guadagno minimo
+della stringa migliore, e `flips_cancel` l'interferenza distruttiva della parità
+con segno.
 -/
 import Universe.Angle
 import Universe.Recovery
@@ -181,3 +189,4 @@ import Universe.Redundancy
 import Universe.Series
 import Universe.Symmetry
 import Universe.FragmentCriterion
+import Universe.LocalRecovery
