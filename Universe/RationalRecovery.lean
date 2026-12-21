@@ -17,7 +17,7 @@ private def product (s : List (Fin n)) (x y : Col n) : Gauss :=
 def inner (x y : Col n) := product (List.finRange n) x y
 def diff (x y : Col n) (a : Gauss) : Col n := fun i => x i - y i * a
 
-private theorem right (x y z : Col n) (a : Gauss) :
+theorem right (x y z : Col n) (a : Gauss) :
     inner x (diff y z a) = inner x y - inner x z * a := by
   unfold inner
   induction List.finRange n with
@@ -28,7 +28,7 @@ private theorem right (x y z : Col n) (a : Gauss) :
     rw [ih]
     ext <;> simp <;> grind
 
-private theorem symm (x y : Col n) : inner x y = (inner y x).conj := by
+theorem symm (x y : Col n) : inner x y = (inner y x).conj := by
   unfold inner
   induction List.finRange n with
   | nil => exact (show (0 : Gauss) = Gauss.conj 0 by decide +kernel)
@@ -37,7 +37,7 @@ private theorem symm (x y : Col n) : inner x y = (inner y x).conj := by
     rw [ih]
     ext <;> simp [Gauss.conj] <;> grind
 
-private theorem left (x y z : Col n) (a : Gauss) :
+theorem left (x y z : Col n) (a : Gauss) :
     inner (diff x y a) z = inner x z - a.conj * inner y z := by
   rw [symm _ z, right, symm z x, symm z y]
   ext <;> simp [Gauss.conj] <;> grind
@@ -58,6 +58,9 @@ private theorem positive (x : Col n) (s : List (Fin n)) :
     rcases List.mem_cons.mp hj with rfl | t
     · exact normSq_eq_zero (by grind)
     · exact ih.2 (by grind) j t
+
+theorem inner_nonneg (x : Col n) : 0 ≤ (inner x x).re :=
+  (positive x (List.finRange n)).1
 
 private theorem definite {x : Col n} (h : inner x x = 0) (i : Fin n) : x i = 0 :=
   (positive x (List.finRange n)).2 (congrArg Gauss.re h) i (List.mem_finRange i)
