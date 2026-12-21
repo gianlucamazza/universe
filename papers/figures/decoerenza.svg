@@ -21,19 +21,15 @@
     /* Animation only with no-preference for motion; otherwise, and where
        CSS animation is unavailable, the figure is the static picture. */
     @media (prefers-reduced-motion: no-preference) {
-      .fade { animation: fade 10s linear infinite; }
-      .old { animation: old 10s linear infinite; }
-      .new { animation: new 10s linear infinite; }
-      .gone { animation: gone 10s linear infinite; }
-      .app { animation: app 10s linear infinite; }
+      .after { animation: after 10s step-end infinite; }
+      .app { animation: app 10s step-end infinite; }
     }
-    @keyframes gone { 0%, 47.9% { visibility: hidden; } 48%, 100% { visibility: visible; } }
-    @keyframes app { 0%, 61.9% { visibility: hidden; } 62%, 100% { visibility: visible; } }
-    @keyframes fade { 0%, 20% { fill-opacity: 0.264; } 45%, 100% { fill-opacity: 0; } }
-    @keyframes old { 0%, 20% { fill-opacity: 1; } 40%, 100% { fill-opacity: 0; } }
-    @keyframes new { 0%, 35% { fill-opacity: 0; } 50%, 100% { fill-opacity: 1; } }
+    /* Reveal a whole snapshot at once, including its purity. */
+    @keyframes after { 0% { visibility: hidden; } 30%, 100% { visibility: visible; } }
+    @keyframes app { 0% { visibility: hidden; } 60%, 100% { visibility: visible; } }
   </style>
 
+  <g class="before">
   <!-- system before -->
   <text class="head" x="150" y="48">system, before CNOT</text>
   <text class="small muted mid" x="150" y="72">|ψ⟩⟨ψ|, a pure state</text>
@@ -52,12 +48,14 @@
   <text class="small mid" x="150" y="312">coherence α β̄ = 12/25 i</text>
   <text class="small mid" x="150" y="336">purity 1</text>
   <text class="lemma" x="150" y="360">coherence_before</text>
+  </g>
 
   <path class="edge" d="M 262 186 H 338"/>
   <text class="small muted mid" x="300" y="172">CNOT</text>
   <text class="small muted mid" x="300" y="210">trace out</text>
   <text class="small muted mid" x="300" y="228">apparatus</text>
 
+  <g class="after">
   <!-- system after -->
   <text class="head" x="450" y="48">system, after CNOT</text>
   <text class="small muted mid" x="450" y="72">a mixed state</text>
@@ -67,17 +65,14 @@
   <rect class="cell" x="450" y="186" width="90" height="90"/>
   <rect class="w" x="360" y="96" width="90" height="90" fill-opacity="0.198"/>
   <rect class="w" x="450" y="186" width="90" height="90" fill-opacity="0.352"/>
-  <rect class="w fade" x="450" y="96" width="90" height="90" fill-opacity="0"/>
-  <rect class="w fade" x="360" y="186" width="90" height="90" fill-opacity="0"/>
   <text class="val" x="405" y="147">9/25</text>
-  <text class="val new" x="495" y="147">0</text>
-  <text class="val old" x="495" y="147" fill-opacity="0">12/25 i</text>
-  <text class="val new" x="405" y="237">0</text>
-  <text class="val old" x="405" y="237" fill-opacity="0">−12/25 i</text>
+  <text class="val" x="495" y="147">0</text>
+  <text class="val" x="405" y="237">0</text>
   <text class="val" x="495" y="237">16/25</text>
-  <text class="small mid gone" x="450" y="312">coherence gone</text>
+  <text class="small mid" x="450" y="312">coherence gone</text>
   <text class="small mid" x="450" y="336">purity 337/625 &lt; 1</text>
   <text class="lemma" x="450" y="360">decoherence, point_purity</text>
+  </g>
 
   <g class="app">
   <!-- apparatus after -->
@@ -99,6 +94,6 @@
 
   </g>
   <line x1="36" y1="392" x2="884" y2="392" stroke="#b8b0a2" stroke-width="1"/>
-  <text class="small" x="36" y="420">Measurement is no longer an axiom here: the probabilities appear on the diagonal of a subsystem.</text>
+  <text class="small" x="36" y="420">After CNOT the system and the apparatus have the same diagonal. Each entry is a Born weight.</text>
   <text class="small muted" x="36" y="444">c = 3/5, s = 4/5, n = eₓ · α = 3/5, β = −4/5 i · shading ∝ |entry|</text>
 </svg>
