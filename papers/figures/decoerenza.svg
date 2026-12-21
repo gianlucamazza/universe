@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img">
   <title>Decoherence: the reduced state of the system before and after CNOT, and what the apparatus reads</title>
-  <desc>At c = 3/5, s = 4/5, n = eₓ, with α = 3/5 and β = −4/5 i. Before CNOT the system is |ψ⟩⟨ψ|, with coherences ±12/25 i and purity 1. After CNOT the coherences are zero, the diagonal is the Born pair 9/25, 16/25, and the purity is 337/625. The apparatus reads the same diagonal.</desc>
+  <desc>At c = 3/5, s = 4/5, n = eₓ, with α = 3/5 and β = −4/5 i. Before CNOT the system is |ψ⟩⟨ψ|, with coherences ±12/25 i and purity 1. After CNOT the coherences are zero, the diagonal is the Born pair 9/25, 16/25, and the purity is 337/625. The apparatus reads the same diagonal. Animated; static with reduced motion.</desc>
   <rect width="920" height="470" fill="#faf8f4"/>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -18,6 +18,20 @@
     .muted { fill: #6b6458; }
     .mid { text-anchor: middle; }
     .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; text-anchor: middle; }
+    /* Animation only with no-preference for motion; otherwise, and where
+       CSS animation is unavailable, the figure is the static picture. */
+    @media (prefers-reduced-motion: no-preference) {
+      .fade { animation: fade 10s linear infinite; }
+      .old { animation: old 10s linear infinite; }
+      .new { animation: new 10s linear infinite; }
+      .gone { animation: gone 10s linear infinite; }
+      .app { animation: app 10s linear infinite; }
+    }
+    @keyframes gone { 0%, 47.9% { visibility: hidden; } 48%, 100% { visibility: visible; } }
+    @keyframes app { 0%, 61.9% { visibility: hidden; } 62%, 100% { visibility: visible; } }
+    @keyframes fade { 0%, 20% { fill-opacity: 0.264; } 45%, 100% { fill-opacity: 0; } }
+    @keyframes old { 0%, 20% { fill-opacity: 1; } 40%, 100% { fill-opacity: 0; } }
+    @keyframes new { 0%, 35% { fill-opacity: 0; } 50%, 100% { fill-opacity: 1; } }
   </style>
 
   <!-- system before -->
@@ -53,14 +67,19 @@
   <rect class="cell" x="450" y="186" width="90" height="90"/>
   <rect class="w" x="360" y="96" width="90" height="90" fill-opacity="0.198"/>
   <rect class="w" x="450" y="186" width="90" height="90" fill-opacity="0.352"/>
+  <rect class="w fade" x="450" y="96" width="90" height="90" fill-opacity="0"/>
+  <rect class="w fade" x="360" y="186" width="90" height="90" fill-opacity="0"/>
   <text class="val" x="405" y="147">9/25</text>
-  <text class="val" x="495" y="147">0</text>
-  <text class="val" x="405" y="237">0</text>
+  <text class="val new" x="495" y="147">0</text>
+  <text class="val old" x="495" y="147" fill-opacity="0">12/25 i</text>
+  <text class="val new" x="405" y="237">0</text>
+  <text class="val old" x="405" y="237" fill-opacity="0">−12/25 i</text>
   <text class="val" x="495" y="237">16/25</text>
-  <text class="small mid" x="450" y="312">coherence gone</text>
+  <text class="small mid gone" x="450" y="312">coherence gone</text>
   <text class="small mid" x="450" y="336">purity 337/625 &lt; 1</text>
   <text class="lemma" x="450" y="360">decoherence, point_purity</text>
 
+  <g class="app">
   <!-- apparatus after -->
   <text class="head" x="750" y="48">apparatus, after CNOT</text>
   <text class="small muted mid" x="750" y="72">what the observer reads</text>
@@ -78,6 +97,7 @@
   <text class="small mid" x="750" y="336">the Born weights of Φ|0⟩</text>
   <text class="lemma" x="750" y="360">pointer_born</text>
 
+  </g>
   <line x1="36" y1="392" x2="884" y2="392" stroke="#b8b0a2" stroke-width="1"/>
   <text class="small" x="36" y="420">Measurement is no longer an axiom here: the probabilities appear on the diagonal of a subsystem.</text>
   <text class="small muted" x="36" y="444">c = 3/5, s = 4/5, n = eₓ · α = 3/5, β = −4/5 i · shading ∝ |entry|</text>

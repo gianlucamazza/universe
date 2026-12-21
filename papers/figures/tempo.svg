@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img">
   <title>Time composes: U(φ₁) U(φ₂) = U(φ₁ + φ₂)</title>
-  <desc>On the circle c² + s² = 1, the point (3/5, 4/5) composed with itself gives (−7/25, 24/25), by c = c₁c₂ − s₁s₂ and s = s₁c₂ + c₁s₂. The group law uses only H² = I, the rule gN; staying on the circle uses gC₁ and gC₂.</desc>
+  <desc>On the circle c² + s² = 1, the point (3/5, 4/5) composed with itself gives (−7/25, 24/25), by c = c₁c₂ − s₁s₂ and s = s₁c₂ + c₁s₂. The group law uses only H² = I, the rule gN; staying on the circle uses gC₁ and gC₂. Animated; static with reduced motion.</desc>
   <rect width="920" height="520" fill="#faf8f4"/>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -20,6 +20,16 @@
     .tiny { font-size: 13px; }
     .muted { fill: #6b6458; }
     .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+    /* Animation only with no-preference for motion; otherwise, and where
+       CSS animation is unavailable, the figure is the static picture. */
+    @media (prefers-reduced-motion: no-preference) {
+      .mover { transform-box: view-box; transform-origin: 280px 290px; animation: turn 9s ease-in-out infinite; fill-opacity: 1; }
+      .t1 { animation: t1 9s linear infinite; }
+      .t2 { animation: t2 9s linear infinite; }
+    }
+    @keyframes t1 { 0%, 31.9% { visibility: hidden; } 32%, 100% { visibility: visible; } }
+    @keyframes t2 { 0%, 71.9% { visibility: hidden; } 72%, 100% { visibility: visible; } }
+    @keyframes turn { 0%, 10% { transform: rotate(0deg); } 30%, 50% { transform: rotate(-53.13deg); } 70%, 100% { transform: rotate(-106.26deg); } }
   </style>
 
   <text class="head" x="36" y="44">two steps of time are one step</text>
@@ -28,18 +38,19 @@
   <circle class="circle" cx="280" cy="290" r="180"/>
   <line class="ray" x1="280" y1="290" x2="388" y2="146"/>
   <line class="ray" x1="280" y1="290" x2="229.6" y2="117.2"/>
-  <path class="arc" d="M 340 290 A 60 60 0 0 0 316 242"/>
-  <path class="arc" d="M 323.2 232.4 A 72 72 0 0 0 259.8 220.9"/>
+  <path class="arc t1" d="M 340 290 A 60 60 0 0 0 316 242"/>
+  <path class="arc t2" d="M 323.2 232.4 A 72 72 0 0 0 259.8 220.9"/>
   <circle class="point" cx="460" cy="290" r="5"/>
   <circle class="point" cx="388" cy="146" r="5.5"/>
   <circle class="point" cx="229.6" cy="117.2" r="5.5"/>
   <text class="label" x="468" y="282">(1, 0)</text>
+  <circle class="point mover" cx="460" cy="290" r="8" fill-opacity="0" stroke="#faf8f4" stroke-width="2"/>
   <text class="label" x="398" y="140">(3/5, 4/5)</text>
-  <text class="small muted" x="398" y="160">U(φ)</text>
+  <text class="small muted t1" x="398" y="160">U(φ)</text>
   <text class="label" x="110" y="108">(−7/25, 24/25)</text>
-  <text class="small muted" x="160" y="128">U(2φ)</text>
-  <text class="small" x="346" y="270" style="fill:#8c3a2f">φ</text>
-  <text class="small" x="300" y="214" style="fill:#8c3a2f">φ</text>
+  <text class="small muted t2" x="160" y="128">U(2φ)</text>
+  <text class="small t1" x="346" y="270" style="fill:#8c3a2f">φ</text>
+  <text class="small t2" x="300" y="214" style="fill:#8c3a2f">φ</text>
   <text class="label" x="506" y="296">c</text>
   <text class="label" x="288" y="80">s</text>
 

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 470" role="img">
   <title>No-signalling: acting on the apparatus does not change the system's statistics</title>
-  <desc>System Φ|0⟩ and apparatus |0⟩ are coupled by CNOT, then the apparatus alone evolves by U. At c = 3/5, s = 4/5, n = eₓ the system's Born weights stay 9/25 and 16/25, while the apparatus's weights move from 9/25 and 16/25 to 337/625 and 288/625.</desc>
+  <desc>System Φ|0⟩ and apparatus |0⟩ are coupled by CNOT, then the apparatus alone evolves by U. At c = 3/5, s = 4/5, n = eₓ the system's Born weights stay 9/25 and 16/25, while the apparatus's weights move from 9/25 and 16/25 to 337/625 and 288/625. Animated; static with reduced motion.</desc>
   <rect width="920" height="470" fill="#faf8f4"/>
   <style>
     text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
@@ -17,6 +17,25 @@
     .mid { text-anchor: middle; }
     .end { text-anchor: end; }
     .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+    /* Animation only with no-preference for motion; otherwise, and where
+       CSS animation is unavailable, the figure is the static picture. */
+    @media (prefers-reduced-motion: no-preference) {
+      .k0 { stroke-dasharray: 100; animation: k0 9s linear infinite; }
+      .k1 { stroke-dasharray: 100; animation: k1 9s linear infinite; }
+      .k2 { stroke-dasharray: 100; animation: k2 9s linear infinite; }
+      .k3 { stroke-dasharray: 100; animation: k3 9s linear infinite; }
+      .after { fill-opacity: 0; }
+      .v1 { animation: v1 9s linear infinite; }
+      .v2 { animation: v2 9s linear infinite; }
+      .gate { animation: lit 9s linear infinite; }
+    }
+    @keyframes k0 { 0%, 40% { stroke-dashoffset: 100; } 52%, 100% { stroke-dashoffset: 0; } }
+    @keyframes k1 { 0%, 40% { stroke-dashoffset: 100; } 52%, 100% { stroke-dashoffset: 0; } }
+    @keyframes k2 { 0%, 40% { stroke-dashoffset: 100; } 52%, 100% { stroke-dashoffset: 0; } }
+    @keyframes k3 { 0%, 40% { stroke-dashoffset: 100; } 52%, 100% { stroke-dashoffset: 0; } }
+    @keyframes v1 { 0%, 51.9% { visibility: hidden; } 52%, 100% { visibility: visible; } }
+    @keyframes v2 { 0%, 59.9% { visibility: hidden; } 60%, 100% { visibility: visible; } }
+    @keyframes lit { 0%, 24.9% { fill: #fffdf8; } 25%, 39.9% { fill: #ead9cf; } 40%, 100% { fill: #fffdf8; } }
   </style>
 
   <!-- circuit -->
@@ -42,7 +61,11 @@
 
   <!-- system bars -->
   <text class="head mid" x="490" y="44">system</text>
-  <text class="small muted mid" x="490" y="66">unchanged</text>
+  <text class="small muted mid v1" x="490" y="66">unchanged</text>
+    <line class="grow k0" x1="450" y1="300" x2="450" y2="184.8" stroke="#8c3a2f" stroke-width="36" pathLength="100"/>
+  <line class="grow k1" x1="570" y1="300" x2="570" y2="95.2" stroke="#8c3a2f" stroke-width="36" pathLength="100"/>
+  <line class="grow k2" x1="730" y1="300" x2="730" y2="127.5" stroke="#8c3a2f" stroke-width="36" pathLength="100"/>
+  <line class="grow k3" x1="850" y1="300" x2="850" y2="152.5" stroke="#8c3a2f" stroke-width="36" pathLength="100"/>
   <line class="base" x1="380" y1="300" x2="600" y2="300"/>
   <rect class="bar" x="392" y="184.8" width="36" height="115.2"/>
   <rect class="after" x="432" y="184.8" width="36" height="115.2"/>
@@ -55,22 +78,22 @@
 
   <!-- apparatus bars -->
   <text class="head mid" x="770" y="44">apparatus</text>
-  <text class="small muted mid" x="770" y="66">changed</text>
+  <text class="small muted mid v1" x="770" y="66">changed</text>
   <line class="base" x1="660" y1="300" x2="880" y2="300"/>
   <rect class="bar" x="672" y="184.8" width="36" height="115.2"/>
   <rect class="after" x="712" y="127.5" width="36" height="172.5"/>
   <rect class="bar" x="792" y="95.2" width="36" height="204.8"/>
   <rect class="after" x="832" y="152.5" width="36" height="147.5"/>
   <text class="tiny mid" x="690" y="176">9/25</text>
-  <text class="tiny mid" x="730" y="119">337/625</text>
+  <text class="tiny mid v2" x="730" y="119">337/625</text>
   <text class="tiny mid" x="810" y="87">16/25</text>
-  <text class="tiny mid" x="852" y="143">288/625</text>
+  <text class="tiny mid v2" x="852" y="143">288/625</text>
   <text class="small mid" x="710" y="322">P(0)</text>
   <text class="small mid" x="830" y="322">P(1)</text>
 
   <rect class="bar" x="380" y="356" width="14" height="14"/>
   <text class="tiny" x="400" y="368">before U</text>
-  <rect class="after" x="480" y="356" width="14" height="14"/>
+  <rect class="after" x="480" y="356" width="14" height="14" style="fill-opacity: 1"/>
   <text class="tiny" x="500" y="368">after U</text>
 
   <line x1="36" y1="404" x2="884" y2="404" stroke="#b8b0a2" stroke-width="1"/>
