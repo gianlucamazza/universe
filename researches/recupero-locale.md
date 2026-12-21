@@ -39,7 +39,7 @@ Per ampiezze non negative non può esserci cancellazione. G(a, a′) = ∑_b u(a
 
 ## Recupero integrale
 
-Il criterio riguarda il primo segnale non nullo. Il recupero a visibilità uno è più esigente. Per rami normalizzati e W unitario, ∣⟨u∣W v⟩∣ = 1 richiede W v = λ u. Poiché W agisce solo su A, i ridotti su B devono coincidere, ρᵤ = ρᵥ. Il converso è il teorema di Uhlmann. La visibilità massima su tutti gli unitari di A è la fedeltà tra ρᵤ e ρᵥ, che in generale richiede radici quadrate e non è esprimibile in ℚ(i). Il modello non la prova.
+Il criterio riguarda il primo segnale non nullo. Il recupero a visibilità uno è più esigente. Per rami normalizzati e W unitario, ∣⟨u∣W v⟩∣ = 1 richiede W v = λ u. Poiché W agisce solo su A, i ridotti su B devono coincidere, ρᵤ = ρᵥ. Il converso segue dall’equivalenza unitaria delle purificazioni ed è ora [dimostrato su ℚ(i)](recupero-integrale.md). La visibilità massima su tutti gli unitari di A è la fedeltà tra ρᵤ e ρᵥ, che in generale richiede radici quadrate e non è esprimibile in ℚ(i). Il modello non la prova.
 
 Le stringhe di Pauli non bastano per il recupero integrale. Nel triangolo di FragmentCriterion, con accesso a tutti e tre i siti, il resto è vuoto e ρᵤ = ρᵥ = 1. La riflessione di Householder che scambia v e ∣000⟩ ha entrate razionali e dà visibilità 1. La migliore stringa di Pauli dà invece ∣g∣² = 4/9, sopra il minimo garantito 1/8.
 
