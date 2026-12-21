@@ -150,5 +150,6 @@ import Universe.Qubits
 import Universe.Reduced
 import Universe.Quotient
 import Universe.Ring
+import Universe.Redundancy
 import Universe.Series
 import Universe.Symmetry
