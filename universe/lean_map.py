@@ -188,7 +188,7 @@ LEAN: dict[str, tuple[str, ...]] = {
         "Universe.Interaction.point_partial_mid",
     ),
     "dopo CNOT, la lettura 0 è (α, 0) e la lettura 1 è (0, β)": (
-        "Universe.Composition.condition",
+        "Universe.Composition.condition_norm",
         "Universe.Interaction.luders",
     ),
     "una seconda lettura ripete l'esito e azzera l'altro": (

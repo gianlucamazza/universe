@@ -1,6 +1,6 @@
 name = "universe"
 version = "1.0.0"
-defaultTargets = ["Universe"]
+defaultTargets = ["Universe", "Contracts"]
 
 [leanOptions]
 autoImplicit = false
@@ -12,3 +12,6 @@ name = "Universe"
 [[lean_exe]]
 name = "points"
 root = "Main"
+
+[[lean_lib]]
+name = "Contracts"
