@@ -96,12 +96,94 @@ accoppiate su una lista di configurazioni.
 Le ampiezze in Lean sono razionali e non normalizzate; il fattore comune è
 2^(m−r).
 
-Resta in prosa l'enunciato a V qualunque, perché e è in generale
-irrazionale, e il passaggio dal limite `optimal` a un effetto generico:
-che i suoi elementi diagonali soddisfino x ≤ 1 e y ≥ 0. Anche il conteggio
-R(ε) = r non è un enunciato unico in Lean: `spectrum` conta i frammenti che
-contengono un blocco, e il legame con l'errore passa da `reduced_blind` e
-`full_block_reads`, non composti.
+## Ogni effetto, e la soglia come taglio
+
+[BlockEffects.lean](../Universe/BlockEffects.lean) chiude il passaggio a un
+effetto generico. Un effetto sul frammento è un peso M sulle configurazioni
+visibili la cui forma quadratica sta fra zero e la norma su ogni vettore
+razionale (`Universe.BlockEffects.Effect`); non si chiede nulla agli elementi.
+Siano E e O le matrici ridotte dei rami (1,0) e (0,1). Sono matrici di Gram,
+quindi ogni effetto risponde fra zero e la traccia
+(`Universe.BlockEffects.response_bounds`). Per ogni disposizione, anche fuori
+diagonale, la differenza dei due rami è (a²−b²)(E−O)
+(`Universe.BlockEffects.entry_diff`): i termini incrociati in ab si cancellano.
+Con `Universe.BlockEffects.trace_split` segue il limite
+
+`Universe.BlockEffects.every_effect`: per ogni effetto, ogni disposizione e
+ogni lista di configurazioni, la somma dei due errori è almeno b²(tr E + tr O).
+
+Non compaiono più le ipotesi x ≤ 1 e y ≥ 0 di `Universe.BlockRecords.optimal`:
+sono conseguenze. Se un blocco è tutto visibile, la lettura della sua parità è
+un effetto e raggiunge il limite con uguaglianza
+(`Universe.BlockEffects.parity_effect`, `Universe.BlockEffects.parity_attains`).
+Sull'elenco completo delle configurazioni visibili le due masse coincidono,
+tr E = tr O = T ≥ 1 (`Universe.BlockEffects.trace_symmetric`,
+`Universe.BlockEffects.mass_pos`), la massa totale è (a²+b²)T e
+
+`Universe.BlockEffects.whole_block`: ogni effetto ha somma degli errori almeno
+2b²T e la parità del blocco la raggiunge.
+
+`Universe.BlockEffects.blind_fragment` è il caso cieco: ogni peso sbaglia la
+massa intera. I due casi esauriscono le disposizioni
+(`Universe.BlockEffects.layout_dichotomy`), e
+`Universe.BlockEffects.optimal_reading` li riunisce: per ogni disposizione
+fisica la lettura ottima di un frammento, contro ogni effetto, è quella già
+esibita. Vale per blocchi di ogni dimensione, con a e b razionali non
+necessariamente normalizzati e b² ≤ a². Le matrici ridotte sono reali e
+simmetriche, quindi di un effetto hermitiano su ℚ(i) conta solo la parte
+reale, che è un effetto (`Universe.BlockEffects.complex_effect`).
+
+Per due stati qualunque il limite non usa la base E,O.
+`Universe.BlockEffects.two_state_bound` prende due stati di norme quadre ν, ν′
+e prodotto interno g in dimensione qualunque e, di un effetto, solo la
+compressione ai due stati: p = ⟨u,Eu⟩, q = ⟨v,Ev⟩, f = ⟨u,Ev⟩, con l'ipotesi
+0 ≤ E ≤ 1 sulle combinazioni su + tv. Conclude
+(pν′ − qν)² ≤ νν′(νν′ − |g|²), che per vettori unitari è (p−q)² ≤ 1 − V²:
+il quadrato del limite di Helstrom, senza radici. Un errore ε ≤ 1/2 è quindi
+possibile solo se V² ≤ 4ε(1−ε). È la riga ε < e della tabella, per ogni
+coppia di stati e ogni frammento, anche quando e è irrazionale.
+
+La soglia è un taglio dei razionali. Su un qubit, con vettori di Bloch r e r′,
+`Universe.BlockEffects.qubit_cut` dice che un guadagno razionale t ≥ 0 è
+raggiunto da qualche effetto esattamente quando 4t² ≤ |r−r′|²; l'effetto
+(1 + (2t/|r−r′|²)(r−r′)·σ)/2 è razionale e ha guadagno t. Per stati puri
+`Universe.BlockEffects.threshold_cut` è la forma in ε: l'errore ε ≤ 1/2 è
+raggiunto esattamente quando V² ≤ 4ε(1−ε). Il taglio ha un massimo esattamente
+quando |r−r′|² è un quadrato razionale (`Universe.BlockEffects.maximum_iff`);
+altrimenti ogni effetto si può migliorare. Per |0⟩ e |+⟩ si ha V² = 1/2 e
+e = (1 − √(1/2))/2 ≈ 0,1464: l'errore 3/20 è raggiunto, 7/50 no, e nessun
+effetto raggiunge la soglia (`Universe.BlockEffects.irrational_point`).
+Per i blocchi `Universe.BlockEffects.block_threshold` e
+`Universe.BlockEffects.block_cut` danno la stessa forma: un frammento con un
+blocco intero raggiunge ε ≤ 1/2 esattamente quando b² ≤ ε(a²+b²), cioè
+V² ≤ 4ε(1−ε) con V = 2ab/(a²+b²). Con a e b razionali questa soglia è sempre
+razionale: nella famiglia a blocchi su ℚ le soglie irrazionali non compaiono.
+I punti di regressione sono `Universe.BlockEffects.single_block_point`
+(blocchi (2,2,1), ultimo blocco: massa 4, somma degli errori 72/25, errore
+9/25) e `Universe.BlockEffects.blind_point`.
+
+Resta in prosa:
+
+- la costruzione con r blocchi quando e è irrazionale. Richiede ampiezze
+  reali a = √(1−e), b = √e. La prova è la stessa perché ogni passaggio è
+  un'identità o una disuguaglianza polinomiale in a e b, ma Lean la enuncia
+  solo su ℚ;
+- il conteggio R(ε) = r come enunciato unico. `Universe.BlockRecords.spectrum`
+  conta i frammenti che contengono un blocco e
+  `Universe.BlockEffects.optimal_reading` dà l'errore ottimo di ogni
+  disposizione; i due non sono composti, perché il primo descrive i frammenti
+  come predicati sugli indici e il secondo come liste di ampiezze;
+- il legame fra `Universe.BlockEffects.two_state_bound` e un effetto su
+  vettori in dimensione n, cioè la sesquilinearità che dà p, q e f, e
+  l'estensione di un effetto del qubit al piano generato da due stati di m
+  qubit. `Universe.BlockEffects.qubit_cut` è enunciato per m = 1;
+- il cambio di base da u+v e u−v e l'uguaglianza delle due invarianti (2ab e
+  I = 1−V²) al variare di r, verificate solo dai test.
+
+[I test](../tests/test_block_effects.py) confrontano i limiti con effetti
+razionali casuali su undici disposizioni e quattro coppie di ampiezze, e il
+taglio con vettori di Bloch casuali; [il codice](../universe/block_effects.py)
+è esatto.
 
 [I test](../tests/test_block_records.py) verificano le 31 composizioni ordinate
 per m da 1 a 5 con (1,0) e (4/5,3/5). Calcolano le matrici ridotte esatte,
