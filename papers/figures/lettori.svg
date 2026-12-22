@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img">
   <title>Two readers with the same error: the bound on the visibility depends on how their errors are correlated</title>
-  <desc>Two observers each read a record the gate cannot reach, and each is wrong 9/25 of the time in both branches. Let q be the probability that both are wrong. The single readings do not depend on q, the joint bound on V² does: 576/625 when one copies the other (q = 9/25), 331776/390625 when the errors are independent (q = 81/625), 324/625 when they are never wrong together (q = 0). The minimum number of trials needed to tell two phases apart grows by the inverse factor: 625/576, 390625/331776, 625/324.</desc>
+  <desc>Two observers each read a record the gate cannot reach, and each is wrong 9/25 of the time in both branches. The single readings are the same in all four cases, the joint bound on V² is not: 576/625 when one copies the other, 331776/390625 when the errors are independent, 324/625 when they are never wrong together, and 63/625 when they are never wrong together in one branch and always wrong together in the other. The last value is the least possible; no exact state reaches it, and states come as close as wanted. The minimum number of trials needed to tell two phases apart grows by the inverse factor: 625/576, 390625/331776, 625/324, 625/63.</desc>
   <rect width="920" height="500" fill="#faf8f4"/>
   <style>
     text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
@@ -18,48 +18,56 @@
 
   <!-- left: the setting -->
   <text class="head" x="36" y="44">two readers, each wrong 9/25 of the time</text>
-  <text class="small" x="36" y="84">x is the pair of their outcomes; P₀(x) and P₁(x)</text>
-  <text class="small" x="36" y="104">are its probabilities in the two branches</text>
-  <text class="big" x="36" y="150">V² ≤ (Σₓ √(P₀(x) P₁(x)))²</text>
-  <text class="lemma" x="36" y="172">JointReaders.visibility_bound</text>
-  <text class="small" x="36" y="214">q is the probability that both are wrong.</text>
-  <text class="small" x="36" y="234">Each reader alone looks the same for every q;</text>
-  <text class="small" x="36" y="254">the bound does not.</text>
-  <text class="lemma" x="36" y="276">ReaderIndependence.marginals_insufficient</text>
-  <text class="small" x="36" y="318">telling phases z and w apart with error ε takes</text>
-  <text class="big" x="36" y="354">n ≥ 4 (1 − 2ε)² / (V² |z − w|²)</text>
-  <text class="lemma" x="36" y="376">AdaptivePhase.adaptive_samples</text>
+  <text class="small" x="36" y="80">x is the pair of their outcomes; P₀(x) and P₁(x)</text>
+  <text class="small" x="36" y="100">are its probabilities in the two branches</text>
+  <text class="big" x="36" y="142">V² ≤ (Σₓ √(P₀(x) P₁(x)))²</text>
+  <text class="lemma" x="36" y="164">JointReaders.visibility_bound</text>
+  <text class="small" x="36" y="202">Each reader alone looks the same in all four</text>
+  <text class="small" x="36" y="222">cases; the bound does not. The least is 63/625:</text>
+  <text class="small" x="36" y="242">no exact state reaches it, some come as close</text>
+  <text class="small" x="36" y="262">as wanted.</text>
+  <text class="lemma" x="36" y="284">LeastJointBound.least_bound, approached</text>
+  <text class="small" x="36" y="322">telling phases z and w apart with error ε takes</text>
+  <text class="big" x="36" y="358">n ≥ 4 (1 − 2ε)² / (V² |z − w|²)</text>
+  <text class="lemma" x="36" y="380">AdaptivePhase.adaptive_samples</text>
   <text class="small" x="36" y="418">so a tighter bound on V² means more trials:</text>
   <text class="small" x="36" y="438">the factor under each bar is 1 / bound</text>
 
   <!-- right: bars, baseline y = 400, 280 px per unit -->
   <text class="head" x="450" y="44">largest V² any gate can recover</text>
-  <text class="tiny muted" x="450" y="64">same single readings, three correlations of the errors</text>
+  <text class="tiny muted" x="450" y="64">same single readings, four correlations of the errors</text>
   <line class="guide" x1="450" y1="120" x2="884" y2="120"/>
   <text class="tiny muted" x="884" y="114" text-anchor="end">1</text>
   <line class="base" x1="450" y1="400" x2="884" y2="400"/>
   <g>
-    <rect class="bar" x="478" y="142.0" width="84" height="258.0"/>
-    <rect class="bar" x="618" y="162.2" width="84" height="237.8"/>
-    <rect class="bar" x="758" y="254.8" width="84" height="145.2"/>
-  </g>
-  <g class="small mid">
-    <text class="bound copies" x="520" y="132.0">576/625</text>
-    <text class="bound independent" x="660" y="152.2">331776/390625</text>
-    <text class="bound never" x="800" y="244.8">324/625</text>
+    <rect class="bar" x="462" y="142.0" width="72" height="258.0"/>
+    <rect class="bar" x="574" y="162.2" width="72" height="237.8"/>
+    <rect class="bar" x="686" y="254.8" width="72" height="145.2"/>
+    <rect class="bar" x="798" y="371.8" width="72" height="28.2"/>
   </g>
   <g class="tiny mid">
-    <text x="520" y="422">one copies the other</text>
-    <text x="660" y="422">independent errors</text>
-    <text x="800" y="422">never wrong together</text>
-    <text class="muted" x="520" y="440">q = 9/25</text>
-    <text class="muted" x="660" y="440">q = 81/625</text>
-    <text class="muted" x="800" y="440">q = 0</text>
+    <text class="bound copies" x="498" y="132.0">576/625</text>
+    <text class="bound independent" x="610" y="152.2">331776/390625</text>
+    <text class="bound never" x="722" y="244.8">324/625</text>
+    <text class="bound split" x="834" y="361.8">63/625</text>
   </g>
-  <g class="small mid">
-    <text class="trials copies" x="520" y="462">625/576</text>
-    <text class="trials independent" x="660" y="462">390625/331776</text>
-    <text class="trials never" x="800" y="462">625/324</text>
+  <g class="tiny mid">
+    <text x="498" y="422">copies</text>
+    <text x="610" y="422">independent</text>
+    <text x="722" y="422">never together</text>
+    <text x="834" y="422">never / always</text>
+  </g>
+  <g class="tiny muted mid">
+    <text x="498" y="440">in both branches</text>
+    <text x="610" y="440">in both branches</text>
+    <text x="722" y="440">in both branches</text>
+    <text x="834" y="440">one branch each</text>
+  </g>
+  <g class="tiny mid">
+    <text class="trials copies" x="498" y="462">625/576</text>
+    <text class="trials independent" x="610" y="462">390625/331776</text>
+    <text class="trials never" x="722" y="462">625/324</text>
+    <text class="trials split" x="834" y="462">625/63</text>
   </g>
   <text class="tiny muted" x="450" y="484">last row: factor on the minimum number of trials</text>
 </svg>

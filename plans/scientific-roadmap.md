@@ -17,7 +17,7 @@ Three weaknesses set the order of the work.
 
 - Most of the physics is known, and the notes say so. What is specific to this project is the exact, machine-checked form, the chain from records to trial counts, and the arithmetic of ℚ(i).
 - The latest results were wider than they were deep. Phase 1 has closed the main gap: the blind reduced state is now derived from the partial trace.
-- Milestone 3 has not started, and the certificate holds four point claims.
+- The certificate holds four point claims.
 
 ## Phases
 
@@ -42,7 +42,7 @@ Done when the open question on formalization leaves the map of the results.
 
 The candidate headline: these effects come from working over ℚ(i) and have no obvious precedent.
 
-- Classify when the best visibility is attained over ℚ(i). The two known cases are `Universe.AccessCeiling.no_three_quarters` and `Universe.VisibilityCut.no_maximum`.
+- Classify when the best visibility is attained over ℚ(i). The known cases are `Universe.AccessCeiling.no_three_quarters`, `Universe.VisibilityCut.no_maximum` and `Universe.LeastJointBound.not_norm`.
 - Prove that the upper certificates of `Universe.VisibilityBounds.upper` are complete, at least for two hidden dimensions: the supremum equals the least certificate cost. This is an exact form of Uhlmann's theorem.
 - Give the exact optimum for entangled branches whose cross matrix is not diagonal.
 
@@ -56,10 +56,12 @@ Milestone 3 of [`universe-2.md`](universe-2.md).
 
 Done when there is either the uniqueness proof with its hypotheses or two assignments that satisfy them and disagree on a concrete effect.
 
+State: done for the qubit. `Universe.EffectsGeneral.unique` fixes an additive response from four calibrations with no continuity, positivity or normalization; `Universe.EffectsGeneral.born` gives the trace form, `Universe.EffectsGeneral.state_iff` the Bloch ball, and `Universe.EffectsGeneral.three_not_enough` the counterexample with three. See [`effetti-generali.md`](../researches/effetti-generali.md). Left: higher dimensions, and deriving the calibration from the state.
+
 ### 4. Who knows what
 
 - Define a contribution of each observer that does not depend on the order. `Universe.ObserverInformation.contribution` depends on it. Copies should come out as redundancy and parity as synergy.
-- Find the least joint bound at fixed individual errors. For error `9/25` the value `324/625` of `Universe.ReaderIndependence.below_product` is the least in one family; prove or refute that it is the least overall.
+- Find the least joint bound at fixed individual errors. Done, and refuted: `324/625` is the least only when both branches have the same correlation. Overall the least is `min(4e², e(1 − 2e))`, which is `63/625` at `e = 9/25` (`Universe.LeastJointBound.least_bound`). No state over ℚ(i) reaches it and states approach it (`Universe.LeastJointBound.never_reached`, `Universe.LeastJointBound.approached`). Left: unequal errors and more than two readers.
 
 ### 5. Realism
 
@@ -77,6 +79,6 @@ Milestone 4 of [`universe-2.md`](universe-2.md).
 
 ## Order
 
-Phase 1 comes first: it protects the rule that every law is a proved theorem. Phases 2 and 3 can then run in parallel, and they are where an original result looks reachable. Phases 4 and 5 widen the results and can wait. Phase 6 closes the release.
+Phases 1 and 3 are done within the limits stated above, and so is the second item of phase 4. Phase 2 is next: it is where an original result looks reachable. The first item of phase 4 and phase 5 widen the results and can wait. Phase 6 closes the release.
 
 Internal clocks and emergent geometry stay exploratory, as in [`universe-2.md`](universe-2.md).

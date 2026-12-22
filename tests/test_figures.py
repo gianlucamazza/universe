@@ -124,15 +124,23 @@ def test_effect_levels_and_marked_point():
 def test_correlated_readers_bounds_and_trial_factors():
     svg = figure("lettori")
     e = F(9, 25)
-    for key, both in (("copies", e), ("independent", e * e), ("never", F(0))):
-        # Outcomes: both right, one wrong (twice), both wrong; mirrored in branch 1.
-        table = {
-            "00": (1 - 2 * e + both, both),
-            "01": (e - both, e - both),
-            "10": (e - both, e - both),
-            "11": (both, 1 - 2 * e + both),
+
+    def table(a, b):
+        # a, b: probability that both readers are wrong in branch 0 and in branch 1.
+        return {
+            "00": (1 - 2 * e + a, b),
+            "01": (e - a, e - b),
+            "10": (e - a, e - b),
+            "11": (a, 1 - 2 * e + b),
         }
-        low, high = affinity(table)
+
+    for key, both in (("copies", e), ("independent", e * e), ("never", F(0))):
+        low, high = affinity(table(both, both))
         assert low == high
         assert labels(svg, key) == [str(low**2), str(1 / low**2)]
-    assert F(576, 625) > F(331776, 390625) > F(324, 625)
+    # Different correlations in the two branches: the bound is irrational, its square is not.
+    low, high = affinity(table(F(0), e))
+    least = e * (1 - 2 * e)
+    assert low**2 < least < high**2 and high - low <= F(4, 10**30)
+    assert labels(svg, "split") == [str(least), str(1 / least)]
+    assert F(576, 625) > F(331776, 390625) > F(324, 625) > least == F(63, 625)

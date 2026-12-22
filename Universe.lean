@@ -194,6 +194,11 @@ trattano famiglie di gruppi arbitrarie.
 dello stato a blocchi, e `blind_error` dà errore 1/2 per ogni effetto sul frammento.
 `Universe.MixedStrategies.mixed_samples` estende il limite sui campioni alle
 strategie casuali.
+`Universe.LeastJointBound.least_bound` dà il minimo del limite congiunto a errori
+individuali fissati, `min(4e², e(1 − 2e))`; a `9/25` vale `63/625` e `approached`
+mostra che è un estremo superiore mai raggiunto su ℚ(i).
+`Universe.EffectsGeneral.unique` fissa una risposta additiva su tutti gli effetti
+razionali di un qubit da quattro calibrazioni; `born` ne dà la forma `Tr(ρE)`.
 -/
 import Universe.Angle
 import Universe.Recovery

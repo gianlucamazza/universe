@@ -22,8 +22,20 @@ La parità è il caso limite. Ciascun osservatore da solo ha B = 1 e non vincola
 
 Il prodotto dei limiti individuali non è quindi né un maggiorante né un minorante del limite congiunto. Il numero di osservatori, da solo, non misura l'irreversibilità.
 
+## Correlazioni diverse nei due rami
+
+La tabella usa la stessa probabilità w di errore congiunto nei due rami. Se i rami hanno probabilità diverse a e b, con 0 ≤ a, b ≤ e, il limite scende ancora. Per ogni errore individuale e ≤ 1/2, il minimo del limite su V² è
+
+    min(4e², e(1 − 2e))
+
+Per e = 9/25 vale 63/625, contro 324/625. Si ottiene quando in un ramo i lettori non sbagliano mai insieme e nell'altro sbagliano sempre insieme: resta un solo esito comune ai due rami. Fra le tabelle con a = b il minimo è 4e², in a = b = 0.
+
+Il valore 63/625 è un estremo superiore mai raggiunto. Nessun elemento di ℚ(i) ha modulo quadro 63/625, perché 63 non è somma di due quadrati razionali. Ogni stato con quella tabella ha V² < 63/625, e per ogni n uno stato esplicito arriva a meno di 1/(n+1) dal limite. Un esempio raggiunge 63/625 − 18/600625. È lo stesso fenomeno aritmetico di [limite-accesso](limite-accesso.md).
+
+[LeastJointBound.lean](../Universe/LeastJointBound.lean) dimostra `Universe.LeastJointBound.least_bound` per ogni a, b ed e, `Universe.LeastJointBound.mirrored_least` per a = b, `Universe.LeastJointBound.asymmetric_point` per la tabella a 9/25, e per gli stati `Universe.LeastJointBound.not_norm`, `Universe.LeastJointBound.never_reached`, `Universe.LeastJointBound.above_62` e `Universe.LeastJointBound.approached`. [I test](../tests/test_least_joint_bound.py) controllano una griglia di (a, b) per cinque valori di e. Gli stati sono costruiti solo per e = 9/25. Errori diversi fra i due lettori e più di due lettori non sono trattati.
+
 ## Evidenza e limiti
 
 [ReaderIndependence.lean](../Universe/ReaderIndependence.lean) dimostra `Universe.ReaderIndependence.exact_mul`, `Universe.ReaderIndependence.many`, `Universe.ReaderIndependence.marginals_insufficient`, `Universe.ReaderIndependence.parity_synergy` e, per lo stato esplicito, `Universe.ReaderIndependence.below_product`. [I test](../tests/test_readers.py) costruiscono tre stati con gli stessi errori individuali che raggiungono i tre limiti.
 
-La fattorizzazione del coefficiente di Bhattacharyya è classica. L'indipendenza condizionata è l'ipotesi di indipendenza forte di [Le e Olaya-Castro](https://arxiv.org/abs/1803.08936), lì espressa con l'informazione mutua condizionata. I valori estremi della tabella riguardano questa famiglia a un parametro. Non è dimostrato che 324/625 sia il minimo fra tutte le distribuzioni con quei marginali.
+La fattorizzazione del coefficiente di Bhattacharyya è classica. L'indipendenza condizionata è l'ipotesi di indipendenza forte di [Le e Olaya-Castro](https://arxiv.org/abs/1803.08936), lì espressa con l'informazione mutua condizionata. I valori della tabella riguardano la famiglia in cui i due rami hanno la stessa correlazione.
