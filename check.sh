@@ -16,6 +16,7 @@ fi
 python -m pytest -q tests
 python -m universe >/dev/null
 lake build --wfail
+lake env lean Audit.lean
 # The bridge: Lean reprints points.txt; tests/test_points.py compares Python with it.
 lake exe points | diff - points.txt
 echo "ok"

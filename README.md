@@ -19,6 +19,10 @@ They check at different levels: Python checks finite samples of some statements 
 
 **Nothing here is new physics.** Every statement is textbook quantum mechanics. What is new is the object: a small model with explicit assumptions. Squared amplitudes define the weights. The model derives the apparatus readings and does not select a single outcome.
 
+### Universe 2.0 release candidate
+
+The `v2.0.0-rc.1` research snapshot expands the exact certificate and the formal recovery, records and phase-identification results. See the [2.0 research note](papers/universe-2.md) for assumptions, verified results, prior art and remaining work. This is a prerelease, not a claim that the final 2.0 criteria have been met.
+
 ### Where it is going
 
 Version 1.0 is complete; what "complete" means here is in [`plans/roadmap.md`](plans/roadmap.md). Each step has its own section below.
