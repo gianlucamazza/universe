@@ -114,13 +114,15 @@ I limiti sui campioni riusano `Universe.AdaptivePhase.adaptive_samples` e `Unive
 
 [Python](../universe/noise_channels.py) applica i canali come miscele di unitari alla matrice densità intera di sistema e registri. [I test](../tests/test_noise_channels.py) confrontano le forme chiuse con quel calcolo, su 25 operatori razionali, sette valori di p e cinque porte unitarie razionali; ricavano la legge prodotto da uno, due e tre registri; controllano l'ancella e i punti di controllo.
 
+La nota sul [rumore su più registri](rumore-registri.md) prosegue da qui: canali su n qubit in Lean, smorzamento d'ampiezza, un bit flip fra due scritture.
+
 Limiti:
 
-- **Formalizzazione.** In Lean il canale è definito su un qubit. La legge di n registri è definita come prodotto delle leggi dei singoli; che flip indipendenti sulla matrice densità di n qubit diano quel prodotto è verificato in Python fino a tre registri, non dimostrato in Lean.
+- **Formalizzazione.** In questo modulo il canale è definito su un qubit e la legge di n registri è definita come prodotto delle leggi dei singoli. Che flip indipendenti sulla matrice densità di n qubit diano quel prodotto è ora dimostrato: `Universe.NoiseRecords.independent_flips`.
 - **Due formalismi.** Le identità sui canali usano operatori su un qubit. Il limite generale usa vettori di stato e una miscela di due isometrie. Il ponte fra i due non è formalizzato: sulla copia i valori coincidono, e i test confrontano il limite con il calcolo sugli operatori.
-- **Canali.** Solo miscele di Pauli su un qubit, e miscele di due unitari per il limite generale. Niente smorzamento d'ampiezza, niente canali non unitali, niente canali generali in forma di Kraus: richiedono radici o un formalismo diverso.
-- **Stati dei registri.** I fattori esatti del recupero valgono per la copia, o per blocchi senza diagonale o a traccia nulla. Per registri generici resta solo il limite 2p ‖u‖ ‖v‖. Il guadagno massimo dopo un canale generico è una norma di traccia e non è calcolato.
-- **Tempo.** Il rumore agisce dopo l'interazione. Il rumore durante l'interazione non è trattato.
+- **Canali.** Qui solo miscele di Pauli su un qubit, e miscele di due unitari per il limite generale. Lo smorzamento d'ampiezza, non unitale, è trattato nella nota successiva con un parametro razionale (`Universe.NoiseRecords.damp_entry`, `Universe.NoiseRecords.damp_ceiling`). I canali generali in forma di Kraus restano aperti.
+- **Stati dei registri.** I fattori esatti del recupero valgono per la copia, o per blocchi senza diagonale o a traccia nulla. Per registri generici resta solo il limite 2p ‖u‖ ‖v‖. Su n copie il guadagno della porta X ⊗ … ⊗ X è calcolato (`Universe.NoiseRecords.gain_power`). Il guadagno massimo dopo un canale generico è una norma di traccia e non è calcolato.
+- **Tempo.** Qui il rumore agisce dopo l'interazione. Del rumore durante l'interazione è trattato un solo caso, un bit flip sul sistema fra due scritture (`Universe.NoiseRecords.interaction_flip`).
 - **Porte imperfette.** La porta di recupero è unitaria ed esatta. Porte come mappe non unitarie non sono trattate.
 - **Ancella.** La dilatazione ha ampiezze razionali solo se p = b² con a² + b² = 1 razionali, per esempio 9/25 e 16/25. Per p = 1/5 o 1/10 servono radici.
 - **Tetti.** 4p(1 − p) e (4p(1 − p))ⁿ sono maggioranti per guadagni compatibili. Solo il primo è mostrato raggiungibile, e solo con l'ambiente del rumore accessibile.
