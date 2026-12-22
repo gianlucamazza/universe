@@ -205,6 +205,9 @@ serve che `D` sia un quadrato razionale `δ²` e `F + 2δ` una somma di due quad
 `Universe.RationalCut.cut` chiude il caso a due parole: ogni valore sotto `F + 2√D` è
 superato da una porta su ℚ(i), e `maximum_iff` dice che un massimo esiste se e solo
 se vale il criterio.
+`Universe.VisibilityMaximum.polar_iff` porta l'esistenza del massimo a dimensione
+arbitraria: un massimo non nullo su ℚ(i) esiste se e solo se `C*C = |c|² R²` con `R`
+razionale, positiva e di traccia uno.
 `Universe.DecoderRobustness.error_ceiling` limita la visibilità con l'errore di un
 qualunque decodificatore del ramo, `V² ≤ 4e(1 − e)`, e `decoder_samples` ne ricava
 il numero di campioni.
@@ -279,6 +282,7 @@ import Universe.MixedStrategies
 import Universe.LeastJointBound
 import Universe.EffectsGeneral
 import Universe.VisibilityOptimum
+import Universe.VisibilityMaximum
 import Universe.RationalCut
 import Universe.UnknownGain
 import Universe.ShapleyReaders
