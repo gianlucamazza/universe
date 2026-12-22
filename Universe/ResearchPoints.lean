@@ -8,6 +8,10 @@ import Universe.EffectsGeneral
 import Universe.RationalCut
 import Universe.TripleReaders
 import Universe.DecoderRobustness
+import Universe.TwoUnequalReaders
+import Universe.ShapleyReaders
+import Universe.NoiseChannels
+import Universe.EffectsQutrit
 
 namespace Universe.ResearchPoints
 
@@ -267,5 +271,282 @@ theorem decoder_point :
   exact h
 
 end Decoder
+
+/-! Third batch: one closed regression for each result merged after the second. -/
+
+section TwoUnequal
+
+open Universe.ReaderIndependence Universe.TwoUnequalReaders
+
+/-- Least squared affinity of two readers with errors `a ≤ b ≤ 1/2`, from the
+rational roots `x² = a(1 − a − b)` and `y² = a(b − a)` of the mixed corner. -/
+def twoLeast (a b x y : Rat) : Rat := min (4*a*b) ((x+y)*(x+y))
+
+/-- `Universe.TwoUnequalReaders.least_cut` as one inequality on the square,
+when the two roots of the mixed corner are rational. -/
+theorem two_cut (a b x y v : Rat) (ha : 0 ≤ a) (hab : a ≤ b) (hb : 2*b ≤ 1)
+    (nx : 0 ≤ x) (ny : 0 ≤ y) (hx : x*x = a*(1-a-b)) (hy : y*y = a*(b-a)) (nv : 0 ≤ v) :
+    (∀ t u : Rat, 0 ≤ t → t ≤ a → 0 ≤ u → u ≤ a →
+      Lower outcomes (TwoUnequalReaders.law a b t false) (TwoUnequalReaders.law a b u true) v) ↔
+      v*v ≤ twoLeast a b x y := by
+  rw [least_cut a b v ha hab hb nv]
+  unfold twoLeast mixedCut
+  constructor
+  · rintro ⟨h, p, q, np, nq, hp, hq, hv⟩
+    have px : p ≤ x := le_of_sq nx (by grind)
+    have qy : q ≤ y := le_of_sq ny (by grind)
+    have vs : v ≤ x+y := by grind
+    have m1 := Rat.mul_le_mul_of_nonneg_left vs nv
+    have m2 := Rat.mul_le_mul_of_nonneg_right vs (Rat.add_nonneg nx ny)
+    grind
+  · intro h
+    have h1 : v*v ≤ 4*a*b := by grind
+    have h2 : v*v ≤ (x+y)*(x+y) := by grind
+    exact ⟨h1, x, y, nx, ny, by grind, by grind, le_of_sq (Rat.add_nonneg nx ny) h2⟩
+
+/-- Errors `2/9` and `5/18`: the mixed corner decides. -/
+def twoMixed : Rat := twoLeast (2/9) (5/18) (1/3) (1/9)
+
+/-- Errors `4/25` and `1/5`: the specular corner decides. -/
+def twoSpecular : Rat := twoLeast (4/25) (1/5) (8/25) (2/25)
+
+theorem two_unequal_point :
+    twoMixed = 16/81 ∧ twoMixed < 4*(2/9)*(5/18) ∧
+    twoSpecular = 16/125 ∧ twoSpecular < (8/25 + 2/25)*(8/25 + 2/25) ∧
+    (∀ v : Rat, 0 ≤ v →
+      ((∀ t u : Rat, 0 ≤ t → t ≤ 2/9 → 0 ≤ u → u ≤ 2/9 →
+        Lower outcomes (TwoUnequalReaders.law (2/9) (5/18) t false)
+          (TwoUnequalReaders.law (2/9) (5/18) u true) v) ↔ v*v ≤ twoMixed)) ∧
+    ∀ v : Rat, 0 ≤ v →
+      ((∀ t u : Rat, 0 ≤ t → t ≤ 4/25 → 0 ≤ u → u ≤ 4/25 →
+        Lower outcomes (TwoUnequalReaders.law (4/25) (1/5) t false)
+          (TwoUnequalReaders.law (4/25) (1/5) u true) v) ↔ v*v ≤ twoSpecular) := by
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, by decide +kernel, ?_, ?_⟩
+  · intro v nv
+    exact two_cut _ _ _ _ v (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) nv
+  · intro v nv
+    exact two_cut _ _ _ _ v (by decide +kernel) (by decide +kernel) (by decide +kernel)
+      (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) nv
+
+end TwoUnequal
+
+section ThreeUnequal
+
+open Universe.ReaderIndependence Universe.UnequalReaders
+open Universe.ObserverInformation Universe.DecoderRobustness
+open Universe.TripleReaders (Word words bit)
+
+/-- Joint information of the disjoint laws at errors `3/20`, `1/4`, `9/20`. -/
+def threeInformation : Rat :=
+  information words (UnequalReaders.law (3/20) (1/4) (9/20) false)
+    (UnequalReaders.law (3/20) (1/4) (9/20) true)
+
+/-- The same three errors with joint error `1/10`: the mixture of
+`Universe.UnequalReaders.realizes_mixed`. -/
+def threeLaw (branch : Bool) : Word → Rat :=
+  mixedLaw (baseError (3/20) (1/10)) (baseError (1/4) (1/10)) (baseError (9/20) (1/10))
+    (1/10) branch
+
+def threeDecoder : Word → Bool :=
+  decoder (baseError (3/20) (1/10)) (baseError (1/4) (1/10)) (baseError (9/20) (1/10))
+
+/-- Equal-prior error of the support decoder: half of the wrong mass. -/
+def threeError : Rat := wrongMass words (threeLaw false) (threeLaw true) threeDecoder / 2
+
+/-- Squared affinity `4δ(1 − δ)` at that error. -/
+def threeAffinity : Rat := 4 * threeError * (1 - threeError)
+
+theorem three_unequal_point :
+    (∀ branch i, marginal (3/20) (1/4) (9/20) branch i = errors (3/20) (1/4) (9/20) i) ∧
+    Exact words (UnequalReaders.law (3/20) (1/4) (9/20) false)
+      (UnequalReaders.law (3/20) (1/4) (9/20) true) 0 ∧
+    threeInformation = 1 ∧
+    (∀ branch w, 0 ≤ threeLaw branch w) ∧ (∀ branch, sum words (threeLaw branch) = 1) ∧
+    (∀ branch i, (sum words fun w => if bit w i = branch then 0 else threeLaw branch w) =
+      errors (3/20) (1/4) (9/20) i) ∧
+    threeError = 1/10 ∧ (∀ d : Word → Bool,
+      2 * threeError ≤ wrongMass words (threeLaw false) (threeLaw true) d) ∧
+    threeAffinity = 9/25 ∧ Lower words (threeLaw false) (threeLaw true) (3/5) ∧
+    ∀ s : Rat, 0 ≤ s → Lower words (threeLaw false) (threeLaw true) s →
+      s*s ≤ threeAffinity := by
+  have z := realizes_zero (3/20) (1/4) (9/20) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have m := realizes_mixed (3/20) (1/4) (9/20) (1/10) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel)
+  have nn := law_nonneg (baseError (3/20) (1/10)) (baseError (1/4) (1/10))
+    (baseError (9/20) (1/10)) (by decide +kernel) (by decide +kernel) (by decide +kernel)
+    (by decide +kernel) (by decide +kernel) (by decide +kernel)
+  have e : threeError = 1/10 := by decide +kernel
+  have a : threeAffinity = 9/25 := by decide +kernel
+  refine ⟨z.2.2.1, z.2.2.2, by decide +kernel, m.1, m.2.1, m.2.2.1, e, ?_, a, ?_, ?_⟩
+  · intro d
+    rw [e]
+    exact mixed_decoder_optimal _ _ _ (1/10) (by decide +kernel) (by decide +kernel) nn d
+  · refine ⟨fun w => 3/10 * (threeLaw false w + threeLaw true w), ?_, by decide +kernel⟩
+    decide +kernel
+  · intro s hs hL
+    rw [a]
+    have h := mixed_upper _ _ _ (1/10) (by decide +kernel) (by decide +kernel) nn s hs hL
+    rw [show (4 : Rat) * (1/10) * (1 - 1/10) = 9/25 by decide +kernel] at h
+    exact h
+
+end ThreeUnequal
+
+section Shapley
+
+open Universe.ShapleyReaders
+
+/-- The games of two copies and of a parity pair, amplitudes `4/5` and `3/5`. -/
+def shapleyCopies : List Bool → Rat := info 2 (copies (4/5) (3/5)) (copies (3/5) (4/5))
+def shapleyParity : List Bool → Rat := info 2 (paired (4/5) (3/5)) (paired (3/5) (4/5))
+
+/-- The game of the three correlated readers at error `9/25`. -/
+def shapleyTriple : List Bool → Rat := info 3 (triple (9/25) false) (triple (9/25) true)
+
+def shapleyShare : Rat := shapley shapleyCopies [true,true] 0
+def shapleyRedundancy : Rat := dividend shapleyCopies [true,true]
+def shapleySynergy : Rat := dividend shapleyParity [true,true]
+def shapleyTripleDividend : Rat := dividend shapleyTriple [true,true,true]
+
+theorem shapley_point :
+    shapleyCopies [true,true] = 49/625 ∧ shapleyParity [true,true] = 49/625 ∧
+    shapleyShare = 49/1250 ∧ shapley shapleyCopies [true,true] 1 = shapleyShare ∧
+    shapley shapleyParity [true,true] 0 = shapleyShare ∧
+    shapley shapleyParity [true,true] 1 = shapleyShare ∧
+    shapleyRedundancy = -49/625 ∧ shapleySynergy = 49/625 ∧
+    shapleySynergy = -shapleyRedundancy ∧
+    shapleyTriple [true,true,true] = 1 ∧ shapleyTripleDividend = 8677/10000 ∧
+    shapley shapleyTriple [true,true,true] 0 = 1/3 ∧
+    shapley shapleyTriple [true,true,true] 1 = 1/3 ∧
+    shapley shapleyTriple [true,true,true] 2 = 1/3 := by
+  decide +kernel
+
+end Shapley
+
+section Gain
+
+open Universe.UnknownGain
+open Universe.ReaderIndependence (pairs)
+
+/-- Coherence `a = 3/5`, not known to the estimator. -/
+def gainCoherence : Gauss := ⟨3/5, 0⟩
+
+def gainRiskOne : Rat := amplitudeRisk gainCoherence 1
+def gainRiskTwo : Rat := amplitudeRisk gainCoherence 2
+
+/-- `E|â|²` with two trials on each axis. -/
+def gainSecond : Rat :=
+  sum (pairs (PhaseEstimator.outcomes 2) (PhaseEstimator.outcomes 2))
+    (fun o => PhaseEstimator.joint gainCoherence.re gainCoherence.im 2 o *
+      normSq (amplitude 2 o))
+
+/-- Mean of the corrected estimator of `|a|²`. -/
+def gainVisibility : Rat :=
+  sum (pairs (PhaseEstimator.outcomes 2) (PhaseEstimator.outcomes 2))
+    (fun o => PhaseEstimator.joint gainCoherence.re gainCoherence.im 2 o *
+      UnknownGain.visibility 2 o)
+
+theorem gain_point :
+    gainRiskOne = 41/25 ∧ gainRiskTwo = 41/50 ∧
+    gainRiskOne = 2 - normSq gainCoherence ∧ 2 * gainRiskTwo = 2 - normSq gainCoherence ∧
+    gainCoherence * ⟨3/5, 4/5⟩ = ⟨9/25, 12/25⟩ ∧
+    amplitudeRisk ⟨9/25, 12/25⟩ 1 = gainRiskOne ∧
+    amplitudeRisk ⟨9/25, 12/25⟩ 2 = gainRiskTwo ∧
+    gainSecond = 59/50 ∧ gainSecond = normSq gainCoherence + gainRiskTwo ∧
+    gainVisibility = 9/25 ∧ gainVisibility = normSq gainCoherence ∧
+    ∀ o ∈ pairs (PhaseEstimator.outcomes 1) (PhaseEstimator.outcomes 1),
+      normSq (amplitude 1 o) = 2 := by
+  decide +kernel
+
+end Gain
+
+section Noise
+
+open Universe.NoiseChannels
+open Universe.RationalRecovery (signal)
+open Universe.DecoderRobustness (wrongMass)
+open Universe.Recoverability (total)
+
+/-- Squared gain of the X gate on the copy after a phase flip `1/5`. -/
+def noisePhase : Rat := normSq (NoiseChannels.gain pauliX (phaseFlip (1/5) cross))
+
+/-- The same after a depolarizing channel `1/5`. -/
+def noiseDepolarize : Rat := normSq (NoiseChannels.gain pauliX (depolarize (1/5) cross))
+
+/-- Bit flip `9/25` purified by the ancilla `(4/5, 3/5)`, ancilla swapped. -/
+def noisePurified : Rat :=
+  normSq (signal (flipU (4/5) (3/5)) (swap ∘ flipV (4/5) (3/5)))
+
+/-- Equal-prior error of the majority of three registers at flip `1/10`. -/
+def noiseMajority : Rat :=
+  wrongMass (ReaderIndependence.words [false, true] 3) (flipLaw (1/10) false 3)
+    (flipLaw (1/10) true 3) majority / 2
+
+theorem noise_point :
+    noisePhase = 9/25 ∧ noiseDepolarize = 16/25 ∧
+    normSq (NoiseChannels.gain pauliX (bitFlip (9/25) cross)) = 1 ∧
+    tr (bitFlip (9/25) cross) = 0 ∧
+    noisePurified = 576/625 ∧ noisePurified = 4 * (9/25) * (1 - 9/25) ∧
+    (∀ G : Bool → Gauss,
+      (∀ x, normSq (G x) ≤ NoiseChannels.law (bitFlip (9/25) (copy false)) x *
+        NoiseChannels.law (bitFlip (9/25) (copy true)) x) →
+      normSq (total [false, true] G) ≤ noisePurified) ∧
+    noiseMajority = 7/250 ∧ 4 * noiseMajority * (1 - noiseMajority) = 1701/15625 ∧
+    ∀ G : List Bool → Gauss,
+      (∀ w, normSq (G w) ≤ flipLaw (1/10) false 3 w * flipLaw (1/10) true 3 w) →
+      normSq (total (ReaderIndependence.words [false, true] 3) G) ≤ 729/15625 ∧
+        (729/15625 : Rat) < 1701/15625 := by
+  have p : noisePurified = 576/625 := purified_point.1
+  have m : noiseMajority = 7/250 := by decide +kernel
+  refine ⟨by decide +kernel, by decide +kernel, by decide +kernel, bit_flip_silent _, p,
+    by rw [p]; decide +kernel, ?_, m, by rw [m]; decide +kernel, ?_⟩
+  · intro G hG
+    rw [p]
+    have h := bit_flip_ceiling (9/25) (by decide +kernel) (by decide +kernel) G hG
+    rw [show (4 : Rat) * (9/25) * (1 - 9/25) = 576/625 by decide +kernel] at h
+    exact h
+  · intro G hG
+    have h := independent_ceiling (1/10) (by decide +kernel) (by decide +kernel) 3 G hG
+    rw [show (4 * ((1/10 : Rat) * (1 - 1/10))) ^ 3 = 729/15625 by decide +kernel] at h
+    exact ⟨h, by decide +kernel⟩
+
+end Noise
+
+section Qutrit
+
+open Universe.EffectsQutrit
+
+/-- `Tr(ρ E)` for the pure state of `(1, 2i, 2)/3` on the effect `flat`. -/
+def qutritResponse : Rat := tr EffectsQutrit.sample flat
+
+/-- The two responses of `Universe.EffectsQutrit.eight_not_enough` on `y12`. -/
+def qutritMixed : Rat := tr mixed y12
+def qutritTilted : Rat := tr tilted y12
+
+theorem qutrit_point :
+    Valid flat ∧ qutritResponse = 13/81 ∧
+    (∀ f : EffectsQutrit.Herm → Rat, Additive f → f EffectsQutrit.unit = 1 →
+      f p0 = 1/9 → f p1 = 4/9 → f x01 = 5/18 → f y01 = 1/2 → f x02 = 1/2 →
+      f y02 = 5/18 → f x12 = 4/9 → f y12 = 0 →
+      f flat = qutritResponse ∧ density f = EffectsQutrit.sample) ∧
+    tr mixed EffectsQutrit.unit = tr tilted EffectsQutrit.unit ∧
+    tr mixed p0 = tr tilted p0 ∧ tr mixed p1 = tr tilted p1 ∧
+    tr mixed x01 = tr tilted x01 ∧ tr mixed y01 = tr tilted y01 ∧
+    tr mixed x02 = tr tilted x02 ∧ tr mixed y02 = tr tilted y02 ∧
+    tr mixed x12 = tr tilted x12 ∧ qutritMixed = 1/3 ∧ qutritTilted = 0 := by
+  have r : qutritResponse = 13/81 := by
+    simp only [qutritResponse, tr, EffectsQutrit.sample, flat]
+    decide +kernel
+  refine ⟨flat_valid, r, ?_, ?_⟩
+  · intro f h h1 h2 h3 h4 h5 h6 h7 h8 h9
+    rw [r]
+    exact reference_point h h1 h2 h3 h4 h5 h6 h7 h8 h9
+  · simp only [qutritMixed, qutritTilted, tr, mixed, tilted, EffectsQutrit.unit, p0, p1, x01,
+      y01, x02, y02, x12, y12]
+    decide +kernel
+
+end Qutrit
 
 end Universe.ResearchPoints

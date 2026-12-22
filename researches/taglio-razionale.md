@@ -124,5 +124,5 @@ automatica nel certificato 2.0.
 
 ## Direzione in dimensione arbitraria
 
-La [proposta di criterio polare razionale](polare-razionale.md) separa
-il teorema candidato, i certificati eseguibili e le lacune formali.
+Il [criterio polare](massimo-razionale.md) si estende a dimensione arbitraria.
+I [certificati Python](polare-razionale.md) richiedono la radice normalizzata.

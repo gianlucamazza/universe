@@ -87,8 +87,9 @@ necessary sample bound, not a sufficient protocol. If V = 0, the
 phase cannot be distinguished by this model of quadrature sampling.
 Unknown gain, correlated copies, and general collective measurements
 are outside this theorem. For independent copies the standard
-Helstrom bound already covers collective measurements; that is not
-formalized here.
+Helstrom bound already covers collective measurements. Since the
+candidate, `main` proves the cases of one and two copies
+(`Universe.CollectiveMeasurements.collective_samples`).
 
 ## 4. Why joint information does not imply objectivity
 
@@ -153,10 +154,12 @@ note. No experimental validation or new law of physics is claimed.
 
 ## 7. Executable evidence and release boundary
 
-The research certificate has ten point claims, 20 research keys, and
-92 total lines. The exact Python–Lean point table has 115 entries.
-The six new point claims, type contracts and perturbation tests are in
-[PR #58](https://github.com/gianlucamazza/universe/pull/58).
+The research certificate has sixteen point claims, 40 research keys, and
+98 total lines. The exact Python–Lean point table has 135 entries.
+Six of the point claims, with type contracts and perturbation tests, are in
+[PR #58](https://github.com/gianlucamazza/universe/pull/58). The six after
+them cover two and three unequal readers, Shapley contributions, the
+unknown gain, noise channels and qutrit effects.
 All previously printed keys are retained.
 
 Run `./check-pythons.sh` (Python 3.11 and 3.14), the pinned Lean

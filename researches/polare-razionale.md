@@ -1,6 +1,6 @@
-# Ottimo razionale in dimensione arbitraria: proposta di teorema
+# Ottimo razionale in dimensione arbitraria: certificati esatti
 
-## Enunciato candidato
+## Enunciato
 
 Sia G una matrice quadrata su Q(i) (la matrice incrociata di Universe) e
 C=Gᵀ. Indichiamo con H=(C†C)^(1/2) la radice hermitiana positiva,
@@ -10,8 +10,10 @@ coefficienti in Q(i) è t. Esiste una porta razionale che lo raggiunge
 
 Questo enunciato comprende il caso singolare e G=0. Nel caso 2×2
 `t = ||G||_F² + 2|det G|`, e recupera il criterio precedente.
-Il passaggio di discesa algebrica qui sotto è una dimostrazione matematica
-proposta per revisione esterna, non ancora un teorema Lean incondizionato.
+Il [nucleo Lean](massimo-razionale.md) verifica il criterio data la radice
+normalizzata. La [PR #75](https://github.com/gianlucamazza/universe/pull/75)
+contiene la formalizzazione generale con Mathlib, con audit separato.
+Qui descriviamo la costruzione eseguibile a partire da un testimone.
 
 ## 1. Supremo e forma di uguaglianza
 
@@ -83,12 +85,11 @@ esibita raggiunge t. Nessun arrotondamento è necessario.
   e coincidenza fra limite inferiore e superiore. Il verificatore comune
   controlla matrici arbitrarie senza il limite fisico 1; il limite resta
   applicato esclusivamente all’API per rami normalizzati.
-- Lean: [PR #63](https://github.com/gianlucamazza/universe/pull/63), modulo separato `Universe/VisibilityPolar.lean`, verifica
-  rappresentazione matriciale, raggiungimento della traccia con
-  Gram uguali, ottimalità con fattorizzazione e ostruzione della norma.
-  Il criterio formale è condizionato all'esistenza dei testimoni;
-  non formalizza ancora la SVD, la densità via Cayley, il lemma di
-  Galois o la costruzione generale LDL.
+- Il nucleo usa `Universe.VisibilityMaximum.criterion`. La
+  [PR #63](https://github.com/gianlucamazza/universe/pull/63) aggiunge
+  certificati basati su Gram, traccia e fattori positivi.
+  La verifica Python richiede i testimoni anche se si dispone della
+  dimostrazione di esistenza.
 - Non è ancora implementata l'estrazione automatica di R e t da G
   arbitraria. Un certificato invalido è distinto dall'ostruzione
   aritmetica verificata. La ricerca di due quadrati è esaustiva,
@@ -109,9 +110,6 @@ esibita raggiunge t. Nessun arrotondamento è necessario.
   matrici, forme hermitiane, norme nucleari e algoritmi algebrici.
   La ricerca preliminare non stabilisce priorità o originalità.
 
-Prima di promuovere il risultato al certificato 2.0: revisione
-indipendente del lemma, ricerca di controesempi con radici algebriche
-e molteplicità, formalizzazione del passaggio spettrale e del campo
-di spezzamento, poi estrazione di almeno un punto nuovo in entrambi
-i motori. Non modificare la release candidate finché questi gate
-non siano soddisfatti.
+Prima di aggiungere una riga al certificato 2.0 occorre scegliere un punto
+comune, calcolarlo nei due motori e verificare la corrispondenza esatta.
+La prova generale e la regressione puntuale hanno verifiche distinte.

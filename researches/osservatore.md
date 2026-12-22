@@ -76,4 +76,4 @@ Il vicolo cieco non era il monomio. Era cercare la prova sulla forma `α|00⟩ +
 
 ## Verifica
 
-`lake build` sulla libreria `Universe`. `python -m universe` stampa 92 righe, chiude con `92/92` ed esce 0.
+`lake build` sulla libreria `Universe`. `python -m universe` stampa 98 righe, chiude con `98/98` ed esce 0.

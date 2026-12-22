@@ -762,6 +762,107 @@ example : researchDecoderVisibility = ⟨16/25, 0⟩ := by
   unfold researchDecoderVisibility
   rw [ResearchPoints.decoder_point.2.2.1]
 
+/-- Third research batch: the same convention. -/
+def researchTwoMixed : Gauss := ⟨ResearchPoints.twoMixed, 0⟩
+example : researchTwoMixed = ⟨16/81, 0⟩ := by
+  unfold researchTwoMixed
+  rw [ResearchPoints.two_unequal_point.1]
+
+def researchTwoSpecular : Gauss := ⟨ResearchPoints.twoSpecular, 0⟩
+example : researchTwoSpecular = ⟨16/125, 0⟩ := by
+  unfold researchTwoSpecular
+  rw [ResearchPoints.two_unequal_point.2.2.1]
+
+def researchThreeInformation : Gauss := ⟨ResearchPoints.threeInformation, 0⟩
+example : researchThreeInformation = ⟨1, 0⟩ := by
+  unfold researchThreeInformation
+  rw [ResearchPoints.three_unequal_point.2.2.1]
+
+def researchThreeError : Gauss := ⟨ResearchPoints.threeError, 0⟩
+example : researchThreeError = ⟨1/10, 0⟩ := by
+  unfold researchThreeError
+  rw [ResearchPoints.three_unequal_point.2.2.2.2.2.2.1]
+
+def researchThreeAffinity : Gauss := ⟨ResearchPoints.threeAffinity, 0⟩
+example : researchThreeAffinity = ⟨9/25, 0⟩ := by
+  unfold researchThreeAffinity
+  rw [ResearchPoints.three_unequal_point.2.2.2.2.2.2.2.2.1]
+
+def researchShapleyShare : Gauss := ⟨ResearchPoints.shapleyShare, 0⟩
+example : researchShapleyShare = ⟨49/1250, 0⟩ := by
+  unfold researchShapleyShare
+  rw [ResearchPoints.shapley_point.2.2.1]
+
+def researchShapleyRedundancy : Gauss := ⟨ResearchPoints.shapleyRedundancy, 0⟩
+example : researchShapleyRedundancy = ⟨-49/625, 0⟩ := by
+  unfold researchShapleyRedundancy
+  rw [ResearchPoints.shapley_point.2.2.2.2.2.2.1]
+
+def researchShapleySynergy : Gauss := ⟨ResearchPoints.shapleySynergy, 0⟩
+example : researchShapleySynergy = ⟨49/625, 0⟩ := by
+  unfold researchShapleySynergy
+  rw [ResearchPoints.shapley_point.2.2.2.2.2.2.2.1]
+
+def researchShapleyTriple : Gauss := ⟨ResearchPoints.shapleyTripleDividend, 0⟩
+example : researchShapleyTriple = ⟨8677/10000, 0⟩ := by
+  unfold researchShapleyTriple
+  rw [ResearchPoints.shapley_point.2.2.2.2.2.2.2.2.2.2.1]
+
+def researchGainRiskOne : Gauss := ⟨ResearchPoints.gainRiskOne, 0⟩
+example : researchGainRiskOne = ⟨41/25, 0⟩ := by
+  unfold researchGainRiskOne
+  rw [ResearchPoints.gain_point.1]
+
+def researchGainRiskTwo : Gauss := ⟨ResearchPoints.gainRiskTwo, 0⟩
+example : researchGainRiskTwo = ⟨41/50, 0⟩ := by
+  unfold researchGainRiskTwo
+  rw [ResearchPoints.gain_point.2.1]
+
+def researchGainSecond : Gauss := ⟨ResearchPoints.gainSecond, 0⟩
+example : researchGainSecond = ⟨59/50, 0⟩ := by
+  unfold researchGainSecond
+  rw [ResearchPoints.gain_point.2.2.2.2.2.2.2.1]
+
+def researchGainVisibility : Gauss := ⟨ResearchPoints.gainVisibility, 0⟩
+example : researchGainVisibility = ⟨9/25, 0⟩ := by
+  unfold researchGainVisibility
+  rw [ResearchPoints.gain_point.2.2.2.2.2.2.2.2.2.1]
+
+def researchNoisePhase : Gauss := ⟨ResearchPoints.noisePhase, 0⟩
+example : researchNoisePhase = ⟨9/25, 0⟩ := by
+  unfold researchNoisePhase
+  rw [ResearchPoints.noise_point.1]
+
+def researchNoiseDepolarize : Gauss := ⟨ResearchPoints.noiseDepolarize, 0⟩
+example : researchNoiseDepolarize = ⟨16/25, 0⟩ := by
+  unfold researchNoiseDepolarize
+  rw [ResearchPoints.noise_point.2.1]
+
+def researchNoisePurified : Gauss := ⟨ResearchPoints.noisePurified, 0⟩
+example : researchNoisePurified = ⟨576/625, 0⟩ := by
+  unfold researchNoisePurified
+  rw [ResearchPoints.noise_point.2.2.2.2.1]
+
+def researchNoiseMajority : Gauss := ⟨ResearchPoints.noiseMajority, 0⟩
+example : researchNoiseMajority = ⟨7/250, 0⟩ := by
+  unfold researchNoiseMajority
+  rw [ResearchPoints.noise_point.2.2.2.2.2.2.2.1]
+
+def researchQutritResponse : Gauss := ⟨ResearchPoints.qutritResponse, 0⟩
+example : researchQutritResponse = ⟨13/81, 0⟩ := by
+  unfold researchQutritResponse
+  rw [ResearchPoints.qutrit_point.2.1]
+
+def researchQutritMixed : Gauss := ⟨ResearchPoints.qutritMixed, 0⟩
+example : researchQutritMixed = ⟨1/3, 0⟩ := by
+  unfold researchQutritMixed
+  rw [ResearchPoints.qutrit_point.2.2.2.2.2.2.2.2.2.2.2.1]
+
+def researchQutritTilted : Gauss := ⟨ResearchPoints.qutritTilted, 0⟩
+example : researchQutritTilted = ⟨0, 0⟩ := by
+  unfold researchQutritTilted
+  rw [ResearchPoints.qutrit_point.2.2.2.2.2.2.2.2.2.2.2.2]
+
 /- Ogni punto con la sua chiave, in ordine di chiave. -/
 def table : List (String × Gauss) :=
   [("research.visibility", researchVisibility),
@@ -784,6 +885,26 @@ def table : List (String × Gauss) :=
     ("research.decoder.error", researchDecoderError),
     ("research.decoder.information", researchDecoderInformation),
     ("research.decoder.visibility", researchDecoderVisibility),
+    ("research.unequal.two.mixed", researchTwoMixed),
+    ("research.unequal.two.specular", researchTwoSpecular),
+    ("research.unequal.three.information", researchThreeInformation),
+    ("research.unequal.three.error", researchThreeError),
+    ("research.unequal.three.affinity", researchThreeAffinity),
+    ("research.shapley.share", researchShapleyShare),
+    ("research.shapley.redundancy", researchShapleyRedundancy),
+    ("research.shapley.synergy", researchShapleySynergy),
+    ("research.shapley.triple", researchShapleyTriple),
+    ("research.gain.risk.one", researchGainRiskOne),
+    ("research.gain.risk.two", researchGainRiskTwo),
+    ("research.gain.second", researchGainSecond),
+    ("research.gain.visibility", researchGainVisibility),
+    ("research.noise.phase", researchNoisePhase),
+    ("research.noise.depolarize", researchNoiseDepolarize),
+    ("research.noise.purified", researchNoisePurified),
+    ("research.noise.majority", researchNoiseMajority),
+    ("research.qutrit.response", researchQutritResponse),
+    ("research.qutrit.y.mixed", researchQutritMixed),
+    ("research.qutrit.y.tilted", researchQutritTilted),
     ("axes.a", axesAmp),
     ("axes.bx", axesBx),
     ("axes.by", axesBy),
