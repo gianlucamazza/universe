@@ -67,7 +67,7 @@ State: done for the qubit. `Universe.EffectsGeneral.unique` fixes an additive re
 ### 4. Who knows what
 
 - Define a contribution of each observer that does not depend on the order. `Universe.ObserverInformation.contribution` depends on it. Copies should come out as redundancy and parity as synergy.
-- Find the least joint bound at fixed individual errors. Done, and refuted: `324/625` is the least only when both branches have the same correlation. Overall the least is `min(4e², e(1 − 2e))`, which is `63/625` at `e = 9/25` (`Universe.LeastJointBound.least_bound`). No state over ℚ(i) reaches it and states approach it (`Universe.LeastJointBound.never_reached`, `Universe.LeastJointBound.approached`). With three readers the least bound is `0` for every `e` (`Universe.TripleReaders.exact_zero`, [`tre-lettori.md`](../researches/tre-lettori.md)). Left: unequal errors.
+- Find the least joint bound at fixed individual errors. Done, and refuted: `324/625` is the least only when both branches have the same correlation. Overall the least is `min(4e², e(1 − 2e))`, which is `63/625` at `e = 9/25` (`Universe.LeastJointBound.least_bound`). No state over ℚ(i) reaches it and states approach it (`Universe.LeastJointBound.never_reached`, `Universe.LeastJointBound.approached`). With three readers the least bound is `0` for every `e` (`Universe.TripleReaders.exact_zero`, [`tre-lettori.md`](../researches/tre-lettori.md)), and also when the three errors differ (`Universe.UnequalReaders.realizes_zero`, [`lettori-eterogenei.md`](../researches/lettori-eterogenei.md)). Left: the least bound of two readers with unequal errors, which is computed in Python and not yet in Lean.
 
 ### 5. Realism
 

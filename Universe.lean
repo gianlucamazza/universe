@@ -208,6 +208,8 @@ se vale il criterio.
 `Universe.DecoderRobustness.error_ceiling` limita la visibilità con l'errore di un
 qualunque decodificatore del ramo, `V² ≤ 4e(1 − e)`, e `decoder_samples` ne ricava
 il numero di campioni.
+`Universe.UnequalReaders.realizes_zero` estende il risultato dei tre lettori a errori
+individuali diversi.
 `Universe.TripleReaders.exact_zero` mostra che con tre lettori correlati il limite
 congiunto si annulla a qualunque errore individuale.
 -/

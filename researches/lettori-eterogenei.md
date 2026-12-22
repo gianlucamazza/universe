@@ -9,7 +9,7 @@ D = (1/2)Σ min(P,Q) (errore congiunto di Bayes). L'informazione
 triangolare I del repository è Σ(P−Q)²/(2(P+Q)), con 0/0 posto a zero.
 
 **Teorema (m ≥ 3).** Il minimo di B² è zero; il massimo è
-4e*\*(1−e*\_), dove e\_\_ = min*i e_i. Inoltre per ogni δ in [0,e*\*]
+4e₀(1−e₀), dove e₀ è il più piccolo degli eᵢ. Inoltre per ogni δ in [0,e₀]
 esistono leggi con gli stessi marginali, D=δ, B²=4δ(1−δ) e
 I=(1−2δ)². Ne segue che l'intero intervallo reale di B² è realizzabile.
 Per e_i e δ razionali la costruzione ha masse razionali; ciò non implica
@@ -37,7 +37,7 @@ concentrate su parole complementari.
 
 Per qualunque altra coppia, raggruppare gli esiti per il bit più
 affidabile e applicare Cauchy–Schwarz a ogni fibra dà
-B ≤ 2√(e*\*(1−e*\_)). La famiglia con δ=e\_\_ realizza il limite.
+B ≤ 2√(e₀(1−e₀)). La famiglia con δ=e₀ realizza il limite.
 L'intervallo completo segue dalla continuità monotona di 4δ(1−δ).
 
 ## Il caso di due lettori
