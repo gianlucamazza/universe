@@ -71,8 +71,7 @@ Nel primo la formula restituisce la porta già nota e 576/625 = (24/25)². Nel s
 
 Che cosa resta aperto.
 
-- Quando il criterio fallisce, il limite non è raggiunto. Non è dimostrato in Lean che sia comunque l'estremo superiore sulle porte razionali. L'[argomento analitico](ottimizzazione-locale.md) con la trasformata di Cayley lo sostiene fuori dalla formalizzazione, e la norma traccia è l'estremo superiore su ℂ. In Lean è provato solo per l'esempio di `Universe.VisibilityCut.cut`.
-- Per lo stesso motivo non è escluso in generale un massimo più basso del limite. Negli esempi noti non c'è: `Universe.VisibilityCut.no_maximum` e `Universe.AccessCeiling.normalized_no_maximum`.
+- Il [taglio razionale generale](taglio-razionale.md) propone ora una prova Lean che ogni soglia sotto il limite è superabile, e che il fallimento del criterio esclude anche qualsiasi massimo più basso. Il testimone esatto evita radici reali; la formalizzazione è oggetto di revisione.
 - Con più di due parole accessibili il limite su ℂ è la somma di tutti i valori singolari. Non si riduce a F e D e il criterio qui non si applica.
 
 Che cosa è noto. Il massimo di |tr(WM)| sulle unitarie complesse è la norma traccia, e per due rami è la fedeltà delle riduzioni del [teorema di Uhlmann](https://cs.uwaterloo.ca/~watrous/TQI/TQI.3.pdf). La formula (σ₁ + σ₂)² = F + 2√D e la porta polare sono algebra lineare standard. Il contributo di questa nota è la forma senza radici del limite e il criterio aritmetico su ℚ(i), verificati in Lean. Non rivendichiamo priorità. I risultati restano fuori dal certificato di versione.
