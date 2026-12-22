@@ -101,3 +101,8 @@ Quantum Darwinism è già discussa da
 [Le e Olaya-Castro](https://arxiv.org/abs/1803.08936).
 La formulazione con gli estremi a errore fissato richiede ulteriore
 verifica di anteriorità. Nessuna rivendicazione di nuova fisica.
+
+## Estensione a lettori eterogenei
+
+Si veda [classificazione a marginali fissati](lettori-eterogenei.md):
+errori distinti, miscela a errore congiunto prescritto e caso di due lettori.
