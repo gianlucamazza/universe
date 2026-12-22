@@ -54,6 +54,13 @@ repeat.0.0 9/25 0
 repeat.0.1 0 0
 repeat.1.0 0 0
 repeat.1.1 16/25 0
+research.copies.left 0 0
+research.parity.left 1/2 0
+research.parity.xor 0 0
+research.phase.minus 0 -1
+research.phase.plus 0 1
+research.samples.error 2/5 0
+research.visibility 576/625 0
 sample.00 3/5 0
 sample.01 0 0
 sample.10 0 0

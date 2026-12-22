@@ -1,4 +1,4 @@
-"""Certificato eseguibile del primo universo. Stampa 82 righe.
+"""Certificato eseguibile del primo universo. Stampa 86 righe.
 
 Una riga algebrica è dimostrata quando il resto è zero e l'espansione
 libera dei cofattori ridà il polinomio. Le righe della sezione Tempo non
@@ -1382,6 +1382,25 @@ def prove(world: QubitUniverse | None = None) -> list[Theorem]:
         holds,
         f"{detail}\n{cited}" if holds else detail,
     )
+    from universe.research_points import research_points
+
+    # Representative checked points from accepted 2.0 research.
+    research, upper = research_points()
+    visibility = research["research.visibility"].re
+    add("Ricerca 2.0", "2.0: visibilità entangled ottima 576/625",
+        visibility == upper == Fraction(576, 625))
+    add("Ricerca 2.0", "2.0: copie e parità, errori dei lettori",
+        research["research.copies.left"] == g(0)
+        and research["research.parity.left"] == g(Fraction(1, 2))
+        and research["research.parity.xor"] == g(0))
+    add("Ricerca 2.0", "2.0: le fasi +i e −i sono distinguibili con XX e XY",
+        research["research.phase.plus"] == g(0, 1)
+        and research["research.phase.minus"] == g(0, -1))
+    sample_error = research["research.samples.error"].re
+    add("Ricerca 2.0", "2.0: errore esatto di una quadratura e limite sui campioni",
+        sample_error == Fraction(2, 5)
+        and 4 * (1 - sample_error) ** 2 == Fraction(9, 25) * 4)
+
     return proven
 
 

@@ -29,6 +29,7 @@ from universe.proofs import (
     modulus_gauss,
     partial_points,
 )
+from universe.research_points import research_points
 from universe.ring import Gauss
 from universe.worlds.qubit import QubitUniverse
 
@@ -73,7 +74,9 @@ def points(world: QubitUniverse | None = None) -> dict[str, tuple[Fraction, Frac
     weight0 = modulus_gauss(matrix[0][0])
     # Universe.Epistemology.point_prob1
     weight1 = modulus_gauss(matrix[1][0])
+    research, _ = research_points()
     return {
+        **{key: _pair(value) for key, value in research.items()},
         # Universe.Symmetry.point_axes
         "axes.a": _pair(axes.amplitude),
         # Universe.Symmetry.point_axes
