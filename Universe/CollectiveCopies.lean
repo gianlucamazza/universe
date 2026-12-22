@@ -402,7 +402,7 @@ theorem gram_tr (a b : Gauss) (h : normSq a = normSq b) :
 theorem copy_tr (a : Gauss) : tr2 (copy a) = ⟨1 - 0, 0⟩ := by
   ext <;> simp [tr2, copy] <;> grind
 
-private theorem fuchs (P Q F x y : Rat) (P0 : 0 ≤ P) (P1 : P ≤ 1) (Q0 : 0 ≤ Q) (Q1 : Q ≤ 1)
+theorem fuchs (P Q F x y : Rat) (P0 : 0 ≤ P) (P1 : P ≤ 1) (Q0 : 0 ≤ Q) (Q1 : Q ≤ 1)
     (F0 : 0 ≤ F) (h1 : x * x + y * y ≤ 4 * (P * (F * Q)))
     (h2 : (2 * F - x) * (2 * F - x) + y * y ≤ 4 * ((1 - P) * (F * (1 - Q)))) :
     (P - Q) * (P - Q) ≤ 1 - F := by

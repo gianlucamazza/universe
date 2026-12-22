@@ -312,3 +312,4 @@ import Universe.EffectsState
 import Universe.CollectiveCopies
 import Universe.RedundancyCount
 import Universe.StateRealization
+import Universe.CollectiveTightness

@@ -69,11 +69,43 @@ Quindi con copie correlate il numero di prove non limita l'errore: conta lo stat
 
 Con a = g z e b = g w è 4 (1 − W)² ≤ n V² |z − w|². Le misure collettive non cambiano il numero di copie necessario. Per n = 2 il limite di sopra, κ (1 + V² − κ), resta più stretto: coincide con questo solo per stati puri.
 
-**n copie, modulo qualunque.** Senza |a| = |b| vale solo il limite telescopico
+**n copie, modulo qualunque: limite telescopico.** Senza |a| = |b| il primo limite dimostrato è
 
     4 (1 − W)² ≤ n² |a − b|²
 
 cioè 1 − W ≤ n |a − b| / 2. Una copia alla volta si sostituisce ρ(a) con ρ(b); ogni passo costa al più |a − b| / 2. Il punto a = 1, b = 0 con «entrambe le copie danno +1 lungo X» ha 4 (1 − W)² = 9/4: sopra 2 |a − b|² = 2, sotto 4 |a − b|² = 4.
+
+**n copie, modulo qualunque: limite con la fedeltà.** Siano A = |a|² e B = |b|², entrambi al più 1. Per ogni razionale λ ≥ 0 con λ² (1 − A) ≤ 1 − B sia
+
+    f = (1 + Re(conj(a) b) + λ (1 − A)) / 2
+
+Allora per ogni effetto congiunto su n copie indipendenti
+
+    (1 − W)² ≤ 1 − fⁿ
+
+Non serve |a| = |b|. La fedeltà di una copia è F = (1 + Re(conj(a) b) + √((1 − A)(1 − B))) / 2, in generale non razionale. Il numero f è un suo minorante razionale: λ (1 − A) ≤ √((1 − A)(1 − B)). Se λ² (1 − A) = 1 − B allora f = F. Se a è puro, A = 1, ogni λ dà f = F = (1 + Re(conj(a) b)) / 2. Negli altri casi λ è un taglio razionale dal basso di √((1 − B)/(1 − A)) e f si avvicina a F quanto si vuole. Che f sia sotto F, e la formula di F, sono calcoli sulla carta: il teorema usa solo f.
+
+Con λ = 1 e B ≤ A:
+
+    1 − f = |a − b|² / 4 + (A − B) / 4
+
+Per |a| = |b| è κ: si ritrova il limite di uguale modulo. Scambiando a e b se serve, per ogni coppia nel disco
+
+    4 (1 − W)² ≤ n (|a − b|² + ||a|² − |b|²|)
+
+È il limite lineare in n per (1 − W)², cioè 1 − W cresce al più come √n. Sul punto a = 1, b = 0, n = 2 dà (1 − W)² ≤ 3/4, contro 9/16 dell'effetto di sopra e 1 del limite telescopico.
+
+| a, b con B ≤ A         | 1 − f con λ = 1 | 1 − F             |
+| ---------------------- | --------------- | ----------------- |
+| 1, 0                   | 1/2             | 1/2               |
+| 3/5, 0                 | 9/50            | 1/10, con λ = 5/4 |
+| (−3 + i)/5, 1/4        | 11/40           | 1/5, con λ = 5/4  |
+| 1/2, 1/3               | 1/24            | circa 0,00842     |
+| (3 + i)/4, (−1 + 2i)/5 | 27/80           | circa 0,25114     |
+
+Nelle ultime due righe F non è razionale: con λ di denominatore 10⁶ il minorante f dista da F meno di 10⁻⁶.
+
+**Il termine ||a|² − |b|²| serve.** Sia a = 1, b = 1 − 1/n, con n copie e il proiettore su |+⟩ⁿ. Allora 1 − W = 1 − (1 − 1/(2n))ⁿ ≥ 1/3 per ogni n ≥ 1, mentre n |a − b|² = 1/n. Quindi nessuna costante C dà 4 (1 − W)² ≤ C n |a − b|² per moduli diversi. La ragione è che vicino a uno stato puro 1 − F è lineare, non quadratica, nella distanza.
 
 **Più di due esiti.** Una misura ha elementi E₁, …, Eₘ non negativi con somma I. Una regola assegna a ogni esito una delle due ipotesi. La somma degli errori è quella dell'effetto a due esiti
 
@@ -82,6 +114,21 @@ cioè 1 − W ≤ n |a − b| / 2. Una copia alla volta si sostituisce ρ(a) con
 ed E è un effetto, perché I − E è la somma degli altri elementi. Quindi tutti i limiti valgono per misure con un numero qualunque di esiti: su una copia, su due copie anche correlate, su n copie. Punto di controllo su una copia: metà del tempo Y e metà X, quattro esiti, dà W = 7/8 per a = (3 + i)/4, b = (3 − i)/4, sopra l'ottimo 3/4.
 
 **Tre copie.** Per a = 3/5, b = −3/5 si misura X su ogni copia e si vota a maggioranza: otto esiti, W = 26/125, quindi 1 − W = 99/125. Supera 3/5, che è il limite con una e con due copie. Resta sotto il limite (1 − W)² ≤ 1 − (16/25)³ = 11529/15625. La terza copia serve, la seconda no.
+
+Su questo punto 99/125 è l'ottimo: nessun effetto congiunto su tre copie fa meglio. Le coerenze sono reali, quindi ρ(a) e ρ(b) sono diagonali nella base X e le tre copie sono due leggi di probabilità sulle otto parole. L'ottimo è la loro distanza in variazione, raggiunta dal voto a maggioranza. Qui misure locali fissate, adattive e collettive danno lo stesso valore, e il limite 11529/15625 non è raggiunto: (99/125)² = 9801/15625.
+
+**Stati puri, tre copie.** Per |a| = |b| = 1 il limite 1 − (1 − κ)ⁿ è il quadrato dell'ottimo di Helstrom, raggiunto da un proiettore nel piano di ψ(a)ⁿ e ψ(b)ⁿ con coefficienti in generale non razionali. Per a = 1, b = i, n = 3 il limite è 7/8, che non è un quadrato razionale: nessun effetto razionale di Gauss lo raggiunge. I proiettori razionali su ψ(1)³ + t (1 + i) ψ(i)³ danno
+
+    1 − W = 7 (1 − 2t²) / (8 (1 − t + 2t²))
+
+| t      | 1 − W         | 7/8 − (1 − W)²    |
+| ------ | ------------- | ----------------- |
+| 0      | 7/8           | circa 0,109       |
+| 1/8    | 217/232       | 7/53824           |
+| 4/31   | 6503/6952     | circa 1,4 · 10⁻⁷  |
+| 31/240 | 194873/208328 | circa 1,6 · 10⁻¹⁰ |
+
+Il massimo è in t = 2 − √14/2, non razionale. Il limite è quindi l'estremo superiore, non un massimo, sugli effetti razionali.
 
 **Adattive e collettive su due copie.** Sia |a| = |b|, r = |a − b| e m = √(1 + |a + b|² / 4). Se r e m sono razionali, le direzioni
 
@@ -119,7 +166,19 @@ Se |a| = |b| valgono due identità razionali: S ρ(a) S = (1 − κ) ρ(b) e Tr(
 
 La seconda viene da I − E. Da qui F ≤ 1 − (P − Q)² con sola aritmetica razionale. È la disuguaglianza di Fuchs e van de Graaf con la fedeltà moltiplicativa; la radice della fedeltà non compare mai, perché S contiene tutto tranne il fattore 1/√(1 − κ).
 
-Per il modulo qualunque i blocchi della prima copia, contratti con ρ(b) sulle altre, formano un effetto di una copia. Il limite di una copia dà il passo, l'induzione dà n passi.
+Per il limite telescopico i blocchi della prima copia, contratti con ρ(b) sulle altre, formano un effetto di una copia. Il limite di una copia dà il passo, l'induzione dà n passi.
+
+**Moduli diversi.** Sia adj(ρ) l'aggiunta classica, con ρ adj(ρ) = det(ρ) I, e
+
+    S = ρ(b) + λ adj(ρ(a))
+
+Per matrici 2×2 vale X Y X = Tr(X Y) X − det(X) adj(Y). Ne seguono, senza ipotesi su a e b,
+
+    Tr(ρ(a) S) = f,   S ρ(a) S + μ adj(ρ(a)) = f ρ(b),   μ = ((1 − B) − λ² (1 − A)) / 4
+
+Se μ ≥ 0 il blocco [[ρ(a), ρ(a) S], [S ρ(a), f ρ(b)]] è il blocco Γ di prima più un termine non negativo, quindi è una somma di quattro termini di Kraus. Il resto della prova è identico: contrazione di una copia alla volta, matrice 2×2 delle tracce per E e per I − E, e la stessa aritmetica con F = fⁿ. Per λ = 1 e |a| = |b| si ha μ = 0 e S è la matrice di prima.
+
+Per coerenze reali ρ(t) = ((1 + t)/2) |+⟩⟨+| + ((1 − t)/2) |−⟩⟨−|. La traccia contro n copie è la somma sulle parole della base X dei pesi per la forma quadratica di E sul vettore prodotto, che sta fra 0 e la norma.
 
 ## Evidenza e limiti
 
@@ -134,16 +193,20 @@ Per il modulo qualunque i blocchi della prima copia, contratti con ρ(b) sulle a
 - Adattive e collettive su due copie: `Universe.CollectiveCopies.adaptive_two`, `Universe.CollectiveCopies.adaptive_optimal_two` e `Universe.CollectiveCopies.adaptive_joint_two`. La strategia è una misura collettiva, con qualunque regola, per `Universe.CollectiveCopies.adaptive_povm`, con le probabilità di `Universe.CollectiveCopies.product_accept` e la somma degli errori di `Universe.CollectiveCopies.adaptive_povm_error`.
 - Le due copie di questo file e le matrici 4×4 di sopra coincidono: `Universe.CollectiveCopies.ofMat_effect` e `Universe.CollectiveCopies.ofMat_error`.
 - Punti di controllo: `Universe.CollectiveCopies.povm_point` con `Universe.CollectiveCopies.fourOutcomes_povm`, `Universe.CollectiveCopies.three_copies_point` con `Universe.CollectiveCopies.vote_povm` e `Universe.CollectiveCopies.rank1_nonneg`, `Universe.CollectiveCopies.linear_point`, `Universe.CollectiveCopies.adaptive_two_point`.
+- [CollectiveTightness.lean](../Universe/CollectiveTightness.lean), moduli diversi: `Universe.CollectiveTightness.joint_fidelity` con `Universe.CollectiveTightness.infidelity`, poi `Universe.CollectiveTightness.joint_unequal` e la forma lineare `Universe.CollectiveTightness.joint_unequal_samples`. Il certificato è in `Universe.CollectiveTightness.cert_tt` e `Universe.CollectiveTightness.cert_tr`; la positività in `Universe.CollectiveTightness.cert_good` e `Universe.CollectiveTightness.good_add`. Punti di controllo: `Universe.CollectiveTightness.unequal_point`. Il termine in più serve: `Universe.CollectiveTightness.linear_fails`, con `Universe.CollectiveTightness.flat_effect` e `Universe.CollectiveTightness.survival_inverse`.
+- Strettezza: `Universe.CollectiveTightness.three_copies_optimum` con `Universe.CollectiveTightness.real_trace`; `Universe.CollectiveTightness.pure_strict` con `Universe.CollectiveTightness.no_root`; `Universe.CollectiveTightness.pure_near`. Ogni multiplo di un proiettore di rango uno con c ⟨x, x⟩ ≤ 1 è un effetto su n copie: `Universe.CollectiveTightness.rank1_effect`, da `Universe.CollectiveTightness.cauchy`.
+- [Python](../universe/collective_tightness.py) costruisce S, il blocco, i tagli razionali di λ, l'ottimo per coerenze reali e la famiglia di proiettori per stati puri. [I test](../tests/test_collective_tightness.py) provano le identità del certificato su 15 × 15 coppie, il limite su effetti casuali e misure a tre e a 2ⁿ esiti per n = 1, 2, 3 con moduli diversi, stati uguali e stato nullo, e un controllo indipendente: per ogni effetto fⁿ non supera la fedeltà classica (√(P Q) + √((1 − P)(1 − Q)))² delle due leggi sugli esiti, confrontata senza radici. Provano anche che una coppia entangled con le stesse marginali esce dal limite.
 - [Python](../universe/collective_copies.py) costruisce le n copie, il blocco Γ, le misure a più esiti e la strategia adattiva come misura. [I test](../tests/test_collective_copies.py) provano i limiti su effetti casuali per n = 1, 2, 3, la riduzione su misure casuali a tre esiti, il certificato su 180 coppie di uguale modulo e i punti di controllo.
 
 Limiti:
 
 - **Effetti.** In Lean un effetto è una matrice con forma quadratica fra 0 e la norma su ogni vettore razionale di Gauss: 4×4 su due copie, indicizzata da liste di n bit su n copie. L'ermiticità non è richiesta: W dipende solo dalla parte hermitiana. Su una copia la forma con liste e quella hermitiana 2×2 non sono collegate da un teorema.
-- **Adattive e collettive.** Su due copie l'uguaglianza fra ottimo adattivo e ottimo collettivo è un teorema quando r e m sono razionali. Altrimenti le direzioni non sono razionali e l'enunciato richiede numeri reali: resta un calcolo sulla carta. Per n > 2 l'uguaglianza non è trattata. Non è dimostrato che direzioni fissate in anticipo facciano peggio.
-- **Più di due copie.** Il limite 1 − (1 − κ)ⁿ vale per ogni n ma non è l'ottimo per stati misti: per n = 2 e V < 1 il limite κ (1 + V² − κ) è più stretto. L'ottimo esatto per n > 2 non è formalizzato, e nessun punto con n > 2 raggiunge il limite. La decomposizione di rango due è speciale per n = 2.
-- **Moduli diversi.** Senza |a| = |b| c'è solo il limite telescopico, lineare in n per 1 − W. Il limite con la fedeltà, che cresce come √n, non è formalizzato: la fedeltà non è razionale in generale. Le copie hanno tutte la stessa coerenza.
+- **Adattive e collettive.** Su due copie l'uguaglianza fra ottimo adattivo e ottimo collettivo è un teorema quando r e m sono razionali. Altrimenti le direzioni non sono razionali e l'enunciato richiede numeri reali: resta un calcolo sulla carta. Per n = 3 l'uguaglianza è dimostrata su un solo punto, a = 3/5, b = −3/5, dove gli stati commutano e bastano misure fissate. Per tre copie di stati misti che non commutano non c'è né un'uguaglianza né una separazione: servirebbe un limite su tutte le strategie adattive, che qui manca. Non è dimostrato che direzioni fissate in anticipo facciano peggio.
+- **Più di due copie.** Il limite 1 − (1 − κ)ⁿ vale per ogni n ma non è l'ottimo per stati misti: per n = 2 e V < 1 il limite κ (1 + V² − κ) è più stretto, e per n = 3 sul punto ±3/5 l'ottimo è 9801/15625 contro 11529/15625. L'ottimo esatto per n > 2 è formalizzato solo su quel punto. La decomposizione di rango due è speciale per n = 2.
+- **Stati puri.** Che il limite sia l'ottimo di Helstrom sui complessi è teoria nota, non formalizzata. In Lean c'è un punto: 7/8 non è raggiunto e un proiettore razionale arriva a meno di 1/7000. Che la famiglia in t converga a 7/8 è un calcolo esatto in Python su quattro valori, non un teorema per ogni ε. Per tre copie il limite è un quadrato razionale solo se 1 − (1 − κ)³ = r², cioè su un punto razionale della curva y² = x³ + 1, che ha solo i punti con x = −1, 0, 2: quindi solo per stati uguali o ortogonali. Per quattro copie lo stesso segue dal teorema di Fermat su x⁴ − y⁴ = z². Sono risultati classici citati, non dimostrati qui; i test li verificano su 25 coppie.
+- **Moduli diversi.** Il limite con la fedeltà usa un minorante razionale f. Che f ≤ F e che f = F quando μ = 0 non sono teoremi in Lean. Il limite 1 − Fⁿ stesso non è stretto per stati misti. La costante della forma lineare, |a − b|² + ||a|² − |b|²|, è quella di λ = 1: lontano dagli stati puri il secondo termine si può sostituire con uno quadratico, (A − B)² / (1 − max(A, B)), ma non è formalizzato. `Universe.CollectiveTightness.linear_fails` mostra solo che un termine oltre |a − b|² è necessario. Le copie hanno tutte la stessa coerenza.
 - **Più di due esiti.** La regola è deterministica e le ipotesi sono due. Regole casuali e più di due ipotesi non sono trattate.
 - **Stima.** Si confrontano due fasi. Nulla qui riguarda la [stima della fase](stima-fase.md) con misure collettive.
 - **Copie correlate.** I due esempi mostrano che il limite può cadere. Non c'è un limite generale in funzione della correlazione.
 
-Sono risultati standard. Il limite per un effetto è quello di Helstrom, 1 − W ≤ ‖ρ − σ‖₁ / 2. La forma 1 − (1 − κ)ⁿ segue dalla moltiplicatività della fedeltà e dalla disuguaglianza di Fuchs e van de Graaf, per ogni misura collettiva su copie indipendenti; qui è dimostrata per uguale modulo con un certificato razionale. Che misure locali adattive raggiungano l'ottimo collettivo è noto per stati puri ([Acín e altri](https://arxiv.org/abs/quant-ph/0410097)); per stati misti di un qubit il confronto è in [Higgins e altri](https://arxiv.org/abs/1012.3525). Il contributo è la versione esatta su razionali di Gauss, senza radici né autovalori, il certificato S ρ(a) S = (1 − κ) ρ(b) e i punti razionali di controllo. Non rivendichiamo priorità.
+Sono risultati standard. Il limite per un effetto è quello di Helstrom, 1 − W ≤ ‖ρ − σ‖₁ / 2. La forma 1 − (1 − κ)ⁿ segue dalla moltiplicatività della fedeltà e dalla disuguaglianza di Fuchs e van de Graaf, per ogni misura collettiva su copie indipendenti; qui è dimostrata con un certificato razionale, per uguale modulo con la fedeltà esatta e per moduli diversi con un suo minorante razionale. L'operatore S è, a meno del fattore √F, la media geometrica che compare nella forma di Uhlmann della fedeltà; per un qubit è razionale quando lo è √((1 − A)(1 − B)). Che misure locali adattive raggiungano l'ottimo collettivo è noto per stati puri ([Acín e altri](https://arxiv.org/abs/quant-ph/0410097)); per stati misti di un qubit il confronto è in [Higgins e altri](https://arxiv.org/abs/1012.3525). Il contributo è la versione esatta su razionali di Gauss, senza radici né autovalori, il certificato S ρ(a) S = (1 − κ) ρ(b) e i punti razionali di controllo. Non rivendichiamo priorità.
