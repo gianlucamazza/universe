@@ -66,12 +66,16 @@ def reduced(
 
 
 def trace(rho: Matrix) -> Fraction:
+    rho = _square_exact(rho)
     return sum((rho[i][i] for i in range(len(rho))), Fraction(0))
 
 
 def response(weight: Matrix, rho: Matrix) -> Fraction:
     """``Tr(M rho)`` for symmetric matrices."""
+    weight, rho = _square_exact(weight), _square_exact(rho)
     n = len(rho)
+    if len(weight) != n:
+        raise ValueError("dimension mismatch")
     return sum(
         (weight[i][j] * rho[i][j] for i in range(n) for j in range(n)), Fraction(0)
     )
@@ -82,9 +86,22 @@ def error_sum(weight: Matrix, rho_u: Matrix, rho_v: Matrix) -> Fraction:
     return trace(rho_u) - response(weight, rho_u) + response(weight, rho_v)
 
 
+def _rational(x: Fraction) -> Fraction:
+    if isinstance(x, bool) or not isinstance(x, (int, Fraction)):
+        raise TypeError("expected an exact rational")
+    return Fraction(x)
+
+
+def _square_exact(matrix: Matrix) -> Matrix:
+    n = len(matrix)
+    if any(len(row) != n for row in matrix):
+        raise ValueError("expected a square matrix")
+    return [[_rational(x) for x in row] for row in matrix]
+
+
 def is_psd(matrix: Matrix) -> bool:
     """Exact test of positivity for a symmetric rational matrix."""
-    m = [row[:] for row in matrix]
+    m = _square_exact(matrix)
     n = len(m)
     if any(m[i][j] != m[j][i] for i in range(n) for j in range(i)):
         return False
@@ -105,6 +122,7 @@ def is_psd(matrix: Matrix) -> bool:
 
 def is_effect(weight: Matrix) -> bool:
     """``0 <= M <= 1``."""
+    weight = _square_exact(weight)
     n = len(weight)
     rest = [[(1 if i == j else 0) - weight[i][j] for j in range(n)] for i in range(n)]
     return is_psd(weight) and is_psd(rest)
@@ -185,8 +203,8 @@ def valid(effect: Effect) -> bool:
 
 def accept(r: Bloch, effect: Effect) -> Fraction:
     """``Tr(rho E)`` with ``rho = (1 + x X + y Y + z Z) / 2``."""
-    x, y, z = r
-    p, q, re, im = effect
+    x, y, z = map(_rational, r)
+    p, q, re, im = map(_rational, effect)
     return (p + q + z * (p - q)) / 2 + x * re - y * im
 
 
