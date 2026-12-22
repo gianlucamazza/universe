@@ -88,9 +88,9 @@ Se p è noto, è un guadagno attenuato ma noto: g diventa (1 − 2p) g. La media
     4 (1 − 2ε)² ≤ n (1 − 2p)² T |z − w|²                      limite necessario
     E |ẑ − z|² = (2 − (1 − 2p)² V²) / (n (1 − 2p)² V²)        rischio, p ≠ 1/2
 
-Il primo è il [limite adattivo sui campioni](campioni-finiti.md) con T ≥ V². Il secondo è il rischio della [stima di fase](stima-fase.md) con lo stimatore calibrato sul guadagno attenuato. A p = 1/2 la coerenza è zero e la fase non è stimabile.
+Il primo è il [limite adattivo sui campioni](campioni-finiti.md) con T ≥ V². Il secondo usa invece n > 0 prove indipendenti per asse (2n copie) ed è il rischio della [stima di fase](stima-fase.md) con lo stimatore calibrato sul guadagno attenuato. A p = 1/2 la coerenza è zero e la fase non è stimabile.
 
-Se p è ignoto il caso è quello del [guadagno ignoto](guadagno-ignoto.md). Le quadrature fissano solo il prodotto (1 − 2p) g z. Rumore e guadagno non si separano: p = 1/10 con guadagno 1 e p = 0 con guadagno 4/5 danno la stessa coerenza. E p e 1 − p danno la stessa coerenza con fasi opposte: senza sapere che p < 1/2 la fase è nota solo a meno del segno.
+Se p è ignoto il caso è quello del [guadagno ignoto](guadagno-ignoto.md). Le quadrature fissano solo il prodotto (1 − 2p) g z. Rumore e guadagno non si separano: p = 1/10 con guadagno 1 e p = 0 con guadagno 4/5 danno la stessa coerenza. E p e 1 − p danno la stessa coerenza con fasi opposte: anche se il guadagno prima del rumore è reale positivo, senza conoscere il segno di 1 − 2p la fase è determinata solo a meno del segno (se la coerenza non è zero). Con argomento del guadagno ignoto permane la più generale ambiguità del prodotto.
 
 Tre casi distinti, quindi:
 

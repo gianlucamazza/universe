@@ -423,10 +423,25 @@ theorem visibility_unbiased (a : Gauss) (n : Nat) (hn : (n : Rat) ≠ 0) (h1 : (
       -2 * ((n : Rat) - 1)⁻¹ * 1 = (((n : Rat) - 1) * ((n : Rat) - 1)⁻¹) * normSq a := by grind
   rw [e, hi, Rat.one_mul]
 
-/-- Con una prova per asse `|â|² = 2` per ogni esito: nessuna informazione
-sulla visibilità. -/
+/-- Con una prova per asse `|â|² = 2` per ogni esito. È questa
+statistica, non l'intera legge, a essere costante. -/
 theorem one_copy_blind :
     ∀ o ∈ pairs (outcomes 1) (outcomes 1), normSq (amplitude 1 o) = 2 := by
+  decide +kernel
+
+/-- The full observations can distinguish unequal visibilities even
+when the squared amplitude statistic is constant. -/
+theorem one_copy_law_witness :
+    joint (3/5) 0 1 ([true], [true]) = 2/5 ∧
+      joint 1 0 1 ([true], [true]) = 1/2 ∧
+      normSq (⟨3/5, 0⟩ : Gauss) = 9/25 ∧ normSq (1 : Gauss) = 1 := by
+  decide +kernel
+
+/-- Zero amplitude occurs with positive probability, so a phase
+estimator based on its direction needs a convention at zero. -/
+theorem zero_amplitude_witness :
+    amplitude 2 ([false, true], [true, false]) = 0 ∧
+      joint (3/5) 0 2 ([false, true], [true, false]) = 1/25 := by
   decide +kernel
 
 /-! Decidere fra due coerenze. -/

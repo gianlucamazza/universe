@@ -60,7 +60,7 @@ Resta fuori dalla formalizzazione:
 
 - Il segno dei dividendi di ordine tre o più: non distingue ridondanza e sinergia. Per le coppie il [contributo indipendente dall'ordine](contributo-shapley.md) è dato: il valore di Shapley, in `Universe.ShapleyReaders.readers_share`, e il dividendo di coppia, negativo per le copie e positivo per la parità, in `Universe.ShapleyReaders.copies_parity`.
 - Lo [spettro della ridondanza](spettro-ridondanza.md) a visibilità qualunque, con soglia irrazionale, e la classificazione delle [famiglie di accesso](accesso-registri.md). Per ampiezze razionali la cecità dei frammenti è dimostrata sullo stato, in `Universe.BlockStates.reduced_blind`.
-- La statistica finita oltre le quadrature su copie fresche: POVM generali, misure collettive e copie correlate. Con [guadagno ignoto](guadagno-ignoto.md) la coerenza si stima con rischio esatto (2 − V²)/n, in `Universe.UnknownGain.amplitude_risk`; il rischio esatto della fase resta aperto.
+- La statistica finita oltre le quadrature su copie fresche: POVM generali, misure collettive e copie correlate. Con [guadagno ignoto](guadagno-ignoto.md) la coerenza si stima con rischio esatto (2 − V²)/n per n > 0 misure indipendenti per asse (2n copie in totale), in `Universe.UnknownGain.amplitude_risk`; il rischio esatto della fase resta aperto.
 - Il rumore e le porte imperfette.
 - Il costo di decomporre la porta ottimale in porte elementari.
 - Un criterio esatto dell'ottimo per rami entangled arbitrari, oltre agli esempi con matrice incrociata diagonale.
