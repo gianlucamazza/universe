@@ -45,7 +45,38 @@ What the instances do not cover:
 
 ## 2. Reproducibility record
 
-The record of the local run is added by the commit that follows the one introducing this file, so that it can name the commit it was run on.
+This is a local run on one machine, made by the project itself. It is not hosted CI and not an independent reproduction. It was made on the commit that introduces this file; the commit that adds this record changes this section only.
+
+| Item                   | Value                                                                                                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Commit                 | `55030963afabf00cb40d19197e21f20b5a3aced5` on branch `worktree-agent-a76c0cc178a134360`, parent `7aa50a1`; `git describe`: `v2.0.0-rc.2-37-g5503096`                  |
+| Tree                   | `8df77baa623e65addeb70b855af3b275cf28428a`, clean working tree                                                                                                        |
+| Date                   | 22 December 2026                                                                                                                                                      |
+| System                 | Linux 7.3.6 x86_64                                                                                                                                                    |
+| Lean                   | 4.34.1 (commit `5045d0056413266e57c625dcd7c365b10e377c52`), Lake 5.0.0, as pinned by `lean-toolchain`; no Mathlib in the core                                         |
+| Python                 | 3.11.17 and 3.14.10, each in a fresh environment made by `./check-pythons.sh` with `uv` 0.13.12                                                                       |
+| Python tools           | `ruff` 0.17.7 and `mypy` 2.4.1, pinned in `pyproject.toml`; `pytest` 9.2.0 in the development environment (`uv pip list`), the fresh environments resolve `pytest>=8` |
+| Formatter for Markdown | `prettier` 3.8.1 through `npx`, Node 26.14.0                                                                                                                          |
+
+| Gate                | Command                                                                    | Result                                                                                           |
+| ------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Lint, format, types | `ruff check .`, `ruff format --check .`, `mypy`                            | passed on 3.11 and 3.14; 188 files formatted, 57 source files typed                              |
+| Markdown format     | `prettier --check "**/*.md"`                                               | passed                                                                                           |
+| Python suite        | `pytest -q tests`                                                          | 1088 passed on 3.11.17, 1088 passed on 3.14.10                                                   |
+| Certificate         | `python -m universe`                                                       | exit 0, 113/113 lines                                                                            |
+| Lean core           | `lake build --wfail`                                                       | 79 jobs, no warning; repeated from an empty `.lake/build`                                        |
+| Axiom audit         | `lake env lean Audit.lean`                                                 | 7509 theorems rooted at `Universe`, no axiom besides `propext`, `Classical.choice`, `Quot.sound` |
+| Contracts           | built by `lake build`                                                      | 184 contracts, type and axioms of every theorem the certificate cites                            |
+| Python–Lean parity  | `lake exe points` against `points.txt` with `diff`, `tests/test_points.py` | no difference; 177 keys compared as exact fractions                                              |
+| Both versions       | `./check-pythons.sh`                                                       | last line `ok: 3.11 3.14`                                                                        |
+
+Not part of this run, and recorded elsewhere:
+
+- **Hosted CI.** GitHub Actions did not run on this commit. Its result has to be reported separately when it is available.
+- **The Mathlib package `descent/`.** It was not built and not audited here, and this change does not touch it. Its compilation, the Mathlib revision and its axiom audit are recorded in [the realizability audit](../researches/realizzabilita-audit.md). A record for a release has to repeat that build on the release commit.
+- **`verify.sh`.** Not run here.
+
+Before a release this record has to be repeated on the release commit, with the `descent/` build and the hosted result next to it.
 
 ## 3. What still blocks a stable 2.0
 
