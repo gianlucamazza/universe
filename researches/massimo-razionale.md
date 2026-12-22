@@ -71,6 +71,23 @@ casuali 3×3 a entrate in ℤ[i], 75.947 casi con t intero (64.907 con √t irra
 danno tutti una R in ℚ(i), verificata in aritmetica esatta. La selezione
 dei casi è in virgola mobile. Questo controllo non sostituisce la prova.
 
+## In dimensione dispari l'ostacolo sparisce
+
+**Se C è invertibile e n è dispari, un massimo su ℚ(i) esiste se e solo se t è
+razionale.** Con B = √t·√(C†C), che è su ℚ(i), i determinanti danno
+(det B)² = tⁿ |det C|². Per n = 2k + 1 segue t = |det B / (tᵏ det C)|², che è somma di
+due quadrati razionali. In Lean è `Descent.odd_maximum_iff`.
+
+Le due ipotesi servono:
+
+- **n dispari.** L'esempio 2×2 con t = 3/4 è invertibile. La somma diretta di k sue
+  copie è invertibile, ha dimensione 2k e t = 3k²/4, che non è somma di due quadrati:
+  l'ostacolo compare in ogni dimensione pari.
+- **C invertibile.** La matrice 3×3 con la sola prima colonna non nulla, uguale a
+  (1/2, 1/2, 1/2), ha rango uno e t = 3/4.
+
+Questi due controesempi generali sono calcolati a mano; in Lean c'è solo il 2×2.
+
 ## L'ostacolo dipende dal campo
 
 La stessa prova, con un campo F ⊂ ℂ chiuso per coniugio al posto di ℚ(i),
@@ -92,7 +109,8 @@ Il modulo Lean `Universe.VisibilityMaximum` formalizza i tre punti:
 `Universe.VisibilityMaximum.polar_iff` e `Universe.VisibilityMaximum.criterion`.
 Il sottoprogetto `descent/` formalizza il criterio generale: `Descent.root_mem` è la
 discesa, `Descent.complex_maximum` il massimo complesso, `Descent.rational_supremum` la
-densità, `Descent.criterion` e `Descent.maximum_iff` il criterio.
+densità, `Descent.criterion` e `Descent.maximum_iff` il criterio,
+`Descent.odd_maximum_iff` la dimensione dispari.
 
 Che le unitarie ottime siano i fattori polari è algebra lineare standard. Una breve
 ricerca non ha trovato il criterio aritmetico, ma non è una revisione della

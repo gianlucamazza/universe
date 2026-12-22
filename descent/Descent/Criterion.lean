@@ -245,6 +245,27 @@ theorem rational_supremum (G : Universe.VisibilityBounds.Matrix n) :
     rw [toC_normSq] at this
     exact absurd (Real.lt_sq_of_sqrt_lt hq) (not_lt.mpr this)
 
+theorem rat_mem (q : ℚ) : (q : ℂ) ∈ gaussField := ⟨⟨q, 0⟩, toC_rat q⟩
+
+/-- Se `optimum G` è un razionale `t`, la matrice `√t · √(C* C)` è a entrate in ℚ(i). -/
+theorem scaled_root (G : Universe.VisibilityBounds.Matrix n) (t : ℚ) (ht : optimum G = (t : ℝ)) :
+    ∃ B : Matrix (Fin n) (Fin n) ℂ, B.PosSemidef ∧
+      B * B = (t : ℂ) • ((ofColumns G)ᴴ * ofColumns G) ∧ B.trace = (t : ℂ) ∧
+      ∀ i j, B i j ∈ gaussField := by
+  let T := (root G).trace.re
+  have hTC : (T : ℂ) * T = (t : ℂ) := by
+    rw [← pow_two]; exact_mod_cast congrArg (fun r : ℝ => (r : ℂ)) (show T ^ 2 = (t : ℝ) from ht)
+  let B : Matrix (Fin n) (Fin n) ℂ := (T : ℂ) • root G
+  have hB : B.PosSemidef := (root_pos G).smul (Complex.zero_le_real.mpr (root_trace G).1)
+  have hBB : B * B = (t : ℂ) • ((ofColumns G)ᴴ * ofColumns G) := by
+    simp only [B, Matrix.smul_mul, Matrix.mul_smul, smul_smul, root_sq, hTC]
+  have trB : B.trace = (t : ℂ) := by
+    rw [trace_smul, (root_trace G).2, smul_eq_mul]
+    exact hTC
+  refine ⟨B, hB, hBB, trB, root_mem gaussField hB (fun i j => ?_) (by rw [trB]; exact rat_mem t)⟩
+  rw [hBB, Matrix.smul_apply, smul_eq_mul, ← toC_reduced]
+  exact mul_mem (rat_mem t) ⟨_, rfl⟩
+
 /-- **Criterio aritmetico.** In ogni dimensione, una porta su ℚ(i) raggiunge
 `(tr √(C* C))²` se e solo se questo numero è somma di due quadrati razionali. -/
 theorem criterion (G : Universe.VisibilityBounds.Matrix n) :
@@ -261,10 +282,6 @@ theorem criterion (G : Universe.VisibilityBounds.Matrix n) :
   · rintro ⟨x, y, hxy⟩
     let t : ℚ := x * x + y * y
     have ht : optimum G = (t : ℝ) := by rw [hxy]; simp only [t]; push_cast; ring
-    let T := (root G).trace.re
-    have hT : T ^ 2 = (t : ℝ) := ht
-    have hTC : (T : ℂ) * T = (t : ℂ) := by
-      rw [← pow_two]; exact_mod_cast congrArg (fun r : ℝ => (r : ℂ)) hT
     by_cases h0 : t = 0
     · refine ⟨fun i j => if i = j then 1 else 0, (gate_unitary _).mpr ?_, ?_⟩
       · have : gate (fun i j : Fin n => if i = j then (1 : Gauss) else 0) = 1 := by
@@ -281,26 +298,13 @@ theorem criterion (G : Universe.VisibilityBounds.Matrix n) :
         · rw [ht, h0, toC_normSq]
           simp
     · have tC : (t : ℂ) ≠ 0 := by exact_mod_cast h0
-      let B : Matrix (Fin n) (Fin n) ℂ := (T : ℂ) • root G
-      have hB : B.PosSemidef :=
-        (root_pos G).smul (Complex.zero_le_real.mpr (root_trace G).1)
-      have hBB : B * B = (t : ℂ) • ((ofColumns G)ᴴ * ofColumns G) := by
-        simp only [B, Matrix.smul_mul, Matrix.mul_smul, smul_smul, root_sq, hTC]
-      have ratF (q : ℚ) : (q : ℂ) ∈ gaussField := ⟨⟨q, 0⟩, toC_rat q⟩
-      have trB : B.trace = (t : ℂ) := by
-        rw [trace_smul, (root_trace G).2, smul_eq_mul]
-        exact hTC
-      have hBF := root_mem gaussField hB (fun i j => by
-        rw [hBB, Matrix.smul_apply, smul_eq_mul]
-        refine mul_mem (ratF t) ?_
-        rw [← toC_reduced]
-        exact ⟨_, rfl⟩) (by rw [trB]; exact ratF t)
+      obtain ⟨B, hB, hBB, trB, hBF⟩ := scaled_root G t ht
       let R : Matrix (Fin n) (Fin n) ℂ := (t : ℂ)⁻¹ • B
-      have hRF (i j : Fin n) : R i j ∈ gaussField := mul_mem (inv_mem (ratF t)) (hBF i j)
+      have hRF (i j : Fin n) : R i j ∈ gaussField := mul_mem (inv_mem (rat_mem t)) (hBF i j)
       choose e he using hRF
       let r : Columns n := fun j i => e i j
       have hr : ofColumns r = R := funext fun i => funext fun j => he i j
-      have t0 : (0 : ℝ) ≤ t := by rw [← hT]; positivity
+      have t0 : (0 : ℝ) ≤ t := by rw [← ht]; exact sq_nonneg _
       have hR : R.PosSemidef := hB.smul (by
         rw [← Complex.ofReal_ratCast, ← Complex.ofReal_inv]
         exact Complex.zero_le_real.mpr (inv_nonneg.mpr t0))
