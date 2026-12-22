@@ -210,7 +210,7 @@ Questo non dice quale esito avviene, né perché la base sia quella computaziona
 
 ## 8. Due nuclei, un insieme di numeri
 
-Il certificato eseguibile stampa 86 righe, ciascuna `[dimostrato]`. Una riga algebrica è dimostrata quando il resto è zero e l'espansione libera dei cofattori ridà il polinomio; le righe del tempo continuo sono uguaglianze e disuguaglianze di razionali. Il testo formale non è un'estrazione del testo Python, né il contrario, e dove calcolano polinomi diversi la nota lo dice. I due nuclei si incontrano in tre punti, ciascuno sorvegliato da un test:
+Il certificato eseguibile stampa 92 righe, ciascuna `[dimostrato]`. Una riga algebrica è dimostrata quando il resto è zero e l'espansione libera dei cofattori ridà il polinomio; le righe del tempo continuo sono uguaglianze e disuguaglianze di razionali. Il testo formale non è un'estrazione del testo Python, né il contrario, e dove calcolano polinomi diversi la nota lo dice. I due nuclei si incontrano in tre punti, ciascuno sorvegliato da un test:
 
 - i nomi: ogni riga del certificato è mappata in `universe/lean_map.py` su teoremi di Lean che esistono (`tests/test_lean_map.py`), e ogni nome `Universe.*` citato da Python o dai documenti è dichiarato in Lean (`tests/test_lean_citations.py`);
 - i conteggi: ogni documento che cita il numero di righe del certificato dice il numero giusto (`tests/test_doc_counts.py`);

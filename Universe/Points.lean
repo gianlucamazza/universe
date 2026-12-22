@@ -698,6 +698,70 @@ example : researchSampleError = ⟨2/5, 0⟩ := by
   unfold researchSampleError
   rw [ResearchPoints.sample_point.1]
 
+/-- Second research batch: each value is a definition named by its point theorem. -/
+def researchJointLeast : Gauss := ⟨ResearchPoints.jointLeast, 0⟩
+example : researchJointLeast = ⟨63/625, 0⟩ := by
+  unfold researchJointLeast
+  rw [ResearchPoints.joint_point.1]
+
+def researchJointNear : Gauss := ⟨ResearchPoints.jointNear, 0⟩
+example : researchJointNear = ⟨63/625 - 18/600625, 0⟩ := by
+  unfold researchJointNear
+  rw [ResearchPoints.joint_point.2.2.2.2.2.1]
+
+def researchEffectsResponse : Gauss := ⟨ResearchPoints.effectsResponse, 0⟩
+example : researchEffectsResponse = ⟨11/125, 0⟩ := by
+  unfold researchEffectsResponse
+  rw [ResearchPoints.effects_point.2.1]
+
+def researchEffectsYZero : Gauss := ⟨ResearchPoints.effectsYZero, 0⟩
+example : researchEffectsYZero = ⟨1/2, 0⟩ := by
+  unfold researchEffectsYZero
+  rw [ResearchPoints.effects_point.2.2.2.2.2.2.1]
+
+def researchEffectsYOne : Gauss := ⟨ResearchPoints.effectsYOne, 0⟩
+example : researchEffectsYOne = ⟨1, 0⟩ := by
+  unfold researchEffectsYOne
+  rw [ResearchPoints.effects_point.2.2.2.2.2.2.2]
+
+def researchOptimumValue : Gauss := ⟨ResearchPoints.optimumValue, 0⟩
+example : researchOptimumValue = ⟨576/625, 0⟩ := by
+  unfold researchOptimumValue
+  rw [ResearchPoints.optimum_point.2.2.2.1]
+
+def researchObstructedValue : Gauss := ⟨ResearchPoints.obstructedValue, 0⟩
+example : researchObstructedValue = ⟨121/162, 0⟩ := by
+  unfold researchObstructedValue
+  rw [ResearchPoints.obstructed_point.2.2.2.1]
+
+def researchTripleOverlap : Gauss := ResearchPoints.tripleOverlap
+example : researchTripleOverlap = 0 := ResearchPoints.triple_point.2.1
+
+def researchTripleError : Gauss := ⟨ResearchPoints.tripleError, 0⟩
+example : researchTripleError = ⟨9/25, 0⟩ := by
+  unfold researchTripleError
+  rw [ResearchPoints.triple_point.2.2.2.1]
+
+def researchTripleInformation : Gauss := ⟨ResearchPoints.tripleInformation, 0⟩
+example : researchTripleInformation = ⟨1, 0⟩ := by
+  unfold researchTripleInformation
+  rw [ResearchPoints.triple_point.2.2.2.2.2.2.1]
+
+def researchDecoderError : Gauss := ⟨ResearchPoints.decoderError, 0⟩
+example : researchDecoderError = ⟨1/5, 0⟩ := by
+  unfold researchDecoderError
+  rw [ResearchPoints.decoder_point.1]
+
+def researchDecoderInformation : Gauss := ⟨ResearchPoints.decoderInformation, 0⟩
+example : researchDecoderInformation = ⟨9/25, 0⟩ := by
+  unfold researchDecoderInformation
+  rw [ResearchPoints.decoder_point.2.1]
+
+def researchDecoderVisibility : Gauss := ⟨ResearchPoints.decoderVisibility, 0⟩
+example : researchDecoderVisibility = ⟨16/25, 0⟩ := by
+  unfold researchDecoderVisibility
+  rw [ResearchPoints.decoder_point.2.2.1]
+
 /- Ogni punto con la sua chiave, in ordine di chiave. -/
 def table : List (String × Gauss) :=
   [("research.visibility", researchVisibility),
@@ -707,6 +771,19 @@ def table : List (String × Gauss) :=
     ("research.phase.plus", researchPhasePlus),
     ("research.phase.minus", researchPhaseMinus),
     ("research.samples.error", researchSampleError),
+    ("research.joint.least", researchJointLeast),
+    ("research.joint.near", researchJointNear),
+    ("research.effects.response", researchEffectsResponse),
+    ("research.effects.y.zero", researchEffectsYZero),
+    ("research.effects.y.one", researchEffectsYOne),
+    ("research.optimum.value", researchOptimumValue),
+    ("research.obstructed.value", researchObstructedValue),
+    ("research.triple.overlap", researchTripleOverlap),
+    ("research.triple.error", researchTripleError),
+    ("research.triple.information", researchTripleInformation),
+    ("research.decoder.error", researchDecoderError),
+    ("research.decoder.information", researchDecoderInformation),
+    ("research.decoder.visibility", researchDecoderVisibility),
     ("axes.a", axesAmp),
     ("axes.bx", axesBx),
     ("axes.by", axesBy),
