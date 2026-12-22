@@ -17,7 +17,7 @@ Three weaknesses set the order of the work.
 
 - Most of the physics is known, and the notes say so. What is specific to this project is the exact, machine-checked form, the chain from records to trial counts, and the arithmetic of ℚ(i).
 - The latest results were wider than they were deep. Phase 1 has closed the main gap: the blind reduced state is now derived from the partial trace.
-- The certificate holds ten point claims, all regressions at one rational point: the general theorems are not in it.
+- The certificate holds sixteen point claims, all regressions at one rational point: the general theorems are not in it.
 
 ## Phases
 
@@ -79,7 +79,7 @@ State: done for the qubit and the qutrit. `Universe.EffectsGeneral.unique` fixes
 
 Milestone 4 of [`universe-2.md`](universe-2.md).
 
-- Promote general theorems to the certificate and the contracts. `Universe.ResearchPoints` holds sample points: the certificate now also holds point claims for the least joint bound of two readers, general effects, the two-word optimum and the obstructed matrix, three readers, and the decoder ceiling.
+- Promote general theorems to the certificate and the contracts. `Universe.ResearchPoints` holds sample points: the certificate now also holds point claims for the least joint bound of two readers, general effects, the two-word optimum and the obstructed matrix, three readers, and the decoder ceiling, and then for two and three unequal readers, the Shapley contribution, the unknown gain, noise channels and qutrit effects.
 - Done for the candidate: [the formal research note](../papers/universe-2.md) summarizes the chain, examples, limitations and initial prior-art comparison.
 - Review each claim of novelty against the literature, then release 2.0.0. The review is done, see [`prior-art-review.md`](../papers/prior-art-review.md): most results are known or corollaries, and the paper now cites them. Left: the 2.0.0 release.
 
@@ -96,6 +96,6 @@ Phases 1 and 3 are done within the limits stated above, and so is the second ite
 | Done     | Order-independent observer contribution                               | Implement an exact Shapley average over marginal information increments; prove efficiency, symmetry and nonnegativity; check copies, parity and mixed structures. Compare with attribution literature.                            |
 | P1       | Complete rational state realizability and gain attainment             | Separate four-square probability realization from the existence of rational maximizing gates; specify the arithmetic prerequisites; the rational-unitary approximation for the two-word cut is done (`Universe.RationalCut.cut`). |
 | Done     | Physical noise and phase identification                               | Derive perturbation bounds for explicit channels, distinguish decoder estimates from known gain and test unknown-phase/gain identifiability.                                                                                      |
-| P2       | Publication and certificate                                           | Ten point claims are in the certificate and the candidate note is written. The literature review is done. Left: decide whether general theorems, not only points, get contracts.                                                  |
+| P2       | Publication and certificate                                           | Sixteen point claims are in the certificate and the candidate note is written. The literature review is done. Left: decide whether general theorems, not only points, get contracts.                                              |
 
 Internal clocks and emergent geometry stay exploratory, as in [`universe-2.md`](universe-2.md).
