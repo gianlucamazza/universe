@@ -42,28 +42,38 @@ complessa: un massimo razionale è sempre il massimo complesso.
 stessa matrice di Gram e `Universe.RationalRecovery.full_iff` dà la porta, anche
 per matrici singolari.
 
-## Che cosa manca al criterio generale
+## Il criterio generale
 
-Sia t = (tr √(C†C))². L'enunciato completo è: t è raggiunto su ℚ(i) se e solo se
-t è somma di due quadrati razionali. La [PR #72](https://github.com/gianlucamazza/universe/pull/72)
-ne propone la prova. Rispetto al punto 3 resta un solo passo algebrico:
+Sia t = (tr √(C†C))². **In ogni dimensione, t è raggiunto da una porta su ℚ(i) se
+e solo se t è somma di due quadrati razionali.** Vale anche per C singolare o nulla.
+Inoltre t è il massimo sulle unitarie complesse e l'estremo superiore sulle porte
+di ℚ(i); se il criterio fallisce, su ℚ(i) non esiste nessun massimo.
 
-> se t è razionale, allora R = √(C†C)/√t ha entrate in ℚ(i).
+Rispetto al punto 3 serve sapere che, se t è razionale, R = √(C†C)/√t ha entrate
+in ℚ(i). Il lemma vale per ogni sottocampo F di ℂ:
 
-È la discesa di Galois della PR #72. Qui non è formalizzata: richiede campi di
-spezzamento, che il progetto, senza Mathlib, non ha. Non è formalizzata nemmeno la
-densità delle porte razionali per n > 2, quindi l'affermazione che t sia sempre
-il supremo resta matematica nota e non un teorema Lean di questo progetto.
+> se B è semidefinita positiva e B² e tr B stanno in F, allora B sta in F.
 
-Il passo mancante è stato cercato in errore, senza trovarlo: su matrici casuali
-3×3 a entrate in ℤ[i], 75.947 casi con t intero (64.907 con √t irrazionale) danno
-tutti una R in ℚ(i), ricostruita e verificata in aritmetica esatta. La selezione
-dei casi è in virgola mobile. È un controllo, non una prova.
+L'idea è quella della [PR #72](https://github.com/gianlucamazza/universe/pull/72).
+Un automorfismo σ su F permuta gli autovalori bⱼ² di B², quindi |σ(bⱼ)| percorre gli
+stessi valori dei bⱼ. Poiché σ fissa Σ bⱼ, la somma dei σ(bⱼ) è la somma dei loro
+moduli, e ogni σ(bⱼ) è non negativo. Il polinomio di Lagrange f con f(bⱼ²) = bⱼ è
+dunque fissato da σ: ha coefficienti in F, e B = f(B²). Si applica a B = √t·√(C†C),
+che ha traccia t e quadrato t·C†C.
+
+Questa parte usa reali, spettro e teoria di Galois. Sta perciò nel sottoprogetto
+Lean separato [`descent/`](../descent/README.md), l'unico che dipende da Mathlib. Il
+nucleo `Universe` resta senza dipendenze e non lo importa.
+
+Prima della prova il lemma è stato cercato in errore, senza trovarlo: su matrici
+casuali 3×3 a entrate in ℤ[i], 75.947 casi con t intero (64.907 con √t irrazionale)
+danno tutti una R in ℚ(i), verificata in aritmetica esatta.
 
 ## L'ostacolo dipende dal campo
 
 La stessa prova, con un campo F ⊂ ℂ chiuso per coniugio al posto di ℚ(i),
-darebbe: t è raggiunto su F se e solo se t = x x̄ con x in F. Non è formalizzato.
+darebbe: t è raggiunto su F se e solo se t = x x̄ con x in F. In Lean il lemma di
+discesa è già per F qualunque; il criterio è formalizzato solo per ℚ(i).
 
 Per l'esempio con ottimo 3/4 questo cambia la risposta. Su ℚ(i) non è
 raggiungibile, ma 3/4 = (1/2)² + (√2/2)², e una porta a entrate in ℚ(i, √2) lo
@@ -78,7 +88,9 @@ tutto il campo: per loro il criterio sarebbe al più necessario.
 Il modulo Lean `Universe.VisibilityMaximum` formalizza i tre punti:
 `Universe.VisibilityMaximum.aligned_iff`, `Universe.VisibilityMaximum.maximum_iff`,
 `Universe.VisibilityMaximum.polar_iff` e `Universe.VisibilityMaximum.criterion`.
-I confronti sono fra porte su ℚ(i); l'estensione a V complessa è solo in questa nota.
+Il sottoprogetto `descent/` formalizza il criterio generale: `Descent.root_mem` è la
+discesa, `Descent.complex_maximum` il massimo complesso, `Descent.rational_supremum` la
+densità, `Descent.criterion` e `Descent.maximum_iff` il criterio.
 
 Che le unitarie ottime siano i fattori polari è algebra lineare standard. Una breve
 ricerca non ha trovato il criterio aritmetico, ma non è una revisione della
