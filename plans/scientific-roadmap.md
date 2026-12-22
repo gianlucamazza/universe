@@ -28,7 +28,8 @@ No new results. Every claim in the notes becomes a Lean theorem or is marked as 
 State: done for rational amplitudes, with two items left in prose.
 
 - Done: `Universe.BlockStates.reduced_blind` derives the blind reduced state from the partial trace, `Universe.BlockStates.blind_error` gives error `1/2` for every weight on the fragment, and `Universe.BlockStates.full_block_reads` is the readable side. `Universe.MixedStrategies.mixed_samples` covers randomized strategies.
-- Left: the bound of `Universe.BlockRecords.optimal` for a general effect, and the statements at irrational thresholds.
+- Done: against every effect on the fragment, for any block layout, the parity reading of a whole block is optimal and a fragment with a bit missing in every block is blind (`Universe.BlockEffects.every_effect`, `Universe.BlockEffects.optimal_reading`). The threshold is stated as a cut with no roots: `Universe.BlockEffects.block_cut` for blocks, `Universe.BlockEffects.qubit_cut` and `Universe.BlockEffects.threshold_cut` for any two qubit states, where it can be irrational (`Universe.BlockEffects.irrational_point`). See [`spettro-ridondanza.md`](../researches/spettro-ridondanza.md).
+- Left: the block construction at irrational amplitudes, the redundancy count `R(ε) = r` as a single statement, and the cut for two states of more than one qubit.
 
 The original list:
 

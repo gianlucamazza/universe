@@ -213,6 +213,8 @@ qualunque decodificatore del ramo, `V² ≤ 4e(1 − e)`, e `decoder_samples` ne
 il numero di campioni.
 `Universe.UnknownGain.amplitude_risk` dà il rischio esatto `(2 − V²)/n` della stima della
 coerenza quando il guadagno non è noto; una sola direzione non basta, due sì.
+`Universe.BlockEffects.optimal_reading` dà la lettura ottima di un frammento contro ogni
+effetto; `block_cut` e `qubit_cut` scrivono la soglia come taglio senza radici.
 `Universe.NoiseRecords.independent_flips` deriva la legge prodotto dai flip indipendenti
 su n registri; `damp_ceiling` tratta lo smorzamento d'ampiezza, non unitale.
 `Universe.CollectiveMeasurements.collective_samples` mostra che su due copie una misura
