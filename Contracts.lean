@@ -173,6 +173,15 @@ open Universe
 -- claim lungo e_x, i pesi di U|0⟩ in (C_N(φ), S_N(φ)) sono C_N² e S_N², entro il resto da 1
 -- refs Universe.Angle.angle_born Universe.Angle.angle_half Universe.Evaluation.born_axis_x Universe.Evaluation.eval_bracket_axis_x Universe.Evaluation.eval_columnBorn Universe.Angle.circle_bound
 
+-- claim 2.0: visibilità entangled ottima 576/625
+-- refs Universe.ResearchPoints.visibility_point
+-- claim 2.0: copie e parità, errori dei lettori
+-- refs Universe.ResearchPoints.readers_point
+-- claim 2.0: le fasi +i e −i sono distinguibili con XX e XY
+-- refs Universe.ResearchPoints.phase_point
+-- claim 2.0: errore esatto di una quadratura e limite sui campioni
+-- refs Universe.ResearchPoints.sample_point
+
 open Lean Elab Command
 
 /-- Richiede un teorema con il tipo atteso e controlla le dipendenze transitive. -/
@@ -1447,3 +1456,23 @@ contract Universe.Symmetry.rotations_noncommute :
                       (Dynamics.matMul Symmetry.evolutionM Qubit.evolution)
                       Composition.ket0).a1) =
               { re := 16 / 25, im := 0 }
+
+
+contract Universe.ResearchPoints.visibility_point :
+  ResearchPoints.visibility = 576/625 ∧
+  ∀ W, RationalRecovery.Unitary (VisibilityBounds.act W) →
+    LocalRecovery.normSq (RationalRecovery.signal VisibilityBounds.Example.u
+      (VisibilityBounds.act W ∘ VisibilityBounds.Example.v)) ≤ ResearchPoints.visibility
+
+contract Universe.ResearchPoints.readers_point :
+  ResearchPoints.copiesLeft = 0 ∧ ResearchPoints.parityLeft = 1/2 ∧
+    ResearchPoints.parityXor = 0
+
+contract Universe.ResearchPoints.phase_point :
+  ResearchPoints.phasePlus = Ring.Gauss.i ∧ ResearchPoints.phaseMinus = -Ring.Gauss.i
+
+contract Universe.ResearchPoints.sample_point :
+  ResearchPoints.sampleError = 2/5 ∧
+    4*((1-ResearchPoints.sampleError)*(1-ResearchPoints.sampleError)) =
+      LocalRecovery.normSq ResearchPoints.sampleGain *
+        LocalRecovery.normSq ((1 : Ring.Gauss)-(-1))

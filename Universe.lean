@@ -224,6 +224,7 @@ import Universe.ReaderIndependence
 import Universe.ObserverContribution
 import Universe.ObserverInformation
 import Universe.FiniteIdentifiability
+import Universe.RecordSeparation
 import Universe.AdaptivePhase
 import Universe.PhaseEstimator
-import Universe.RecordSeparation
+import Universe.ResearchPoints
