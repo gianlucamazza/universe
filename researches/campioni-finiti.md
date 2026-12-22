@@ -30,7 +30,9 @@ Il punteggio, somma degli n esiti, ha media ∑mᵢ e varianza ∑(1 − mᵢ²)
 
 quindi P(|ẑ − z|² ≥ δ²) ≤ (2 − V²) / (n V² δ²). I due versi hanno la stessa scala, 1/(V² δ²).
 
-## Evidenza e limiti
+## Evidenza e limiti della prima prova
+
+Il rafforzamento in fondo alla nota supera i primi due limiti.
 
 [FiniteIdentifiability.lean](../Universe/FiniteIdentifiability.lean) dimostra `Universe.FiniteIdentifiability.phase_samples`, la forma astratta `Universe.FiniteIdentifiability.samples`, e per il verso sufficiente `Universe.FiniteIdentifiability.moments` e `Universe.FiniteIdentifiability.chebyshev` su una lista di prove. [Python](../universe/sampling.py) enumera le leggi esatte. [I test](../tests/test_sampling.py) calcolano l'errore ottimale fino a cinque prove, il rischio dello stimatore a due quadrature e una strategia adattiva.
 
@@ -40,3 +42,33 @@ quindi P(|ẑ − z|² ≥ δ²) ≤ (2 − V²) / (n V² δ²). I due versi han
 - **Misure collettive** su più copie e basi fuori dal piano X, Y non sono trattate.
 
 La scala 1/(V² δ²) è quella attesa dall'informazione di Fisher. Il contributo è la versione esatta, senza numeri reali, e il legame con il limite dei lettori. Non rivendichiamo priorità.
+
+## Rafforzamento: quadrature adattive e costante ottimale
+
+[AdaptivePhase.lean](../Universe/AdaptivePhase.lean) tratta un albero di decisione
+di profondità n. La direzione dipende dal prefisso degli esiti, mediante la
+stessa strategia deterministica sotto entrambe le ipotesi e su copie fresche.
+Posto κ = V² |z − w|² / 4 e W = 2ε, dimostra
+
+```text
+(1 − W)² ≤ 1 − (1 − κ)^n ≤ nκ
+```
+
+La costante 4 del limite lineare è ottimale uniformemente: per n = 1,
+z = 1, w = −1 e g = 3/5 nella direzione X, W = 2/5 e (1 − W)² = κ = 9/25.
+Il testimone è `Universe.AdaptivePhase.sharp_example`.
+
+La prova non introduce radici. Dopo una quadratura scriviamo le due ampiezze
+ruotate come a + ix e b + iy, con modulo quadratico E = V².
+Si ha 1 − 2κ − ab = 1 − E + xy; la differenza tra
+(1 − a²)(1 − b²) e il suo quadrato è (1 − E)(x − y)².
+Il prodotto delle masse di errore e successo si propaga lungo le due
+biforcazioni dell'albero (`combine`, `risk_product`).
+`adaptive_sharp` e `adaptive_samples` concludono con il limite moltiplicativo
+e quello lineare. La prova non estende ancora il risultato a misure collettive,
+a POVM generali o a copie correlate.
+
+Il programma `adaptive_phase_budget` calcola l'errore ottimale per una
+strategia fissata e il maggiorante razionale, usando la stessa direzione
+per ogni storia in entrambe le leggi. I test includono saturazione, fase
+nascosta, protocollo vuoto e strategia dipendente dalla storia.

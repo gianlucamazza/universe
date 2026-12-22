@@ -2,6 +2,7 @@
 
 from collections.abc import Callable, Sequence
 from fractions import Fraction
+from functools import cache
 from itertools import product
 
 from universe.ring import Gauss, norm_sq
@@ -61,3 +62,23 @@ def tail(means: Sequence[Fraction], threshold: Fraction) -> Fraction:
         (p for w, p in law(means).items() if (score(w) - centre) ** 2 >= threshold),
         Fraction(),
     )
+
+
+def adaptive_phase_budget(
+    choose: Callable[[Word], Gauss], gain: Gauss, z: Gauss, w: Gauss, n: int
+) -> tuple[Fraction, Fraction]:
+    """Optimal error weight W and upper bound on (1-W)^2 for one shared policy.
+
+    Each trial measures a fresh copy. The policy may depend on previous outcomes
+    but not on the unknown phase. The multiplicative bound is exact arithmetic.
+    """
+    if n < 0:
+        raise ValueError("numero di prove negativo")
+    # Validate phases and gain even for an empty protocol.
+    if norm_sq(z) != 1 or norm_sq(w) != 1 or norm_sq(gain) > 1:
+        raise ValueError("servono fasi unitarie e guadagno al più uno")
+    policy = cache(choose)
+    p = adaptive_law(lambda word: mean(policy(word), gain, z), n)
+    q = adaptive_law(lambda word: mean(policy(word), gain, w), n)
+    k = norm_sq(gain) * norm_sq(z - w) / 4
+    return error_weight(p, q), 1 - (1 - k) ** n

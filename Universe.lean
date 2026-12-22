@@ -216,3 +216,5 @@ import Universe.JointReaders
 import Universe.ReaderIndependence
 import Universe.ObserverContribution
 import Universe.FiniteIdentifiability
+
+import Universe.AdaptivePhase
