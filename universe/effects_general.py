@@ -122,12 +122,15 @@ def in_ball(x: Fraction, y: Fraction, z: Fraction) -> bool:
     return x * x + y * y + z * z <= 1
 
 
-def boundary_effect(x: Fraction, y: Fraction, z: Fraction) -> Hermitian:
+def boundary_effect(
+    x: int | Fraction, y: int | Fraction, z: int | Fraction
+) -> Hermitian:
     """The effect used by Universe.EffectsGeneral.bloch_ball.
 
     It is (I - t (xX + yY + zZ))/2 with t = 2/(1 + r^2). It is an effect for
     every rational vector. The state response on it is (1 - r^2)/(2 (1 + r^2)).
     """
+    x, y, z = _exact(x), _exact(y), _exact(z)
     u = 1 / (1 + x * x + y * y + z * z)
     return Hermitian(_HALF - u * z, _HALF + u * z, Gauss(-u * x, u * y))
 

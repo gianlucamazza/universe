@@ -138,3 +138,28 @@ def test_reference_state_and_diagonal_regression():
     assert state(Y_PLUS) == F(1, 50)
     for a, b in product([F(0), F(1, 7), F(4, 9), F(1)], repeat=2):
         assert state(Hermitian(a, b)) == diagonal_weight(F(9, 25), a, b)
+
+
+@pytest.mark.parametrize("xyz", [(0, 0, 0), (1, -2, 3), (0, F(2, 3), 1)])
+def test_boundary_effect_exact_integer_coordinates(xyz):
+    expected = boundary_effect(*(F(v) for v in xyz))
+    assert boundary_effect(*xyz) == expected
+    assert expected.is_effect()
+
+
+@pytest.mark.parametrize("bad", [0.0, False, "0"])
+@pytest.mark.parametrize("axis", range(3))
+def test_boundary_effect_rejects_inexact_coordinates(bad, axis):
+    xyz = [F(0)] * 3
+    xyz[axis] = bad
+    with pytest.raises(TypeError, match="expected an exact rational"):
+        boundary_effect(*xyz)
+
+
+def test_normalized_response_need_not_be_positive():
+    response = state_response(F(0), F(0), F(2))
+    assert response(UNIT) == 1
+    assert additivity_failures(response, GRID) == []
+    assert bloch_vector(response) == (F(0), F(0), F(2))
+    assert not in_ball(F(0), F(0), F(2))
+    assert response(boundary_effect(F(0), F(0), F(2))) == -F(3, 10)
