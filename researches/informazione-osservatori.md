@@ -48,3 +48,5 @@ il risultato non costituisce una rivendicazione di nuova fisica.
 Lo [spettro della ridondanza](spettro-ridondanza.md) descrive quali conteggi di frammenti disgiunti sono compatibili con la stessa visibilità.
 
 Il [caso di tre lettori a errore fissato](tre-lettori.md) costruisce leggi speculari con I = 1 per ogni errore individuale comune, senza indipendenza condizionata.
+
+Il [valore di Shapley con i dividendi](contributo-shapley.md) dà a ogni lettore un contributo che non dipende dall'ordine e distingue copie e parità con il segno del dividendo.
