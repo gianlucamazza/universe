@@ -17,7 +17,7 @@ E |ẑ − z|² = (2 − |g|²) / (n |g|²).
 formalizza il rischio normalizzato. Con `phase_tail`, per δ² positivo,
 la massa degli errori quadratici almeno δ² non supera
 (2 − |g|²)/(n |g|² δ²).
-Il numero totale di copie è 2n.
+Il numero totale di copie è 2n. Il [limite necessario](campioni-finiti.md) chiede un numero di prove della stessa scala, 1/(|g|² δ²).
 
 [Python](../universe/phase_estimator.py) implementa stima e rischio;
 i test confrontano la formula con l'enumerazione indipendente della legge

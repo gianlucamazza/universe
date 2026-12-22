@@ -177,6 +177,10 @@ restringe strettamente il limite.
 `Universe.FiniteIdentifiability.phase_samples` limita lo squilibrio di ogni decisione
 fra due fasi con `n` prove: `2 (1 − W)² ≤ n T |z − w|²`. `chebyshev` dà il verso
 sufficiente per una quadratura.
+`Universe.AdaptivePhase.adaptive_samples` porta la costante a 4, ottimale per
+`sharp_example`, anche per quadrature scelte in base agli esiti precedenti.
+`Universe.PhaseEstimator.phase_risk` dà il rischio esatto della stima a due
+quadrature, `(2 − |g|²) / (n |g|²)`.
 -/
 import Universe.Angle
 import Universe.Recovery

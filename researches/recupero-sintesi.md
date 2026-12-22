@@ -19,21 +19,24 @@ Il sistema è proporzionale a ∣0⟩u + z∣1⟩v. I rami u e v vivono sui siti
 
 ## Gli esempi
 
-| Esempio                                    | Che cosa mostra                                                                                                       | Lean                                                                                              |
-| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| [Parità con segno](inversione-registri.md) | stesse letture della parità, ma X somma −1 e 1 e si annulla, mentre XZ dà 2                                           | `Universe.RecordReversal.same_weights`, `Universe.LocalRecovery.flips_cancel`                     |
-| Triangolo                                  | con tre siti le stringhe di Pauli arrivano a 4/9, una porta su ℚ(i) arriva a 1                                        | `Universe.RationalRecovery.triangle_exchange`                                                     |
-| Peso 3/4                                   | 3/4 non è somma di due quadrati razionali: estremo superiore senza massimo su ℚ(i)                                    | `Universe.AccessCeiling.no_three_quarters`, `Universe.AccessCeiling.normalized_no_maximum`        |
-| Rami entangled, 576/625                    | ottimo esatto sotto uno, raggiunto da diag(1, −i) e certificato da una fattorizzazione                                | `Universe.VisibilityBounds.Example.optimum`                                                       |
-| Rami entangled, irrazionale                | il supremo è 1/2 + 2√2/9; ogni porta su ℚ(i) è migliorabile, le stringhe di Pauli si fermano a 13/18                  | `Universe.VisibilityCut.cut`, `Universe.VisibilityCut.no_maximum`                                 |
-| Copie rumorose                             | molti lettori disgiunti non moltiplicano la soppressione se copiano lo stesso esito                                   | `Universe.FragmentBudget.saturation`                                                              |
-| Errori mai simultanei                      | due lettori con gli stessi errori individuali vincolano più di due lettori indipendenti: 324/625 contro 331776/390625 | `Universe.ReaderIndependence.marginals_insufficient`, `Universe.ReaderIndependence.below_product` |
+| Esempio                                       | Che cosa mostra                                                                                                       | Lean                                                                                              |
+| --------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Parità con segno](inversione-registri.md)    | stesse letture della parità, ma X somma −1 e 1 e si annulla, mentre XZ dà 2                                           | `Universe.RecordReversal.same_weights`, `Universe.LocalRecovery.flips_cancel`                     |
+| Triangolo                                     | con tre siti le stringhe di Pauli arrivano a 4/9, una porta su ℚ(i) arriva a 1                                        | `Universe.RationalRecovery.triangle_exchange`                                                     |
+| Peso 3/4                                      | 3/4 non è somma di due quadrati razionali: estremo superiore senza massimo su ℚ(i)                                    | `Universe.AccessCeiling.no_three_quarters`, `Universe.AccessCeiling.normalized_no_maximum`        |
+| Rami entangled, 576/625                       | ottimo esatto sotto uno, raggiunto da diag(1, −i) e certificato da una fattorizzazione                                | `Universe.VisibilityBounds.Example.optimum`                                                       |
+| Rami entangled, irrazionale                   | il supremo è 1/2 + 2√2/9; ogni porta su ℚ(i) è migliorabile, le stringhe di Pauli si fermano a 13/18                  | `Universe.VisibilityCut.cut`, `Universe.VisibilityCut.no_maximum`                                 |
+| Copie rumorose                                | molti lettori disgiunti non moltiplicano la soppressione se copiano lo stesso esito                                   | `Universe.FragmentBudget.saturation`                                                              |
+| Errori mai simultanei                         | due lettori con gli stessi errori individuali vincolano più di due lettori indipendenti: 324/625 contro 331776/390625 | `Universe.ReaderIndependence.marginals_insufficient`, `Universe.ReaderIndependence.below_product` |
+| [Una prova, guadagno 3/5](campioni-finiti.md) | z = 1 contro w = −1 in direzione X: errore 1/5, e la costante 4 del limite sui campioni è raggiunta                   | `Universe.AdaptivePhase.sharp_example`                                                            |
 
 ## Che cosa è dimostrato
 
 Tutti i teoremi citati sono in Lean e dipendono solo da `propext`, `Classical.choice` e `Quot.sound`. Python li riproduce con razionali di Gauss esatti. Le due rappresentazioni dei rami, ad albero in `LocalRecovery` e per colonne in `RationalRecovery`, sono confrontate dai test: la matrice di Gram coincide con la matrice incrociata.
 
 Il [legame fra guadagno e coerenza del sistema](coerenza-osservabile.md) e l'uguaglianza ∑∣G∣² = Tr(ρᵤ ρᵥ) sono dimostrati in `Universe.Coherence.bridge` e `Universe.Coherence.trace_overlap`.
+
+Per la statistica finita, [ogni decisione fra due fasi](campioni-finiti.md) con n quadrature, anche adattive, ha 4 (1 − 2ε)² ≤ n V² ∣z − w∣², in `Universe.AdaptivePhase.adaptive_samples`. Il [rischio esatto dello stimatore a due quadrature](stima-fase.md), (2 − V²)/(n V²), è in `Universe.PhaseEstimator.phase_risk`.
 
 Resta fuori dalla formalizzazione:
 
@@ -43,11 +46,9 @@ Resta fuori dalla formalizzazione:
 
 - Una misura quantitativa del contributo di ciascun osservatore. Il [criterio esatto](contributo-osservatore.md) `Universe.ObserverContribution.contribution_iff` dice solo se il contributo è nullo.
 - Il minimo del limite congiunto a errori individuali fissati.
-- La statistica finita ha un [primo limite](campioni-finiti.md), `Universe.FiniteIdentifiability.phase_samples`. Restano la costante ottimale, le scelte adattive e le misure collettive.
+- La statistica finita oltre le quadrature su copie fresche: POVM generali, misure collettive, copie correlate e guadagno ignoto.
 - Il rumore e le porte imperfette.
 - Il costo di decomporre la porta ottimale in porte elementari.
 - Un criterio esatto dell'ottimo per rami entangled arbitrari, oltre agli esempi con matrice incrociata diagonale.
 
 Nessuno di questi risultati è ancora nel certificato 2.0.
-
-Il [rischio esatto dello stimatore a due quadrature](stima-fase.md) è formalizzato in Lean.
