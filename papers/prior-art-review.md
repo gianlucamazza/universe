@@ -1,6 +1,6 @@
 # Prior-art review of the 2.0 claims
 
-Date: 22 December 2026. Scope: `papers/universe-2.md`, `README.md`, `researches/*.md` and the named Lean theorems, read-only. Literature checked by web search and by opening arXiv abstract pages or full texts. Searches used generic mathematical terms only.
+Date: 22 December 2026. Scope: `papers/universe-2.md`, `README.md`, `researches/*.md` and the named Lean theorems, read-only. Literature checked by web search and by opening arXiv abstract pages or full texts. Searches used generic mathematical terms only. The scope of the joint statement on recovery, objectivity and identifiability, with a five-way classification of the claims, is in [joint-theorem-scope.md](joint-theorem-scope.md).
 
 Classification: (a) known result restated or formalized; (b) straightforward corollary of a known result; (c) apparently new in this specific form; (d) could not determine.
 

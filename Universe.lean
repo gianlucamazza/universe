@@ -319,3 +319,4 @@ import Universe.StateRealization
 import Universe.CollectiveTightness
 import Universe.PsdDecision
 import Universe.StateMinimality
+import Universe.JointScope
