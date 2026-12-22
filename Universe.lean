@@ -301,3 +301,4 @@ import Universe.CollectiveMeasurements
 import Universe.NoiseRecords
 import Universe.BlockEffects
 import Universe.EffectsDimension
+import Universe.CollectiveCopies
