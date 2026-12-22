@@ -66,11 +66,11 @@ State: done for the qubit. `Universe.EffectsGeneral.unique` fixes an additive re
 ### 4. Who knows what
 
 - Define a contribution of each observer that does not depend on the order. `Universe.ObserverInformation.contribution` depends on it. Copies should come out as redundancy and parity as synergy.
-- Find the least joint bound at fixed individual errors. Done, and refuted: `324/625` is the least only when both branches have the same correlation. Overall the least is `min(4e², e(1 − 2e))`, which is `63/625` at `e = 9/25` (`Universe.LeastJointBound.least_bound`). No state over ℚ(i) reaches it and states approach it (`Universe.LeastJointBound.never_reached`, `Universe.LeastJointBound.approached`). Left: unequal errors and more than two readers.
+- Find the least joint bound at fixed individual errors. Done, and refuted: `324/625` is the least only when both branches have the same correlation. Overall the least is `min(4e², e(1 − 2e))`, which is `63/625` at `e = 9/25` (`Universe.LeastJointBound.least_bound`). No state over ℚ(i) reaches it and states approach it (`Universe.LeastJointBound.never_reached`, `Universe.LeastJointBound.approached`). Left: unequal errors. The three-or-more-reader symmetric case has a proposed exact zero minimum in [#50](https://github.com/gianlucamazza/universe/pull/50) and [#51](https://github.com/gianlucamazza/universe/pull/51); review before promoting.
 
 ### 5. Realism
 
-- Noise and imperfect gates.
+- Noise and imperfect gates. A proposed [decoder robustness theorem and exact noisy parity family](../researches/robustezza-decodificatori.md) bound the phase sample count by the branch decoder error. Review the formal decoder inequalities independently of the probabilistic noise model; a physical noisy-channel realization is still open.
 - An unknown gain: estimate the gain and the phase together. `Universe.PhaseEstimator.phase_risk` assumes the gain.
 - Collective measurements on several copies, general POVMs and correlated copies.
 
@@ -84,6 +84,17 @@ Milestone 4 of [`universe-2.md`](universe-2.md).
 
 ## Order
 
-Phases 1 and 3 are done within the limits stated above, and so is the second item of phase 4. Phase 2 has its criterion for two accessible words; the approach direction and higher dimensions are left. The first item of phase 4 and phase 5 widen the results and can wait. Phase 6 closes the release.
+Phases 1 and 3 are done within the limits stated above, and so is the second item of phase 4. Phase 2 has its criterion for two accessible words; the approach direction and higher dimensions are left. The first item of phase 4 and phase 5 now have a concrete verification cycle, alongside the remaining arithmetic of phase 2. Phase 6 closes the release.
+
+## Next verification cycle
+
+| Priority | Task                                                                  | Acceptance                                                                                                                                                                                                                          |
+| -------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| P0       | Review #50/#51 and the decoder robustness changes                     | Check all theorem statements, run combined Python/Lean gates, explicitly distinguish the joint affinity ceiling from achievable visibility and global decoding from local objectivity.                                              |
+| P1       | Generalize the fixed-marginal classification to unequal reader errors | Derive feasible extrema or exhibit a counterexample; enumerate small rational laws independently and formalize the resulting theorem or obstruction.                                                                                |
+| P1       | Order-independent observer contribution                               | Implement an exact Shapley average over marginal information increments; prove efficiency, symmetry and nonnegativity; check copies, parity and mixed structures. Compare with attribution literature.                              |
+| P1       | Complete rational state realizability and gain attainment             | Separate four-square probability realization from the existence of rational maximizing gates; specify the arithmetic prerequisites; establish rational-unitary approximation for the two-word cut when its maximum is not attained. |
+| P2       | Physical noise and phase identification                               | Derive perturbation bounds for explicit channels, distinguish decoder estimates from known gain and test unknown-phase/gain identifiability.                                                                                        |
+| P2       | Publication and certificate                                           | Review earlier results against the literature; promote only reviewed and integrated statements to contracts, points and certificate in a separate PR.                                                                               |
 
 Internal clocks and emergent geometry stay exploratory, as in [`universe-2.md`](universe-2.md).

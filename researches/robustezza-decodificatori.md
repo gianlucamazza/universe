@@ -1,0 +1,132 @@
+# Dai decodificatori imperfetti ai campioni di fase
+
+## Ipotesi e quantità distinte
+
+Due rami a prior uguali hanno leggi congiunte normalizzate P,Q su un
+insieme finito di esiti dei registri superstiti. Le masse sono non
+negative; le correlazioni sono arbitrarie. Un decodificatore binario
+d(x) identifica il ramo, con errore medio
+
+`e_d = (Σ_{d(x)=1} P(x) + Σ_{d(x)=0} Q(x))/2`.
+
+L'errore di Bayes e_B è il minimo di e_d sui decodificatori. Non è
+l'errore ε di discriminazione di due fasi. V è il modulo del guadagno
+d'interferenza compatibile con i registri immutabili che rimangono
+inaccessibili alla procedura di recupero. Si suppone che i contributi
+complessi G(x) soddisfino |G(x)|² ≤ P(x)Q(x), e V = |ΣG(x)|.
+Non si assume che il guadagno massimo sia effettivamente ottenibile
+con le porte disponibili.
+
+## Teorema
+
+Per l'informazione triangolare I della
+[nota precedente](informazione-osservatori.md),
+
+`(1−2e_d)² ≤ I(P,Q)`, quindi `V² ≤ 1−I ≤ 4e_d(1−e_d)`.
+
+Per provarlo, siano s=P+Q e b=(P−Q)/(P+Q), con b=0 quando s=0.
+Sia σ(x)=+1 se d(x)=0, −1 altrimenti. Allora
+Σ sσb = 2(1−2e_d), Σ s = 2 e Σ sb² = 2I.
+Cauchy–Schwarz pesata dà il primo limite, e la complementarità
+`Universe.ObserverInformation.visibility_information` dà il secondo.
+Se sappiamo soltanto e_d ≤ δ ≤ 1/2, la monotonia di 4δ(1−δ) permette
+di usare V² ≤ T=4δ(1−δ). Il limite vale per qualsiasi decodificatore
+comune, anche quello ottenuto da un singolo frammento di un registro
+congiunto. Un decodificatore peggiore del caso può essere invertito,
+ma un semplice limite superiore sul suo errore oltre 1/2 non basta.
+
+Per e_B, 1−2e_B è la distanza di variazione totale. La disuguaglianza
+sull'affinità B = Σ√(PQ) è anche una conseguenza della relazione
+classica tra affinità e variazione totale; il limite tramite I può
+essere più stretto. Il contributo del progetto è il collegamento
+formale, nell'identico modello razionale, con il vincolo sui campioni.
+
+## Conseguenza per l'identificabilità di fase
+
+Siano z,w due fasi unitarie, n copie fresche, guadagno fisso g e
+ε il rischio medio della decisione di fase. Le quadrature possono
+dipendere dagli esiti precedenti; la scelta è comune alle due ipotesi.
+Vale anche per miscele finite di strategie deterministiche con pesi
+razionali indipendenti dall'ipotesi. Dal limite dei
+[campioni finiti](campioni-finiti.md),
+
+`4(1−2ε)² ≤ n · 4δ(1−δ) · |z−w|²`.
+
+Se ε è un obiettivo ≤ 1/2, questo fornisce un numero di copie
+necessario, non sufficiente; se il denominatore è zero, ogni obiettivo
+strettamente sotto 1/2 è impossibile. Per esempio, con un decodificatore
+congiunto certificato al massimo all'1% di errore, fasi opposte
+(|z−w|²=4) e obiettivo di errore di fase del 10%, il limite lineare
+richiede almeno 17 copie. Non riguarda misure collettive generali,
+copie correlate o un guadagno ignoto.
+
+## Parità con errore non nullo e marginali fissati
+
+Si parta dalle due leggi speculari di parità disgiunta proposte in
+[#50](https://github.com/gianlucamazza/universe/pull/50) e
+[#51](https://github.com/gianlucamazza/universe/pull/51).
+Per un errore individuale di base a, siano P0,Q0 quelle leggi.
+Poniamo P=(1−δ)P0+δQ0 e Q=(1−δ)Q0+δP0. Per qualsiasi legge di partenza,
+il mescolamento simmetrico ha
+
+- errore del medesimo decoder δ+(1−2δ)a se a era il suo errore iniziale;
+- informazione I(P,Q)=(1−2δ)² I(P0,Q0).
+
+La seconda identità deriva dal fatto che P+Q=P0+Q0 e
+P−Q=(1−2δ)(P0−Q0). Non richiede supporti disgiunti.
+
+Per il decoder di parità inizialmente perfetto, e_B=e_d=δ per
+0≤δ≤1/2. Le leggi sono proporzionali in ogni classe di parità:
+B=2√(δ(1−δ)), quindi B²=4δ(1−δ)=1−I.
+Per mantenere l'errore di ogni lettore uguale a e, scegliamo
+a=(e−δ)/(1−2δ), per 0≤δ≤e≤1/2 e δ<1/2. Allora 0≤a≤1/2
+e δ+(1−2δ)a=e. Nel caso δ=e=1/2 si può prendere a=0.
+I lettori aggiuntivi copiano il terzo bit.
+
+Per e=9/25, restando fissi tutti i marginali individuali:
+
+| Errore congiunto di Bayes | B² esatto |
+| ------------------------- | --------- |
+| 0                         | 0         |
+| 1/100                     | 99/2500   |
+| 9/25                      | 576/625   |
+
+La costruzione realizza ogni valore intermedio del maggiorante B²
+sul dominio reale, non garantisce la realizzabilità di ogni valore di
+V con le operazioni accessibili. Su ℚ le leggi sono esatte, mentre
+√(δ(1−δ)) può non essere razionale. Quando δ(1−δ)=r² con r razionale, il teorema Lean `mixture_sharp` costruisce contributi compatibili G(x)=r(P0(x)+Q0(x)) che saturano il limite. La realizzazione generale degli stati razionali con il guadagno ottimo è un problema separato.
+In particolare un mescolamento delle leggi dei rami non equivale alla
+dimostrazione di una specifica dinamica rumorosa quantistica.
+
+Una perturbazione arbitraria delle leggi perfette in distanza di
+variazione totale ≤η per ciascun ramo dà errore del decoder originale
+≤η; per η≤1/2 segue lo stesso limite V²≤4η(1−η). Questo è un argomento
+matematico in prosa: non è una stima dell'errore sulle porte fisiche.
+
+## Evidenze e anteriorità
+
+Il modulo Lean `Universe.DecoderRobustness` formalizza
+`decoder_information`, `decoder_visibility`, `error_ceiling`,
+`readers_ceiling`, `decoder_samples`, `decoder_mixed_samples`,
+`mix_normalized`, `mix_nonneg`, `mixture_wrong`,
+`mixture_information`, `mixture_sharp` e un esempio razionale di saturazione del
+limite su contributi compatibili a errore 1/5. La specializzazione
+alla famiglia di parità a marginali fissati, la continuità sul
+dominio reale e l'argomento in variazione totale sono esplicitati
+sopra in prosa. Il codice Python verifica esattamente leggi e
+decodificatori, anche ai bordi e con errori asimmetrici; i test finiti
+non sono sostituti del teorema.
+
+- Englert (1996), [Fringe Visibility and Which-Way Information](https://doi.org/10.1103/PhysRevLett.77.2154):
+  la complementarità visibilità-informazione di cammino è nota.
+- Fuchs e van de Graaf (1999), [Cryptographic Distinguishability Measures](https://arxiv.org/abs/quant-ph/9712042):
+  confronto tra errore di identificazione, distanza e affinità.
+- Le e Olaya-Castro (2019), [Strong Quantum Darwinism and Strong Independence](https://arxiv.org/abs/1803.08936)
+  e [risposta del 2021](https://arxiv.org/abs/2101.10756):
+  l'oggettività richiede accesso ridondante e non perturbativo, non
+  semplicemente un decoder collettivo accurato. La parità è un
+  controllo di informazione congiunta, non di oggettività locale.
+
+Nessuna rivendicazione di nuova legge fisica: l'originalità della
+famiglia ad errore individuale fissato e della composizione con il
+limite adattivo sui campioni resta da confrontare con la letteratura.
