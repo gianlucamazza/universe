@@ -129,7 +129,7 @@ dimension of the 2×2 Hermitian matrices. The relevant theorems are
 `Universe.EffectsGeneral.three_not_enough`. This does not derive the
 calibrations from dynamics or select a unique experimental outcome.
 Since the candidate, `main` has the theorem in any dimension, with n²
-calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² values concerns arbitrary additive responses, not normalized positive states: the latter have trace one and therefore one fewer independent linear parameter. The general rational positivity converse, the normalized state criterion, and sufficiency of n² − 1 grid calibrations given normalization are formalized in `Universe.EffectsState`. Universal minimality for normalized states and correctness of the executable PSD algorithm remain open.
+calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² values concerns arbitrary additive responses, not normalized positive states: the latter have trace one and therefore one fewer independent linear parameter. The general rational positivity converse, the normalized state criterion, and sufficiency of n² − 1 grid calibrations given normalization are formalized in `Universe.EffectsState`. Since then `main` also proves that n² − 1 is exact for normalized states (`Universe.StateMinimality.minimal_count`) and that the elimination decides positivity (`Universe.PsdDecision.psd_iff`); the Python function is tested against it, not formally linked.
 
 ## 6. Prior art and scope of contribution
 
@@ -186,6 +186,6 @@ main after the tag contains [multi-record noise](../researches/rumore-registri.m
 [block effects and threshold cuts](../researches/spettro-ridondanza.md)
 and [general-dimensional calibration uniqueness](../researches/effetti-dimensione.md).
 The threshold cut for mixed states above dimension two,
-normalized-state minimality, post-tag certificate promotion
+the principal-minor criterion above dimension three, post-tag certificate promotion
 and an independent external review of novelty remain open. The tagged
 candidate and main are different snapshots.

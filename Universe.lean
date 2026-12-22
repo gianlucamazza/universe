@@ -219,7 +219,9 @@ copie; `povm_copies` copre le misure con più esiti.
 diversi; `linear_fails` mostra che il termine dei moduli serve.
 `Universe.EffectsDimension.unique` porta il teorema delle calibrazioni a ogni dimensione:
 n² bastano e ciascuna serve. `Universe.EffectsState.normalized_state_iff` dà il criterio
-di stato: matrice positiva e traccia uno.
+di stato: matrice positiva e traccia uno. `Universe.StateMinimality.minimal_count` mostra
+che per gli stati normalizzati n² − 1 è esatto; `Universe.PsdDecision.psd_iff` decide la
+positività per eliminazione.
 `Universe.BlockEffects.optimal_reading` dà la lettura ottima di un frammento contro ogni
 effetto; `block_cut` e `qubit_cut` scrivono la soglia come taglio senza radici.
 `Universe.StateRealization.realizable_iff` dice quando una legge razionale viene da uno
