@@ -1,0 +1,47 @@
+# Recuperare l'interferenza: mappa dei risultati
+
+## La domanda
+
+Il sistema è proporzionale a ∣0⟩u + z∣1⟩v. I rami u e v vivono sui siti accessibili A e su un resto inaccessibile B. Un osservatore interno applica una porta W ai siti di A, controllata dal sistema. La coerenza del sistema diventa g z/2, con **guadagno** g = ⟨u∣W v⟩. Tutto dipende dalla matrice incrociata del resto, G(a, a′) = ⟨uₐ, vₐ′⟩, e il suo peso ∑∣G∣² è Tr(ρᵤ ρᵥ) sui siti di B.
+
+## I livelli
+
+| Livello                                   | Condizione esatta                                                                    | Lean                                                                                                     | Nota                                                                                                                              |
+| ----------------------------------------- | ------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| Primo segnale, fase identificabile        | il resto non è un registro perfetto: G ≠ 0                                           | `Universe.Recoverability.signal_iff`, `Universe.LocalRecovery.recovery_iff`                              | [recupero-locale](recupero-locale.md)                                                                                             |
+| Primo segnale con soli flip, ampiezze ≥ 0 | l'accesso interseca ogni frammento perfetto                                          | `Universe.FragmentCriterion.identification_iff`                                                          | [criterio-frammenti](criterio-frammenti.md)                                                                                       |
+| Recupero integrale                        | ridotti uguali sul resto; la porta esiste su ℚ(i)                                    | `Universe.RationalRecovery.full_iff`, `Universe.RationalRecovery.gain_one_iff`                           | [recupero-integrale](recupero-integrale.md)                                                                                       |
+| Ottimo intermedio                         | fra un guadagno esibito e il costo AB di una fattorizzazione; il supremo può mancare | `Universe.VisibilityBounds.upper`, `Universe.AccessCeiling.attainable_iff`, `Universe.VisibilityCut.cut` | [limite-accesso](limite-accesso.md), [limiti-visibilita](limiti-visibilita.md), [ottimizzazione-locale](ottimizzazione-locale.md) |
+| Lettori superstiti                        | un lettore intatto con errore ε impone V² ≤ 4ε(1−ε)                                  | `Universe.Interference.threshold`, `Universe.FragmentBudget.budget_bound`                                | [limite-osservatori](limite-osservatori.md)                                                                                       |
+
+`Universe.Recoverability.levels` enuncia i primi due livelli esatti sugli stessi rami e nella stessa rappresentazione. `Universe.Recoverability.blind_iff` identifica la condizione del primo segnale con la matrice incrociata di `VisibilityBounds`. I livelli sono annidati: il recupero integrale dà guadagno uno, quindi un segnale. Il primo segnale non implica il recupero integrale.
+
+## Gli esempi
+
+| Esempio                                    | Che cosa mostra                                                                                      | Lean                                                                                       |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| [Parità con segno](inversione-registri.md) | stesse letture della parità, ma X somma −1 e 1 e si annulla, mentre XZ dà 2                          | `Universe.RecordReversal.same_weights`, `Universe.LocalRecovery.flips_cancel`              |
+| Triangolo                                  | con tre siti le stringhe di Pauli arrivano a 4/9, una porta su ℚ(i) arriva a 1                       | `Universe.RationalRecovery.triangle_exchange`                                              |
+| Peso 3/4                                   | 3/4 non è somma di due quadrati razionali: estremo superiore senza massimo su ℚ(i)                   | `Universe.AccessCeiling.no_three_quarters`, `Universe.AccessCeiling.normalized_no_maximum` |
+| Rami entangled, 576/625                    | ottimo esatto sotto uno, raggiunto da diag(1, −i) e certificato da una fattorizzazione               | `Universe.VisibilityBounds.Example.optimum`                                                |
+| Rami entangled, irrazionale                | il supremo è 1/2 + 2√2/9; ogni porta su ℚ(i) è migliorabile, le stringhe di Pauli si fermano a 13/18 | `Universe.VisibilityCut.cut`, `Universe.VisibilityCut.no_maximum`                          |
+| Copie rumorose                             | molti lettori disgiunti non moltiplicano la soppressione se copiano lo stesso esito                  | `Universe.FragmentBudget.saturation`                                                       |
+
+## Che cosa è dimostrato
+
+Tutti i teoremi citati sono in Lean e dipendono solo da `propext`, `Classical.choice` e `Quot.sound`. Python li riproduce con razionali di Gauss esatti. Le due rappresentazioni dei rami, ad albero in `LocalRecovery` e per colonne in `RationalRecovery`, sono confrontate dai test: la matrice di Gram coincide con la matrice incrociata.
+
+Restano fuori dalla formalizzazione alcuni passi:
+
+- il legame fra guadagno e coerenza del sistema, verificato in Python sullo stato congiunto;
+- l'uguaglianza ∑∣G∣² = Tr(ρᵤ ρᵥ), verificata in Python dalle matrici ridotte;
+- la fedeltà di Uhlmann come valore dell'ottimo su ℂ e la convergenza della ricerca di [ottimizzazione-locale](ottimizzazione-locale.md), argomentate in prosa.
+
+## Domande aperte
+
+- La statistica finita: quante prove servono per stimare la fase con precisione data, in funzione di ∣g∣.
+- Il rumore e le porte imperfette.
+- Il costo di decomporre la porta ottimale in porte elementari.
+- Un criterio esatto dell'ottimo per rami entangled arbitrari, oltre agli esempi con matrice incrociata diagonale.
+
+Nessuno di questi risultati è ancora nel certificato 2.0.
