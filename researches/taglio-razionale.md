@@ -98,7 +98,7 @@ complessità bit ottimali, né la generalizzazione a più di due parole.
 
 ## Evidenze e anteriorità
 
-Il modulo Lean proposto `Universe.RationalCut` formalizza
+Il modulo Lean `Universe.RationalCut` formalizza
 `square_between`, `sphere_support`, `circle_support`,
 `phase_for`, `complete_unitary`, `first_norm`, `projection`,
 `beat`, `cut`, `maximum_iff`, `no_maximum` e `branches_cut`.

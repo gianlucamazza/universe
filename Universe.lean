@@ -202,6 +202,9 @@ razionali di un qubit da quattro calibrazioni; `born` ne dà la forma `Tr(ρE)`.
 `Universe.VisibilityOptimum.criterion` decide, dalla matrice incrociata di un
 accesso a due parole, se il limite `F + 2√D` sulla visibilità è raggiunto su ℚ(i):
 serve che `D` sia un quadrato razionale `δ²` e `F + 2δ` una somma di due quadrati.
+`Universe.RationalCut.cut` chiude il caso a due parole: ogni valore sotto `F + 2√D` è
+superato da una porta su ℚ(i), e `maximum_iff` dice che un massimo esiste se e solo
+se vale il criterio.
 `Universe.DecoderRobustness.error_ceiling` limita la visibilità con l'errore di un
 qualunque decodificatore del ramo, `V² ≤ 4e(1 − e)`, e `decoder_samples` ne ricava
 il numero di campioni.

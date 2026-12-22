@@ -48,10 +48,10 @@ The candidate headline: these effects come from working over ℚ(i) and have no 
 
 Done when a theorem decides, from the cross matrix, whether the supremum is rational and whether it is attained.
 
-State: attainment decided for two accessible words; a complete rational cut is now proposed for review.
+State: done for two accessible words.
 
 - Done: for a 2×2 cross matrix `G`, with `F` the sum of the squared moduli and `D = |det G|²`, every gate has `V² ≤ F + 2√D` (`Universe.VisibilityOptimum.upper`). A gate over ℚ(i) reaches the bound exactly when `D = δ²` and `F + 2δ` is a sum of two rational squares (`Universe.VisibilityOptimum.criterion`), with an explicit gate; then it is the maximum (`Universe.VisibilityOptimum.maximum`). It applies to actual branches with any hidden dimension (`Universe.VisibilityOptimum.branches_criterion`), so non-diagonal cross matrices are covered. `Universe.VisibilityOptimum.obstructed_strict` shows the two conditions are independent. See [`ottimo-due-dimensioni.md`](../researches/ottimo-due-dimensioni.md).
-- Proposed: [the rational cut](../researches/taglio-razionale.md) proves by explicit rational witnesses that every lower threshold is beatable, even when the attainment criterion fails, and that no smaller maximum exists. Review the proof and integration with the existing criterion.
+- Done: [the rational cut](../researches/taglio-razionale.md) proves by explicit rational witnesses that every value below `F + 2√D` is beaten by a gate over ℚ(i) (`Universe.RationalCut.cut`). So the bound is the supremum, a maximum exists exactly when the criterion holds (`Universe.RationalCut.maximum_iff`), and otherwise every gate can be improved (`Universe.RationalCut.no_maximum`).
 - Left: more than two accessible words, complexity of the explicit high-precision gates, and completeness of the certificates of `Universe.VisibilityBounds.upper`.
 
 ### 3. Measurement assumptions
