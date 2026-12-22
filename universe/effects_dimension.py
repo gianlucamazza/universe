@@ -294,9 +294,10 @@ def linear_response(values: Sequence[Sequence[Fraction]]) -> Response:
 def is_psd(a: Matrix) -> bool:
     """Exact positive semidefiniteness, by Schur complements.
 
-    This is the classical elimination. The decision algorithm itself is not
-    formalized in Lean; the mathematical state criterion is proved in
-    `Universe.EffectsState.normalized_state_iff`.
+    This is the classical elimination. `Universe.PsdDecision.psd_iff` proves
+    a fixed-dimension port of it correct, zero pivots included. This Python
+    function shrinks the matrix instead of keeping a list of active indices
+    and is not extracted from Lean: the tests compare the two.
     """
     a = matrix(a)
     if not is_hermitian(a):
@@ -358,3 +359,61 @@ def is_state_grid(values: Sequence[Sequence[Fraction]]) -> bool:
     """Does the calibration grid specify a trace-one PSD rational matrix?"""
     rho = density(values)
     return trace(rho, identity(len(rho))) == 1 and is_psd(rho)
+
+
+def bump(n: int, missing: int, k: int, j: int) -> Grid:
+    """Universe.StateMinimality.bump: the grid displacement at (k, j).
+
+    It raises position (k, j) by one. For a diagonal position it lowers the
+    omitted diagonal (missing, missing), so that the trace is kept. The
+    omitted diagonal itself is fixed by normalization and is refused: in
+    dimension one this refuses every position.
+    """
+    _index(n, missing)
+    _index(n, k)
+    _index(n, j)
+    if k == j == missing:
+        raise ValueError("the omitted diagonal is fixed by normalization")
+    return tuple(
+        tuple(
+            Fraction(int(a == k and b == j) - int(k == j and a == b == missing))
+            for b in range(n)
+        )
+        for a in range(n)
+    )
+
+
+def box_state(displacement: Sequence[Sequence[Fraction]]) -> Matrix:
+    """Universe.StateMinimality.box: I/n plus the displaced grid over 5 n^2.
+
+    The displacement must have entries in [-1, 1] and a diagonal of sum zero.
+    `Universe.StateMinimality.box_state` proves that the result is positive
+    with trace one and calibrations ``1/n + d/(5 n^2)``.
+    """
+    d = _grid(displacement)
+    n = len(d)
+    if n == 0:
+        raise ValueError("expected a positive dimension")
+    if any(not -1 <= v <= 1 for row in d for v in row):
+        raise ValueError("expected displacements in [-1, 1]")
+    if sum((d[k][k] for k in range(n)), Fraction(0)) != 0:
+        raise ValueError("expected a diagonal of sum zero")
+    return add(
+        scale(Fraction(1, n), identity(n)), scale(Fraction(1, 5 * n * n), density(d))
+    )
+
+
+def perturbation_pair(n: int, missing: int, k: int, j: int) -> tuple[Matrix, Matrix]:
+    """Universe.StateMinimality.grid_lower_bound: two states for (k, j).
+
+    Both are positive with trace one. Their calibrations agree at every
+    position other than (k, j) and (missing, missing), and differ at (k, j).
+    """
+    displaced = box_state(bump(n, missing, k, j))
+    return box_state(zero_grid(n)), displaced
+
+
+def zero_grid(n: int) -> Grid:
+    """The zero displacement."""
+    _dimension(n)
+    return tuple(tuple(Fraction(0) for _ in range(n)) for _ in range(n))

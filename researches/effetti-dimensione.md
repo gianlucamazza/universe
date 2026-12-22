@@ -53,12 +53,22 @@ una qualsiasi diagonale mancante si ricava dalla somma delle altre.
 dalle n² − 1 calibrazioni rimanenti e dalla normalizzazione.
 Questo non contraddice `fewer_not_enough`, che riguarda risposte additive arbitrarie.
 
+Il numero `n² − 1` è esatto, in due sensi. Nella griglia: tolta la diagonale
+`(a, a)`, per ogni altra posizione esistono due stati veri, cioè matrici
+positive di traccia uno, che coincidono sulle restanti calibrazioni e
+differiscono su quella. Fra tutte le famiglie: nessuna lista di meno di
+`n² − 1` matrici razionali distingue tutti gli stati. Per `n = 1` la griglia
+ha la sola posizione fissata dalla normalizzazione, e non c'è nulla da
+togliere. La decisione eseguibile della positività per eliminazione è ora
+dimostrata corretta in Lean. I dettagli sono nella sezione «Minimalità e
+decisione».
+
 ## Differenze dal qutrit
 
 - La prova del qutrit limita le coordinate di un effetto in `[−1/2, 1/2]` e sceglie pesi fissi, con il divisore 32. In dimensione `n` i limiti servirebbero per ogni coppia, e il divisore crescerebbe con `n`. Qui non si limita nulla: i pesi negativi passano dall'altro lato dell'uguaglianza e si divide per la somma dei pesi, che dipende da `E`.
 - Non servono i complementi `I − B`. Compaiono solo le calibrazioni.
-- Il criterio specifico dei sette minori resta quello del qutrit. In dimensione generale si dimostra la positività tramite l’eliminazione di Schur; non è formalizzata l’equivalenza con tutti i minori principali né la correttezza dell’algoritmo Python.
-- Le due risposte che differiscono su una calibrazione sono solo additive. Nel qutrit erano anche normalizzate e non negative.
+- Il criterio specifico dei sette minori resta quello del qutrit. In dimensione generale la positività si decide con l’eliminazione di Schur, dimostrata corretta in `Universe.PsdDecision.psd_iff`. L’equivalenza con i minori principali è dimostrata solo per `n = 2` e `n = 3`.
+- Le due risposte di `Universe.EffectsDimension.fewer_not_enough` sono solo additive. Con la traccia nota, `Universe.StateMinimality.grid_lower_bound` le dà normalizzate e non negative, come nel qutrit.
 
 Per `n = 3` il risultato del qutrit si ritrova. Le nove coordinate si immergono nelle matrici 3×3, gli effetti corrispondono agli effetti, e le nove calibrazioni del qutrit sono `I` più otto delle nove della griglia. Da qui l'unicità del qutrit è ridimostrata a partire da quella generale. Il qubit è il blocco `{0, 1}` del qutrit, come nella nota precedente.
 
@@ -111,9 +121,9 @@ Il codice Python è [`universe/effects_dimension.py`](../universe/effects_dimens
 
 Limiti:
 
-- Il converso della positività è formalizzato in `Universe.EffectsState.psd_response_iff`; la correttezza dell'algoritmo Python per eliminazione non è formalizzata.
-- Non c'è un criterio con i minori in dimensione `n`.
-- `Universe.EffectsDimension.fewer_not_enough` dà due risposte additive. Non dice che siano non negative. Con i proiettori diagonali come calibrazioni, togliere un `Πk` cambia anche `f(I)`: in quel caso le due risposte non possono essere entrambe normalizzate.
+- Il converso della positività è formalizzato in `Universe.EffectsState.psd_response_iff`. La funzione `Universe.PsdDecision.psd` è una trascrizione in Lean dell'eliminazione, dimostrata corretta. La funzione Python `is_psd` non è estratta da Lean: riduce la matrice invece di tenere una lista di indici attivi, e la sua uguaglianza con `Universe.PsdDecision.psd` è controllata dai test, non dimostrata.
+- Non c'è un criterio con i minori in dimensione `n`. Nel nucleo non è definito il determinante di ordine `n`. I casi `n = 2` e `n = 3` sono `Universe.PsdDecision.minors_two` e `Universe.PsdDecision.minors_three`.
+- `Universe.EffectsDimension.fewer_not_enough` dà due risposte additive. Non dice che siano non negative. Con i proiettori diagonali come calibrazioni, togliere un `Πk` cambia anche `f(I)`: in quel caso le due risposte non possono essere entrambe normalizzate. Il limite inferiore per gli stati è `Universe.StateMinimality.grid_lower_bound`.
 - Il numero `n²` è il numero delle posizioni della griglia. Che le calibrazioni siano distinte segue da `Universe.EffectsDimension.fewer_not_enough`, ma non è enunciato a parte.
 - Il legame con il qubit passa dal qutrit, tramite `Universe.EffectsQutrit.embed_valid` e `Universe.EffectsQutrit.restrict_qubit`. Non c'è un lemma diretto per `n = 2`.
 - Effetti, vettori e risposte sono razionali. Sugli effetti reali l'additività da sola non basta: lì serve la positività, o la continuità.
@@ -130,8 +140,8 @@ Il contributo della nota è la verifica formale, senza Mathlib, su `ℚ(i)` e pe
 
 ## Che cosa resta aperto
 
-- La formalizzazione del decisore eseguibile di semidefinita positività e l’equivalenza con tutti i minori principali. Il converso della positività per la regola della traccia è invece dimostrato.
-- La necessità uniforme di tutte le n² − 1 calibrazioni rimanenti quando la traccia è nota. I test costruiscono perturbazioni positive normalizzate in dimensioni 2–5; una sola diagonale non può variare tenendo fisse tutte le altre calibrazioni e la traccia.
+- L’equivalenza della positività con tutti i minori principali per `n > 3`. Richiede il determinante di ordine `n`, che nel nucleo non c'è.
+- Un legame dimostrato, non solo provato sui campioni, fra la funzione Python `is_psd` e `Universe.PsdDecision.psd`.
 - La derivazione delle calibrazioni dallo stato.
 - Il passaggio dagli effetti razionali a quelli reali, che richiede un'ipotesi in più.
 
@@ -154,6 +164,40 @@ controllo PSD con un oracolo indipendente basato sui determinanti dei
 minori principali, oltre a casi singolari, funzioni di risposta e
 perturbazioni delle calibrazioni. I teoremi sono generali; i test sono
 finiti. Nessuna nuova rivendicazione di priorità per la teoria di Gleason.
+
+## Minimalità e decisione
+
+I moduli sono [`Universe/StateMinimality.lean`](../Universe/StateMinimality.lean) e [`Universe/PsdDecision.lean`](../Universe/PsdDecision.lean). Non usano Mathlib e dipendono solo da `propext`, `Classical.choice` e `Quot.sound`.
+
+**Una scatola di stati.** Sia `d` uno spostamento della griglia con valori in `[−1, 1]` e diagonale di somma zero. La matrice
+
+```
+I/n + (1 / (5 n²)) ρ(d)
+```
+
+è positiva, ha traccia uno e ha calibrazioni `1/n + d(k, l) / (5 n²)`. Qui `ρ(d)` è la matrice hermitiana letta dalla griglia `d` con la formula sopra. È `Universe.StateMinimality.box_state`, con `Universe.StateMinimality.box` e `Universe.StateMinimality.grid`. Intorno allo stato uniforme le `n² − 1` calibrazioni rimaste si muovono quindi tutte, ciascuna per conto suo.
+
+La positività non passa da autovalori. Se ogni elemento di `D` ha modulo quadro al più `B`, allora `⟨v, D v⟩ ≥ −(1 + B) n ⟨v, v⟩ / 2`: è `Universe.StateMinimality.entry_bound`, somma su `i, j` di `Re(conj(v_i) D_ij v_j) ≥ −(|v_i|² + |D_ij v_j|²)/2`. Per `ρ(d)` vale `B = 8` (`Universe.StateMinimality.grid_bound`). Allora `Universe.StateMinimality.mix_psd` dà la positività con margine: resta almeno `I/(10 n)`.
+
+**Limite inferiore nella griglia.** Si omette la diagonale `(a, a)`. Per ogni altra posizione `(k, l)`, `Universe.StateMinimality.bump` alza di uno quella posizione e, se è diagonale, abbassa di uno `(a, a)`. `Universe.StateMinimality.grid_lower_bound` dà i due stati `I/n` e la scatola su `bump`: coincidono fuori da `(k, l)` e `(a, a)` e differiscono in `(k, l)` di `1/(5 n²)`. Con `Universe.EffectsState.normalized_unique_cal` si ottiene `Universe.StateMinimality.grid_exact`: esattamente `n² − 1` nella griglia.
+
+Una congettura iniziale era sbagliata. Per una posizione diagonale `(k, k)` non basta perturbare `I/n` con `E_kk − E_aa`: quella matrice cambia anche le calibrazioni `X` e `Y` di tutte le coppie che contengono `k` oppure `a`, perché ognuna contiene metà della somma delle due diagonali. La direzione giusta è quella duale, fissata dalla griglia: per `n ≥ 3` ha anche elementi fuori diagonale. Il coefficiente dimostrato è `1/(5 n²)`, non `1/(2 n)`.
+
+Per `n = 1` la griglia ha una sola posizione, ed è quella fissata dalla normalizzazione: il limite è vuoto. `Universe.StateMinimality.dimension_one` lo enuncia, e `Universe.StateMinimality.dimension_one_unique` dice che la normalizzazione da sola fissa la risposta.
+
+**Minimalità fra tutte le famiglie.** `Universe.StateMinimality.family_lower_bound`: per ogni lista di meno di `n² − 1` matrici razionali esistono due matrici positive di traccia uno che coincidono su tutta la lista e differiscono su un effetto. Non serve alcuna ipotesi in più: i membri della lista non devono nemmeno essere effetti. `Universe.StateMinimality.minimal_count` unisce i due versi: la griglia senza `(a, a)` è una famiglia di `n² − 1` effetti che fissa ogni matrice di traccia uno, e nessuna famiglia più corta fissa anche solo quelle positive.
+
+La prova è un conteggio di dimensioni senza algebra lineare di libreria. `Universe.StateMinimality.kernel`: un sistema omogeneo razionale con meno equazioni che incognite ha una soluzione non nulla. Le incognite sono indicizzate da una lista senza ripetizioni, e si elimina la prima incognita per induzione. Qui le incognite sono i pesi `x(k, l)` sulle `n²` posizioni (`Universe.StateMinimality.cells`), la direzione è `D = Σ x(k, l) cal(k, l)`, e le equazioni sono `Tr D = 0` e `Tr(D E) = 0` per ogni membro della lista. `D` non è nulla perché `Re Tr(ρ(x) D) = Σ x(k, l)² > 0`. La forma di `D` è limitata dal basso perché `D` è una combinazione con segno di effetti (`Universe.StateMinimality.comb_lower`). Servono anche `Universe.StateMinimality.tr_comm` e `Universe.StateMinimality.tr_comb`.
+
+**Decisione eseguibile.** `Universe.PsdDecision.psd` è una funzione calcolabile su `Matrix n`: controlla l'hermiticità (`Universe.PsdDecision.hermB`), poi elimina su una lista di indici attivi (`Universe.PsdDecision.elim`). Un pivot negativo rifiuta. Un pivot nullo richiede che la colonna sia nulla (`Universe.PsdDecision.zeroCol`). Un pivot positivo passa al residuo di Schur (`Universe.PsdDecision.schur`). `Universe.PsdDecision.psd_iff` dimostra che `psd A = true` equivale a `Universe.EffectsState.PSD`, nei due versi, matrici singolari comprese. Usa `Universe.EffectsState.zero_column`, `Universe.EffectsState.schur_psd` e `Universe.EffectsState.schur_zero_col`, che ora sono pubblici. `Universe.PsdDecision.effect_iff` decide `Universe.EffectsDimension.Valid`, e `Universe.PsdDecision.state_iff` con `Universe.PsdDecision.response_state_iff` decide il criterio di stato.
+
+Vanno tenute distinte tre cose. Il teorema matematico è `Universe.EffectsState.psd_trace_nonneg`. La correttezza dell'algoritmo è `Universe.PsdDecision.psd_iff`, e riguarda la funzione Lean. La funzione Python `is_psd` è un'altra implementazione della stessa eliminazione: i test la confrontano con una trascrizione di `Universe.PsdDecision.psd` e con i minori principali.
+
+**Minori principali.** `Universe.PsdDecision.minors_two`: per `n = 2` la positività equivale a hermiticità, diagonale non negativa e `|A₀₁|² ≤ A₀₀ A₁₁`. `Universe.PsdDecision.minors_three` e `Universe.PsdDecision.minors_three_matrix`: per `n = 3` equivale ai sette minori di `Universe.EffectsQutrit.Pos`. `Universe.PsdDecision.psd_two` e `Universe.PsdDecision.psd_three` lo dicono per l'eliminazione, e `Universe.PsdDecision.psd_three_state` la confronta con `Universe.EffectsQutrit.state_iff`. Per `n > 3` l'equivalenza non è dimostrata.
+
+**Codice e test.** `bump`, `box_state` e `perturbation_pair` in [`universe/effects_dimension.py`](../universe/effects_dimension.py) costruiscono gli spostamenti e le coppie di stati. [`tests/test_state_minimality.py`](../tests/test_state_minimality.py) li controlla per `n` da 1 a 4 con un oracolo indipendente, il determinante di Leibniz di ogni minore principale. Controlla il margine, il bordo esatto della positività, gli ingressi malformati, il caso `n = 1`, i casi singolari e con pivot nullo, e per `n = 2, 3` costruisce due stati che una famiglia casuale di meno di `n² − 1` effetti non distingue. Sono controlli finiti.
+
+Nulla di questo è nuovo. Che uno stato di dimensione `n` abbia `n² − 1` parametri reali, e che servano altrettante medie per fissarlo, è il conteggio standard della tomografia. Il criterio di Sylvester e l'eliminazione di Schur sono classici. Il contributo è la verifica formale sui razionali di Gauss, senza Mathlib.
 
 ## Fonti
 
