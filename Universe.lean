@@ -161,6 +161,10 @@ qualsiasi sui siti accessibili: la somma dei `|segnale|²` sulle stringhe di Pau
 `identification_iff` danno il criterio esatto, `best_string` il guadagno minimo
 della stringa migliore, e `flips_cancel` l'interferenza distruttiva della parità
 con segno.
+`Universe.Recoverability.levels` riunisce i livelli sugli stessi rami, nella
+rappresentazione di `RationalRecovery`: `signal_iff` dà il primo segnale per
+unitari arbitrari, con `blind_iff` che lo lega alla matrice incrociata di
+`VisibilityBounds`, e `full_iff` il recupero integrale.
 -/
 import Universe.Angle
 import Universe.Recovery
@@ -194,3 +198,4 @@ import Universe.RationalRecovery
 import Universe.AccessCeiling
 import Universe.VisibilityBounds
 import Universe.VisibilityCut
+import Universe.Recoverability

@@ -65,7 +65,7 @@ theorem inner_nonneg (x : Col n) : 0 ≤ (inner x x).re :=
 private theorem definite {x : Col n} (h : inner x x = 0) (i : Fin n) : x i = 0 :=
   (positive x (List.finRange n)).2 (congrArg Gauss.re h) i (List.mem_finRange i)
 
-private def inv (d : Gauss) : Gauss := ⟨d.re / normSq d, -d.im / normSq d⟩
+def inv (d : Gauss) : Gauss := ⟨d.re / normSq d, -d.im / normSq d⟩
 
 private theorem cancel {d : Gauss} (hd : d ≠ 0) (t : Gauss) : d * (inv d * t) = t := by
   have hn : normSq d ≠ 0 := fun h => hd (normSq_eq_zero h)
