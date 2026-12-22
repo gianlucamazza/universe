@@ -32,7 +32,7 @@ Con `f(1,1) = 1` resta libero il parametro `p = f(1,0)`. Anche imponendo valori 
 f(x,y) = x p + y (1 − p).
 ```
 
-Per lo stato campione si **assume** `p = 9/25`. Il peso complementare e tutti gli effetti diagonali seguono da questa ipotesi (`reference_point`). Restano aperti il legame fra lo stato e la calibrazione e il caso di effetti non diagonali. Le prove sono indipendenti dalle scelte interpretative della misura.
+Per lo stato campione si **assume** `p = 9/25`. Il peso complementare e tutti gli effetti diagonali seguono da questa ipotesi (`reference_point`). Resta aperto il legame fra lo stato e la calibrazione. Per gli effetti non diagonali servono quattro calibrazioni, e bastano: si veda [la nota sugli effetti generali](effetti-generali.md). Le prove sono indipendenti dalle scelte interpretative della misura.
 
 ## Fonti
 
