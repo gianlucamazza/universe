@@ -76,6 +76,8 @@ def within_bound(w: Matrix, m: Matrix) -> bool:
 
 def rational_sqrt(q: Fraction) -> Fraction | None:
     """La radice razionale non negativa di q, se esiste."""
+    if type(q) not in (int, Fraction):
+        raise TypeError("expected an exact rational")
     q = Fraction(q)
     if q < 0:
         return None
@@ -91,6 +93,8 @@ def two_squares(q: Fraction) -> Gauss | None:
     q = n/d è somma di due quadrati razionali esattamente quando l'intero
     n·d è somma di due quadrati interi. La ricerca è esaustiva, con costo √(n·d).
     """
+    if type(q) not in (int, Fraction):
+        raise TypeError("expected an exact rational")
     q = Fraction(q)
     if q < 0:
         return None
@@ -106,7 +110,7 @@ def two_squares(q: Fraction) -> Gauss | None:
 
 
 def _inv(z: Gauss) -> Gauss:
-    n = norm_sq(z)
+    n = Fraction(norm_sq(z))
     if n == 0:
         raise ZeroDivisionError("inverso di zero")
     return g(z.re / n, -z.im / n)
@@ -119,6 +123,11 @@ def cofactor(m: Matrix) -> Matrix:
 
 def gate(m: Matrix, omega: Gauss, c: Gauss) -> Matrix:
     """(conj G + ω · cof G) / conj c, come `Universe.VisibilityOptimum.gate`."""
+    for z in (omega, c):
+        if not isinstance(z, Gauss) or any(
+            type(x) not in (int, Fraction) for x in (z.re, z.im)
+        ):
+            raise ValueError("ampiezza inesatta")
     cof = cofactor(m)
     k = _inv(c.conj())
     return tuple(

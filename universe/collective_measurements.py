@@ -17,6 +17,8 @@ from fractions import Fraction
 from math import isqrt
 
 from universe import sampling
+from universe.effects_dimension import matrix as exact_matrix
+from universe.effects_dimension import vector as exact_vector
 from universe.ring import Gauss, norm_sq
 
 Matrix = tuple[tuple[Gauss, ...], ...]
@@ -69,7 +71,10 @@ def identity(n: int) -> Matrix:
 
 def trace_product(rho: Matrix, effect: Matrix) -> Fraction:
     """Re Tr(rho E)."""
+    rho, effect = exact_matrix(rho), exact_matrix(effect)
     n = len(rho)
+    if len(effect) != n:
+        raise ValueError("dimension mismatch")
     total = Fraction(0)
     for i in range(n):
         for j in range(n):
@@ -91,6 +96,7 @@ def dot(u: Vector, v: Vector) -> Gauss:
 
 def projector(x: Vector) -> Matrix:
     """|x><x| / <x, x> for a nonzero rational vector."""
+    x = exact_vector(x)
     n = dot(x, x).re
     if n == 0:
         raise ValueError("zero vector")
@@ -99,6 +105,9 @@ def projector(x: Vector) -> Matrix:
 
 def average(vectors: Sequence[Vector], weight: Fraction = Fraction(1)) -> Matrix:
     """weight times the mean of the projectors: an effect for 0 <= weight <= 1."""
+    if isinstance(weight, bool) or not isinstance(weight, (int, Fraction)):
+        raise TypeError("expected an exact rational weight")
+    weight = Fraction(weight)
     if not vectors or not 0 <= weight <= 1:
         raise ValueError("need vectors and a weight in [0, 1]")
     total = projector(vectors[0])
@@ -108,12 +117,14 @@ def average(vectors: Sequence[Vector], weight: Fraction = Fraction(1)) -> Matrix
 
 
 def is_hermitian(matrix: Matrix) -> bool:
+    matrix = exact_matrix(matrix)
     n = len(matrix)
     return all(matrix[i][j] == matrix[j][i].conj() for i in range(n) for j in range(n))
 
 
 def is_positive(matrix: Matrix) -> bool:
     """Exact test of M >= 0 for a Hermitian matrix, by Schur complements."""
+    matrix = exact_matrix(matrix)
     if not is_hermitian(matrix):
         return False
     rows = [list(row) for row in matrix]

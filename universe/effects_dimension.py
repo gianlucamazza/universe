@@ -16,7 +16,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from fractions import Fraction
-from functools import cache
+from functools import lru_cache
 
 from universe.ring import Gauss, norm_sq
 
@@ -66,18 +66,36 @@ def _grid(values: Sequence[Sequence[Fraction]]) -> Grid:
     return result
 
 
+def _dimension(n: int) -> None:
+    if isinstance(n, bool) or not isinstance(n, int):
+        raise TypeError("expected an integer dimension")
+    if n < 0:
+        raise ValueError("expected a nonnegative dimension")
+
+
+def _index(n: int, k: int) -> None:
+    _dimension(n)
+    if isinstance(k, bool) or not isinstance(k, int):
+        raise TypeError("expected an integer index")
+    if not 0 <= k < n:
+        raise ValueError("index outside dimension")
+
+
 def zero(n: int) -> Matrix:
     """Universe.EffectsDimension.zero."""
+    _dimension(n)
     return tuple(tuple(_ZERO for _ in range(n)) for _ in range(n))
 
 
 def identity(n: int) -> Matrix:
     """Universe.EffectsDimension.one."""
+    _dimension(n)
     return tuple(tuple(_ONE if i == j else _ZERO for j in range(n)) for i in range(n))
 
 
 def add(a: Matrix, b: Matrix) -> Matrix:
     """Universe.EffectsDimension.add."""
+    a, b = matrix(a), matrix(b)
     if len(a) != len(b):
         raise ValueError("dimension mismatch")
     return tuple(
@@ -89,7 +107,7 @@ def add(a: Matrix, b: Matrix) -> Matrix:
 def scale(s: Fraction, a: Matrix) -> Matrix:
     """Universe.EffectsDimension.smul."""
     k = _real(_exact(s))
-    return tuple(tuple(k * z for z in row) for row in a)
+    return tuple(tuple(k * z for z in row) for row in matrix(a))
 
 
 def complement(a: Matrix) -> Matrix:
@@ -99,17 +117,19 @@ def complement(a: Matrix) -> Matrix:
 
 def is_hermitian(a: Matrix) -> bool:
     """Universe.EffectsDimension.Herm."""
+    a = matrix(a)
     n = len(a)
     return all(a[j][i] == a[i][j].conj() for i in range(n) for j in range(n))
 
 
 def norm(v: Vector) -> Fraction:
     """Universe.EffectsDimension.norm: <v, v>."""
-    return sum((norm_sq(z) for z in v), Fraction(0))
+    return sum((norm_sq(z) for z in vector(v)), Fraction(0))
 
 
 def quad(a: Matrix, v: Vector) -> Fraction:
     """Universe.EffectsDimension.quad: the real part of <v, A v>."""
+    a, v = matrix(a), vector(v)
     if len(a) != len(v):
         raise ValueError("dimension mismatch")
     total = _ZERO
@@ -121,6 +141,7 @@ def quad(a: Matrix, v: Vector) -> Fraction:
 
 def projector(w: Vector) -> Matrix:
     """Universe.EffectsDimension.proj: the unnormalized |w><w|."""
+    w = vector(w)
     return tuple(tuple(x * y.conj() for y in w) for x in w)
 
 
@@ -130,33 +151,41 @@ def ray_effect(v: Vector) -> Matrix:
 
 
 def basis(n: int, k: int) -> Vector:
+    _index(n, k)
     return tuple(_ONE if i == k else _ZERO for i in range(n))
 
 
 def two(n: int, k: int, j: int, c: Gauss) -> Vector:
     """Universe.EffectsDimension.two: e_k + c e_l."""
+    _index(n, k)
+    _index(n, j)
+    c = _gauss(c)
     return tuple(
         (_ONE if i == k else _ZERO) + c * (_ONE if i == j else _ZERO) for i in range(n)
     )
 
 
-@cache
+@lru_cache(maxsize=None, typed=True)
 def p(n: int, k: int) -> Matrix:
     """Universe.EffectsDimension.P: the diagonal projector."""
     return projector(basis(n, k))
 
 
-@cache
+@lru_cache(maxsize=None, typed=True)
 def x(n: int, k: int, j: int) -> Matrix:
     """Universe.EffectsDimension.X: the projector onto (e_k + e_l)/sqrt 2."""
+    _index(n, k)
+    _index(n, j)
     if k == j:
         raise ValueError("expected two distinct indices")
     return scale(_HALF, projector(two(n, k, j, _ONE)))
 
 
-@cache
+@lru_cache(maxsize=None, typed=True)
 def y(n: int, k: int, j: int) -> Matrix:
     """Universe.EffectsDimension.Y: the projector onto (e_k + i e_l)/sqrt 2."""
+    _index(n, k)
+    _index(n, j)
     if k == j:
         raise ValueError("expected two distinct indices")
     return scale(_HALF, projector(two(n, k, j, _I)))
@@ -164,6 +193,8 @@ def y(n: int, k: int, j: int) -> Matrix:
 
 def calibration(n: int, k: int, j: int) -> Matrix:
     """Universe.EffectsDimension.cal: P on the diagonal, X above, Y below."""
+    _index(n, k)
+    _index(n, j)
     if k == j:
         return p(n, k)
     return x(n, k, j) if k < j else y(n, j, k)
@@ -171,13 +202,16 @@ def calibration(n: int, k: int, j: int) -> Matrix:
 
 def calibrate(response: Response, n: int) -> Grid:
     """The n squared calibration values of a response, as a grid."""
+    _dimension(n)
     return tuple(
-        tuple(response(calibration(n, k, j)) for j in range(n)) for k in range(n)
+        tuple(_exact(response(calibration(n, k, j))) for j in range(n))
+        for k in range(n)
     )
 
 
 def trace(rho: Matrix, a: Matrix) -> Fraction:
     """Universe.EffectsDimension.tr: Re Tr(rho E)."""
+    rho, a = matrix(rho), matrix(a)
     n = len(rho)
     if len(a) != n:
         raise ValueError("dimension mismatch")
@@ -211,6 +245,7 @@ def parts(e: Matrix) -> list[tuple[Fraction, Matrix]]:
 
     Each unordered pair appears twice and carries half of its block.
     """
+    e = matrix(e)
     n = len(e)
     result: list[tuple[Fraction, Matrix]] = []
     for k in range(n):
@@ -241,7 +276,8 @@ def linear_response(values: Sequence[Sequence[Fraction]]) -> Response:
     """Universe.EffectsDimension.linear: the response with these calibrations.
 
     It is computed from the decomposition, not from the trace, so that the
-    tests compare two independent routes.
+    tests compare two independent routes. The linear extension accepts all
+    Hermitian matrices of the specified dimension, not just effects.
     """
     grid = _grid(values)
     n = len(grid)
@@ -262,6 +298,7 @@ def is_psd(a: Matrix) -> bool:
     general dimension; `Universe.EffectsDimension.psd_of_nonneg` is only the
     easy half of the state criterion.
     """
+    a = matrix(a)
     if not is_hermitian(a):
         return False
     if not a:
