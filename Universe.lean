@@ -228,6 +228,8 @@ effetto; `block_cut` e `qubit_cut` scrivono la soglia come taglio senza radici.
 stato puro razionale: quattro quadrati, con un bit ancilla.
 `Universe.RedundancyCount.redundancy_count` conta i frammenti disgiunti che leggono;
 `two_state_cut` è il taglio per due stati puri in ogni dimensione.
+`Universe.JointScope` raccoglie i controesempi esatti che separano recupero, oggettività
+e identificabilità.
 `Universe.KrausChannels.apply_state` tratta i canali di Kraus in ogni dimensione finita;
 `records_best_gain` dà il massimo su tutte le porte. `Universe.AdaptiveGain.no_uniform_samples`
 mostra che con guadagno ignoto serve una soglia.

@@ -222,7 +222,7 @@ Not verified: the formula `D² + V² ≤ 1` in Englert's full text; Jaeger, Shim
 
 ## 6. Statements in the existing documents that need qualification
 
-None of the documents asserts an equivalence among the three notions. Five sentences read more strongly than the theorems behind them.
+None of the documents asserts an equivalence among the three notions. Five sentences read more strongly than the theorems behind them; they are quoted here as they stood, and each was qualified in the same change that added this note.
 
 1. `researches/recupero-sintesi.md`, first row of the levels table: "Primo segnale, fase identificabile" for the condition `G ≠ 0`. A nonzero signal makes the phase identifiable only with a known gain and no bound on the number of copies. With the gain unknown it fails (`Universe.JointScope.same_coherence_blind`), and at any fixed number of copies a small enough gain defeats it (`Universe.JointScope.vanishing_gain`).
 2. `plans/scientific-roadmap.md`, first table: "a signal comes back exactly when the unreached records are not a perfect record". The theorem `Universe.Recoverability.levels` says the cross matrix is nonzero. That is a statement about orthogonal supports, not about a record that a reader can read: the perfect parity record is read by no proper fragment (`Universe.JointScope.perfect_record_inaccessible`).

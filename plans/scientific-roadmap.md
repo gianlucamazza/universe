@@ -6,12 +6,12 @@ This plan orders the open research. The milestones and release criteria stay in 
 
 The 2.0 results form one chain, proved in Lean over exact Gaussian rationals.
 
-| Link                                 | Statement                                                                                                       | Lean                                                                                        |
-| ------------------------------------ | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Records limit recovery               | a signal comes back exactly when the unreached records are not a perfect record; all of it when they look alike | `Universe.Recoverability.levels`                                                            |
-| Readers bound the visibility         | `V² ≤ (Σ√(P₀P₁))²` and `V² + I ≤ 1`, with any correlations                                                      | `Universe.JointReaders.visibility_bound`, `Universe.ObserverInformation.readers_visibility` |
-| Visibility sets the cost of reading  | `4(1 − 2ε)² ≤ n V² \|z − w\|²` for adaptive quadratures, and the constant is reached                            | `Universe.AdaptivePhase.adaptive_samples`, `Universe.AdaptivePhase.sharp_example`           |
-| Global information is not redundancy | copies and parity share gain and information; only copies can be read from a proper fragment                    | `Universe.RecordSeparation.separation`                                                      |
+| Link                                  | Statement                                                                                                                                                                       | Lean                                                                                        |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Records limit recovery                | a signal comes back exactly when the cross matrix of the unreached records is not zero, that is when their two branch states are not orthogonal; all of it when they look alike | `Universe.Recoverability.levels`                                                            |
+| Readers bound the visibility          | `V² ≤ (Σ√(P₀P₁))²` and `V² + I ≤ 1`, with any correlations                                                                                                                      | `Universe.JointReaders.visibility_bound`, `Universe.ObserverInformation.readers_visibility` |
+| Visibility bounds the cost of reading | `4(1 − 2ε)² ≤ n V² \|z − w\|²` for adaptive quadratures, a necessary bound whose constant is reached at `n = 1`                                                                 | `Universe.AdaptivePhase.adaptive_samples`, `Universe.AdaptivePhase.sharp_example`           |
+| Global information is not redundancy  | copies and parity share gain and information; only copies can be read from a proper fragment                                                                                    | `Universe.RecordSeparation.separation`                                                      |
 
 Three weaknesses set the order of the work.
 
@@ -85,7 +85,7 @@ Milestone 4 of [`universe-2.md`](universe-2.md).
 
 - Promote general theorems to the certificate and the contracts. `Universe.ResearchPoints` holds sample points: the certificate now also holds point claims for the least joint bound of two readers, general effects, the two-word optimum and the obstructed matrix, three readers, and the decoder ceiling, and then for two and three unequal readers, the Shapley contribution, the unknown gain, noise channels and qutrit effects.
 - Done for the candidate: [the formal research note](../papers/universe-2.md) summarizes the chain, examples, limitations and initial prior-art comparison.
-- Review each claim of novelty against the literature, then release 2.0.0. The initial literature review is recorded, see [`prior-art-review.md`](../papers/prior-art-review.md): most results are known or corollaries, and the paper now cites them. Left: the 2.0.0 release, once the criteria of the 2.0 plan are met.
+- Review each claim of novelty against the literature, then release 2.0.0. The initial literature review is recorded, see [`prior-art-review.md`](../papers/prior-art-review.md), and the three notions are delimited with their failing converses in [`joint-theorem-scope.md`](../papers/joint-theorem-scope.md): most results are known or corollaries, and the paper now cites them. Left: the 2.0.0 release, once the criteria of the 2.0 plan are met.
 
 ## Order
 

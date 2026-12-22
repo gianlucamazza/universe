@@ -69,7 +69,9 @@ for the inaccessible records, and compatible contributions G(x) with
 V² ≤ 1−I ≤ 4e(1−e).
 ```
 
-These statements do not require independent records. When only a
+Both steps can be strict at once: with uneven conditional errors the
+affinity ceiling lies strictly below `4e(1−e)`
+(`Universe.JointScope.uneven_errors`). These statements do not require independent records. When only a
 certified upper error δ ≤ 1/2 is known, substitute δ in the final bound.
 The affinity is a ceiling, not a guarantee of an achievable gain.
 
