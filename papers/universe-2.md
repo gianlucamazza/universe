@@ -1,6 +1,6 @@
 # Universe 2.0: recovery, records and phase identification
 
-Research release candidate 2.0.0-rc.2, 22 December 2026. This note describes the
+Research release candidate 2.0.0-rc.3, 23 December 2026. This note describes the
 mathematical model implemented in the repository, not a cosmology or a
 claim of new physical laws. Arithmetic in the kernel is exact over
 Gaussian rationals. A general Lean theorem is not a proof of Python
@@ -90,7 +90,7 @@ phase cannot be distinguished by this model of quadrature sampling.
 Unknown gain, correlated copies, and general collective measurements
 are outside this theorem. For independent copies the standard
 Helstrom bound already covers collective measurements. Since the
-candidate, `main` proves it for any number of copies of equal modulus
+second candidate, the library proves it for any number of copies of equal modulus
 (`Universe.CollectiveCopies.joint_sharp`).
 
 ## 4. Why joint information does not imply objectivity
@@ -130,8 +130,8 @@ dimension of the 2×2 Hermitian matrices. The relevant theorems are
 `Universe.EffectsGeneral.unique` and
 `Universe.EffectsGeneral.three_not_enough`. This does not derive the
 calibrations from dynamics or select a unique experimental outcome.
-Since the candidate, `main` has the theorem in any dimension, with n²
-calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² values concerns arbitrary additive responses, not normalized positive states: the latter have trace one and therefore one fewer independent linear parameter. The general rational positivity converse, the normalized state criterion, and sufficiency of n² − 1 grid calibrations given normalization are formalized in `Universe.EffectsState`. Since then `main` also proves that n² − 1 is exact for normalized states (`Universe.StateMinimality.minimal_count`) and that the elimination decides positivity (`Universe.PsdDecision.psd_iff`); the Python function is tested against it, not formally linked.
+The third candidate has the theorem in any dimension, with n²
+calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² values concerns arbitrary additive responses, not normalized positive states: the latter have trace one and therefore one fewer independent linear parameter. The general rational positivity converse, the normalized state criterion, and sufficiency of n² − 1 grid calibrations given normalization are formalized in `Universe.EffectsState`. It also proves that n² − 1 is exact for normalized states (`Universe.StateMinimality.minimal_count`) and that the elimination decides positivity (`Universe.PsdDecision.psd_iff`); the Python function is tested against it, not formally linked.
 
 ## 6. Prior art and scope of contribution
 
@@ -157,9 +157,9 @@ note. No experimental validation or new law of physics is claimed.
 
 ## 7. Executable evidence and release boundary
 
-At the tagged candidate the research certificate has sixteen point claims,
+At the second candidate, `v2.0.0-rc.2`, the research certificate had sixteen point claims,
 40 research keys, and 98 total lines, and the exact Python–Lean point table
-has 135 entries. On `main` after the tag a further promotion adds fifteen
+had 135 entries. The third candidate, `v2.0.0-rc.3`, adds fifteen
 point claims and 42 keys, one claim for each post-candidate module: 31 point
 claims, 82 research keys, 113 lines and 177 points. Each added claim is a
 checked instance, not a new general proof; the general theorem behind it has
@@ -190,11 +190,10 @@ for rational maxima in any dimension, in the separate Mathlib package
 The candidate is not the final 2.0 release. The remaining criteria are
 tracked in [the 2.0 plan](../plans/universe-2.md) and
 [the scientific roadmap](../plans/scientific-roadmap.md). In particular,
-main after the tag contains [multi-record noise](../researches/rumore-registri.md),
+the third candidate contains [multi-record noise](../researches/rumore-registri.md),
 [block effects and threshold cuts](../researches/spettro-ridondanza.md)
 and [general-dimensional calibration uniqueness](../researches/effetti-dimensione.md).
 The threshold cut for mixed states above dimension two,
 the principal-minor criterion above dimension three, the review of the
-post-tag certificate promotion and an independent external review of novelty
-remain open. The tagged
-candidate and main are different snapshots.
+latest certificate promotion and an independent external review of novelty
+remain open.

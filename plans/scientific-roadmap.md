@@ -17,7 +17,7 @@ Three weaknesses set the order of the work.
 
 - Most of the physics is known, and the notes say so. What is specific to this project is the exact, machine-checked form, the chain from records to trial counts, and the arithmetic of ℚ(i).
 - The latest results were wider than they were deep. Phase 1 has closed the main gap: the blind reduced state is now derived from the partial trace.
-- The certificate holds 31 point claims on `main` (sixteen at the tagged `v2.0.0-rc.2`), all regressions at one rational point: the general theorems are not in it. For the fifteen added after the tag the general theorem has a type contract.
+- The certificate holds 31 point claims at `v2.0.0-rc.3` (sixteen at `v2.0.0-rc.2`), all regressions at one rational point: the general theorems are not in it. For the fifteen added after `v2.0.0-rc.2` the general theorem has a type contract.
 
 ## Phases
 
