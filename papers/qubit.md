@@ -89,7 +89,7 @@ Allora `evolution_unitary`, `evolution_unitary_rev` e `evolution_det` dicono che
 
 `U` commuta con `H` nel libero: `UH` e `HU` sono entrambi `c H − i s H²` (`Universe.Symmetry.evolution_commutes_hamiltonian`). Quindi `U†HU = U†UH`, ed `energy_conserved` mette `⟨Uψ|H|Uψ⟩ − ⟨ψ|H|ψ⟩` in `(gC, gN)` per ogni coppia di ampiezze, con gli stessi cofattori di `δ`. `point_energy_x` e `point_energy_z` valutano `⟨0|H|0⟩` nel punto: `0` lungo x, `1` lungo z, prima e dopo `Φ`.
 
-Il principio d'identità ha un caso base. Per ogni matrice `V` con `V†V = I` nel libero, `conj_evolution` dà `V(Uψ) = (VUV†)(Vψ)` e `conj_born` dà ai pesi di `Vψ` nella base `V|k⟩` i valori di `ψ`: la descrizione ruotata evolve e osserva come l'originale. `conj_inverse` ricava `VV† = I`. Con `V†V = I` modulo `(gC, gN)` gli stessi enunciati valgono nell'ideale (`conj_evolution_rel`, `conj_born_rel`), e si applicano alla legge simbolica, `V = U` (`conj_evolution_law`, `conj_born_law`). Nel punto, `V(U|0⟩) = −7/25 |0⟩ − 24/25 i |1⟩` (`point_conj_evolution`, `point_conj_born`).
+Il principio d'identità ha un caso base. Per ogni matrice `V` con `V†V = I` nel libero, `conj_evolution` dà `V(Uψ) = (VUV†)(Vψ)` e `conj_born` dà ai pesi di `Vψ` nella base `V|k⟩` i valori di `ψ`: la descrizione ruotata evolve e osserva come l'originale. Con l'ipotesi `VV† = I`, `conj_inverse` dà `V(V†φ) = φ`. Con `V†V = I` modulo `(gC, gN)` gli stessi enunciati valgono nell'ideale (`conj_evolution_rel`, `conj_born_rel`), e si applicano alla legge simbolica, `V = U` (`conj_evolution_law`, `conj_born_law`). Nel punto, `V(U|0⟩) = −7/25 |0⟩ − 24/25 i |1⟩` (`point_conj_evolution`, `point_conj_born`).
 
 ## 4. Il tempo
 
@@ -166,7 +166,7 @@ Ogni numero di qubit. `Universe.Qubits` rappresenta uno stato di `n` qubit come 
 
 ## 7. L'osservatore
 
-`Obs` era un assioma. Qui diventa la diagonale di un sottosistema. Il modulo è `Universe.Observer`; ogni enunciato vale per ogni coppia di ampiezze, nell'anello libero, salvo dove è detto.
+`Obs` era un assioma. Qui diventa la diagonale di un sottosistema: il modulo quadro entra nella definizione della traccia parziale, quindi la regola di Born è spostata lì, non derivata. Il modulo è `Universe.Observer`; ogni enunciato vale per ogni coppia di ampiezze, nell'anello libero, salvo dove è detto.
 
 `applyCNOT` scambia le celle `|10⟩` e `|11⟩`. `cnot_involutive` è `CNOT² = I`, come uguaglianza di liste. `cnot_norm` conserva la somma dei quattro pesi di Born. `cnot_ket0` è
 
@@ -190,7 +190,7 @@ Con l'evoluzione controllata come accoppiamento, lo stato è `α|0⟩|0⟩ + β|
 
 ![Misura parziale: l'accoppiamento viene da un'Hamiltoniana](figures/misura-parziale.svg)
 
-Leggere il puntatore. `condition k` proietta l'apparato su `|k⟩` e restituisce lo stato non normalizzato del sistema; `condition_norm` dà la sua norma per ogni `Quad`. `luders` dice che dopo `CNOT` su `|ψ⟩ ⊗ |0⟩` le due letture lasciano `(α, 0)` e `(0, β)`, con norme `bornPair ψ`: la regola di aggiornamento è un teorema. `repeatable` accoppia un secondo apparato allo stato condizionato: legge lo stesso esito con lo stesso peso, e l'altro con peso zero. `point_luders` e `point_repeatable` sono i valori nel punto, `3/5|0⟩` e `−4/5 i|1⟩` con pesi `9/25` e `16/25`.
+Leggere il puntatore. `condition k` proietta l'apparato su `|k⟩` e restituisce lo stato non normalizzato del sistema; `condition_norm` dà la sua norma per ogni `Quad`. `luders` dice che dopo `CNOT` su `|ψ⟩ ⊗ |0⟩` le due letture lasciano `(α, 0)` e `(0, β)`, con norme `bornPair ψ`: data la proiezione sull'apparato, che è la definizione di `condition`, l'aggiornamento del sistema è questo teorema. `repeatable` accoppia un secondo apparato allo stato condizionato: legge lo stesso esito con lo stesso peso, e l'altro con peso zero. `point_luders` e `point_repeatable` sono i valori nel punto, `3/5|0⟩` e `−4/5 i|1⟩` con pesi `9/25` e `16/25`.
 
 Due apparati. `cnot01` agisce dal bit alto al bit medio, `cnot02` dal bit alto al bit basso. `two_pointers` dà `α|000⟩ + β|111⟩` su `|ψ⟩ ⊗ |0⟩ ⊗ |0⟩`. `observers_agree` dice che i pesi delle celle 1–6, dove i due puntatori differiscono, sono il polinomio zero. `order_irrelevant` scambia l'ordine dei due `CNOT`. Le versioni `_right` passano per `tensor_assoc`. Il fan-out della sezione 6 è lo stesso fatto per `n` apparati.
 

@@ -62,7 +62,7 @@ copie correlate o un guadagno ignoto.
 
 ## Parità con errore non nullo e marginali fissati
 
-Si parta dalle due leggi speculari di parità disgiunta proposte in
+Si parta dalle due leggi speculari di parità disgiunta integrate con
 [#50](https://github.com/gianlucamazza/universe/pull/50) e
 [#51](https://github.com/gianlucamazza/universe/pull/51).
 Per un errore individuale di base a, siano P0,Q0 quelle leggi.

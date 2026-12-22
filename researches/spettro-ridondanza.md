@@ -98,7 +98,10 @@ Le ampiezze in Lean sono razionali e non normalizzate; il fattore comune è
 
 Resta in prosa l'enunciato a V qualunque, perché e è in generale
 irrazionale, e il passaggio dal limite `optimal` a un effetto generico:
-che i suoi elementi diagonali soddisfino x ≤ 1 e y ≥ 0.
+che i suoi elementi diagonali soddisfino x ≤ 1 e y ≥ 0. Anche il conteggio
+R(ε) = r non è un enunciato unico in Lean: `spectrum` conta i frammenti che
+contengono un blocco, e il legame con l'errore passa da `reduced_blind` e
+`full_block_reads`, non composti.
 
 [I test](../tests/test_block_records.py) verificano le 31 composizioni ordinate
 per m da 1 a 5 con (1,0) e (4/5,3/5). Calcolano le matrici ridotte esatte,

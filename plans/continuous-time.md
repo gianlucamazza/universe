@@ -7,7 +7,7 @@ Status: complete. All five phases are done and pushed. Milestone M3 of `plans/ro
 | ----- | ----- | ---------------------------------------------------------------------- |
 | 1     | done  | spike: partial sums, and the addition law degree by degree (go/no-go)  |
 | 2     | done  | the circle: `C_N² + S_N² − 1` is an explicit tail, bounded by `r_N(φ)` |
-| 3     | done  | the group law up to a bound, and `r_N` goes to zero                    |
+| 3     | done  | the group law up to a bound, and an explicit bound on `r_N`            |
 | 4     | done  | the qubit at angle `φ`: the Born pair at `(C_N(φ), S_N(φ))`            |
 | 5     | done  | docs, figure, release                                                  |
 
@@ -42,7 +42,7 @@ The argument (checked with exact fractions for `N ≤ 13` before writing this pl
    value is at most `|x|ᵐ / (k! (m−k)!)`. Summed over `k`, that is `(2|x|)ᵐ / m!` (2 again,
    for `eₘ(x) = xᵐ / m!` with `x = y = |x|`). So
    `|C_N(φ)² + S_N(φ)² − 1| ≤ r_N(φ) = Σ_{m=N+1}^{2N} (2|φ|)ᵐ / m!`.
-5. **It goes to zero.** If `2|φ| ≤ (N + 2) / 2`, consecutive terms of `r_N` halve, so
+5. **It is small.** No limit is taken: if `2|φ| ≤ (N + 2) / 2`, consecutive terms of `r_N` halve, so
    `r_N(φ) ≤ 2 (2|φ|)^{N+1} / (N+1)!`.
 
 Example, `φ = 1`, `N = 8`: `C₈ = 4357/8064`, `S₈ = 4241/5040`,
@@ -129,7 +129,7 @@ closed by that note in `plans/roadmap.md`, and stop the plan.
 4. Python and certificate: the identity for `N ≤ 12`; the example `φ = 1`, `N = 8` with its
    four rationals and the bound.
 
-### Phase 3: the group law, and the remainder goes to zero
+### Phase 3: the group law, and a bound on the remainder
 
 1. `theorem group_bound_cos`: the distance of `cosSum N (x + y)` from
    `cosSum N x · cosSum N y − sinSum N x · sinSum N y` is at most

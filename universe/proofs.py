@@ -182,7 +182,12 @@ from universe.angle import (
     group_scan,
     remainder_small_scan,
 )
-from universe.dynamics import evolution, hamiltonian
+from universe.dynamics import (
+    axis_hamiltonian,
+    evolution,
+    evolution_cs,
+    hamiltonian,
+)
 from universe.epistemology import (
     born,
     computational_projector,
@@ -1384,33 +1389,48 @@ def prove(world: QubitUniverse | None = None) -> list[Theorem]:
     )
     from universe.research_points import research_points
 
-    # Representative checked points from accepted 2.0 research.
-    research, upper = research_points()
+    # Representative checked points from accepted 2.0 research. A certificate
+    # that verify rejects fails its lines instead of stopping the program.
+    research_lines = (
+        "2.0: visibilità entangled ottima 576/625",
+        "2.0: copie e parità, errori dei lettori",
+        "2.0: le fasi +i e −i sono distinguibili con XX e XY",
+        "2.0: errore esatto di una quadratura e limite sui campioni",
+    )
+    try:
+        research, upper = research_points()
+    except ValueError as reason:
+        for line in research_lines:
+            add("Ricerca 2.0", line, False, str(reason))
+        return proven
     visibility = research["research.visibility"].re
     add(
         "Ricerca 2.0",
-        "2.0: visibilità entangled ottima 576/625",
+        research_lines[0],
         visibility == upper == Fraction(576, 625),
     )
     add(
         "Ricerca 2.0",
-        "2.0: copie e parità, errori dei lettori",
+        research_lines[1],
         research["research.copies.left"] == g(0)
         and research["research.parity.left"] == g(Fraction(1, 2))
         and research["research.parity.xor"] == g(0),
     )
     add(
         "Ricerca 2.0",
-        "2.0: le fasi +i e −i sono distinguibili con XX e XY",
+        research_lines[2],
         research["research.phase.plus"] == g(0, 1)
         and research["research.phase.minus"] == g(0, -1),
     )
     sample_error = research["research.samples.error"].re
+    # |g|² |z − w|² with g = 3/5, z = 1, w = −1, as in research_points.
+    sample_gain = g(Fraction(3, 5))
+    separation = g(1) - g(-1)
+    sample_bound = (modulus_gauss(sample_gain) * modulus_gauss(separation)).re
     add(
         "Ricerca 2.0",
-        "2.0: errore esatto di una quadratura e limite sui campioni",
-        sample_error == Fraction(2, 5)
-        and 4 * (1 - sample_error) ** 2 == Fraction(9, 25) * 4,
+        research_lines[3],
+        sample_error == Fraction(2, 5) and 4 * (1 - sample_error) ** 2 == sample_bound,
     )
 
     return proven
@@ -1724,11 +1744,11 @@ def _pauli_product() -> bool:
     """`(n·σ)(m·σ) = (n·m) I + i (n×m)·σ` nell'anello libero, senza regole."""
     ring = Ring(("nx", "ny", "nz", "mx", "my", "mz"))
     nx, ny, nz, mx, my, mz = (ring.var(name) for name in ring.variables)
-    product = _axis_hamiltonian(ring, nx, ny, nz).matmul(
-        _axis_hamiltonian(ring, mx, my, mz)
+    product = axis_hamiltonian(ring, nx, ny, nz).matmul(
+        axis_hamiltonian(ring, mx, my, mz)
     )
     dot = nx * mx + ny * my + nz * mz
-    crossed = _axis_hamiltonian(
+    crossed = axis_hamiltonian(
         ring,
         ny * mz - nz * my,
         nz * mx - nx * mz,
@@ -1740,32 +1760,14 @@ def _pauli_product() -> bool:
     return _free_zero(gap) and _first_certificate(gap) is None
 
 
-def _axis_hamiltonian(ring: Ring, nx: Poly, ny: Poly, nz: Poly) -> Operator:
-    """`n · σ` su un anello qualsiasi, con `Y = [[0, −i], [i, 0]]`."""
-    zero, one = ring.zero(), ring.one()
-    imag = ring.constant(g(0, 1))
-    minus = ring.constant(g(0, -1))
-    sigma_x = Operator.from_rows([[zero, one], [one, zero]])
-    sigma_y = Operator.from_rows([[zero, minus], [imag, zero]])
-    sigma_z = Operator.from_rows([[one, zero], [zero, -one]])
-    return sigma_x.scale(nx) + sigma_y.scale(ny) + sigma_z.scale(nz)
-
-
-def _evolution_cs(cosine: Poly, sine: Poly, generator: Operator) -> Operator:
-    """`c I − i s H`."""
-    eye = Operator.eye(cosine.ring, generator.n)
-    minus = cosine.ring.constant(g(0, -1))
-    return eye.scale(cosine) + generator.scale(minus * sine)
-
-
 def _composition(ring: Ring) -> tuple[Operator, Poly, Poly, Operator]:
     symbol = {name: ring.var(name) for name in _LAW}
-    generator = _axis_hamiltonian(ring, symbol["nx"], symbol["ny"], symbol["nz"])
-    first = _evolution_cs(symbol["c1"], symbol["s1"], generator)
-    second = _evolution_cs(symbol["c2"], symbol["s2"], generator)
+    generator = axis_hamiltonian(ring, symbol["nx"], symbol["ny"], symbol["nz"])
+    first = evolution_cs(symbol["c1"], symbol["s1"], generator)
+    second = evolution_cs(symbol["c2"], symbol["s2"], generator)
     cosine = symbol["c1"] * symbol["c2"] - symbol["s1"] * symbol["s2"]
     sine = symbol["s1"] * symbol["c2"] + symbol["c1"] * symbol["s2"]
-    closed = _evolution_cs(cosine, sine, generator)
+    closed = evolution_cs(cosine, sine, generator)
     return first.matmul(second) - closed, cosine, sine, closed
 
 
@@ -1788,8 +1790,8 @@ def _axes_factors(ring: Ring) -> tuple[Operator, Operator]:
     c1, s1, c2, s2, nx, ny, nz, mx, my, mz = (
         ring.var(name) for name in (*_LAW, "mx", "my", "mz")
     )
-    first = _evolution_cs(c1, s1, _axis_hamiltonian(ring, nx, ny, nz))
-    second = _evolution_cs(c2, s2, _axis_hamiltonian(ring, mx, my, mz))
+    first = evolution_cs(c1, s1, axis_hamiltonian(ring, nx, ny, nz))
+    second = evolution_cs(c2, s2, axis_hamiltonian(ring, mx, my, mz))
     return first, second
 
 
@@ -1797,7 +1799,7 @@ def _axes_composition(ring: Ring) -> Operator:
     """`U(c₁, s₁, n) U(c₂, s₂, m) − (a I − i (b·σ))`, su `_LAW` più `mx my mz`."""
     first, second = _axes_factors(ring)
     amplitude, bx, by, bz = _axes_pair(ring)
-    closed = _evolution_cs(amplitude, ring.one(), _axis_hamiltonian(ring, bx, by, bz))
+    closed = evolution_cs(amplitude, ring.one(), axis_hamiltonian(ring, bx, by, bz))
     return first.matmul(second) - closed
 
 

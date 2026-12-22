@@ -298,13 +298,29 @@ def remainder_witness() -> tuple[Fraction, Fraction]:
     return remainder(4, witness), 2 * exp_term(5, 2 * abs(witness))
 
 
+def remainder_outside() -> tuple[Fraction, Fraction]:
+    """Resto e doppio del primo termine a `N = 2`, `x = 3`, fuori dall'ipotesi."""
+    outside = Fraction(3)
+    return remainder(2, outside), 2 * exp_term(3, 2 * abs(outside))
+
+
 def remainder_small_scan(
     degree: int = DEGREE,
     samples: tuple[Fraction, ...] = SAMPLES,
 ) -> tuple[bool, str]:
-    """Se `2|x| ≤ (N + 2) / 2`, `r_N(x)` sta sotto il doppio del primo termine."""
+    """Se `2|x| ≤ (N + 2) / 2`, `r_N(x)` sta sotto il doppio del primo termine.
+
+    L'ipotesi è messa alla prova da entrambi i lati: per ogni `N` si aggiunge
+    il punto di confine `x = (N + 2) / 4`, e `x = 3` sta fuori dall'ipotesi
+    per `N < 10`. A `N = 2`, `x = 3` la conclusione è falsa: senza il filtro
+    la scansione fallisce.
+    """
+    outside = Fraction(3)
     for order in range(degree + 1):
-        for sample in samples:
+        edge = Fraction(order + 2, 4)
+        if not _within_half(order, edge):
+            return (False, f"il confine non soddisfa l'ipotesi a N = {order}")
+        for sample in (*samples, edge, outside):
             if not _within_half(order, sample):
                 continue
             cap = 2 * exp_term(order + 1, 2 * abs(sample))
@@ -322,13 +338,17 @@ def remainder_small_scan(
         or rest > cap
     ):
         return (False, "il testimone non torna")
+    beyond, limit = remainder_outside()
+    if _within_half(2, outside) or beyond <= limit:
+        return (False, "il controllo fuori dall'ipotesi non torna")
     listed = ", ".join(_rat(sample) for sample in samples)
     return (
         True,
-        f"per ogni N ≤ {degree} e per x in {{{listed}}} "
-        f"con 2|x| ≤ (N + 2) / 2\n"
+        f"per ogni N ≤ {degree} e per x in {{{listed}}}, x = 3 "
+        f"e il confine x = (N + 2) / 4, con 2|x| ≤ (N + 2) / 2\n"
         f"testimone N = 4, x = 1/2: 2|x| = {_rat(2 * abs(witness))} "
-        f"≤ {_rat(Fraction(6, 2))}, resto {_rat(rest)} ≤ {_rat(cap)}",
+        f"≤ {_rat(Fraction(6, 2))}, resto {_rat(rest)} ≤ {_rat(cap)}\n"
+        f"fuori dall'ipotesi, N = 2, x = 3: resto {_rat(beyond)} > {_rat(limit)}",
     )
 
 

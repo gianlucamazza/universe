@@ -202,6 +202,8 @@ razionali di un qubit da quattro calibrazioni; `born` ne dà la forma `Tr(ρE)`.
 `Universe.VisibilityOptimum.criterion` decide, dalla matrice incrociata di un
 accesso a due parole, se il limite `F + 2√D` sulla visibilità è raggiunto su ℚ(i):
 serve che `D` sia un quadrato razionale `δ²` e `F + 2δ` una somma di due quadrati.
+`Universe.TripleReaders.exact_zero` mostra che con tre lettori correlati il limite
+congiunto si annulla a qualunque errore individuale.
 -/
 import Universe.Angle
 import Universe.Recovery
@@ -239,6 +241,7 @@ import Universe.Recoverability
 import Universe.Coherence
 import Universe.JointReaders
 import Universe.ReaderIndependence
+import Universe.TripleReaders
 import Universe.ObserverContribution
 import Universe.BlockRecords
 import Universe.AccessRecords

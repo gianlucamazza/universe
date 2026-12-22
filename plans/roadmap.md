@@ -61,8 +61,8 @@ close, the outcome is a note in `researches/` and M2 shrinks to what the spike p
 
 Without Mathlib there are no real numbers to put `cos φ` in. What can be proved is finite:
 for rational `φ`, the partial sums `C_N(φ)`, `S_N(φ)` of the series of `expCoeff` satisfy
-`|C_N² + S_N² − 1| ≤ r_N(φ)` and the group law up to a similar bound, with `r_N → 0` written
-as an explicit rational. The plan is exploratory: phase 1 decides, with a go/no-go, whether
+`|C_N² + S_N² − 1| ≤ r_N(φ)` and the group law up to a similar bound, with `r_N` bounded by an explicit
+rational once `2|φ| ≤ (N + 2) / 2`. No statement of convergence is proved. The plan is exploratory: phase 1 decides, with a go/no-go, whether
 the bounds fit in `Rat` arithmetic and `decide`/`grind`; otherwise a note says where it breaks.
 
 ### M4: the bridge
