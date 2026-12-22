@@ -25,7 +25,7 @@ Three weaknesses set the order of the work.
 
 No new results. Every claim in the notes becomes a Lean theorem or is marked as prose.
 
-State: done for rational amplitudes, with two items left in prose.
+State: substantial progress for rational amplitudes; the remaining steps are listed below.
 
 - Done: `Universe.BlockStates.reduced_blind` derives the blind reduced state from the partial trace, `Universe.BlockStates.blind_error` gives error `1/2` for every weight on the fragment, and `Universe.BlockStates.full_block_reads` is the readable side. `Universe.MixedStrategies.mixed_samples` covers randomized strategies.
 - Done: against every effect on the fragment, for any block layout, the parity reading of a whole block is optimal and a fragment with a bit missing in every block is blind (`Universe.BlockEffects.every_effect`, `Universe.BlockEffects.optimal_reading`). The threshold is stated as a cut with no roots: `Universe.BlockEffects.block_cut` for blocks, `Universe.BlockEffects.qubit_cut` and `Universe.BlockEffects.threshold_cut` for any two qubit states, where it can be irrational (`Universe.BlockEffects.irrational_point`). See [`spettro-ridondanza.md`](../researches/spettro-ridondanza.md).
@@ -37,7 +37,7 @@ The original list:
 - Prove that equal reduced states give error `1/2` for every effect on the fragment, and the two-state error bound for pure states that `Universe.BlockRecords.optimal` assumes in diagonal form.
 - Extend the sample bound to randomized strategies. The convexity step is in prose in [`campioni-finiti.md`](../researches/campioni-finiti.md).
 
-Done when the open question on formalization leaves the map of the results.
+Done only when the redundancy count is tied to actual disjoint readable fragments, the relevant thresholds are proved, and the domain (rational or real amplitudes) is explicit.
 
 ### 2. The arithmetic of recoverability
 
@@ -64,7 +64,7 @@ Milestone 3 of [`universe-2.md`](universe-2.md).
 
 Done when there is either the uniqueness proof with its hypotheses or two assignments that satisfy them and disagree on a concrete effect.
 
-State: done in any dimension. `Universe.EffectsGeneral.unique` fixes an additive response from four calibrations with no continuity, positivity or normalization; `Universe.EffectsGeneral.born` gives the trace form, `Universe.EffectsGeneral.state_iff` the Bloch ball, and `Universe.EffectsGeneral.three_not_enough` the counterexample with three. See [`effetti-generali.md`](../researches/effetti-generali.md). For the qutrit the same holds with nine calibrations and eight are not enough (`Universe.EffectsQutrit.unique`, `Universe.EffectsQutrit.born`, `Universe.EffectsQutrit.eight_not_enough`), and the calibrations come from a state exactly when the principal minors are nonnegative (`Universe.EffectsQutrit.state_iff`); see [`effetti-qutrit.md`](../researches/effetti-qutrit.md). In any dimension `n` the same holds with `n²` calibrations, each of which is needed (`Universe.EffectsDimension.unique`, `Universe.EffectsDimension.born`, `Universe.EffectsDimension.fewer_not_enough`); see [`effetti-dimensione.md`](../researches/effetti-dimensione.md). Left: the criterion for when the calibrations come from a state in general dimension (one direction is `Universe.EffectsDimension.density_psd`), and deriving the calibration from the state.
+State: uniqueness of unrestricted additive responses is done in any dimension. `Universe.EffectsGeneral.unique` fixes an additive response from four calibrations with no continuity, positivity or normalization; `Universe.EffectsGeneral.born` gives the trace form, `Universe.EffectsGeneral.state_iff` the Bloch ball, and `Universe.EffectsGeneral.three_not_enough` the counterexample with three. See [`effetti-generali.md`](../researches/effetti-generali.md). For the qutrit the same holds with nine calibrations and eight are not enough (`Universe.EffectsQutrit.unique`, `Universe.EffectsQutrit.born`, `Universe.EffectsQutrit.eight_not_enough`), and the calibrations come from a state exactly when the principal minors are nonnegative (`Universe.EffectsQutrit.state_iff`); see [`effetti-qutrit.md`](../researches/effetti-qutrit.md). In any dimension `n` the same holds with `n²` calibrations, each of which is needed (`Universe.EffectsDimension.unique`, `Universe.EffectsDimension.born`, `Universe.EffectsDimension.fewer_not_enough`); see [`effetti-dimensione.md`](../researches/effetti-dimensione.md). Left: the criterion for when calibrations come from a state in general dimension (one direction is `Universe.EffectsDimension.density_psd`), the minimal calibration family when normalization is already known, and deriving the calibration from the state. Trace one fixes one linear combination of diagonal values; the n² lower bound is not a lower bound of n² independent parameters for normalized states.
 
 ### 4. Who knows what
 
@@ -83,11 +83,11 @@ Milestone 4 of [`universe-2.md`](universe-2.md).
 
 - Promote general theorems to the certificate and the contracts. `Universe.ResearchPoints` holds sample points: the certificate now also holds point claims for the least joint bound of two readers, general effects, the two-word optimum and the obstructed matrix, three readers, and the decoder ceiling, and then for two and three unequal readers, the Shapley contribution, the unknown gain, noise channels and qutrit effects.
 - Done for the candidate: [the formal research note](../papers/universe-2.md) summarizes the chain, examples, limitations and initial prior-art comparison.
-- Review each claim of novelty against the literature, then release 2.0.0. The review is done, see [`prior-art-review.md`](../papers/prior-art-review.md): most results are known or corollaries, and the paper now cites them. Left: the 2.0.0 release, once the criteria of the 2.0 plan are met.
+- Review each claim of novelty against the literature, then release 2.0.0. The initial literature review is recorded, see [`prior-art-review.md`](../papers/prior-art-review.md): most results are known or corollaries, and the paper now cites them. Left: the 2.0.0 release, once the criteria of the 2.0 plan are met.
 
 ## Order
 
-Phases 1 and 3 are done within the limits stated above, and so is the second item of phase 4. Phase 2 has the criterion in any dimension, proved in the separate Mathlib package; in the core it is proved for two accessible words. The first item of phase 4 and the items of phase 5 are done within the limits stated above. Phase 6 closes the final release. The v2.0.0-rc.1 and v2.0.0-rc.2 candidates are scoped research snapshots, not completion of the roadmap.
+Phases 1 and 3 have partial formal coverage within the limits stated above, and so is the second item of phase 4. Phase 2 has the criterion in any dimension, proved in the separate Mathlib package; in the core it is proved for two accessible words. The first item of phase 4 and the items of phase 5 are done within the limits stated above. Phase 6 closes the final release. The v2.0.0-rc.1 and v2.0.0-rc.2 candidates are scoped research snapshots, not completion of the roadmap.
 
 ## Next verification cycle
 
@@ -98,6 +98,6 @@ Phases 1 and 3 are done within the limits stated above, and so is the second ite
 | Done     | Order-independent observer contribution                               | Implement an exact Shapley average over marginal information increments; prove efficiency, symmetry and nonnegativity; check copies, parity and mixed structures. Compare with attribution literature.                            |
 | P1       | Complete rational state realizability and gain attainment             | Separate four-square probability realization from the existence of rational maximizing gates; specify the arithmetic prerequisites; the rational-unitary approximation for the two-word cut is done (`Universe.RationalCut.cut`). |
 | Done     | Physical noise and phase identification                               | Derive perturbation bounds for explicit channels, distinguish decoder estimates from known gain and test unknown-phase/gain identifiability.                                                                                      |
-| P2       | Publication and certificate                                           | Sixteen point claims are in the certificate and the candidate note is written. The literature review is done. Left: decide whether general theorems, not only points, get contracts.                                              |
+| P2       | Publication and certificate                                           | Sixteen point claims are in the certificate and the candidate note is written. The initial literature review is recorded. Left: promote scoped claims to contracts and points, and obtain an independent external review.         |
 
 Internal clocks and emergent geometry stay exploratory, as in [`universe-2.md`](universe-2.md).

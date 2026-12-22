@@ -116,7 +116,7 @@ Il contributo della nota è la verifica formale, senza Mathlib, su `ℚ(i)` e pe
 ## Che cosa resta aperto
 
 - Il verso difficile della positività in dimensione `n`, e un criterio senza radici che generalizzi i sette minori del qutrit.
-- Coppie di stati, cioè risposte normalizzate e non negative, che differiscono su una sola calibrazione, per ogni posizione della griglia.
+- La minimalità per risposte normalizzate e non negative. La traccia uno fissa la somma delle calibrazioni diagonali: non possono esistere due stati normalizzati che differiscono su una sola calibrazione diagonale. Se le altre n² − 1 calibrazioni sono note, quella diagonale mancante è determinata. Resta da formalizzare il criterio minimo per gli stati fisici, distinto dalle risposte additive arbitrarie.
 - La derivazione delle calibrazioni dallo stato.
 - Il passaggio dagli effetti razionali a quelli reali, che richiede un'ipotesi in più.
 
