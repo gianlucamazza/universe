@@ -131,9 +131,9 @@ I tetti riusano `Universe.NoiseChannels.independent_ceiling` e `Universe.Decoder
 
 Limiti:
 
-- **Guadagno massimo.** Per i bit flip la porta prodotto raggiunge 1, il valore senza rumore. Per phase flip, depolarizzante e smorzamento è calcolato il guadagno della porta X ⊗ … ⊗ X, non il massimo su tutte le porte. Che nessuna porta faccia meglio è una norma di traccia e non è dimostrato. Non è dimostrato nemmeno, per operatori, che il guadagno non superi 1.
+- **Guadagno massimo.** Per i bit flip la porta prodotto raggiunge 1, il valore senza rumore. Per phase flip, depolarizzante e smorzamento è calcolato il guadagno della porta X ⊗ … ⊗ X, non il massimo su tutte le porte. Che nessuna porta isometrica faccia meglio è ora dimostrato, in `Universe.KrausChannels.records_best_gain`, come il limite 1 per ogni canale, in `Universe.KrausChannels.gain_ceiling`. Resta aperto il massimo dopo un canale di Kraus qualunque.
 - **Porte non prodotto.** `Universe.NoiseRecords.one_lost_record` vale per porte prodotto con l'identità su un registro. Una porta generica che non tocca un registro non è trattata.
-- **Canali su più qubit.** Solo prodotti dello stesso canale su un qubit. Niente rumore correlato fra registri, niente parametri diversi per registro.
+- **Canali su più qubit.** Solo prodotti dello stesso canale su un qubit. Il rumore correlato su due registri è in `Universe.KrausChannels.correlated_parity`; restano fuori più di due registri e parametri diversi per registro.
 - **Completa positività.** Per lo smorzamento è dimostrata la positività su un qubit. La completa positività segue dalla forma di Kraus ed è materiale da manuale; non è formalizzata.
 - **Radici.** L'operatore di Kraus √γ L non compare: il canale è scritto con il peso γ. L'ambiente dello smorzamento ha ampiezze razionali solo se s² + t² = 1 con s, t razionali, per esempio 3/5 e 4/5.
 - **Tetti con più registri.** (1 − s²)ⁿ è un maggiorante per guadagni compatibili. È mostrato raggiungibile solo per n = 1, con l'ambiente accessibile.
