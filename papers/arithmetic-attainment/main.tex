@@ -1,0 +1,441 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,enumitem}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Fr}{F_{0}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\M}{\mathrm{M}}
+\newcommand{\N}{\mathrm{N}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\ima}{Im}
+\DeclareMathOperator{\disc}{d}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+
+\title[Arithmetic attainment of the trace-norm bound]{Arithmetic attainment of the trace-norm bound\\ over Gaussian rational unitaries}
+\author{Gianluca Mazza}
+\date{Draft, December 2026}
+
+\begin{document}
+
+\begin{abstract}
+For a complex square matrix $C$, the maximum of $\abs{\tr(UC)}^2$ over unitary $U$
+is $t=(\tr\sqrt{C^\dagger C})^2$. Suppose that $C$ has entries in $\Q(i)$ and that
+only unitaries with entries in $\Q(i)$ are allowed. The supremum is still $t$, but it
+need not be attained. We prove that it is attained if and only if $t$ is a sum of two
+rational squares, in every dimension and with no assumption on the rank of $C$; when
+the condition fails there is no maximum at all. The main step is a descent lemma: a
+positive semidefinite matrix whose square and trace are defined over a subfield
+$F\subset\C$ is itself defined over $F$. We also show that for invertible $C$ of odd
+dimension a rational $t$ is always attained, while the obstruction occurs in every even
+dimension, and we state the criterion over any non-real subfield of $\C$ stable under
+conjugation. The descent lemma, and the
+criterion and the odd-dimensional case over $\Q(i)$, are formalized in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $C$ be an $n\times n$ complex matrix, with $n\ge 1$. The variational formula for
+the trace norm,
+\begin{equation}\label{eq:trace}
+  \max_{U\in\U(n)}\abs{\tr(UC)}=\norm{C}_1=\tr\sqrt{C^\dagger C},
+\end{equation}
+is standard; see \cite{Watrous}. A maximizer comes from the polar decomposition of $C$ \cite{Higham}, and its entries are in
+general irrational even when those of $C$ are rational. This paper asks what happens when
+the entries of $U$ are confined to the field of definition of $C$. We write
+\[
+  t(C)=\norm{C}_1^2=\bigl(\tr\sqrt{C^\dagger C}\bigr)^2 .
+\]
+
+\begin{theorem}\label{thm:main}
+Let $C\in\M_n(\Q(i))$ and $t=t(C)$. Then
+\[
+  \sup\bigl\{\abs{\tr(UC)}^2 : U\in\U(n)\cap\M_n(\Q(i))\bigr\}=t ,
+\]
+and the following are equivalent:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item the supremum is attained;
+  \item $t=x^2+y^2$ for some $x,y\in\Q$.
+\end{enumerate}
+\end{theorem}
+
+Condition (b) says that $t$ is either zero or a positive rational number that every prime
+$p\equiv 3 \pmod 4$ divides to an even power. One implication is immediate: if $U$ attains the supremum then
+$t=\abs{\tr(UC)}^2$ is the norm of an element of $\Q(i)$. The converse has to produce an
+exact maximizer from one number. It rests on the following lemma, which holds
+over every subfield of $\C$.
+
+\begin{theorem}[Descent]\label{thm:descent}
+Let $F$ be a subfield of $\C$ and let $B\in\M_n(\C)$ be positive semidefinite. If
+$B^2\in\M_n(F)$ and $\tr B\in F$, then $B\in\M_n(F)$.
+\end{theorem}
+
+For diagonal $B$ and $F=\Q$ this says that if a sum of nonnegative square roots of
+rational numbers is rational, then each of them is rational. That is classical and belongs to the circle of
+results of Besicovitch~\cite{Besicovitch} and Mordell~\cite{Mordell} on linear independence of
+radicals. Theorem~\ref{thm:descent} is a matrix form of it. Both hypotheses are needed:
+$B=\sqrt2\,I$ has a rational square but an irrational trace, and
+$B=\operatorname{diag}(\sqrt2,-\sqrt2)$ has a rational square and trace zero but is not positive.
+
+The dimension also matters.
+
+\begin{theorem}\label{thm:odd}
+Let $C\in\M_n(\Q(i))$ be invertible with $n$ odd. The supremum in
+Theorem~\ref{thm:main} is attained if and only if $t(C)\in\Q$. For every even $n$ there is
+an invertible $C\in\M_n(\Q(i))$ with $t(C)\in\Q$ for which it is not attained.
+\end{theorem}
+
+The obstruction belongs to the field, not to the optimization problem. In
+Section~\ref{sec:criterion} we prove the criterion for any subfield $F\not\subset\R$ of $\C$ with
+$\overline F=F$, where sums of two rational squares are replaced by norms $x\bar x$ with
+$x\in F$. The basic example with $t=3/4$ is not attained over $\Q(i)$ but is attained over
+$\Q(i,\sqrt2)$.
+
+\subsection*{Motivation}
+The question arose from an exact model of quantum recovery. Two branches of a pure state
+are recorded in an inaccessible system; a unitary $W$ acts on the accessible one, and the squared
+visibility that it recovers is $\abs{\sum_{ij}W_{ij}G_{ij}}^2=\abs{\tr(WG^{\mathsf T})}^2$, where $G$ is the cross
+matrix of the branches. Theorem~\ref{thm:main} with $C=G^{\mathsf T}$ decides when the best
+visibility is reached by a gate with entries in $\Q(i)$. This is a statement about exact arithmetic. Since
+the supremum is always approached, it sets no limit on what can be recovered physically.
+
+\subsection*{Status of the claims}
+The formula \eqref{eq:trace}, the density of rational unitaries, and the extension of isometries are known, and we include short proofs only
+where the exact form is needed. We have not found Theorems~\ref{thm:main}, \ref{thm:descent} and~\ref{thm:odd} in the
+literature. Our search was limited and we make no claim of priority. Section~\ref{sec:lean} says exactly which
+statements are machine-checked.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $F$ is a subfield of $\C$ with $\overline F=F$ and $F\not\subset\R$, and
+$\Fr=F\cap\R$. Write
+\[
+  \U_n(F)=\U(n)\cap\M_n(F),\qquad \N(F^\times)=\{x\bar x: x\in F^\times\}\subset\Fr^\times .
+\]
+Such a field contains a nonzero purely imaginary $\eta$ (take $z-\bar z$ with $z\in F\setminus\R$), and
+$\Q+\Q\eta\subset F$, so $F$ is dense in $\C$. For $F=\Q(i)$ we have $\Fr=\Q$, and
+$\N(F^\times)$ is the set of nonzero sums of two rational squares. For
+$C\in\M_n(\C)$ put $H=\sqrt{C^\dagger C}$ and $T=\tr H$, so $t(C)=T^2$.
+
+\begin{lemma}\label{lem:reflection}
+Let $w\in F^n$ be nonzero and let $d\in F$ satisfy $2\re d=\norm{w}^2$. Then
+$V=1-d^{-1}ww^\dagger$ lies in $\U_n(F)$.
+\end{lemma}
+\begin{proof}
+Note $d\neq0$. We have
+$V^\dagger V=1-(d^{-1}+\bar d^{-1})ww^\dagger+\abs{d}^{-2}\norm{w}^2ww^\dagger$, and
+$d^{-1}+\bar d^{-1}=2\re d/\abs d^2=\norm w^2/\abs d^2$.
+\end{proof}
+
+\begin{lemma}[Extension]\label{lem:witt}
+If $X,Y\in\M_n(F)$ satisfy $X^\dagger X=Y^\dagger Y$, there is $U\in\U_n(F)$ with $UX=Y$.
+\end{lemma}
+\begin{proof}
+This is Witt's theorem for the standard Hermitian form; see \cite{SprehnWahl}. Here is a direct
+argument. Let $x_j,y_j$ be the columns. Suppose $U\in\U_n(F)$ sends $x_j$ to $y_j$ for all $j<k$,
+and let $x=Ux_k$, $y=y_k$ and $w=x-y$. If $w=0$ there is nothing to do. Otherwise let $d=w^\dagger x$. Since
+$\norm x=\norm y$, we have $2\re d=2\norm x^2-2\re(y^\dagger x)=\norm w^2$. The unitary $V$ of
+Lemma~\ref{lem:reflection} satisfies $Vx=x-w=y$. For $j<k$,
+$y_j^\dagger x=x_j^\dagger x_k=y_j^\dagger y_k$, hence $w^\dagger y_j=0$ and $Vy_j=y_j$. Replace $U$ by
+$VU$ and continue.
+\end{proof}
+
+\begin{lemma}[Density]\label{lem:density}
+$\U_n(F)$ is dense in $\U(n)$ up to phase: for $U\in\U(n)$ there are $\omega\in\C$ with
+$\abs\omega=1$ and $U_k\in\U_n(F)$ with $U_k\to\omega U$.
+\end{lemma}
+\begin{proof}
+Choose $\omega$ so that $-1$ is not an eigenvalue of $\omega U$. Then
+$K=(1-\omega U)(1+\omega U)^{-1}$ is skew-Hermitian and $\omega U=(1-K)(1+K)^{-1}$. Let
+$X_k\in\M_n(F)$ converge to $K$ and set $K_k=\frac12(X_k-X_k^\dagger)$. Then $K_k\to K$, and
+$1+K_k$ is invertible because $K_k$ has purely imaginary eigenvalues, so
+$U_k=(1-K_k)(1+K_k)^{-1}\in\U_n(F)$ converges to $\omega U$.
+\end{proof}
+
+For $F=\Q(i)$, density in $\U(n)$ itself is due to Schmutz~\cite{Schmutz}. A phase does not change
+$\abs{\tr(UC)}$, so Lemma~\ref{lem:density} and \eqref{eq:trace} give the following.
+
+\begin{corollary}\label{cor:sup}
+For every $C\in\M_n(F)$, $\sup\{\abs{\tr(UC)}^2:U\in\U_n(F)\}=t(C)$.
+\end{corollary}
+
+In particular, if some $U\in\U_n(F)$ is a maximum among the elements of $\U_n(F)$, its value is
+$t(C)$. There is never a smaller maximum over $F$.
+
+\section{Descent of positive roots}\label{sec:descent}
+
+\begin{proof}[Proof of Theorem~\ref{thm:descent}]
+Here $F$ is any subfield of $\C$. Let $b_1,\dots,b_n\ge0$ be the eigenvalues of $B$, with
+multiplicity. The characteristic polynomial of $B^2$ is
+$\prod_j(X-b_j^2)\in F[X]$, so every $b_j$ is algebraic over $F$. Let $L\subset\C$ be the algebraic closure of
+$F$ in $\C$. The extension $L/F$ is Galois.
+
+Let $\sigma\in\operatorname{Gal}(L/F)$. It permutes the multiset $\{b_j^2\}$. Each $\sigma(b_j)^2=\sigma(b_j^2)$ is therefore some
+$b_k^2\ge0$, so $\sigma(b_j)$ is real and equals $\pm b_k$. Moreover the
+multiset $\{\abs{\sigma(b_j)}\}$ equals $\{b_j\}$. Since $\tr B=\sum_jb_j$ lies in $F$,
+\[
+  \sum_j\sigma(b_j)=\sigma\Bigl(\sum_jb_j\Bigr)=\sum_jb_j=\sum_j\abs{\sigma(b_j)} .
+\]
+Hence $\sigma(b_j)\ge0$ for all $j$, that is, $\sigma(b_j)=\sqrt{\sigma(b_j^2)}$.
+
+Let $S=\{b_j^2\}$ as a set, and let $f\in L[X]$ be the unique polynomial of degree less than $\abs S$ with
+$f(s)=\sqrt s$ for $s\in S$. Apply $\sigma$ to the coefficients of $f$ and call the result $f^\sigma$. For
+$s\in S$ we get $f^\sigma(\sigma(s))=\sigma(\sqrt s)=\sqrt{\sigma(s)}$, and $\sigma(S)=S$. By uniqueness
+$f^\sigma=f$. As $\sigma$ was arbitrary, $f\in F[X]$.
+
+Finally, $B$ is diagonalizable with eigenvalues $b_j=f(b_j^2)$, so $B=f(B^2)\in\M_n(F)$.
+\end{proof}
+
+\begin{corollary}\label{cor:root}
+Let $C\in\M_n(F)$ with $t=t(C)\in F$ and $t\ne0$. Then $R=\sqrt{C^\dagger C}/\sqrt t$ has entries in $F$,
+is positive semidefinite, has trace one, and satisfies $C^\dagger C=tR^2$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:descent} to $B=TH$: its square is $tC^\dagger C$ and its trace is
+$T^2=t$. Then $R=B/t$.
+\end{proof}
+
+\section{The criterion}\label{sec:criterion}
+
+\begin{theorem}\label{thm:general}
+Let $F\subset\C$ be a subfield with $\overline F=F$ and $F\not\subset\R$, and let $C\in\M_n(F)$. The supremum of
+$\abs{\tr(UC)}^2$ over $\U_n(F)$ is $t(C)$. It is attained if and only if $t(C)=x\bar x$ for some $x\in F$.
+\end{theorem}
+\begin{proof}
+The first claim is Corollary~\ref{cor:sup}. If $U\in\U_n(F)$ attains the supremum, take
+$x=\tr(UC)$. Conversely let $t=t(C)=c\bar c$ with $c\in F$. If $t=0$ then $C=0$ and every $U$ is
+optimal. If $t\ne0$, let $R$ be as in Corollary~\ref{cor:root}. Then
+$(cR)^\dagger(cR)=tR^2=C^\dagger C$, and Lemma~\ref{lem:witt} gives $U\in\U_n(F)$ with
+$UC=cR$. Therefore $\tr(UC)=c\tr R=c$ and $\abs{\tr(UC)}^2=t$.
+\end{proof}
+
+Theorem~\ref{thm:main} is the case $F=\Q(i)$. The proof is constructive once $R$ and $c$ are known: the unitary is a
+product of at most $n$ of the reflections in Lemma~\ref{lem:reflection}.
+
+\begin{example}\label{ex:two}
+Let
+\[
+  C=\frac14\begin{pmatrix}1+i&1\\-1&1-i\end{pmatrix},\qquad
+  C'=\frac14\begin{pmatrix}1&1\\-1&1\end{pmatrix}.
+\]
+Then $C^\dagger C=\frac3{16}I$ and $t(C)=(2\cdot\frac{\sqrt3}4)^2=\frac34$. Since $3$ is not a sum of two rational squares,
+the value $\frac34$ is approached but never attained over $\Q(i)$. For the second matrix
+$C'^\dagger C'=\frac18I$ and $t(C')=\frac12=(\frac12)^2+(\frac12)^2$, although $\tr\sqrt{C'^\dagger C'}=1/\sqrt2$ is
+irrational. With $c=\frac{1+i}2$ the matrix
+$U=4c\,C'^\dagger=\frac{1+i}2\bigl(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\bigr)$ is unitary and
+$\tr(UC')=c$.
+\end{example}
+
+\section{Maxima without Galois theory}\label{sec:maxima}
+
+That a maximizer over $F$ forces $R$ to be defined over $F$ has a direct proof, using neither
+Theorem~\ref{thm:descent} nor \eqref{eq:trace}. It also gives a finite certificate of optimality.
+
+\begin{theorem}\label{thm:maxima}
+Let $C\in\M_n(F)$, $W\in\U_n(F)$, $M=WC$ and $c=\tr M$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $c\neq0$, then $W$ maximizes $\abs{\tr(UC)}$ over $\U_n(F)$ if and only if $\bar cM$ is
+  positive semidefinite. In that case $W$ is also a maximum over $\U(n)$, and $C^\dagger C=\abs c^2R^2$ with
+  $R=M/c$ positive semidefinite of trace one.
+  \item If $c=0$, then $W$ is a maximum if and only if $C=0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose $W$ is a maximum. Let $w\in F^n$ be nonzero, $q=w^\dagger Mw$, and
+$d=\frac12\norm w^2+s\eta$ with $s\in\Q$ and $\eta\in F$ nonzero and purely imaginary. For $V=1-d^{-1}ww^\dagger$ we have
+$\tr(VM)=c-q/d$, hence $\abs{c-q/d}^2\le\abs c^2$. Multiplying by $\abs d^2$,
+\begin{equation}\label{eq:linear}
+  \abs q^2\le 2\re(\bar cq\,\bar d)=\norm w^2\re(\bar cq)+2\ima(\bar cq)\ima d .
+\end{equation}
+The right side is affine in $s\in\Q$, so $\ima(\bar cq)=0$, and then
+$\abs q^2\le\norm w^2\re(\bar cq)$. If $c=0$ this gives $w^\dagger Mw=0$ for all $w\in F^n$, so $M=0$ by
+polarization and $C=0$. If $c\ne0$, then $w^\dagger(\bar cM)w$ is real and nonnegative for $w\in F^n$, hence for
+$w\in\C^n$ by density, and $\bar cM$ is positive semidefinite.
+
+Conversely let $c\ne0$ and let $N=\bar cM$ be positive semidefinite, with $\tr N=\abs c^2$. For $V\in\U(n)$ and
+$a\in\C$ the matrix $(V-a)N(V-a)^\dagger$ is positive semidefinite, and its trace gives
+\[
+  (1+\abs a^2)\abs c^2\ge2\re\bigl(\bar a\,\bar c\tr(VM)\bigr).
+\]
+Taking $a=\bar c\tr(VM)/\abs c^2$ yields $\abs{\tr(VM)}\le\abs c$. As $V$ varies, $VW$ covers
+$\U(n)$, so $W$ is a maximum over $\U(n)$. Finally $C^\dagger C=M^\dagger M=\abs c^2R^\dagger R$ and $R=N/\abs c^2$ is positive semidefinite.
+\end{proof}
+
+\section{Determinants, rank and parity}\label{sec:parity}
+
+For a subspace $V\subset F^n$ with basis matrix $P$, let $\disc(V)\in\Fr^\times/\N(F^\times)$ be the class
+of $\det(P^\dagger P)$. Changing the basis multiplies this by a norm, so $\disc(V)$ is well defined. In particular $\disc(F^n)=1$, and we set $\disc(0)=1$.
+
+\begin{theorem}\label{thm:disc}
+Let $C\in\M_n(F)$ have rank $r\ge1$, let $V=(\ker C)^\perp$, and suppose $t=t(C)\in F$. Then
+\begin{equation}\label{eq:disc}
+  t^{\,r}=\disc(V)\disc(\im C)\quad\text{in }\Fr^\times/\N(F^\times).
+\end{equation}
+Consequently, if $r$ is odd, the supremum over $\U_n(F)$ is attained if and only if
+$\disc(V)=\disc(\im C)$. If $r$ is even, then $\disc(V)=\disc(\im C)$ whatever $t$ is.
+\end{theorem}
+\begin{proof}
+Let $R$ be as in Corollary~\ref{cor:root}. It has the kernel of $C$ and maps $V=\im R$
+bijectively to itself. If $P$ is a basis matrix of $V$, then $RP=PS$ with $S\in\mathrm{GL}_r(F)$, and
+$CP$ is a basis matrix of $\im C$. Thus
+\[
+  (CP)^\dagger(CP)=t\,P^\dagger R^2P=t\,S^\dagger(P^\dagger P)S .
+\]
+Take determinants to get $\disc(\im C)=t^r\disc(V)$. Every element $u$ of $\Fr^\times$ satisfies
+$u^2=u\bar u\in\N(F^\times)$, so classes are their own inverses and
+$t^r$ is $t$ for odd $r$ and trivial for even $r$. Conclude with Theorem~\ref{thm:general}.
+\end{proof}
+
+For odd rank and $t\in F$, attainment is thus decided by two Gram determinants, without computing $t$ itself.
+
+\begin{corollary}\label{cor:odd}
+Let $C\in\M_n(F)$ be invertible with $n$ odd. The supremum over $\U_n(F)$ is attained if and only if $t(C)\in F$.
+\end{corollary}
+\begin{proof}
+If it is attained then $t(C)\in F$. Conversely $V=\im C=F^n$, and Theorem~\ref{thm:disc} applies.
+Explicitly, with $n=2k+1$ and $B=\sqrt t\,H\in\M_n(F)$ one has $(\det B)^2=t^n\abs{\det C}^2$, so
+$t=\abs{\det B/(t^k\det C)}^2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:odd}]
+The first part is Corollary~\ref{cor:odd} for $F=\Q(i)$. For the second let $n=2k$ and let $C_k$ be the direct sum of
+$k$ copies of the first matrix in Example~\ref{ex:two}. It is invertible, and
+$t(C_k)=(k\sqrt3/2)^2=3k^2/4$, which is not a sum of two rational squares.
+\end{proof}
+
+\begin{example}[Singular matrices]\label{ex:singular}
+Invertibility cannot be dropped. Let $C\in\M_3(\Q)$ have first column $(\frac12,\frac12,\frac12)^{\mathsf T}$ and other columns zero.
+Then $r=1$ and $t=\frac34$ is not attained over $\Q(i)$. Here $\disc(V)=1$ and $\disc(\im C)$ is the class of $3$.
+\end{example}
+
+\section{Dependence on the field}\label{sec:fields}
+
+Theorem~\ref{thm:general} shows that enlarging the field can remove the obstruction. For the first matrix of
+Example~\ref{ex:two}, $\frac34=(\frac12)^2+(\frac{\sqrt2}2)^2$ is a norm from $\Q(i,\sqrt2)$. With
+$c=\frac{1+i\sqrt2}2$, the matrix $U=\frac{8c}3C^\dagger$ is unitary, has entries in $\Q(i,\sqrt2)$, and satisfies
+$\tr(UC)=c$. The next statement describes what remains.
+
+\begin{proposition}\label{prop:eight}
+Let $t$ be a positive rational number.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $t$ is a norm $x\bar x$ from $\Q(i)$ if and only if every prime $p\equiv3\pmod4$ divides $t$ to an even power.
+  \item $t$ is a norm $x\bar x$ from $\Q(i,\sqrt2)$ if and only if every prime $p\equiv7\pmod8$ divides $t$ to an even power.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Part (i) is the two-square theorem. For (ii), let $E=\Q(\sqrt2)$. Norms from $\Q(i,\sqrt2)=E(i)$ are the numbers
+$a^2+b^2$ with $a,b\in E$, and they are closed under multiplication and contain all rational squares. The prime $2$ and the primes
+$p\equiv1\pmod4$ are sums of two integer squares, and a prime $p\equiv3\pmod8$ has the form
+$a^2+2b^2=a^2+(\sqrt2\,b)^2$. This proves sufficiency. For necessity, let $p\equiv7\pmod8$. Then $2$ is a square in
+$\Q_p$, so $E$ embeds in $\Q_p$, and $t=a^2+b^2$ with $a,b\in\Q_p$. As $-1$ is not a square modulo $p$, the form $a^2+b^2$ takes
+only values of even $p$-adic valuation.
+\end{proof}
+
+Hence $3$ stops being an obstruction once $\sqrt2$ is available, but $7$ does not.
+
+\begin{remark}
+Clifford+$T$ circuits have entries in the ring $\mathbb{Z}[\frac1{\sqrt2},i]$, and exact synthesis characterizes the
+unitaries over that ring~\cite{GilesSelinger}. For a matrix $C$ over $\Q(i,\sqrt2)$, Theorem~\ref{thm:general} gives a necessary
+condition for such a circuit to attain $t(C)$ exactly. We do not expect it to be sufficient, because $U$ must have entries in the ring
+and not only in the field. An integral version of the criterion is open.
+\end{remark}
+
+\section{Formalization}\label{sec:lean}
+
+The main results over $\Q(i)$ are formalized in Lean~4~\cite{Lean} in the repository
+\url{https://github.com/gianlucamazza/universe}. The library \lean{Universe} has no dependencies and works with exact Gaussian
+rationals. The separate package \lean{descent} uses Mathlib~\cite{Mathlib} for real numbers, spectral theory and Galois theory, and proves
+its theorems about the definitions of \lean{Universe}. Table~\ref{tab:lean} gives the correspondence. An audit command checks that every theorem depends
+only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Statement & Lean theorem & Scope checked \\
+\midrule
+Theorem~\ref{thm:main}, supremum & \lean{Descent.rational\_supremum} & $\Q(i)$, all $n$ \\
+Theorem~\ref{thm:main}, criterion & \lean{Descent.criterion}, \lean{Descent.maximum\_iff} & $\Q(i)$, all $n$ \\
+Theorem~\ref{thm:descent} & \lean{Descent.root\_mem} & any subfield of $\C$ \\
+Formula \eqref{eq:trace} & \lean{Descent.complex\_maximum} & $C$ over $\Q(i)$ \\
+Lemma~\ref{lem:witt} & \lean{Universe.RationalRecovery.full\_iff} & $\Q(i)$ \\
+Lemma~\ref{lem:density}, for one $\abs{\tr(UM)}$ & \lean{Descent.exists\_near} & dense $\overline F=F$ \\
+Theorem~\ref{thm:maxima} & \lean{Universe.VisibilityMaximum.aligned\_iff}, & $\Q(i)$, maxima \\
+ & \lean{Universe.VisibilityMaximum.polar\_iff} & over $\U_n(\Q(i))$ \\
+Theorem~\ref{thm:odd}, first part & \lean{Descent.odd\_maximum\_iff} & $\Q(i)$ \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{Statements and their formal counterparts.}\label{tab:lean}
+\end{table}
+
+The following are proved only in this paper: Theorem~\ref{thm:general} for fields other than $\Q(i)$,
+Theorem~\ref{thm:disc}, the second part of Theorem~\ref{thm:odd}, and Section~\ref{sec:fields}. For the first matrix of Example~\ref{ex:two} the
+failure of attainment is also checked in Lean.
+
+\section{Questions}
+
+\begin{enumerate}[label=\arabic*.]
+  \item Is there an integral version of Theorem~\ref{thm:general}, for example over $\mathbb{Z}[\frac1{\sqrt2},i]$?
+  \item When $t(C)$ is not a norm, how fast does the best value of $\abs{\tr(UC)}^2$ approach $t(C)$ as the
+  denominators of $U$ grow?
+  \item What replaces the criterion when $U$ is restricted to a subgroup, such as tensor products of
+  smaller unitaries?
+\end{enumerate}
+
+\subsection*{Use of AI tools}
+AI assistants were used in the exploration of the problem, in writing the Lean proofs and in drafting this text. % AUTHOR: confirm wording before submission.
+
+\begin{thebibliography}{99}
+
+\bibitem{Besicovitch}
+A.~S. Besicovitch, \emph{On the linear independence of fractional powers of integers}, J. London Math. Soc. \textbf{15} (1940), 3--6.
+
+\bibitem{GilesSelinger}
+B. Giles and P. Selinger, \emph{Exact synthesis of multiqubit Clifford+$T$ circuits}, Phys. Rev. A \textbf{87} (2013), 032332. \href{https://arxiv.org/abs/1212.0506}{arXiv:1212.0506}.
+
+\bibitem{Higham}
+N.~J. Higham, \emph{Functions of Matrices: Theory and Computation}, SIAM, Philadelphia, 2008.
+
+\bibitem{Mathlib}
+The mathlib Community, \emph{The Lean mathematical library}, Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{Mordell}
+L.~J. Mordell, \emph{On the linear independence of algebraic numbers}, Pacific J. Math. \textbf{3} (1953), 625--630.
+
+\bibitem{Lean}
+L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, Automated Deduction -- CADE 28, LNCS 12699 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Schmutz}
+E. Schmutz, \emph{Rational points on the unit sphere}, Cent. Eur. J. Math. \textbf{6} (2008), 482--487. \href{https://doi.org/10.2478/s11533-008-0038-4}{doi:10.2478/s11533-008-0038-4}.
+
+\bibitem{SprehnWahl}
+D. Sprehn and N. Wahl, \emph{Forms over fields and Witt's lemma}, Math. Scand. \textbf{126} (2020), 401--423. \href{https://arxiv.org/abs/1811.12219}{arXiv:1811.12219}.
+
+\bibitem{Watrous}
+J. Watrous, \emph{The Theory of Quantum Information}, Cambridge University Press, 2018.
+
+\end{thebibliography}
+
+\end{document}
