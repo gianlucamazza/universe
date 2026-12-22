@@ -174,6 +174,9 @@ condizionatamente indipendenti; `marginals_insufficient` mostra che senza ipotes
 sulle correlazioni il prodotto non vale in nessuna delle due direzioni.
 `Universe.ObserverContribution.contribution_iff` dice quando un lettore in più
 restringe strettamente il limite.
+`Universe.ObserverInformation.readers_visibility` dà `V² + I ≤ 1` per
+l'informazione razionale `I` dei lettori superstiti, e `contribution` misura
+l'incremento di un lettore in più con varianze condizionate.
 `Universe.FiniteIdentifiability.phase_samples` limita lo squilibrio di ogni decisione
 fra due fasi con `n` prove: `2 (1 − W)² ≤ n T |z − w|²`. `chebyshev` dà il verso
 sufficiente per una quadratura.

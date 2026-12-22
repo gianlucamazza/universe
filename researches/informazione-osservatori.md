@@ -32,8 +32,12 @@ Per il lettore simmetrico di errore 9/25, I = 49/625 e
 V² = 576/625 è raggiungibile da rami di ampiezze (4/5,3/5) e (3/5,4/5).
 
 [ObserverInformation.lean](../Universe/ObserverInformation.lean) dimostra
-`row_identity`, `contribution`, `monotone`, `zero_iff`,
-`visibility_information` e `readers_visibility`.
+`Universe.ObserverInformation.row_identity`,
+`Universe.ObserverInformation.contribution`,
+`Universe.ObserverInformation.monotone`,
+`Universe.ObserverInformation.zero_iff`,
+`Universe.ObserverInformation.visibility_information` e
+`Universe.ObserverInformation.readers_visibility`.
 [Python](../universe/observer_information.py) usa frazioni esatte e
 confronta il criterio dello zero con `informative` su leggi razionali
 enumerate. Nessuna ipotesi d'indipendenza condizionata.

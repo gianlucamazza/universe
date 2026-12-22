@@ -26,6 +26,4 @@ Il criterio riguarda il limite. V può restare sotto il limite per altre ragioni
 
 Il contenuto matematico è noto: è il caso di uguaglianza della disuguaglianza di elaborazione dei dati per una f-divergenza strettamente convessa, legato alla sufficienza. [Sayer e Williamson](https://arxiv.org/abs/2612.07726) studiano lo scarto in generale. La lettura come contributo di un osservatore alla perdita di interferenza è la parte propria di questa nota. La sua priorità non è stabilita.
 
-Manca una misura del contributo che si sommi fra osservatori. La parità mostra che una misura calcolata sui singoli non può bastare.
-
-Una [misura quantitativa razionale del contributo](informazione-osservatori.md) è ora definita con varianze condizionate.
+Una [misura razionale](informazione-osservatori.md), l'informazione sul ramo I, dà al contributo un valore: l'incremento di I, che è nullo esattamente quando il criterio sopra dice che il lettore non conta. Lungo un ordine fissato gli incrementi si sommano, ma dipendono dall'ordine. La parità mostra che una misura calcolata sui singoli non può bastare.

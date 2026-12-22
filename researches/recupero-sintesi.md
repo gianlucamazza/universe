@@ -36,6 +36,8 @@ Tutti i teoremi citati sono in Lean e dipendono solo da `propext`, `Classical.ch
 
 Il [legame fra guadagno e coerenza del sistema](coerenza-osservabile.md) e l'uguaglianza ∑∣G∣² = Tr(ρᵤ ρᵥ) sono dimostrati in `Universe.Coherence.bridge` e `Universe.Coherence.trace_overlap`.
 
+L'[informazione sul ramo](informazione-osservatori.md) I = ½ ∑ (P − Q)²/(P + Q) dei lettori superstiti soddisfa V² + I ≤ 1 per ogni correlazione, in `Universe.ObserverInformation.readers_visibility`; il contributo di un lettore in più è la somma delle varianze condizionate del bias, in `Universe.ObserverInformation.contribution`.
+
 Per la statistica finita, [ogni decisione fra due fasi](campioni-finiti.md) con n quadrature, anche adattive, ha 4 (1 − 2ε)² ≤ n V² ∣z − w∣², in `Universe.AdaptivePhase.adaptive_samples`. Il [rischio esatto dello stimatore a due quadrature](stima-fase.md), (2 − V²)/(n V²), è in `Universe.PhaseEstimator.phase_risk`.
 
 Resta fuori dalla formalizzazione:
@@ -44,7 +46,7 @@ Resta fuori dalla formalizzazione:
 
 ## Domande aperte
 
-- Una misura quantitativa del contributo di ciascun osservatore. Il [criterio esatto](contributo-osservatore.md) `Universe.ObserverContribution.contribution_iff` dice solo se il contributo è nullo.
+- Una misura del contributo di ciascun osservatore che non dipenda dall'ordine. Il [criterio esatto](contributo-osservatore.md) `Universe.ObserverContribution.contribution_iff` dice se il contributo è nullo; l'[informazione sul ramo](informazione-osservatori.md) lo misura lungo un ordine fissato.
 - Il minimo del limite congiunto a errori individuali fissati.
 - La statistica finita oltre le quadrature su copie fresche: POVM generali, misure collettive, copie correlate e guadagno ignoto.
 - Il rumore e le porte imperfette.
