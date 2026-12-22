@@ -145,7 +145,7 @@ Il contributo della nota è la verifica formale, senza Mathlib, su `ℚ(i)`: la 
 
 ## Che cosa resta aperto
 
-- Un criterio di positività senza radici in dimensione `d` qualsiasi. Le `d²` calibrazioni sono in [effetti-dimensione.md](effetti-dimensione.md).
+- Un criterio con i minori in dimensione `d` qualsiasi. Le `d²` calibrazioni e il criterio di stato con la forma quadratica, `Universe.EffectsState.normalized_state_iff`, sono in [effetti-dimensione.md](effetti-dimensione.md).
 - La derivazione delle calibrazioni dallo stato.
 - Il passaggio dagli effetti razionali a quelli reali, che richiede un'ipotesi in più.
 

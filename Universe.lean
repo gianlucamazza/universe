@@ -216,7 +216,8 @@ coerenza quando il guadagno non è noto; una sola direzione non basta, due sì.
 `Universe.CollectiveCopies.joint_sharp` estende il limite a ogni misura congiunta su n
 copie; `povm_copies` copre le misure con più esiti.
 `Universe.EffectsDimension.unique` porta il teorema delle calibrazioni a ogni dimensione:
-n² bastano e ciascuna serve.
+n² bastano e ciascuna serve. `Universe.EffectsState.normalized_state_iff` dà il criterio
+di stato: matrice positiva e traccia uno.
 `Universe.BlockEffects.optimal_reading` dà la lettura ottima di un frammento contro ogni
 effetto; `block_cut` e `qubit_cut` scrivono la soglia come taglio senza radici.
 `Universe.NoiseRecords.independent_flips` deriva la legge prodotto dai flip indipendenti
