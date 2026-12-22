@@ -18,6 +18,24 @@ LEAN: dict[str, tuple[str, ...]] = {
     "2.0: errore esatto di una quadratura e limite sui campioni": (
         "Universe.ResearchPoints.sample_point",
     ),
+    "2.0: due lettori a errore 9/25, limite congiunto minimo 63/625 mai raggiunto": (
+        "Universe.ResearchPoints.joint_point",
+    ),
+    "2.0: quattro calibrazioni fissano la risposta su un effetto non diagonale": (
+        "Universe.ResearchPoints.effects_point",
+    ),
+    "2.0: ottimo con due parole accessibili, massimo 576/625 raggiunto": (
+        "Universe.ResearchPoints.optimum_point",
+    ),
+    "2.0: matrice ostruita, estremo 3/4 mai raggiunto e porta a 121/162": (
+        "Universe.ResearchPoints.obstructed_point",
+    ),
+    "2.0: tre lettori a errore 9/25, limite congiunto zero e informazione uno": (
+        "Universe.ResearchPoints.triple_point",
+    ),
+    "2.0: decodificatore a errore 1/5, il tetto 4e(1−e) = 16/25 è raggiunto": (
+        "Universe.ResearchPoints.decoder_point",
+    ),
     "(1+i)(1−i) = 2": ("Universe.Ring.Gauss.one_add_i_mul_one_sub_i",),
     "c² + s² − 1 ≡ 0": (
         "Universe.Dynamics.inIdeal_gC",

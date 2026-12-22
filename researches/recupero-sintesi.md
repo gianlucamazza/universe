@@ -62,4 +62,4 @@ Resta fuori dalla formalizzazione:
 - Il costo di decomporre la porta ottimale in porte elementari.
 - Un criterio esatto dell'ottimo per rami entangled arbitrari, oltre agli esempi con matrice incrociata diagonale.
 
-I primi quattro punti di ricerca sono nel certificato, con contratti e sette chiavi in `points.txt`: la visibilità dell'esempio entangled, gli errori dei lettori per copie e parità, la firma delle fasi ±i e l'errore a una prova che raggiunge il limite sui campioni. Sono in `Universe.ResearchPoints`. La promozione dei risultati generali è ancora aperta.
+I primi quattro punti di ricerca sono nel certificato, con contratti e sette chiavi in `points.txt`: la visibilità dell'esempio entangled, gli errori dei lettori per copie e parità, la firma delle fasi ±i e l'errore a una prova che raggiunge il limite sui campioni. Sono in `Universe.ResearchPoints`. Altri sei punti, con tredici chiavi, sono regressioni dei teoremi successivi: due e tre lettori, effetti generali, ottimo con due parole e taglio razionale, decodificatori. La promozione dei risultati generali è ancora aperta.

@@ -181,6 +181,18 @@ open Universe
 -- refs Universe.ResearchPoints.phase_point
 -- claim 2.0: errore esatto di una quadratura e limite sui campioni
 -- refs Universe.ResearchPoints.sample_point
+-- claim 2.0: due lettori a errore 9/25, limite congiunto minimo 63/625 mai raggiunto
+-- refs Universe.ResearchPoints.joint_point
+-- claim 2.0: quattro calibrazioni fissano la risposta su un effetto non diagonale
+-- refs Universe.ResearchPoints.effects_point
+-- claim 2.0: ottimo con due parole accessibili, massimo 576/625 raggiunto
+-- refs Universe.ResearchPoints.optimum_point
+-- claim 2.0: matrice ostruita, estremo 3/4 mai raggiunto e porta a 121/162
+-- refs Universe.ResearchPoints.obstructed_point
+-- claim 2.0: tre lettori a errore 9/25, limite congiunto zero e informazione uno
+-- refs Universe.ResearchPoints.triple_point
+-- claim 2.0: decodificatore a errore 1/5, il tetto 4e(1−e) = 16/25 è raggiunto
+-- refs Universe.ResearchPoints.decoder_point
 
 open Lean Elab Command
 
@@ -1476,3 +1488,84 @@ contract Universe.ResearchPoints.sample_point :
     4*((1-ResearchPoints.sampleError)*(1-ResearchPoints.sampleError)) =
       LocalRecovery.normSq ResearchPoints.sampleGain *
         LocalRecovery.normSq ((1 : Ring.Gauss)-(-1))
+
+contract Universe.ResearchPoints.joint_point :
+  ResearchPoints.jointLeast = 63/625 ∧ ResearchPoints.jointLeast < 4*(9/25)*(9/25) ∧
+  Interference.Normalized
+    (FragmentBudget.view (LeastJointBound.near (82/31) (1/31)) FragmentBudget.blind) ∧
+  Interference.total Interference.wrong
+    (FragmentBudget.view (LeastJointBound.near (82/31) (1/31)) (FragmentBudget.reader 0)) =
+      2*(9/25) ∧
+  Interference.total Interference.wrong
+    (FragmentBudget.view (LeastJointBound.near (82/31) (1/31)) (FragmentBudget.reader 1)) =
+      2*(9/25) ∧
+  ResearchPoints.jointNear = 63/625 - 18/600625 ∧ 62/625 < ResearchPoints.jointNear ∧
+  ResearchPoints.jointNear < ResearchPoints.jointLeast ∧
+  (∀ t, JointReaders.Upper ReaderIndependence.outcomes (LeastJointBound.law (9/25) 0 false)
+    (LeastJointBound.law (9/25) (9/25) true) t ↔
+      0 ≤ t ∧ ResearchPoints.jointLeast < t*t) ∧
+  ∀ a b : Rat, a*a + b*b ≠ ResearchPoints.jointLeast
+
+contract Universe.ResearchPoints.effects_point :
+  EffectsGeneral.Valid ResearchPoints.effectsEffect ∧
+  ResearchPoints.effectsResponse = 11/125 ∧
+  (∀ f : EffectsGeneral.Herm → Rat, EffectsGeneral.Additive f →
+    f EffectsGeneral.unit = 1 → f EffectsGeneral.up = 9/25 →
+    f EffectsGeneral.xPlus = 1/2 → f EffectsGeneral.yPlus = 1/50 →
+    f ResearchPoints.effectsEffect = ResearchPoints.effectsResponse) ∧
+  EffectsGeneral.response 0 0 0 EffectsGeneral.unit =
+    EffectsGeneral.response 0 1 0 EffectsGeneral.unit ∧
+  EffectsGeneral.response 0 0 0 EffectsGeneral.up =
+    EffectsGeneral.response 0 1 0 EffectsGeneral.up ∧
+  EffectsGeneral.response 0 0 0 EffectsGeneral.xPlus =
+    EffectsGeneral.response 0 1 0 EffectsGeneral.xPlus ∧
+  ResearchPoints.effectsYZero = 1/2 ∧ ResearchPoints.effectsYOne = 1
+
+contract Universe.ResearchPoints.optimum_point :
+  VisibilityOptimum.frobenius VisibilityOptimum.exampleMatrix = 288/625 ∧
+  VisibilityOptimum.detNorm VisibilityOptimum.exampleMatrix = (144/625) * (144/625) ∧
+  RationalRecovery.Unitary (VisibilityBounds.act ResearchPoints.optimumGate) ∧
+  ResearchPoints.optimumValue = 576/625 ∧
+  ResearchPoints.optimumValue =
+    VisibilityOptimum.frobenius VisibilityOptimum.exampleMatrix + 2 * (144/625) ∧
+  ∀ W, RationalRecovery.Unitary (VisibilityBounds.act W) →
+    VisibilityOptimum.visibilitySq W VisibilityOptimum.exampleMatrix ≤
+      ResearchPoints.optimumValue
+
+contract Universe.ResearchPoints.obstructed_point :
+  VisibilityOptimum.frobenius VisibilityOptimum.obstructed = 3/8 ∧
+  VisibilityOptimum.detNorm VisibilityOptimum.obstructed = (3/16) * (3/16) ∧
+  RationalRecovery.Unitary (VisibilityBounds.act ResearchPoints.obstructedGate) ∧
+  ResearchPoints.obstructedValue = 121/162 ∧ 37/50 < ResearchPoints.obstructedValue ∧
+  (∀ W, RationalRecovery.Unitary (VisibilityBounds.act W) →
+    VisibilityOptimum.visibilitySq W VisibilityOptimum.obstructed < 3/4) ∧
+  ∀ q : Rat, q < 3/4 → ∃ W, RationalRecovery.Unitary (VisibilityBounds.act W) ∧
+    q < VisibilityOptimum.visibilitySq W VisibilityOptimum.obstructed
+
+contract Universe.ResearchPoints.triple_point :
+  Interference.Normalized (FragmentBudget.view TripleReaders.witness FragmentBudget.blind) ∧
+  ResearchPoints.tripleOverlap = 0 ∧
+  Interference.total Interference.wrong
+    (FragmentBudget.view TripleReaders.witness TripleReaders.parityReader) = 0 ∧
+  ResearchPoints.tripleError = 9/25 ∧
+  (∀ i, Interference.total Interference.wrong
+    (FragmentBudget.view TripleReaders.witness (FragmentBudget.reader i)) =
+      2 * ResearchPoints.tripleError) ∧
+  (∀ branch w, TripleReaders.witnessMass branch w = TripleReaders.law (9/25) branch w) ∧
+  ResearchPoints.tripleInformation = 1 ∧
+  ReaderIndependence.Exact TripleReaders.words (TripleReaders.witnessMass false)
+    (TripleReaders.witnessMass true) 0
+
+contract Universe.ResearchPoints.decoder_point :
+  ResearchPoints.decoderError = 1/5 ∧ ResearchPoints.decoderInformation = 9/25 ∧
+  ResearchPoints.decoderVisibility = 16/25 ∧
+  ResearchPoints.decoderVisibility =
+    4 * ResearchPoints.decoderError * (1 - ResearchPoints.decoderError) ∧
+  ResearchPoints.decoderVisibility = 1 - ResearchPoints.decoderInformation ∧
+  (∀ b, LocalRecovery.normSq (ResearchPoints.decoderG b) ≤
+    ResearchPoints.decoderP b * ResearchPoints.decoderQ b) ∧
+  ∀ G : Bool → Ring.Gauss,
+    (∀ b, LocalRecovery.normSq (G b) ≤
+      ResearchPoints.decoderP b * ResearchPoints.decoderQ b) →
+    LocalRecovery.normSq (Recoverability.total [false, true] G) ≤
+      ResearchPoints.decoderVisibility

@@ -1,4 +1,4 @@
-"""Certificato eseguibile del primo universo. Stampa 86 righe.
+"""Certificato eseguibile del primo universo. Stampa 92 righe.
 
 Una riga algebrica è dimostrata quando il resto è zero e l'espansione
 libera dei cofattori ridà il polinomio. Le righe della sezione Tempo non
@@ -1387,6 +1387,21 @@ def prove(world: QubitUniverse | None = None) -> list[Theorem]:
         holds,
         f"{detail}\n{cited}" if holds else detail,
     )
+    proven.extend(research_theorems())
+    return proven
+
+
+def research_theorems() -> list[Theorem]:
+    """The research section: closed points of the 2.0 results.
+
+    Every line recomputes its values from `universe.research_points`.
+    """
+    proven: list[Theorem] = []
+
+    def add(section: str, name: str, holds: bool, detail: str = "") -> None:
+        proven.append(Theorem(section, name, holds, detail))
+
+    from universe import research_points as research_module
     from universe.research_points import research_points
 
     # Representative checked points from accepted 2.0 research. A certificate
@@ -1396,10 +1411,22 @@ def prove(world: QubitUniverse | None = None) -> list[Theorem]:
         "2.0: copie e parità, errori dei lettori",
         "2.0: le fasi +i e −i sono distinguibili con XX e XY",
         "2.0: errore esatto di una quadratura e limite sui campioni",
+        "2.0: due lettori a errore 9/25, limite congiunto minimo 63/625 mai raggiunto",
+        "2.0: quattro calibrazioni fissano la risposta su un effetto non diagonale",
+        "2.0: ottimo con due parole accessibili, massimo 576/625 raggiunto",
+        "2.0: matrice ostruita, estremo 3/4 mai raggiunto e porta a 121/162",
+        "2.0: tre lettori a errore 9/25, limite congiunto zero e informazione uno",
+        "2.0: decodificatore a errore 1/5, il tetto 4e(1−e) = 16/25 è raggiunto",
     )
     try:
         research, upper = research_points()
-    except ValueError as reason:
+        joint = research_module.joint_point()
+        effect = research_module.effects_point()
+        optimum = research_module.optimum_point()
+        obstructed = research_module.obstructed_point()
+        triple = research_module.triple_point()
+        decoder = research_module.decoder_point()
+    except (ValueError, ArithmeticError) as reason:
         for line in research_lines:
             add("Ricerca 2.0", line, False, str(reason))
         return proven
@@ -1431,6 +1458,71 @@ def prove(world: QubitUniverse | None = None) -> list[Theorem]:
         "Ricerca 2.0",
         research_lines[3],
         sample_error == Fraction(2, 5) and 4 * (1 - sample_error) ** 2 == sample_bound,
+    )
+    nine = Fraction(9, 25)
+    # Two readers: the bound is the product of the masses of the one shared
+    # outcome, it is the least bound of the theorem, and it is not a norm.
+    add(
+        "Ricerca 2.0",
+        research_lines[4],
+        joint.errors == (nine, nine)
+        and joint.bound == joint.least == Fraction(63, 625)
+        and joint.least < joint.mirrored == Fraction(324, 625)
+        and not joint.norm
+        and joint.near == joint.least - joint.gap
+        and Fraction(62, 625) < joint.near < joint.least,
+    )
+    # The response Tr(ρE) and the linear formula on the four calibrations.
+    add(
+        "Ricerca 2.0",
+        research_lines[5],
+        effect.calibrations == (Fraction(1), nine, Fraction(1, 2), Fraction(1, 50))
+        and effect.response == effect.calibrated == Fraction(11, 125)
+        and effect.agree
+        and (effect.y_zero, effect.y_one) == (Fraction(1, 2), Fraction(1)),
+    )
+    # F + 2δ is reached by the explicit gate and by the general construction.
+    add(
+        "Ricerca 2.0",
+        research_lines[6],
+        optimum.frobenius == Fraction(288, 625)
+        and optimum.delta == Fraction(144, 625)
+        and optimum.unitary
+        and optimum.value == optimum.frobenius + 2 * optimum.delta
+        and optimum.value == optimum.attained == upper == Fraction(576, 625),
+    )
+    # D is a square, F + 2δ = 3/4 is not a norm: a unitary gate stays below.
+    blocked = obstructed.point
+    add(
+        "Ricerca 2.0",
+        research_lines[7],
+        blocked.frobenius == Fraction(3, 8)
+        and blocked.delta == Fraction(3, 16)
+        and blocked.attained is None
+        and blocked.unitary
+        and Fraction(37, 50) < blocked.value == Fraction(121, 162)
+        and blocked.value < blocked.frobenius + 2 * blocked.delta == Fraction(3, 4)
+        and obstructed.cut == (True, False)
+        and obstructed.beaten,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[8],
+        triple.overlap == g(0)
+        and triple.errors == (nine, nine, nine)
+        and triple.joint == 0
+        and triple.law
+        and triple.affinity == (Fraction(0), Fraction(0))
+        and triple.information == 1,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[9],
+        decoder.error == decoder.bayes == Fraction(1, 5)
+        and decoder.compatible
+        and decoder.information == Fraction(9, 25)
+        and decoder.visibility == decoder.ceiling == Fraction(16, 25)
+        and decoder.visibility == 1 - decoder.information,
     )
 
     return proven
