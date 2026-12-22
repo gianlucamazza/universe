@@ -2,6 +2,7 @@
 
 from fractions import Fraction
 
+from universe import angle
 from universe.angle import (
     DEGREE,
     SAMPLES,
@@ -181,3 +182,14 @@ def test_remainder_halves():
     assert rest <= cap
     holds, _detail = remainder_small_scan()
     assert holds
+
+
+def test_remainder_small_needs_its_hypothesis(monkeypatch):
+    # Outside the hypothesis the conclusion fails: N = 2, x = 3.
+    beyond, limit = angle.remainder_outside()
+    assert (beyond, limit) == (Fraction(90), Fraction(72))
+    # Without the filter the scan must notice.
+    monkeypatch.setattr(angle, "_within_half", lambda n, x: True)
+    holds, detail = angle.remainder_small_scan()
+    assert not holds
+    assert "N = 2, x = 3" in detail

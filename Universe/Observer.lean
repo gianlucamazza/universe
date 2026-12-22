@@ -287,8 +287,9 @@ theorem pointer_diag (ψ : Pair) :
 
 /-- L'apparato, che è un sottosistema, legge i pesi di Born del sistema evoluto.
 
-`Obs` è ora un teorema: dopo `CNOT` con un apparato in `|0⟩`, i pesi di
-`Φ|ψ⟩` sono la diagonale dello stato ridotto dell'apparato. -/
+Dopo `CNOT` con un apparato in `|0⟩`, i pesi di `Φ|ψ⟩` sono la diagonale
+dello stato ridotto dell'apparato. Il modulo quadro è nella definizione di
+`reduceRight`: la regola di Born è spostata lì, non derivata. -/
 theorem pointer_born (ψ : Pair) :
     polySame (reduceRight (applyCNOT (tensorPair (applyMat evolution ψ) ket0))).a01 [] ∧
       polySame (reduceRight (applyCNOT (tensorPair (applyMat evolution ψ) ket0))).a10 [] ∧
