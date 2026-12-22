@@ -192,3 +192,4 @@ import Universe.FragmentCriterion
 import Universe.LocalRecovery
 import Universe.RationalRecovery
 import Universe.AccessCeiling
+import Universe.VisibilityBounds

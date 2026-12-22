@@ -271,6 +271,8 @@ The first 2.0 batch asks what an observer inside the model can recover from the 
 
 ![Signed parity: the flips cancel, the string XZ recovers the signal, and the squared signals add up to 2 Σ|G|²](papers/figures/interferenza.svg)
 
+**Bounds for entangled branches.** A candidate gate gives a lower bound on squared visibility. An exact factorization of the cross matrix gives an upper bound for every local unitary. [The bounds coincide at 576/625](researches/limiti-visibilita.md) for a pair of entangled branches.
+
 ## What is proved
 
 **In short.** How to read the tables: each row is one fact. "Python" says how the certificate checks it, "Lean" names the theorems that prove it. A fact with both has been verified twice, by programs that share no code.
