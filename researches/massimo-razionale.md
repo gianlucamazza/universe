@@ -110,7 +110,9 @@ Il modulo Lean `Universe.VisibilityMaximum` formalizza i tre punti:
 Il sottoprogetto `descent/` formalizza il criterio generale: `Descent.root_mem` è la
 discesa, `Descent.complex_maximum` il massimo complesso, `Descent.rational_supremum` la
 densità, `Descent.criterion` e `Descent.maximum_iff` il criterio,
-`Descent.odd_maximum_iff` la dimensione dispari.
+`Descent.odd_maximum_iff` la dimensione dispari. L'[audit](realizzabilita-audit.md)
+registra la build indipendente di `descent/` e separa questo problema dalla
+realizzabilità degli stati.
 
 Che le unitarie ottime siano i fattori polari è algebra lineare standard. Il caso
 diagonale della discesa, in cui una somma razionale di radici quadrate positive di

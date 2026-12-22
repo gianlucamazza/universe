@@ -76,6 +76,9 @@ pq = a²+b²+c²+d² per interi a,b,c,d, quindi
 p/q = |(a+bi)/q|² + |(c+di)/q|². Basta un bit ancillare per
 distinguere i due contributi. Per massa zero si usano due ampiezze zero.
 Per e reale le radici quadrate reali delle masse bastano senza ancilla.
+In Lean la costruzione è in `Universe.StateRealization.realizable_iff`, con i
+testimoni in ingresso; il teorema di Lagrange vi resta un'ipotesi, come spiega la
+[nota sulla realizzabilità](realizzabilita-audit.md).
 
 [Python](../universe/triple_readers.py) realizza anche la decomposizione
 a quattro quadrati mediante ricerca esaustiva, destinata a piccoli
