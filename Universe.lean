@@ -215,6 +215,8 @@ il numero di campioni.
 coerenza quando il guadagno non è noto; una sola direzione non basta, due sì.
 `Universe.CollectiveCopies.joint_sharp` estende il limite a ogni misura congiunta su n
 copie; `povm_copies` copre le misure con più esiti.
+`Universe.CollectiveTightness.joint_unequal_samples` dà il limite lineare in n per moduli
+diversi; `linear_fails` mostra che il termine dei moduli serve.
 `Universe.EffectsDimension.unique` porta il teorema delle calibrazioni a ogni dimensione:
 n² bastano e ciascuna serve. `Universe.EffectsState.normalized_state_iff` dà il criterio
 di stato: matrice positiva e traccia uno.
