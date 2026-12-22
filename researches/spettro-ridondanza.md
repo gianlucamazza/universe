@@ -78,9 +78,21 @@ dell'errore, dati x ≤ 1 e y ≥ 0. `Universe.BlockRecords.packing_bound` e
 blocchi con esattamente r frammenti disgiunti che contengono un blocco.
 `Universe.BlockRecords.hidden_pair` e `Universe.BlockRecords.blind` sono
 l'identità di accoppiamento che rende uguali le tracce parziali.
-Il teorema come enunciato sopra non è in Lean: e è in generale
-irrazionale, e restano in prosa il passaggio dallo stato di m qubit alle
-somme accoppiate e il fatto che matrici ridotte uguali diano errore 1/2.
+[BlockStates.lean](../Universe/BlockStates.lean) lavora sullo stato. L'ampiezza
+di una configurazione è a se tutti i blocchi sono pari, b se sono tutti
+dispari, e l'elemento della matrice ridotta è la somma su tutte le parole
+nascoste. `Universe.BlockStates.reduced_blind` dice che, se manca un bit in
+ogni blocco, la matrice ridotta è la stessa nei due rami, fuori diagonale
+compresa. `Universe.BlockStates.blind_error` dice che ogni peso M sulle
+configurazioni visibili risponde allo stesso modo nei due rami: i due errori
+sommano alla traccia, quindi l'errore è 1/2. `Universe.BlockStates.full_block_reads`
+è il lato positivo: un blocco tutto visibile divide la massa in a² e b².
+Le ampiezze in Lean sono razionali e non normalizzate; il fattore comune è
+2^(m−r).
+
+Resta in prosa l'enunciato a V qualunque, perché e è in generale
+irrazionale, e il passaggio dal limite `optimal` a un effetto generico:
+che i suoi elementi diagonali soddisfino x ≤ 1 e y ≥ 0.
 
 [I test](../tests/test_block_records.py) verificano le 31 composizioni ordinate
 per m da 1 a 5 con (1,0) e (4/5,3/5). Calcolano le matrici ridotte esatte,

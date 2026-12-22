@@ -76,8 +76,10 @@ nessun gruppo minimo, la traccia parziale sui bit mancanti è la stessa nei
 due rami. `Universe.AccessRecords.matching` identifica la ridondanza con il
 massimo numero di gruppi minimi disgiunti. `Universe.AccessRecords.equality_case`
 e `Universe.AccessRecords.diagonal_transfer` sono i passi 2 e 1
-dell'argomento due su tre. La classificazione delle famiglie monotone e la
-dimensione minima tre non sono formalizzate.
+dell'argomento due su tre. `Universe.BlockStates.bridge` identifica quella
+traccia con la somma sulle parole nascoste dello stato a blocchi, quando
+ogni osservatore possiede bit distinti. La classificazione delle famiglie
+monotone e la dimensione minima tre non sono formalizzate.
 
 [Python](../universe/access_records.py) e [test](../tests/test_access_records.py)
 enumerano le 18 famiglie non costanti su tre osservatori, tutti gli otto

@@ -190,6 +190,10 @@ frammento proprio; `information_samples` porta `1 − I` nel limite sui campioni
 `Universe.BlockRecords.spectrum` conta i frammenti disgiunti che contengono un
 blocco di parità, da 1 a `m`; `Universe.AccessRecords.hidden_entry` e `matching`
 trattano famiglie di gruppi arbitrarie.
+`Universe.BlockStates.reduced_blind` deriva quella cecità dalla traccia parziale
+dello stato a blocchi, e `blind_error` dà errore 1/2 per ogni effetto sul frammento.
+`Universe.MixedStrategies.mixed_samples` estende il limite sui campioni alle
+strategie casuali.
 -/
 import Universe.Angle
 import Universe.Recovery
@@ -237,3 +241,4 @@ import Universe.PhaseEstimator
 import Universe.ResearchPoints
 import Universe.RecordSeparation
 import Universe.BlockStates
+import Universe.MixedStrategies

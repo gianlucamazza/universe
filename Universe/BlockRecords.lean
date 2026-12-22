@@ -8,8 +8,8 @@ una partizione di `m` registri in `r` blocchi con esattamente `r` frammenti
 disgiunti autorizzati. `hidden_pair` e `blind` sono l'identità che rende
 uguali le tracce parziali dei due rami quando manca un bit per blocco.
 `optimal` è il limite `2b²` sul doppio dell'errore di un effetto.
-Il legame fra queste identità e lo stato di m qubit è nella nota
-`researches/spettro-ridondanza.md`, non in questo file.
+Il legame fra queste identità e lo stato di m qubit è in
+`Universe.BlockStates`, che le ottiene dalla traccia parziale.
 -/
 import Universe.Ring
 
