@@ -82,11 +82,11 @@ Milestone 4 of [`universe-2.md`](universe-2.md).
 
 - Promote general theorems to the certificate and the contracts. `Universe.ResearchPoints` holds sample points: the certificate now also holds point claims for the least joint bound of two readers, general effects, the two-word optimum and the obstructed matrix, three readers, and the decoder ceiling, and then for two and three unequal readers, the Shapley contribution, the unknown gain, noise channels and qutrit effects.
 - Done for the candidate: [the formal research note](../papers/universe-2.md) summarizes the chain, examples, limitations and initial prior-art comparison.
-- Review each claim of novelty against the literature, then release 2.0.0. The review is done, see [`prior-art-review.md`](../papers/prior-art-review.md): most results are known or corollaries, and the paper now cites them. Left: the 2.0.0 release.
+- Review each claim of novelty against the literature, then release 2.0.0. The review is done, see [`prior-art-review.md`](../papers/prior-art-review.md): most results are known or corollaries, and the paper now cites them. Left: the 2.0.0 release, once the criteria of the 2.0 plan are met.
 
 ## Order
 
-Phases 1 and 3 are done within the limits stated above, and so is the second item of phase 4. Phase 2 has both the criterion and the general threshold construction for two accessible words; higher dimensions remain open. The first item of phase 4 and phase 5 now have a concrete verification cycle, alongside the remaining arithmetic of phase 2. Phase 6 closes the final release. The v2.0.0-rc.1 candidate is a scoped research snapshot, not completion of the roadmap.
+Phases 1 and 3 are done within the limits stated above, and so is the second item of phase 4. Phase 2 has both the criterion and the general threshold construction for two accessible words; higher dimensions remain open. The first item of phase 4 and phase 5 now have a concrete verification cycle, alongside the remaining arithmetic of phase 2. Phase 6 closes the final release. The v2.0.0-rc.1 and v2.0.0-rc.2 candidates are scoped research snapshots, not completion of the roadmap.
 
 ## Next verification cycle
 

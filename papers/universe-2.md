@@ -1,6 +1,6 @@
 # Universe 2.0: recovery, records and phase identification
 
-Research release candidate, 22 December 2026. This note describes the
+Research release candidate 2.0.0-rc.2, 22 December 2026. This note describes the
 mathematical model implemented in the repository, not a cosmology or a
 claim of new physical laws. Arithmetic in the kernel is exact over
 Gaussian rationals. A general Lean theorem is not a proof of Python
@@ -166,20 +166,20 @@ Run `./check-pythons.sh` (Python 3.11 and 3.14), the pinned Lean
 toolchain, `lake env lean Audit.lean`, and `lake exe points | diff - points.txt`. The audit checks the transitive axioms of every theorem declaration rooted at the Universe namespace. Lean's standard
 axioms are permitted; `sorryAx` and additional postulates are not.
 
-Since the candidate, `main` has gained results that this note lists as
+The second candidate adds results that the first one listed as
 open: the least bound for readers with unequal errors
 (`Universe.TwoUnequalReaders.least_cut`), an order-independent
 contribution of each reader (`Universe.ShapleyReaders.readers_share`),
 and the estimate of the coherence with an unknown gain
 (`Universe.UnknownGain.amplitude_risk`), explicit noise channels
 (`Universe.NoiseChannels.bit_flip_mixing`), and the qutrit form of the
-calibration theorem (`Universe.EffectsQutrit.unique`). They are not
-part of the candidate.
+calibration theorem (`Universe.EffectsQutrit.unique`). It also adds the arithmetic criterion
+for rational maxima in any dimension, in the separate Mathlib package
+`descent/` (`Descent.criterion`, `Descent.maximum_iff`), with a
+[draft preprint](arithmetic-attainment/main.tex).
 
 The candidate is not the final 2.0 release. The remaining criteria are
 tracked in [the 2.0 plan](../plans/universe-2.md) and
 [the scientific roadmap](../plans/scientific-roadmap.md). In particular
-the general redundancy threshold, order-independent contribution,
-higher-dimensional recoverability, physical noise, and the complete
-review of novelty remain open. The latter two directions and higher
-dimensions are not advertised as part of the verified candidate.
+a formal redundancy threshold, measurement assumptions in general
+dimension, and an external review of novelty remain open.

@@ -21,7 +21,7 @@ They check at different levels: Python checks finite samples of some statements 
 
 ### Universe 2.0 release candidate
 
-The `v2.0.0-rc.1` research snapshot expands the exact certificate and the formal recovery, records and phase-identification results. See the [2.0 research note](papers/universe-2.md) for assumptions, verified results, prior art and remaining work. This is a prerelease, not a claim that the final 2.0 criteria have been met.
+The `v2.0.0-rc.2` research snapshot adds the arithmetic criterion for rational maxima in any dimension, unequal readers, an order-independent contribution of each reader, noise channels, qutrit effects and estimation with an unknown gain. See the [2.0 research note](papers/universe-2.md) for assumptions, verified results, prior art and remaining work. This is a prerelease, not a claim that the final 2.0 criteria have been met.
 
 ### Where it is going
 
@@ -434,6 +434,7 @@ Proved in Lean and reproduced by the Python tests; selected exact points now app
 - [`researches/coerenza-osservabile.md`](researches/coerenza-osservabile.md): the recovered gain is the coherence of the system, entry by entry.
 - [`researches/lettori-correlati.md`](researches/lettori-correlati.md): the visibility bound from the joint readings of correlated observers.
 - [`researches/indipendenza-lettori.md`](researches/indipendenza-lettori.md): independent readers multiply their bounds; correlated ones can do better or worse.
+- [`researches/polare-razionale.md`](researches/polare-razionale.md): exact Python and Lean certificates for an attained optimum in any dimension.
 - [`researches/contributo-osservatore.md`](researches/contributo-osservatore.md): the exact criterion for one more observer to tighten the bound.
 - [`researches/campioni-finiti.md`](researches/campioni-finiti.md): how many trials it takes to tell two phases apart, as a function of the visibility, and the exact risk of the [phase estimate](researches/stima-fase.md).
 - [`plans/internal-observers.md`](plans/internal-observers.md): the three experiments with internal observers, and their limits.
