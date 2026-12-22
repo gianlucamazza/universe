@@ -82,3 +82,5 @@ Il problema della ridondanza è precedente a questa costruzione, si vedano
 agli [stati GHZ generalizzati](https://arxiv.org/abs/0707.4428).
 La soglia qui riguarda l'errore binario, senza vincoli geometrici,
 dinamici o di non disturbo. Non si rivendica priorità scientifica.
+
+Con più qubit per osservatore si può classificare anche [quali gruppi leggono il ramo](accesso-registri.md).
