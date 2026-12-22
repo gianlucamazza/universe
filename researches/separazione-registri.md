@@ -53,7 +53,20 @@ coefficienti (a+b)/√2 e ±(a−b)/√2 sulle due parole costanti.
 Sono GHZ generalizzati, coerentemente con
 [Walck e Lyons](https://arxiv.org/abs/0707.4428). Non rivendichiamo priorità.
 
+[RecordSeparation.lean](../Universe/RecordSeparation.lean) tratta la parità
+per ogni numero di registri. `Universe.RecordSeparation.isometry` dà il
+prodotto interno 2ab, `Universe.RecordSeparation.decoded` le leggi
+dell'etichetta e `Universe.RecordSeparation.hidden` l'uguaglianza delle
+matrici ridotte, elemento per elemento, quando almeno un registro è escluso.
+`Universe.RecordSeparation.separation` li riunisce e
+`Universe.RecordSeparation.noisy` fissa i valori 49/625 e 24/25.
+`Universe.RecordSeparation.information_samples` porta I nel
+[limite sui campioni](campioni-finiti.md): 4 (1 − 2ε)² ≤ n (1 − I) |z − w|².
+Le ampiezze in Lean sono reali e la normalizzazione è una media. Il lato
+delle copie, il conteggio R e il fatto che matrici ridotte uguali diano
+errore 1/2 per ogni misura sono argomentati qui, non formalizzati.
+
 [Python](../universe/record_separation.py) e [test](../tests/test_record_separation.py)
 enumerano tutti i frammenti propri non vuoti per m da 2 a 6 e tre
-coppie di ampiezze. Il confronto delle leggi adattive usa tre prove.
-La costruzione esplicita ha costo esponenziale.
+coppie di ampiezze, per entrambi i codici. Il confronto delle leggi
+adattive usa tre prove. La costruzione esplicita ha costo esponenziale.

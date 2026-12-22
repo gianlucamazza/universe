@@ -184,6 +184,9 @@ sufficiente per una quadratura.
 `sharp_example`, anche per quadrature scelte in base agli esiti precedenti.
 `Universe.PhaseEstimator.phase_risk` dà il rischio esatto della stima a due
 quadrature, `(2 − |g|²) / (n |g|²)`.
+`Universe.RecordSeparation.separation` mostra registri di parità con lo stesso
+guadagno e la stessa informazione globale delle copie, ma ciechi su ogni
+frammento proprio; `information_samples` porta `1 − I` nel limite sui campioni.
 -/
 import Universe.Angle
 import Universe.Recovery

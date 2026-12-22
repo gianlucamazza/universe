@@ -1,3 +1,15 @@
+/-
+Stessa visibilità, diversa accessibilità del ramo.
+
+I rami `aE + bO` e `bE + aO` sono scritti su registri di parità: `E` e `O`
+sono le sovrapposizioni uniformi sulle parole pari e dispari. `isometry` dà
+il prodotto interno `2ab`, lo stesso delle copie. `decoded` dà le leggi
+dell'etichetta letta su tutti i registri, `(a², b²)` e `(b², a²)`. `hidden`
+dice che, escluso anche un solo registro, le matrici ridotte dei due rami
+coincidono elemento per elemento: nessun frammento proprio distingue i rami.
+`information_samples` unisce `V² + I ≤ 1` al limite sui campioni:
+`4 (1 − W)² ≤ n (1 − I) |z − w|²`.
+-/
 import Universe.AdaptivePhase
 import Universe.ObserverInformation
 
