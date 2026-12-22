@@ -295,3 +295,4 @@ import Universe.NoiseChannels
 import Universe.EffectsQutrit
 import Universe.CollectiveMeasurements
 import Universe.NoiseRecords
+import Universe.BlockEffects
