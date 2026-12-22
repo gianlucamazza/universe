@@ -14,11 +14,11 @@ costruisce la forma chiusa.
 from __future__ import annotations
 
 from universe.ontology import Operator
-from universe.ring import Law, g
+from universe.ring import Law, Poly, Ring, g
 
 
-def pauli(law: Law) -> tuple[Operator, Operator, Operator]:
-    ring = law.ring
+def pauli_on(ring: Ring) -> tuple[Operator, Operator, Operator]:
+    """Le matrici di Pauli su un anello qualsiasi, con `Y = [[0, −i], [i, 0]]`."""
     one, zero = ring.one(), ring.zero()
     i = ring.constant(g(0, 1))
     minus_i = ring.constant(g(0, -1))
@@ -28,13 +28,27 @@ def pauli(law: Law) -> tuple[Operator, Operator, Operator]:
     return sigma_x, sigma_y, sigma_z
 
 
+def pauli(law: Law) -> tuple[Operator, Operator, Operator]:
+    return pauli_on(law.ring)
+
+
+def axis_hamiltonian(ring: Ring, nx: Poly, ny: Poly, nz: Poly) -> Operator:
+    """`n · σ` su un anello qualsiasi. È l'unica definizione di `H`."""
+    sigma_x, sigma_y, sigma_z = pauli_on(ring)
+    return sigma_x.scale(nx) + sigma_y.scale(ny) + sigma_z.scale(nz)
+
+
 def hamiltonian(law: Law) -> Operator:
-    sigma_x, sigma_y, sigma_z = pauli(law)
-    return sigma_x.scale(law.nx) + sigma_y.scale(law.ny) + sigma_z.scale(law.nz)
+    return axis_hamiltonian(law.ring, law.nx, law.ny, law.nz)
+
+
+def evolution_cs(cosine: Poly, sine: Poly, generator: Operator) -> Operator:
+    """`c I − i s H` per coseno e seno qualsiasi. È l'unica definizione di `U`."""
+    eye = Operator.eye(cosine.ring, generator.n)
+    minus_i = cosine.ring.constant(g(0, -1))
+    return eye.scale(cosine) + generator.scale(minus_i * sine)
 
 
 def evolution(law: Law, generator: Operator) -> Operator:
     """Forma chiusa c I − i s H, i coefficienti dati da expCoeff_hamiltonian."""
-    eye = Operator.eye(law.ring, generator.n)
-    minus_i = law.ring.constant(g(0, -1))
-    return eye.scale(law.c) + generator.scale(minus_i * law.s)
+    return evolution_cs(law.c, law.s, generator)

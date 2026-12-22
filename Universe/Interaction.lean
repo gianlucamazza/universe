@@ -836,7 +836,8 @@ def reread (k : Fin 2) (ψ : Pair) : Quad :=
 
 `condition 0` è `(α, 0)` e `condition 1` è `(0, β)`. Le norme sono
 `bornPair ψ`: il peso dell'esito è il peso di Born del sistema.
-L'aggiornamento è questo teorema, nell'anello libero. -/
+La proiezione sull'apparato è la definizione di `condition`; dato quella,
+l'aggiornamento del sistema è questo teorema, nell'anello libero. -/
 theorem luders (ψ : Pair) :
     condition 0 (applyCNOT (tensorPair ψ ket0)) = ⟨ψ.a0, []⟩ ∧
       condition 1 (applyCNOT (tensorPair ψ ket0)) = ⟨[], ψ.a1⟩ ∧
