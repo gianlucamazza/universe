@@ -210,6 +210,9 @@ qualunque decodificatore del ramo, `V² ≤ 4e(1 − e)`, e `decoder_samples` ne
 il numero di campioni.
 `Universe.UnknownGain.amplitude_risk` dà il rischio esatto `(2 − V²)/n` della stima della
 coerenza quando il guadagno non è noto; una sola direzione non basta, due sì.
+`Universe.NoiseChannels.bit_flip_mixing` realizza la mescolanza simmetrica come canale
+fisico su un registro; `phase_flip_gain` e `dephased_samples` danno l'effetto del
+rumore di fase sul recupero e sui campioni.
 `Universe.ShapleyReaders.readers_share` divide l'informazione fra i lettori senza
 dipendere dall'ordine; `copies_parity` mostra che copie e parità hanno lo stesso
 valore e dividendi di coppia opposti.
