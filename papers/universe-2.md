@@ -153,10 +153,12 @@ note. No experimental validation or new law of physics is claimed.
 
 ## 7. Executable evidence and release boundary
 
-The research certificate has ten point claims, 20 research keys, and
-92 total lines. The exact Python–Lean point table has 115 entries.
-The six new point claims, type contracts and perturbation tests are in
-[PR #58](https://github.com/gianlucamazza/universe/pull/58).
+The research certificate has sixteen point claims, 40 research keys, and
+98 total lines. The exact Python–Lean point table has 135 entries.
+Six of the point claims, with type contracts and perturbation tests, are in
+[PR #58](https://github.com/gianlucamazza/universe/pull/58). The six after
+them cover two and three unequal readers, Shapley contributions, the
+unknown gain, noise channels and qutrit effects.
 All previously printed keys are retained.
 
 Run `./check-pythons.sh` (Python 3.11 and 3.14), the pinned Lean

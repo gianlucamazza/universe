@@ -1,15 +1,24 @@
 """Recompute the exact points from accepted 2.0 research.
 
-The first batch is `research_points`. The second batch has one function per
-result: each one recomputes its values from the inputs named here in capital
-letters, so that changing an input changes or rejects the certificate line.
+The first batch is `research_points`. The second and third batches have one
+function per result: each one recomputes its values from the inputs named
+here in capital letters, so that changing an input changes or rejects the
+certificate line.
 """
 
+from collections.abc import Hashable, Mapping
 from dataclasses import dataclass
 from fractions import Fraction as F
+from itertools import product
+from typing import TypeVar
 
 from universe import decoder_robustness as decoders
 from universe import effects_general as effects
+from universe import effects_qutrit as qutrit
+from universe import noise_channels as noise
+from universe import shapley_readers as shapley
+from universe import unequal_readers as unequal
+from universe import unknown_gain as gains
 from universe import visibility_optimum as optimal
 from universe.identifiability import correlations, phase_encode
 from universe.interference import error, overlap, weight
@@ -57,6 +66,27 @@ TRIPLE = (
 # Universe.DecoderRobustness.sharp_example: laws and compatible gains.
 DECODER_TABLE = {False: (F(4, 5), F(1, 5)), True: (F(1, 5), F(4, 5))}
 DECODER_GAIN = {False: g(F(2, 5)), True: g(F(2, 5))}
+# Universe.ResearchPoints.twoMixed and twoSpecular: two unequal errors a ≤ b.
+TWO_MIXED = (F(2, 9), F(5, 18))
+TWO_SPECULAR = (F(4, 25), F(1, 5))
+# Universe.ResearchPoints.threeLaw: three unequal errors and the joint error.
+THREE_ERRORS = (F(3, 20), F(1, 4), F(9, 20))
+THREE_DELTA = F(1, 10)
+# Universe.ShapleyReaders.copies_parity: the two masses of one label, and
+# Universe.ShapleyReaders.triple_values: the error of the three readers.
+SHAPLEY_MASSES = (F(16, 25), F(9, 25))
+SHAPLEY_ERROR = F(9, 25)
+# Universe.ResearchPoints.gainCoherence and the phase of regression_complex.
+GAIN_COHERENCE = g(F(3, 5))
+GAIN_PHASE = g(F(3, 5), F(4, 5))
+# Universe.ResearchPoints.noise_point: the flip on the register, the ancilla
+# that purifies a bit flip, and the flip on each of three registers.
+NOISE_FLIP = F(1, 5)
+NOISE_ANCILLA = (F(4, 5), F(3, 5))
+NOISE_MAJORITY = F(1, 10)
+# Universe.EffectsQutrit.sample and flat: the vectors of the two projectors.
+QUTRIT_STATE: qutrit.Vector = (g(F(1, 3)), g(0, F(2, 3)), g(F(2, 3)))
+QUTRIT_EFFECT: qutrit.Vector = (g(F(1, 3)), g(F(1, 3)), g(F(1, 3)))
 
 
 def research_points() -> tuple[dict[str, Gauss], F]:
@@ -304,4 +334,308 @@ def second_batch() -> dict[str, Gauss]:
         "research.decoder.error": g(decoder.error),
         "research.decoder.information": g(decoder.information),
         "research.decoder.visibility": g(decoder.visibility),
+        **third_batch(),
+    }
+
+
+K = TypeVar("K", bound=Hashable)
+
+
+def squared_affinity(table: Mapping[K, tuple[F, F]]) -> F | None:
+    """(Σ√(PQ))² when it is rational without adjoining roots.
+
+    Either every product PQ is a rational square, or all the nonzero
+    products are equal. Otherwise None.
+    """
+    products = [p * q for p, q in table.values() if p * q]
+    roots = [optimal.rational_sqrt(c) for c in products]
+    total = F(0)
+    for root in roots:
+        if root is None:
+            break
+        total += root
+    else:
+        return total * total
+    if len(set(products)) == 1:
+        return len(products) ** 2 * products[0]
+    return None
+
+
+def two_law(a: F, b: F, t: F, branch: bool) -> dict[tuple[bool, bool], F]:
+    """Universe.TwoUnequalReaders.law: `t` is the mass of the double error."""
+    table = {}
+    for x, y in product((False, True), repeat=2):
+        if x == branch:
+            table[(x, y)] = 1 - a - b + t if y == branch else b - t
+        else:
+            table[(x, y)] = a - t if y == branch else t
+    return table
+
+
+def two_corner(a: F, b: F, t: F, u: F) -> dict[tuple[bool, bool], tuple[F, F]]:
+    p, q = two_law(a, b, t, False), two_law(a, b, u, True)
+    if any(mass < 0 for mass in (*p.values(), *q.values())):
+        raise ValueError("expected 0 ≤ t, u ≤ a ≤ b ≤ 1/2")
+    return {z: (p[z], q[z]) for z in p}
+
+
+@dataclass(frozen=True)
+class TwoUnequal:
+    """Two unequal readers: the squared affinity at three corners and inside."""
+
+    specular: F | None
+    mixed: F | None
+    far: F | None
+    least: F | None
+    interior: bool
+
+
+def two_unequal_point(errors: tuple[F, F]) -> TwoUnequal:
+    a, b = errors
+    if not 0 <= a <= b <= F(1, 2):
+        raise ValueError("expected 0 ≤ a ≤ b ≤ 1/2")
+    least = squared_affinity(unequal.two_reader_minimum_table(errors))
+    # Universe.TwoUnequalReaders.corner_cut: no feasible pair goes below.
+    grid = [a * k / 4 for k in range(5)]
+    interior = least is not None and all(
+        affinity(dict(two_corner(a, b, t, u).items()))[1] ** 2 >= least
+        for t in grid
+        for u in grid
+    )
+    return TwoUnequal(
+        squared_affinity(two_corner(a, b, F(0), F(0))),
+        squared_affinity(two_corner(a, b, F(0), a)),
+        squared_affinity(two_corner(a, b, a, a)),
+        least,
+        interior,
+    )
+
+
+def reader_errors(
+    table: Mapping[tuple[int, ...], tuple[F, F]], readers: int
+) -> tuple[tuple[F, F], ...]:
+    """For each reader, the mass of the wrong bit in each of the two branches."""
+    return tuple(
+        (
+            sum((p for w, (p, _) in table.items() if w[i] == 1), F(0)),
+            sum((q for w, (_, q) in table.items() if w[i] == 0), F(0)),
+        )
+        for i in range(readers)
+    )
+
+
+@dataclass(frozen=True)
+class ThreeUnequal:
+    """Three unequal readers: disjoint laws, then a fixed joint error."""
+
+    zero_errors: tuple[tuple[F, F], ...]
+    zero_affinity: tuple[F, F]
+    information: F
+    errors: tuple[tuple[F, F], ...]
+    error: F
+    affinity: F | None
+
+
+def three_unequal_point() -> ThreeUnequal:
+    zero = unequal.zero_table(THREE_ERRORS)
+    mixed = unequal.mixed_table(THREE_ERRORS, THREE_DELTA)
+    return ThreeUnequal(
+        reader_errors(zero, 3),
+        affinity(dict(zero.items())),
+        information(zero),
+        reader_errors(mixed, 3),
+        decoders.bayes_error(mixed),
+        squared_affinity(mixed),
+    )
+
+
+@dataclass(frozen=True)
+class Shapley:
+    """Copies and parity: joint information, shares and dividends."""
+
+    joint: tuple[F, F]
+    copies: tuple[F, ...]
+    parity: tuple[F, ...]
+    agree: bool
+    redundancy: F
+    synergy: F
+    triple: tuple[F, ...]
+    triple_dividend: F
+
+
+def shapley_point() -> Shapley:
+    everyone = frozenset((0, 1))
+    copies = shapley.game(shapley.copies_table(*SHAPLEY_MASSES))
+    parity = shapley.game(shapley.parity_pair_table(*SHAPLEY_MASSES))
+    triple = shapley.game(parity_table(SHAPLEY_ERROR))
+    games = ((copies, 2), (parity, 2), (triple, 3))
+    return Shapley(
+        (copies(everyone), parity(everyone)),
+        tuple(shapley.shapley_by_orders(copies, 2)),
+        tuple(shapley.shapley_by_orders(parity, 2)),
+        all(
+            shapley.shapley_by_orders(v, n)
+            == shapley.shapley_by_dividends(v, n)
+            == shapley.shapley_by_last_arrival(v, n)
+            and sum(shapley.shapley_by_orders(v, n)) == v(frozenset(range(n)))
+            for v, n in games
+        ),
+        shapley.dividends(copies, 2)[everyone],
+        shapley.dividends(parity, 2)[everyone],
+        tuple(shapley.shapley_by_orders(triple, 3)),
+        shapley.dividends(triple, 3)[frozenset((0, 1, 2))],
+    )
+
+
+@dataclass(frozen=True)
+class Gain:
+    """Unknown gain: enumerated risks, the closed formula, the visibility."""
+
+    risks: tuple[F, F]
+    formula: tuple[F, F]
+    rotated: tuple[F, F]
+    second: F
+    visibility: F
+    blind: bool
+
+
+def gain_point() -> Gain:
+    a = GAIN_COHERENCE
+    turned = a * GAIN_PHASE
+    return Gain(
+        (gains.enumerated_risk(a, 1), gains.enumerated_risk(a, 2)),
+        (gains.risk(a, 1), gains.risk(a, 2)),
+        (gains.enumerated_risk(turned, 1), gains.enumerated_risk(turned, 2)),
+        gains.enumerated_second_moment(a, 2),
+        gains.expected_visibility(a, 2),
+        # Universe.UnknownGain.one_copy_blind
+        all(norm_sq(gains.amplitude(x, y)) == 2 for x, y in gains.joint_law(a, 1)),
+    )
+
+
+@dataclass(frozen=True)
+class Noise:
+    """Noise channels on the copy register: recovery factors and ceilings."""
+
+    phase: F
+    depolarize: F
+    bit: F
+    silent: Gauss
+    entries: bool
+    purified: F
+    realized: bool
+    ceiling: F
+    majority: F
+    majority_formula: F
+    majority_ceiling: F
+    product: F
+
+
+def noise_point() -> Noise:
+    zero, one = (g(1), g()), (g(), g(1))
+    cross = noise.outer(zero, one)
+    a, b = NOISE_ANCILLA
+    flip = b * b
+    # The channels as mixtures of unitary conjugations, not by their entries.
+    phased = noise.mixture(noise.phase_flip_terms(NOISE_FLIP), cross)
+    faded = noise.mixture(noise.depolarize_terms(NOISE_FLIP), cross)
+    flipped = noise.mixture(noise.bit_flip_terms(flip), cross)
+    u, v = noise.purified_branches(a, b)
+    p = noise.flip_law(NOISE_MAJORITY, False, 3)
+    q = noise.flip_law(NOISE_MAJORITY, True, 3)
+    majority = decoders.decoder_error({w: (p[w], q[w]) for w in p}, noise.majority)
+    return Noise(
+        norm_sq(noise.gain(noise.PAULI_X, phased)),
+        norm_sq(noise.gain(noise.PAULI_X, faded)),
+        norm_sq(noise.gain(noise.PAULI_X, flipped)),
+        noise.trace(flipped),
+        phased == noise.phase_flip(NOISE_FLIP, cross)
+        and faded == noise.depolarize(NOISE_FLIP, cross)
+        and flipped == noise.bit_flip(flip, cross),
+        norm_sq(noise.purified_gain(a, b)),
+        noise.trace_ancilla(u, v) == flipped,
+        noise.reading_ceiling(min(flip, 1 - flip)),
+        majority,
+        noise.majority_error(NOISE_MAJORITY),
+        decoders.visibility_ceiling(majority),
+        noise.independent_ceiling(NOISE_MAJORITY, 3),
+    )
+
+
+@dataclass(frozen=True)
+class Qutrit:
+    """A qutrit effect: its response and the nine calibrations."""
+
+    calibrations: tuple[F, ...]
+    effect: bool
+    response: F
+    calibrated: F
+    density: bool
+    agree: bool
+    y_mixed: F
+    y_tilted: F
+
+
+def qutrit_point() -> Qutrit:
+    state = qutrit.projector(QUTRIT_STATE)
+    effect = qutrit.projector(QUTRIT_EFFECT)
+    values = qutrit.calibrate(qutrit.trace_response(state))
+    # Universe.EffectsQutrit.eight_not_enough: the pair differs on Y12 only.
+    third = F(1, 3)
+    mixed = qutrit.Hermitian3(third, third, third)
+    tilted = qutrit.Hermitian3(third, third, third, c12=g(0, third))
+    return Qutrit(
+        values,
+        effect.is_effect(),
+        qutrit.trace_response(state)(effect),
+        qutrit.linear_response(values)(effect),
+        qutrit.density(values) == state,
+        mixed.is_psd()
+        and tilted.is_psd()
+        and all(
+            qutrit.trace(mixed, x) == qutrit.trace(tilted, x)
+            for x in qutrit.CALIBRATIONS[:8]
+        ),
+        qutrit.trace(mixed, qutrit.Y12),
+        qutrit.trace(tilted, qutrit.Y12),
+    )
+
+
+def _value(x: F | None) -> F:
+    if x is None:
+        raise ValueError("expected a rational squared affinity")
+    return x
+
+
+def third_batch() -> dict[str, Gauss]:
+    three, shares, gain, channel, effect = (
+        three_unequal_point(),
+        shapley_point(),
+        gain_point(),
+        noise_point(),
+        qutrit_point(),
+    )
+    return {
+        "research.unequal.two.mixed": g(_value(two_unequal_point(TWO_MIXED).least)),
+        "research.unequal.two.specular": g(
+            _value(two_unequal_point(TWO_SPECULAR).least)
+        ),
+        "research.unequal.three.information": g(three.information),
+        "research.unequal.three.error": g(three.error),
+        "research.unequal.three.affinity": g(_value(three.affinity)),
+        "research.shapley.share": g(shares.copies[0]),
+        "research.shapley.redundancy": g(shares.redundancy),
+        "research.shapley.synergy": g(shares.synergy),
+        "research.shapley.triple": g(shares.triple_dividend),
+        "research.gain.risk.one": g(gain.risks[0]),
+        "research.gain.risk.two": g(gain.risks[1]),
+        "research.gain.second": g(gain.second),
+        "research.gain.visibility": g(gain.visibility),
+        "research.noise.phase": g(channel.phase),
+        "research.noise.depolarize": g(channel.depolarize),
+        "research.noise.purified": g(channel.purified),
+        "research.noise.majority": g(channel.majority),
+        "research.qutrit.response": g(effect.response),
+        "research.qutrit.y.mixed": g(effect.y_mixed),
+        "research.qutrit.y.tilted": g(effect.y_tilted),
     }
