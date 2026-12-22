@@ -49,3 +49,5 @@ Resta fuori dalla formalizzazione:
 - Un criterio esatto dell'ottimo per rami entangled arbitrari, oltre agli esempi con matrice incrociata diagonale.
 
 Nessuno di questi risultati è ancora nel certificato 2.0.
+
+Il [rischio esatto dello stimatore a due quadrature](stima-fase.md) è formalizzato in Lean.
