@@ -210,6 +210,9 @@ qualunque decodificatore del ramo, `V² ≤ 4e(1 − e)`, e `decoder_samples` ne
 il numero di campioni.
 `Universe.UnknownGain.amplitude_risk` dà il rischio esatto `(2 − V²)/n` della stima della
 coerenza quando il guadagno non è noto; una sola direzione non basta, due sì.
+`Universe.ShapleyReaders.readers_share` divide l'informazione fra i lettori senza
+dipendere dall'ordine; `copies_parity` mostra che copie e parità hanno lo stesso
+valore e dividendi di coppia opposti.
 `Universe.TwoUnequalReaders.least_cut` dà il minimo del limite congiunto per due lettori
 con errori diversi, come taglio razionale.
 `Universe.UnequalReaders.realizes_zero` estende il risultato dei tre lettori a errori

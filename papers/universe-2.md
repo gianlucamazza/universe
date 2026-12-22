@@ -146,6 +146,14 @@ Run `./check-pythons.sh` (Python 3.11 and 3.14), the pinned Lean
 toolchain, `lake env lean Audit.lean`, and `lake exe points | diff - points.txt`. The audit checks the transitive axioms of every theorem declaration rooted at the Universe namespace. Lean's standard
 axioms are permitted; `sorryAx` and additional postulates are not.
 
+Since the candidate, `main` has gained results that this note lists as
+open: the least bound for readers with unequal errors
+(`Universe.TwoUnequalReaders.least_cut`), an order-independent
+contribution of each reader (`Universe.ShapleyReaders.readers_share`),
+and the estimate of the coherence with an unknown gain
+(`Universe.UnknownGain.amplitude_risk`). They are not part of the
+candidate.
+
 The candidate is not the final 2.0 release. The remaining criteria are
 tracked in [the 2.0 plan](../plans/universe-2.md) and
 [the scientific roadmap](../plans/scientific-roadmap.md). In particular
