@@ -26,11 +26,11 @@ Su n > 0 copie fresche per X e n per Y, tutte indipendenti, la stima è la media
 
 perché un esito ±1 di media m ha varianza 1 − m². Per Markov, P(|â − a|² ≥ δ²) ≤ (2 − |a|²) / (n δ²).
 
-Lo stimatore calibrato è ẑ = â / g. Gli stessi dati danno quindi
+Con g ≠ 0 lo stimatore calibrato è ẑ = â / g. Gli stessi dati danno quindi
 
     |g|² E |ẑ − z|² = E |â − a|²
 
-Il rischio della fase, (2 − V²)/(n V²), è il rischio della coerenza diviso per V². Non conoscere il guadagno non costa nulla nella stima di a: il numero di copie, 2n, è lo stesso. Il costo è altrove. Con guadagno ignoto la fase è la direzione di â, cioè â/|â|, che non è lineare negli esiti e in generale non è razionale. Vale però, senza radici: se â = s u con s ≥ 0 e u unitario, e a = V z, allora
+Il rischio della fase, (2 − V²)/(n V²), è il rischio della coerenza diviso per V². Non conoscere il guadagno non costa nulla nella stima di a: il numero di copie, 2n, è lo stesso. Il costo è altrove. Se il guadagno è reale positivo (o se se ne conosce e rimuove l'argomento), la fase si stima con la direzione di â: u = â/|â| per â ≠ 0, e u = 1 per â = 0. La convenzione allo zero è necessaria: con a = 3/5 e due prove per asse l'esito X = (−1,+1), Y = (+1,−1) ha probabilità 1/25 e dà â = 0. Per un guadagno complesso di argomento ignoto, la direzione stima invece la fase del prodotto a, non quella di z. Lo stimatore non è lineare negli esiti e in generale non è razionale. Vale però, senza radici: se â = s u con s ≥ 0 e u unitario, e a = V z con V > 0, allora
 
     V² |u − z|² ≤ 4 |â − a|²
 
@@ -42,7 +42,7 @@ Sulla carta, con la coda di Markov, P(|u − z|² ≥ δ²) ≤ 4 (2 − V²) / 
 
     E |â|² = |a|² + (2 − |a|²) / n
 
-Per n ≥ 2 la correzione (n |â|² − 2)/(n − 1) ha media esattamente |a|². Può essere negativa: vale −2 con n = 2 e â = 0. Con una prova per asse |â|² = 2 per ogni esito, e i dati non dicono nulla sulla visibilità.
+Per n ≥ 2 la correzione (n |â|² − 2)/(n − 1) ha media esattamente |a|². Può essere negativa: vale −2 con n = 2 e â = 0. Con una prova per asse |â|² = 2 per ogni esito, quindi questa sola statistica non distingue visibilità diverse. La legge completa degli esiti può invece distinguerle: P(X=+1,Y=+1) vale 2/5 per a=3/5 e 1/2 per a=1.
 
 Punti di controllo: con a = 3/5 il rischio è 41/25 per n = 1 e 41/50 per n = 2. Lo stesso vale per a = (3/5)(3 + 4i)/5 = (9 + 12i)/25, che ha lo stesso modulo. Con a = 3/5 e n = 2, E |â|² = 59/50 e la correzione ha media 9/25.
 
@@ -69,7 +69,7 @@ Il fattore 1 − T si annulla per T = 1, come deve.
 - due direzioni: `Universe.UnknownGain.reconstruct`, `Universe.UnknownGain.two_directions`, `Universe.UnknownGain.visibility_from_means`;
 - la stima: `Universe.UnknownGain.amplitude_unbiased`, `Universe.UnknownGain.amplitude_risk`, la forma senza divisioni `Universe.UnknownGain.amplitude_risk_scaled`, la coda `Universe.UnknownGain.amplitude_tail`;
 - il confronto con il guadagno noto: `Universe.UnknownGain.estimate_eq`, `Universe.UnknownGain.phase_risk_relation`, `Universe.UnknownGain.direction_error`;
-- la visibilità: `Universe.UnknownGain.amplitude_second`, `Universe.UnknownGain.visibility_unbiased`, `Universe.UnknownGain.one_copy_blind`;
+- la visibilità: `Universe.UnknownGain.amplitude_second`, `Universe.UnknownGain.visibility_unbiased`, `Universe.UnknownGain.one_copy_blind`, `Universe.UnknownGain.one_copy_law_witness`, `Universe.UnknownGain.zero_amplitude_witness`;
 - le decisioni: `Universe.UnknownGain.equal_modulus`, `Universe.UnknownGain.equal_modulus_samples`, `Universe.UnknownGain.modulus_counterexample`, `Universe.UnknownGain.amplitude_samples`;
 - i punti di controllo, per enumerazione: `Universe.UnknownGain.regression_real`, `Universe.UnknownGain.regression_complex`, `Universe.UnknownGain.regression_visibility`.
 
