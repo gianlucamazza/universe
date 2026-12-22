@@ -18,3 +18,4 @@ auditDescent
 #print axioms Descent.criterion
 #print axioms Descent.maximum_iff
 #print axioms Descent.rational_supremum
+#print axioms Descent.odd_maximum_iff

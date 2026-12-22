@@ -71,6 +71,25 @@ casuali 3×3 a entrate in ℤ[i], 75.947 casi con t intero (64.907 con √t irra
 danno tutti una R in ℚ(i), verificata in aritmetica esatta. La selezione
 dei casi è in virgola mobile. Questo controllo non sostituisce la prova.
 
+## Dimensione dispari
+
+**Se C è invertibile e di dimensione dispari, un ottimo t razionale è sempre
+raggiunto su ℚ(i).** Per queste matrici un massimo su ℚ(i) esiste dunque se e solo
+se t è razionale.
+
+Sia n = 2k + 1 e t ≠ 0 razionale. Per la discesa B = √t·√(C†C) ha entrate in ℚ(i),
+e B² = t·C†C. I determinanti danno (det B)² = t^(2k+1) |det C|². Poiché B è
+hermitiana, det B è reale, quindi t = |w|² con w = det B / (t^k det C) in ℚ(i): t è
+somma di due quadrati razionali e il criterio generale dà la porta.
+
+In dimensione pari la stessa uguaglianza dice solo che |det C|² è un quadrato, e
+l'ostacolo resta: l'esempio 2×2 con ottimo 3/4 è invertibile. L'invertibilità serve
+anche in dimensione dispari: lo stesso esempio, bordato con una riga e una colonna
+nulle, è 3×3, ha ancora ottimo 3/4 e non lo raggiunge.
+
+In Lean: `Descent.odd_two_squares` e `Descent.odd_maximum_iff`. Non c'è ancora un
+controllo Python su esempi.
+
 ## L'ostacolo dipende dal campo
 
 La stessa prova, con un campo F ⊂ ℂ chiuso per coniugio al posto di ℚ(i),
@@ -92,7 +111,8 @@ Il modulo Lean `Universe.VisibilityMaximum` formalizza i tre punti:
 `Universe.VisibilityMaximum.polar_iff` e `Universe.VisibilityMaximum.criterion`.
 Il sottoprogetto `descent/` formalizza il criterio generale: `Descent.root_mem` è la
 discesa, `Descent.complex_maximum` il massimo complesso, `Descent.rational_supremum` la
-densità, `Descent.criterion` e `Descent.maximum_iff` il criterio.
+densità, `Descent.criterion` e `Descent.maximum_iff` il criterio, `Descent.odd_maximum_iff` il
+caso dispari.
 
 Che le unitarie ottime siano i fattori polari è algebra lineare standard. Una breve
 ricerca non ha trovato il criterio aritmetico, ma non è una revisione della

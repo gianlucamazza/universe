@@ -11,6 +11,7 @@ nucleo non dipende da questo sottoprogetto.
 | `Descent.TraceNorm` | il massimo complesso di \|tr(UM)\| è tr √(M†M), raggiunto anche per M singolare  |
 | `Descent.Cayley`    | le unitarie su un sottocampo denso e chiuso per coniugio approssimano il massimo |
 | `Descent.Criterion` | il criterio per le porte su ℚ(i) (`criterion`, `maximum_iff`)                    |
+| `Descent.Odd`       | dimensione dispari e C invertibile: un ottimo razionale è raggiunto              |
 
 ```sh
 cd descent
