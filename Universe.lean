@@ -263,4 +263,5 @@ import Universe.MixedStrategies
 import Universe.LeastJointBound
 import Universe.EffectsGeneral
 import Universe.VisibilityOptimum
+import Universe.VisibilityPolar
 import Universe.RationalCut
