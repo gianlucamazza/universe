@@ -39,7 +39,7 @@ Il guadagno su n qubit è tr(C U†), con C il blocco fuori diagonale e U la por
 
 Dopo i bit flip la porta X su ogni registro recupera tutto, per ogni n e ogni p. Il guadagno 1 è quello senza rumore.
 
-**Un registro perso basta.** Se una sola posizione porta l'identità, cioè un registro non è accessibile, il guadagno è zero, qualunque porta agisca sulle altre (`Universe.NoiseRecords.one_lost_record`). Il tetto (4p(1 − p))ⁿ resta un maggiorante: con tutti i registri non accessibili la coerenza vera è zero.
+**Un registro perso basta.** Se una sola posizione porta l'identità, cioè un registro non è accessibile, il guadagno è zero, qualunque scelta di porte prodotto agisca sulle altre (`Universe.NoiseRecords.one_lost_record`). Il tetto (4p(1 − p))ⁿ resta un maggiorante: con tutti i registri non accessibili la coerenza vera è zero.
 
 Gli altri canali attenuano in modo esponenziale nel numero dei registri accessibili. A p = 1/5 con due registri: phase flip 9/25, bit flip 1.
 

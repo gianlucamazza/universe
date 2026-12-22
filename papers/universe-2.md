@@ -129,7 +129,7 @@ dimension of the 2×2 Hermitian matrices. The relevant theorems are
 `Universe.EffectsGeneral.three_not_enough`. This does not derive the
 calibrations from dynamics or select a unique experimental outcome.
 Since the candidate, `main` has the theorem in any dimension, with n²
-calibrations (`Universe.EffectsDimension.unique`).
+calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² values concerns arbitrary additive responses, not normalized positive states: the latter have trace one and therefore one fewer independent linear parameter. The general positivity converse is not yet formalized.
 
 ## 6. Prior art and scope of contribution
 
@@ -181,6 +181,11 @@ for rational maxima in any dimension, in the separate Mathlib package
 
 The candidate is not the final 2.0 release. The remaining criteria are
 tracked in [the 2.0 plan](../plans/universe-2.md) and
-[the scientific roadmap](../plans/scientific-roadmap.md). In particular
-a formal redundancy threshold, measurement assumptions in general
-dimension, and an external review of novelty remain open.
+[the scientific roadmap](../plans/scientific-roadmap.md). In particular,
+main after the tag contains [multi-record noise](../researches/rumore-registri.md),
+[block effects and threshold cuts](../researches/spettro-ridondanza.md)
+and [general-dimensional calibration uniqueness](../researches/effetti-dimensione.md).
+The exact redundancy count as one theorem, general multi-qubit threshold,
+general-dimensional positivity converse, post-tag certificate promotion
+and an independent external review of novelty remain open. The tagged
+candidate and main are different snapshots.
