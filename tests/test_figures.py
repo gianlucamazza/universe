@@ -138,7 +138,7 @@ def test_correlated_readers_bounds_and_trial_factors():
         low, high = affinity(table(both, both))
         assert low == high
         assert labels(svg, key) == [str(low**2), str(1 / low**2)]
-    # Different correlations in the two branches: the bound is irrational, its square is not.
+    # Different correlations per branch: the bound is irrational, its square is not.
     low, high = affinity(table(F(0), e))
     least = e * (1 - 2 * e)
     assert low**2 < least < high**2 and high - low <= F(4, 10**30)
