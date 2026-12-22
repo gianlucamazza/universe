@@ -82,7 +82,7 @@ Il codice Python è [`universe/effects_general.py`](../universe/effects_general.
 
 Limiti:
 
-- Vale per un qubit. Non è dimostrato nulla per dimensioni maggiori.
+- Vale per un qubit. Il qutrit, con nove calibrazioni, è in [effetti-qutrit.md](effetti-qutrit.md); la dimensione generale resta aperta.
 - Effetti e risposte sono razionali. Uno stato con vettore di Bloch irrazionale non è una risposta di questo tipo. Sugli effetti reali l'additività da sola non basta: lì serve la positività, o la continuità.
 - Il teorema non dice quale stato usare. Le calibrazioni restano ipotesi. Per lo stato campione `α = 3/5`, `β = −4i/5` il vettore è `(0, −24/25, −7/25)`, ma il legame fra lo stato e la risposta non è derivato.
 - La condizione `0 ≤ E ≤ I` è scritta con i determinanti. L'equivalenza con la positività dell'operatore non è formalizzata.
