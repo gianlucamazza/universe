@@ -127,8 +127,9 @@ Caves, Fuchs, Manne and Renes (2004), and the count four is the
 dimension of the 2×2 Hermitian matrices. The relevant theorems are
 `Universe.EffectsGeneral.unique` and
 `Universe.EffectsGeneral.three_not_enough`. This does not derive the
-calibrations from dynamics, generalize the theorem to arbitrary
-dimensions, or select a unique experimental outcome.
+calibrations from dynamics or select a unique experimental outcome.
+Since the candidate, `main` has the theorem in any dimension, with n²
+calibrations (`Universe.EffectsDimension.unique`).
 
 ## 6. Prior art and scope of contribution
 
