@@ -29,6 +29,8 @@ Il sistema è proporzionale a ∣0⟩u + z∣1⟩v. I rami u e v vivono sui siti
 | Copie rumorose                                     | molti lettori disgiunti non moltiplicano la soppressione se copiano lo stesso esito                                                              | `Universe.FragmentBudget.saturation`                                                              |
 | Errori mai simultanei                              | due lettori con gli stessi errori individuali vincolano più di due lettori indipendenti: 324/625 contro 331776/390625                            | `Universe.ReaderIndependence.marginals_insufficient`, `Universe.ReaderIndependence.below_product` |
 | [Copie e parità rumorose](separazione-registri.md) | stesso guadagno 24/25 e stessa informazione 49/625 dalla lettura di tutti i registri, ma con la parità nessun frammento proprio distingue i rami | `Universe.RecordSeparation.separation`, `Universe.RecordSeparation.noisy`                         |
+| [Blocchi di parità](spettro-ridondanza.md)         | a visibilità fissata il numero di frammenti disgiunti che leggono il ramo può essere ogni intero da 1 a m; con blocchi (2,2,1) è 3               | `Universe.BlockRecords.spectrum`, `Universe.BlockRecords.blind`                                   |
+| [Due su tre](accesso-registri.md)                  | ogni coppia legge il ramo e nessun singolo: serve dimensione locale tre, e il codice a tre qutrit la raggiunge                                   | `Universe.AccessRecords.hidden_entry`, `Universe.AccessRecords.matching`                          |
 | [Una prova, guadagno 3/5](campioni-finiti.md)      | z = 1 contro w = −1 in direzione X: errore 1/5, e la costante 4 del limite sui campioni è raggiunta                                              | `Universe.AdaptivePhase.sharp_example`                                                            |
 
 ## Che cosa è dimostrato
@@ -49,6 +51,7 @@ Resta fuori dalla formalizzazione:
 
 - Una misura del contributo di ciascun osservatore che non dipenda dall'ordine. Il [criterio esatto](contributo-osservatore.md) `Universe.ObserverContribution.contribution_iff` dice se il contributo è nullo; l'[informazione sul ramo](informazione-osservatori.md) lo misura lungo un ordine fissato.
 - Il minimo del limite congiunto a errori individuali fissati.
+- La formalizzazione dello [spettro della ridondanza](spettro-ridondanza.md) e delle [famiglie di accesso](accesso-registri.md): Lean ne dimostra gli ingredienti combinatori e algebrici, non gli enunciati sugli stati.
 - La statistica finita oltre le quadrature su copie fresche: POVM generali, misure collettive, copie correlate e guadagno ignoto.
 - Il rumore e le porte imperfette.
 - Il costo di decomporre la porta ottimale in porte elementari.

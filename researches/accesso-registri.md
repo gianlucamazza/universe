@@ -70,6 +70,15 @@ arbitrario richiede ulteriori condizioni, discusse da
 registri ridondanti si confronta con [Riedel](https://arxiv.org/abs/1608.05377).
 La priorità della formulazione a V fissata non è accertata.
 
+[AccessRecords.lean](../Universe/AccessRecords.lean) dimostra
+`Universe.AccessRecords.hidden_entry`: per un gruppo che non contiene
+nessun gruppo minimo, la traccia parziale sui bit mancanti è la stessa nei
+due rami. `Universe.AccessRecords.matching` identifica la ridondanza con il
+massimo numero di gruppi minimi disgiunti. `Universe.AccessRecords.equality_case`
+e `Universe.AccessRecords.diagonal_transfer` sono i passi 2 e 1
+dell'argomento due su tre. La classificazione delle famiglie monotone e la
+dimensione minima tre non sono formalizzate.
+
 [Python](../universe/access_records.py) e [test](../tests/test_access_records.py)
 enumerano le 18 famiglie non costanti su tre osservatori, tutti gli otto
 gruppi e due coppie di ampiezze. Confrontano matrici ridotte, errore della

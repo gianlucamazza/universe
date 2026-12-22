@@ -1,3 +1,16 @@
+/-
+Spettro della ridondanza: gli ingredienti combinatori e algebrici.
+
+I registri sono divisi in blocchi e l'etichetta del ramo è la parità comune
+di ogni blocco. `packing_bound` limita il numero di frammenti disgiunti che
+contengono un blocco intero; `spectrum` costruisce, per ogni `1 ≤ r ≤ m`,
+una partizione di `m` registri in `r` blocchi con esattamente `r` frammenti
+disgiunti autorizzati. `hidden_pair` e `blind` sono l'identità che rende
+uguali le tracce parziali dei due rami quando manca un bit per blocco.
+`optimal` è il limite `2b²` sul doppio dell'errore di un effetto.
+Il legame fra queste identità e lo stato di m qubit è nella nota
+`researches/spettro-ridondanza.md`, non in questo file.
+-/
 import Universe.Ring
 
 namespace Universe.BlockRecords

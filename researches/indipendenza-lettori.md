@@ -14,6 +14,8 @@ Due osservatori binari sbagliano ciascuno con probabilità 9/25, in entrambi i r
 | Indipendenti              | 81/625 | 331776/390625 ≈ 84,93% |
 | Mai simultanei            | 0      | 324/625 = 51,84%       |
 
+![Due lettori con lo stesso errore 9/25: il limite su V² e il numero minimo di prove dipendono dalla correlazione degli errori](../papers/figures/lettori.svg)
+
 La terza riga falsifica un'ipotesi naturale, che l'indipendenza sia il caso più restrittivo. Due errori che non capitano mai insieme vincolano molto di più: due esiti concordi sono certamente corretti. Uno stato esplicito su ℚ(i) raggiunge 324/625.
 
 La parità è il caso limite. Ciascun osservatore da solo ha B = 1 e non vincola nulla. Insieme danno B = 0 e nessuna interferenza è recuperabile.

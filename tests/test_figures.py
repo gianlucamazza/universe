@@ -11,6 +11,7 @@ from universe.interaction import controlled
 from universe.observer import purity, reduced
 from universe.ontology import Operator, State, tensor_state
 from universe.qubits import fanout
+from universe.readers import affinity
 from universe.records import record_coherence
 from universe.recovery import undo_records
 from universe.ring import Ring, g
@@ -118,3 +119,20 @@ def test_effect_levels_and_marked_point():
             x, y = coordinates(line.get("x" + end), line.get("y" + end))
             # The drawing rounds coordinates to a tenth of a pixel.
             assert abs(diagonal_weight(p, x, y) - F(level)) <= F(1, 6000)
+
+
+def test_correlated_readers_bounds_and_trial_factors():
+    svg = figure("lettori")
+    e = F(9, 25)
+    for key, both in (("copies", e), ("independent", e * e), ("never", F(0))):
+        # Outcomes: both right, one wrong (twice), both wrong; mirrored in branch 1.
+        table = {
+            "00": (1 - 2 * e + both, both),
+            "01": (e - both, e - both),
+            "10": (e - both, e - both),
+            "11": (both, 1 - 2 * e + both),
+        }
+        low, high = affinity(table)
+        assert low == high
+        assert labels(svg, key) == [str(low**2), str(1 / low**2)]
+    assert F(576, 625) > F(331776, 390625) > F(324, 625)

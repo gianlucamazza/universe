@@ -70,6 +70,18 @@ R(9/25) = 3. Due bit presi uno da ciascuna coppia sono ciechi.
 
 ## Evidenze e limiti
 
+[BlockRecords.lean](../Universe/BlockRecords.lean) dimostra gli ingredienti
+su razionali. `Universe.BlockRecords.optimal` è il limite 2b² sul doppio
+dell'errore, dati x ≤ 1 e y ≥ 0. `Universe.BlockRecords.packing_bound` e
+`Universe.BlockRecords.universal_upper` limitano i frammenti disgiunti, e
+`Universe.BlockRecords.spectrum` dà per ogni 1 ≤ r ≤ m una partizione in r
+blocchi con esattamente r frammenti disgiunti che contengono un blocco.
+`Universe.BlockRecords.hidden_pair` e `Universe.BlockRecords.blind` sono
+l'identità di accoppiamento che rende uguali le tracce parziali.
+Il teorema come enunciato sopra non è in Lean: e è in generale
+irrazionale, e restano in prosa il passaggio dallo stato di m qubit alle
+somme accoppiate e il fatto che matrici ridotte uguali diano errore 1/2.
+
 [I test](../tests/test_block_records.py) verificano le 31 composizioni ordinate
 per m da 1 a 5 con (1,0) e (4/5,3/5). Calcolano le matrici ridotte esatte,
 l'errore della lettura computazionale e il massimo disgiunto per enumerazione.

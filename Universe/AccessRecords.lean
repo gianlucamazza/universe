@@ -1,3 +1,13 @@
+/-
+Famiglie di accesso: quali gruppi di osservatori leggono il ramo.
+
+Ogni gruppo minimo è una riga con un bit fisico per membro. `hole` dice che
+a un gruppo non autorizzato manca almeno un bit in ogni riga. `entry` è la
+traccia parziale non normalizzata sui bit mancanti e `hidden_entry` mostra
+che coincide nei due rami. `matching` identifica la ridondanza con il
+massimo numero di gruppi minimi disgiunti. `equality_case` e
+`diagonal_transfer` sono i passi algebrici dell'argomento due su tre.
+-/
 import Universe.BlockRecords
 
 namespace Universe.AccessRecords

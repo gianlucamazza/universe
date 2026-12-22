@@ -187,6 +187,9 @@ quadrature, `(2 − |g|²) / (n |g|²)`.
 `Universe.RecordSeparation.separation` mostra registri di parità con lo stesso
 guadagno e la stessa informazione globale delle copie, ma ciechi su ogni
 frammento proprio; `information_samples` porta `1 − I` nel limite sui campioni.
+`Universe.BlockRecords.spectrum` conta i frammenti disgiunti che contengono un
+blocco di parità, da 1 a `m`; `Universe.AccessRecords.hidden_entry` e `matching`
+trattano famiglie di gruppi arbitrarie.
 -/
 import Universe.Angle
 import Universe.Recovery
