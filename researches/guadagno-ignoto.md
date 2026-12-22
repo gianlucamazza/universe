@@ -82,7 +82,7 @@ Limiti:
 - **Ottimalità.** Nessuna. Non è dimostrato che â, o la correzione della visibilità, abbiano rischio minimo. La varianza della correzione non è calcolata.
 - **Fase.** Il rischio esatto della direzione â/|â| non è calcolato: richiede radici. C'è solo il maggiorante deterministico.
 - **Visibilità.** Si stima V², non V.
-- **Limite necessario.** La costante 4 è dimostrata solo a moduli uguali. Il limite con 1 − T vale per direzioni fissate; la versione adattiva e la costante migliore non sono dimostrate.
+- **Limite necessario.** La costante 4 è dimostrata solo a moduli uguali. Il limite con 1 − T vale per direzioni fissate; la versione adattiva è nella nota sui [canali di Kraus](canali-kraus.md) (`Universe.AdaptiveGain.adaptive_amplitude_samples`), la costante migliore non è dimostrata.
 
 ## Che cosa è noto
 
