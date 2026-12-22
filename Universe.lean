@@ -205,9 +205,28 @@ serve che `D` sia un quadrato razionale `δ²` e `F + 2δ` una somma di due quad
 `Universe.RationalCut.cut` chiude il caso a due parole: ogni valore sotto `F + 2√D` è
 superato da una porta su ℚ(i), e `maximum_iff` dice che un massimo esiste se e solo
 se vale il criterio.
+`Universe.VisibilityMaximum.polar_iff` porta l'esistenza del massimo a dimensione
+arbitraria: un massimo non nullo su ℚ(i) esiste se e solo se `C*C = |c|² R²` con `R`
+razionale, positiva e di traccia uno.
 `Universe.DecoderRobustness.error_ceiling` limita la visibilità con l'errore di un
 qualunque decodificatore del ramo, `V² ≤ 4e(1 − e)`, e `decoder_samples` ne ricava
 il numero di campioni.
+`Universe.UnknownGain.amplitude_risk` dà il rischio esatto `(2 − V²)/n` della stima della
+coerenza quando il guadagno non è noto; una sola direzione non basta, due sì.
+`Universe.CollectiveMeasurements.collective_samples` mostra che su due copie una misura
+congiunta non supera il limite delle quadrature adattive; con copie correlate sì.
+`Universe.EffectsQutrit.unique` porta il teorema delle calibrazioni al qutrit: nove
+bastano, otto no.
+`Universe.NoiseChannels.bit_flip_mixing` realizza la mescolanza simmetrica come canale
+fisico su un registro; `phase_flip_gain` e `dephased_samples` danno l'effetto del
+rumore di fase sul recupero e sui campioni.
+`Universe.ShapleyReaders.readers_share` divide l'informazione fra i lettori senza
+dipendere dall'ordine; `copies_parity` mostra che copie e parità hanno lo stesso
+valore e dividendi di coppia opposti.
+`Universe.TwoUnequalReaders.least_cut` dà il minimo del limite congiunto per due lettori
+con errori diversi, come taglio razionale.
+`Universe.UnequalReaders.realizes_zero` estende il risultato dei tre lettori a errori
+individuali diversi.
 `Universe.TripleReaders.exact_zero` mostra che con tre lettori correlati il limite
 congiunto si annulla a qualunque errore individuale.
 -/
@@ -253,6 +272,8 @@ import Universe.BlockRecords
 import Universe.AccessRecords
 import Universe.ObserverInformation
 import Universe.DecoderRobustness
+import Universe.UnequalReaders
+import Universe.TwoUnequalReaders
 import Universe.FiniteIdentifiability
 import Universe.AdaptivePhase
 import Universe.PhaseEstimator
@@ -263,5 +284,11 @@ import Universe.MixedStrategies
 import Universe.LeastJointBound
 import Universe.EffectsGeneral
 import Universe.VisibilityOptimum
+import Universe.VisibilityMaximum
 import Universe.VisibilityPolar
 import Universe.RationalCut
+import Universe.UnknownGain
+import Universe.ShapleyReaders
+import Universe.NoiseChannels
+import Universe.EffectsQutrit
+import Universe.CollectiveMeasurements

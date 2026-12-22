@@ -30,7 +30,7 @@ L'ipotesi più forte V² ≤ [4ε(1−ε)]^Rε senza intervento fallisce. Distri
 - [Englert, 1996](https://doi.org/10.1103/PhysRevLett.77.2154) stabilisce la dualità tra visibilità e informazione sul cammino. Qui usiamo il vantaggio di un lettore specifico, anche subottimale.
 - [Riedel, 2017](https://arxiv.org/abs/1608.05377) studia registrazioni ridondanti e struttura dei rami. Il nostro criterio riguarda un bit prefissato e una soglia di errore.
 - [Miatto et al.](https://arxiv.org/abs/1410.2313) ottimizzano la cancellazione con accesso limitato all'ambiente. Il nostro limite usa la persistenza di un lettore e una visibilità ottenuta.
-- [Modi et al.](https://arxiv.org/abs/1608.01695) trattano le fasi nascoste nelle correlazioni. Qui la fase si legge dopo il recupero, con guadagno calibrato.
+- Modi et al., [Masking quantum information is impossible](https://arxiv.org/abs/1608.01695), trattano l'informazione nascosta nelle correlazioni. Qui la fase si legge dopo il recupero, con guadagno calibrato.
 - [Taylor e McCulloch](https://arxiv.org/abs/2308.04494) confrontano costi di distinzione e interferenza. Contiamo siti toccati, anche da circuiti profondi.
 
 Il contributo proposto è una formalizzazione finita e verificabile di queste connessioni. La priorità scientifica resta da stabilire. Prima di promuovere le prove nel certificato occorrono revisione delle ipotesi, contratti e punti razionali indipendenti.

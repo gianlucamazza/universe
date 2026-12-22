@@ -193,6 +193,18 @@ open Universe
 -- refs Universe.ResearchPoints.triple_point
 -- claim 2.0: decodificatore a errore 1/5, il tetto 4e(1−e) = 16/25 è raggiunto
 -- refs Universe.ResearchPoints.decoder_point
+-- claim 2.0: due lettori diseguali, il taglio minimo è 16/81 misto e 16/125 speculare
+-- refs Universe.ResearchPoints.two_unequal_point
+-- claim 2.0: tre lettori diseguali, affinità zero e 9/25 a errore congiunto 1/10
+-- refs Universe.ResearchPoints.three_unequal_point
+-- claim 2.0: copie e parità, stessa quota di Shapley 49/1250 e dividendi ∓49/625
+-- refs Universe.ResearchPoints.shapley_point
+-- claim 2.0: guadagno ignoto, rischi 41/25 e 41/50 e visibilità stimata 9/25
+-- refs Universe.ResearchPoints.gain_point
+-- claim 2.0: canali di rumore, fattori 9/25 e 16/25 e tetto 576/625 raggiunto
+-- refs Universe.ResearchPoints.noise_point
+-- claim 2.0: nove calibrazioni fissano la risposta 13/81 su un effetto del qutrit
+-- refs Universe.ResearchPoints.qutrit_point
 
 open Lean Elab Command
 
@@ -1569,3 +1581,125 @@ contract Universe.ResearchPoints.decoder_point :
       ResearchPoints.decoderP b * ResearchPoints.decoderQ b) →
     LocalRecovery.normSq (Recoverability.total [false, true] G) ≤
       ResearchPoints.decoderVisibility
+
+contract Universe.ResearchPoints.two_unequal_point :
+  ResearchPoints.twoMixed = 16/81 ∧ ResearchPoints.twoMixed < 4*(2/9)*(5/18) ∧
+  ResearchPoints.twoSpecular = 16/125 ∧
+  ResearchPoints.twoSpecular < (8/25 + 2/25)*(8/25 + 2/25) ∧
+  (∀ v : Rat, 0 ≤ v →
+    ((∀ t u : Rat, 0 ≤ t → t ≤ 2/9 → 0 ≤ u → u ≤ 2/9 →
+      ReaderIndependence.Lower ReaderIndependence.outcomes
+        (TwoUnequalReaders.law (2/9) (5/18) t false)
+        (TwoUnequalReaders.law (2/9) (5/18) u true) v) ↔
+      v*v ≤ ResearchPoints.twoMixed)) ∧
+  ∀ v : Rat, 0 ≤ v →
+    ((∀ t u : Rat, 0 ≤ t → t ≤ 4/25 → 0 ≤ u → u ≤ 4/25 →
+      ReaderIndependence.Lower ReaderIndependence.outcomes
+        (TwoUnequalReaders.law (4/25) (1/5) t false)
+        (TwoUnequalReaders.law (4/25) (1/5) u true) v) ↔
+      v*v ≤ ResearchPoints.twoSpecular)
+
+contract Universe.ResearchPoints.three_unequal_point :
+  (∀ branch i, UnequalReaders.marginal (3/20) (1/4) (9/20) branch i =
+    UnequalReaders.errors (3/20) (1/4) (9/20) i) ∧
+  ReaderIndependence.Exact TripleReaders.words
+    (UnequalReaders.law (3/20) (1/4) (9/20) false)
+    (UnequalReaders.law (3/20) (1/4) (9/20) true) 0 ∧
+  ResearchPoints.threeInformation = 1 ∧
+  (∀ branch w, 0 ≤ ResearchPoints.threeLaw branch w) ∧
+  (∀ branch, JointReaders.sum TripleReaders.words (ResearchPoints.threeLaw branch) = 1) ∧
+  (∀ branch i, (JointReaders.sum TripleReaders.words fun w =>
+    if TripleReaders.bit w i = branch then 0 else ResearchPoints.threeLaw branch w) =
+      UnequalReaders.errors (3/20) (1/4) (9/20) i) ∧
+  ResearchPoints.threeError = 1/10 ∧
+  (∀ d : TripleReaders.Word → Bool, 2 * ResearchPoints.threeError ≤
+    DecoderRobustness.wrongMass TripleReaders.words (ResearchPoints.threeLaw false)
+      (ResearchPoints.threeLaw true) d) ∧
+  ResearchPoints.threeAffinity = 9/25 ∧
+  ReaderIndependence.Lower TripleReaders.words (ResearchPoints.threeLaw false)
+    (ResearchPoints.threeLaw true) (3/5) ∧
+  ∀ s : Rat, 0 ≤ s →
+    ReaderIndependence.Lower TripleReaders.words (ResearchPoints.threeLaw false)
+      (ResearchPoints.threeLaw true) s →
+    s*s ≤ ResearchPoints.threeAffinity
+
+contract Universe.ResearchPoints.shapley_point :
+  ResearchPoints.shapleyCopies [true,true] = 49/625 ∧
+  ResearchPoints.shapleyParity [true,true] = 49/625 ∧
+  ResearchPoints.shapleyShare = 49/1250 ∧
+  ShapleyReaders.shapley ResearchPoints.shapleyCopies [true,true] 1 =
+    ResearchPoints.shapleyShare ∧
+  ShapleyReaders.shapley ResearchPoints.shapleyParity [true,true] 0 =
+    ResearchPoints.shapleyShare ∧
+  ShapleyReaders.shapley ResearchPoints.shapleyParity [true,true] 1 =
+    ResearchPoints.shapleyShare ∧
+  ResearchPoints.shapleyRedundancy = -49/625 ∧ ResearchPoints.shapleySynergy = 49/625 ∧
+  ResearchPoints.shapleySynergy = -ResearchPoints.shapleyRedundancy ∧
+  ResearchPoints.shapleyTriple [true,true,true] = 1 ∧
+  ResearchPoints.shapleyTripleDividend = 8677/10000 ∧
+  ShapleyReaders.shapley ResearchPoints.shapleyTriple [true,true,true] 0 = 1/3 ∧
+  ShapleyReaders.shapley ResearchPoints.shapleyTriple [true,true,true] 1 = 1/3 ∧
+  ShapleyReaders.shapley ResearchPoints.shapleyTriple [true,true,true] 2 = 1/3
+
+contract Universe.ResearchPoints.gain_point :
+  ResearchPoints.gainRiskOne = 41/25 ∧ ResearchPoints.gainRiskTwo = 41/50 ∧
+  ResearchPoints.gainRiskOne = 2 - LocalRecovery.normSq ResearchPoints.gainCoherence ∧
+  2 * ResearchPoints.gainRiskTwo = 2 - LocalRecovery.normSq ResearchPoints.gainCoherence ∧
+  ResearchPoints.gainCoherence * ⟨3/5, 4/5⟩ = ⟨9/25, 12/25⟩ ∧
+  UnknownGain.amplitudeRisk ⟨9/25, 12/25⟩ 1 = ResearchPoints.gainRiskOne ∧
+  UnknownGain.amplitudeRisk ⟨9/25, 12/25⟩ 2 = ResearchPoints.gainRiskTwo ∧
+  ResearchPoints.gainSecond = 59/50 ∧
+  ResearchPoints.gainSecond =
+    LocalRecovery.normSq ResearchPoints.gainCoherence + ResearchPoints.gainRiskTwo ∧
+  ResearchPoints.gainVisibility = 9/25 ∧
+  ResearchPoints.gainVisibility = LocalRecovery.normSq ResearchPoints.gainCoherence ∧
+  ∀ o ∈ ReaderIndependence.pairs (PhaseEstimator.outcomes 1) (PhaseEstimator.outcomes 1),
+    LocalRecovery.normSq (UnknownGain.amplitude 1 o) = 2
+
+contract Universe.ResearchPoints.noise_point :
+  ResearchPoints.noisePhase = 9/25 ∧ ResearchPoints.noiseDepolarize = 16/25 ∧
+  LocalRecovery.normSq (NoiseChannels.gain NoiseChannels.pauliX
+    (NoiseChannels.bitFlip (9/25) NoiseChannels.cross)) = 1 ∧
+  NoiseChannels.tr (NoiseChannels.bitFlip (9/25) NoiseChannels.cross) = 0 ∧
+  ResearchPoints.noisePurified = 576/625 ∧
+  ResearchPoints.noisePurified = 4 * (9/25) * (1 - 9/25) ∧
+  (∀ G : Bool → Ring.Gauss,
+    (∀ x, LocalRecovery.normSq (G x) ≤
+      NoiseChannels.law (NoiseChannels.bitFlip (9/25) (NoiseChannels.copy false)) x *
+        NoiseChannels.law (NoiseChannels.bitFlip (9/25) (NoiseChannels.copy true)) x) →
+    LocalRecovery.normSq (Recoverability.total [false, true] G) ≤
+      ResearchPoints.noisePurified) ∧
+  ResearchPoints.noiseMajority = 7/250 ∧
+  4 * ResearchPoints.noiseMajority * (1 - ResearchPoints.noiseMajority) = 1701/15625 ∧
+  ∀ G : List Bool → Ring.Gauss,
+    (∀ w, LocalRecovery.normSq (G w) ≤
+      NoiseChannels.flipLaw (1/10) false 3 w * NoiseChannels.flipLaw (1/10) true 3 w) →
+    LocalRecovery.normSq
+      (Recoverability.total (ReaderIndependence.words [false, true] 3) G) ≤ 729/15625 ∧
+      (729/15625 : Rat) < 1701/15625
+
+contract Universe.ResearchPoints.qutrit_point :
+  EffectsQutrit.Valid EffectsQutrit.flat ∧ ResearchPoints.qutritResponse = 13/81 ∧
+  (∀ f : EffectsQutrit.Herm → Rat, EffectsQutrit.Additive f → f EffectsQutrit.unit = 1 →
+    f EffectsQutrit.p0 = 1/9 → f EffectsQutrit.p1 = 4/9 → f EffectsQutrit.x01 = 5/18 →
+    f EffectsQutrit.y01 = 1/2 → f EffectsQutrit.x02 = 1/2 → f EffectsQutrit.y02 = 5/18 →
+    f EffectsQutrit.x12 = 4/9 → f EffectsQutrit.y12 = 0 →
+    f EffectsQutrit.flat = ResearchPoints.qutritResponse ∧
+      EffectsQutrit.density f = EffectsQutrit.sample) ∧
+  EffectsQutrit.tr EffectsQutrit.mixed EffectsQutrit.unit =
+    EffectsQutrit.tr EffectsQutrit.tilted EffectsQutrit.unit ∧
+  EffectsQutrit.tr EffectsQutrit.mixed EffectsQutrit.p0 =
+    EffectsQutrit.tr EffectsQutrit.tilted EffectsQutrit.p0 ∧
+  EffectsQutrit.tr EffectsQutrit.mixed EffectsQutrit.p1 =
+    EffectsQutrit.tr EffectsQutrit.tilted EffectsQutrit.p1 ∧
+  EffectsQutrit.tr EffectsQutrit.mixed EffectsQutrit.x01 =
+    EffectsQutrit.tr EffectsQutrit.tilted EffectsQutrit.x01 ∧
+  EffectsQutrit.tr EffectsQutrit.mixed EffectsQutrit.y01 =
+    EffectsQutrit.tr EffectsQutrit.tilted EffectsQutrit.y01 ∧
+  EffectsQutrit.tr EffectsQutrit.mixed EffectsQutrit.x02 =
+    EffectsQutrit.tr EffectsQutrit.tilted EffectsQutrit.x02 ∧
+  EffectsQutrit.tr EffectsQutrit.mixed EffectsQutrit.y02 =
+    EffectsQutrit.tr EffectsQutrit.tilted EffectsQutrit.y02 ∧
+  EffectsQutrit.tr EffectsQutrit.mixed EffectsQutrit.x12 =
+    EffectsQutrit.tr EffectsQutrit.tilted EffectsQutrit.x12 ∧
+  ResearchPoints.qutritMixed = 1/3 ∧ ResearchPoints.qutritTilted = 0

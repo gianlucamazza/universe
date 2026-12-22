@@ -1,4 +1,4 @@
-"""Certificato eseguibile del primo universo. Stampa 92 righe.
+"""Certificato eseguibile del primo universo. Stampa 98 righe.
 
 Una riga algebrica è dimostrata quando il resto è zero e l'espansione
 libera dei cofattori ridà il polinomio. Le righe della sezione Tempo non
@@ -1417,6 +1417,12 @@ def research_theorems() -> list[Theorem]:
         "2.0: matrice ostruita, estremo 3/4 mai raggiunto e porta a 121/162",
         "2.0: tre lettori a errore 9/25, limite congiunto zero e informazione uno",
         "2.0: decodificatore a errore 1/5, il tetto 4e(1−e) = 16/25 è raggiunto",
+        "2.0: due lettori diseguali, il taglio minimo è 16/81 misto e 16/125 speculare",
+        "2.0: tre lettori diseguali, affinità zero e 9/25 a errore congiunto 1/10",
+        "2.0: copie e parità, stessa quota di Shapley 49/1250 e dividendi ∓49/625",
+        "2.0: guadagno ignoto, rischi 41/25 e 41/50 e visibilità stimata 9/25",
+        "2.0: canali di rumore, fattori 9/25 e 16/25 e tetto 576/625 raggiunto",
+        "2.0: nove calibrazioni fissano la risposta 13/81 su un effetto del qutrit",
     )
     try:
         research, upper = research_points()
@@ -1426,6 +1432,13 @@ def research_theorems() -> list[Theorem]:
         obstructed = research_module.obstructed_point()
         triple = research_module.triple_point()
         decoder = research_module.decoder_point()
+        mixed = research_module.two_unequal_point(research_module.TWO_MIXED)
+        specular = research_module.two_unequal_point(research_module.TWO_SPECULAR)
+        three = research_module.three_unequal_point()
+        shares = research_module.shapley_point()
+        gain = research_module.gain_point()
+        channel = research_module.noise_point()
+        qutrit = research_module.qutrit_point()
     except (ValueError, ArithmeticError) as reason:
         for line in research_lines:
             add("Ricerca 2.0", line, False, str(reason))
@@ -1523,6 +1536,89 @@ def research_theorems() -> list[Theorem]:
         and decoder.information == Fraction(9, 25)
         and decoder.visibility == decoder.ceiling == Fraction(16, 25)
         and decoder.visibility == 1 - decoder.information,
+    )
+    # Two unequal readers: the least squared affinity is at a corner, the
+    # mixed one for the first pair of errors and the specular one for the second.
+    add(
+        "Ricerca 2.0",
+        research_lines[10],
+        mixed.least == mixed.mixed == Fraction(16, 81)
+        and mixed.specular == Fraction(20, 81)
+        and mixed.far == Fraction(52, 81)
+        and mixed.interior
+        and specular.least == specular.specular == Fraction(16, 125)
+        and specular.mixed == Fraction(4, 25)
+        and specular.far == Fraction(64, 125)
+        and specular.interior,
+    )
+    # Three unequal readers: disjoint laws with the three errors, then the
+    # same errors with joint error δ and squared affinity 4δ(1 − δ).
+    unequal = tuple((e, e) for e in (Fraction(3, 20), Fraction(1, 4), nine + nine / 4))
+    add(
+        "Ricerca 2.0",
+        research_lines[11],
+        three.zero_errors == three.errors == unequal
+        and three.zero_affinity == (Fraction(0), Fraction(0))
+        and three.information == 1
+        and three.error == Fraction(1, 10)
+        and three.affinity == 4 * three.error * (1 - three.error) == nine,
+    )
+    share = Fraction(49, 1250)
+    add(
+        "Ricerca 2.0",
+        research_lines[12],
+        shares.agree
+        and shares.joint == (2 * share, 2 * share)
+        and shares.copies == shares.parity == (share, share)
+        and shares.redundancy == -2 * share
+        and shares.synergy == 2 * share
+        and shares.triple == (Fraction(1, 3),) * 3
+        and shares.triple_dividend == Fraction(8677, 10000),
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[13],
+        gain.risks == gain.formula == gain.rotated
+        and gain.risks == (Fraction(41, 25), Fraction(41, 50))
+        and gain.second == nine + gain.risks[1] == Fraction(59, 50)
+        and gain.visibility == nine
+        and gain.blind,
+    )
+    # Phase flip and depolarizing channel scale the recovered coherence, the
+    # bit flip does not; unread, it leaves 4p(1 − p), reached by its ancilla.
+    add(
+        "Ricerca 2.0",
+        research_lines[14],
+        channel.entries
+        and (channel.phase, channel.depolarize) == (nine, Fraction(16, 25))
+        and channel.bit == 1
+        and channel.silent == g(0)
+        and channel.realized
+        and channel.purified == channel.ceiling == Fraction(576, 625)
+        and channel.majority == channel.majority_formula == Fraction(7, 250)
+        and channel.product == Fraction(729, 15625)
+        and channel.product < channel.majority_ceiling == Fraction(1701, 15625),
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[15],
+        qutrit.calibrations
+        == (
+            Fraction(1),
+            Fraction(1, 9),
+            Fraction(4, 9),
+            Fraction(5, 18),
+            Fraction(1, 2),
+            Fraction(1, 2),
+            Fraction(5, 18),
+            Fraction(4, 9),
+            Fraction(0),
+        )
+        and qutrit.effect
+        and qutrit.response == qutrit.calibrated == Fraction(13, 81)
+        and qutrit.density
+        and qutrit.agree
+        and (qutrit.y_mixed, qutrit.y_tilted) == (Fraction(1, 3), Fraction(0)),
     )
 
     return proven

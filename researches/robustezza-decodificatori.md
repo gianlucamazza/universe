@@ -98,6 +98,8 @@ V con le operazioni accessibili. Su ℚ le leggi sono esatte, mentre
 √(δ(1−δ)) può non essere razionale. Quando δ(1−δ)=r² con r razionale, il teorema Lean `mixture_sharp` costruisce contributi compatibili G(x)=r(P0(x)+Q0(x)) che saturano il limite. La realizzazione generale degli stati razionali con il guadagno ottimo è un problema separato.
 In particolare un mescolamento delle leggi dei rami non equivale alla
 dimostrazione di una specifica dinamica rumorosa quantistica.
+La nota sui [canali di rumore](canali-rumore.md) mostra che un bit flip
+su un registro copia produce esattamente questo mescolamento.
 
 Una perturbazione arbitraria delle leggi perfette in distanza di
 variazione totale ≤η per ciascun ramo dà errore del decoder originale

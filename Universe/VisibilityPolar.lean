@@ -1,7 +1,6 @@
 /- Exact polar witnesses in arbitrary finite dimension.
    No spectral theorem or field descent is assumed by these certificates. -/
-import Universe.VisibilityBounds
-import Universe.Recoverability
+import Universe.VisibilityMaximum
 
 namespace Universe.VisibilityPolar
 
@@ -10,45 +9,22 @@ open Universe.LocalRecovery (normSq)
 
 variable {n : Nat}
 
-/-- Represent any rational unitary map by a matrix.
-Pick a preimage of each coordinate functional's representing basis vector. -/
-theorem matrix_of_unitary (U : Col n → Col n) (hu : Unitary U) :
-    ∃ W : Matrix n, act W = U := by
-  classical
-  let pre (i : Fin n) : Col n := Classical.choose (hu.2 (Universe.Recoverability.basis i))
-  have hit (i : Fin n) : U (pre i) = Universe.Recoverability.basis i :=
-    Classical.choose_spec (hu.2 _)
-  let W : Matrix n := fun i j => (pre i j).conj
-  refine ⟨W, ?_⟩
-  funext x i
-  change inner (pre i) x = U x i
-  rw [← hu.1 (pre i) x, hit, Universe.Recoverability.basis_inner]
-
-/-- Column representation of the transpose of the repository's cross matrix. -/
-def columns (G : Matrix n) : Fin n → Col n := fun j i => G j i
-
-def diagGain (v : Fin n → Col n) : Gauss :=
-  (List.finRange n).foldr (fun i a => v i i + a) 0
-
-theorem pair_diag (W G : Matrix n) :
-    pair W G = diagGain (act W ∘ columns G) := rfl
-
 /-- Equal Gram matrices suffice to attain the specified trace using a
 rational gate, including singular matrices and arbitrary dimensions. -/
 theorem attain_trace (G : Matrix n) (target : Fin n → Col n)
-    (h : reduced (columns G) = reduced target) :
+    (h : reduced G = reduced target) :
     ∃ W : Matrix n, Unitary (act W) ∧
-      (∀ j, act W (columns G j) = target j) ∧
-      pair W G = diagGain target := by
-  obtain ⟨U, un, hits⟩ := (full_iff (columns G) target).mpr h
-  obtain ⟨W, eq⟩ := matrix_of_unitary U un
+      (∀ j, act W (G j) = target j) ∧
+      pair W G = VisibilityMaximum.trace target := by
+  obtain ⟨U, un, hits⟩ := (full_iff G target).mpr h
+  obtain ⟨W, eq⟩ := VisibilityMaximum.matrix_of_unitary un
   refine ⟨W, ?_, ?_, ?_⟩
   · rw [eq]
     exact un
   · intro j
     rw [eq]
     exact hits j
-  · rw [pair_diag, eq]
+  · rw [VisibilityMaximum.pair_trace, eq]
     congr 1
     funext j
     exact hits j
@@ -58,8 +34,8 @@ proves an exact global rational optimum. The certificate is finite and
 contains no square roots, sign guesses or numerical tolerance. -/
 theorem certified_optimum (G : Matrix n) (target : Fin n → Col n)
     (ts : List (Term n)) (c : Gauss)
-    (h : reduced (columns G) = reduced target)
-    (ht : diagGain target = c)
+    (h : reduced G = reduced target)
+    (ht : VisibilityMaximum.trace target = c)
     (hf : cross ts = G)
     (hc : cost Term.x ts * cost Term.y ts = normSq c) :
     (∃ W : Matrix n, Unitary (act W) ∧ pair W G = c) ∧
@@ -82,7 +58,7 @@ of the positive root and matching factor witnesses is a separate task. -/
 theorem criterion_of_witnesses (G : Matrix n) (t : Rat)
     (certs : ∀ c : Gauss, normSq c = t →
       ∃ (target : Fin n → Col n) (ts : List (Term n)),
-        reduced (columns G) = reduced target ∧ diagGain target = c ∧
+        reduced G = reduced target ∧ VisibilityMaximum.trace target = c ∧
         cross ts = G ∧ cost Term.x ts * cost Term.y ts = t) :
     (∃ W : Matrix n, Unitary (act W) ∧ normSq (pair W G) = t) ↔
       ∃ c : Gauss, normSq c = t := by
