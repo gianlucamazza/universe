@@ -25,5 +25,6 @@ in presenza di guadagni reali, immaginari e complessi.
 
 È un risultato per calibrazione nota, copie indipendenti e quadrature X/Y
 fissate. Non dimostra l'efficienza statistica ottimale dello stimatore,
-né tratta un guadagno ignoto o la misura collettiva. Non si rivendica
-priorità sulla formula di varianza.
+né tratta la misura collettiva. Il [guadagno ignoto](guadagno-ignoto.md)
+è trattato a parte: la stessa media, non divisa per g, stima la coerenza
+g z. Non si rivendica priorità sulla formula di varianza.
