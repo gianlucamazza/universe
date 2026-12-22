@@ -44,3 +44,5 @@ enumerate. Nessuna ipotesi d'indipendenza condizionata.
 
 La misura non è entropia di von Neumann né informazione mutua di Shannon;
 il risultato non costituisce una rivendicazione di nuova fisica.
+
+Lo [spettro della ridondanza](spettro-ridondanza.md) descrive quali conteggi di frammenti disgiunti sono compatibili con la stessa visibilità.
