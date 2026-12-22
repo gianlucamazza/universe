@@ -1703,3 +1703,19 @@ contract Universe.ResearchPoints.qutrit_point :
   EffectsQutrit.tr EffectsQutrit.mixed EffectsQutrit.x12 =
     EffectsQutrit.tr EffectsQutrit.tilted EffectsQutrit.x12 ∧
   ResearchPoints.qutritMixed = 1/3 ∧ ResearchPoints.qutritTilted = 0
+
+/- General research result, not a certificate line. -/
+example : ∀ {n : Nat} {f : VisibilityBounds.Matrix n → Rat},
+    EffectsDimension.Additive f →
+    (((∀ E, EffectsDimension.Valid E → 0 ≤ f E) ∧ f EffectsDimension.one = 1) ↔
+      (EffectsState.PSD (EffectsDimension.density f) ∧
+        EffectsDimension.tr (EffectsDimension.density f) EffectsDimension.one = 1)) :=
+  @EffectsState.normalized_state_iff
+
+example : ∀ {n : Nat} {f g : VisibilityBounds.Matrix n → Rat},
+    EffectsDimension.Additive f → EffectsDimension.Additive g → ∀ a : Fin n,
+    f EffectsDimension.one = g EffectsDimension.one →
+    (∀ k l, k ≠ a ∨ l ≠ a →
+      f (EffectsDimension.cal k l) = g (EffectsDimension.cal k l)) →
+    ∀ E, EffectsDimension.Valid E → f E = g E :=
+  @EffectsState.normalized_unique_cal

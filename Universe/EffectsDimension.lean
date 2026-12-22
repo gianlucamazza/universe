@@ -18,8 +18,8 @@ segno di calibrazioni (`comb_parts`), porta i pesi negativi dall'altro lato
 e divide per la somma dei pesi (`signed_value`). Le somme su `Fin n` sono
 `total` e `sum` di `Recoverability` e `JointReaders`.
 
-Della positività è dimostrato solo il verso facile (`psd_of_nonneg`). Il
-verso opposto e un criterio con i minori in dimensione `n` restano aperti.
+La positività necessaria è dimostrata qui (`psd_of_nonneg`); il converso
+e il criterio di stato normalizzato sono in Universe.EffectsState.
 -/
 import Universe.Effects
 import Universe.JointReaders
