@@ -1387,19 +1387,31 @@ def prove(world: QubitUniverse | None = None) -> list[Theorem]:
     # Representative checked points from accepted 2.0 research.
     research, upper = research_points()
     visibility = research["research.visibility"].re
-    add("Ricerca 2.0", "2.0: visibilità entangled ottima 576/625",
-        visibility == upper == Fraction(576, 625))
-    add("Ricerca 2.0", "2.0: copie e parità, errori dei lettori",
+    add(
+        "Ricerca 2.0",
+        "2.0: visibilità entangled ottima 576/625",
+        visibility == upper == Fraction(576, 625),
+    )
+    add(
+        "Ricerca 2.0",
+        "2.0: copie e parità, errori dei lettori",
         research["research.copies.left"] == g(0)
         and research["research.parity.left"] == g(Fraction(1, 2))
-        and research["research.parity.xor"] == g(0))
-    add("Ricerca 2.0", "2.0: le fasi +i e −i sono distinguibili con XX e XY",
+        and research["research.parity.xor"] == g(0),
+    )
+    add(
+        "Ricerca 2.0",
+        "2.0: le fasi +i e −i sono distinguibili con XX e XY",
         research["research.phase.plus"] == g(0, 1)
-        and research["research.phase.minus"] == g(0, -1))
+        and research["research.phase.minus"] == g(0, -1),
+    )
     sample_error = research["research.samples.error"].re
-    add("Ricerca 2.0", "2.0: errore esatto di una quadratura e limite sui campioni",
+    add(
+        "Ricerca 2.0",
+        "2.0: errore esatto di una quadratura e limite sui campioni",
         sample_error == Fraction(2, 5)
-        and 4 * (1 - sample_error) ** 2 == Fraction(9, 25) * 4)
+        and 4 * (1 - sample_error) ** 2 == Fraction(9, 25) * 4,
+    )
 
     return proven
 
