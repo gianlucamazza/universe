@@ -19,14 +19,15 @@ Il sistema è proporzionale a ∣0⟩u + z∣1⟩v. I rami u e v vivono sui siti
 
 ## Gli esempi
 
-| Esempio                                    | Che cosa mostra                                                                                      | Lean                                                                                       |
-| ------------------------------------------ | ---------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| [Parità con segno](inversione-registri.md) | stesse letture della parità, ma X somma −1 e 1 e si annulla, mentre XZ dà 2                          | `Universe.RecordReversal.same_weights`, `Universe.LocalRecovery.flips_cancel`              |
-| Triangolo                                  | con tre siti le stringhe di Pauli arrivano a 4/9, una porta su ℚ(i) arriva a 1                       | `Universe.RationalRecovery.triangle_exchange`                                              |
-| Peso 3/4                                   | 3/4 non è somma di due quadrati razionali: estremo superiore senza massimo su ℚ(i)                   | `Universe.AccessCeiling.no_three_quarters`, `Universe.AccessCeiling.normalized_no_maximum` |
-| Rami entangled, 576/625                    | ottimo esatto sotto uno, raggiunto da diag(1, −i) e certificato da una fattorizzazione               | `Universe.VisibilityBounds.Example.optimum`                                                |
-| Rami entangled, irrazionale                | il supremo è 1/2 + 2√2/9; ogni porta su ℚ(i) è migliorabile, le stringhe di Pauli si fermano a 13/18 | `Universe.VisibilityCut.cut`, `Universe.VisibilityCut.no_maximum`                          |
-| Copie rumorose                             | molti lettori disgiunti non moltiplicano la soppressione se copiano lo stesso esito                  | `Universe.FragmentBudget.saturation`                                                       |
+| Esempio                                    | Che cosa mostra                                                                                                       | Lean                                                                                              |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| [Parità con segno](inversione-registri.md) | stesse letture della parità, ma X somma −1 e 1 e si annulla, mentre XZ dà 2                                           | `Universe.RecordReversal.same_weights`, `Universe.LocalRecovery.flips_cancel`                     |
+| Triangolo                                  | con tre siti le stringhe di Pauli arrivano a 4/9, una porta su ℚ(i) arriva a 1                                        | `Universe.RationalRecovery.triangle_exchange`                                                     |
+| Peso 3/4                                   | 3/4 non è somma di due quadrati razionali: estremo superiore senza massimo su ℚ(i)                                    | `Universe.AccessCeiling.no_three_quarters`, `Universe.AccessCeiling.normalized_no_maximum`        |
+| Rami entangled, 576/625                    | ottimo esatto sotto uno, raggiunto da diag(1, −i) e certificato da una fattorizzazione                                | `Universe.VisibilityBounds.Example.optimum`                                                       |
+| Rami entangled, irrazionale                | il supremo è 1/2 + 2√2/9; ogni porta su ℚ(i) è migliorabile, le stringhe di Pauli si fermano a 13/18                  | `Universe.VisibilityCut.cut`, `Universe.VisibilityCut.no_maximum`                                 |
+| Copie rumorose                             | molti lettori disgiunti non moltiplicano la soppressione se copiano lo stesso esito                                   | `Universe.FragmentBudget.saturation`                                                              |
+| Errori mai simultanei                      | due lettori con gli stessi errori individuali vincolano più di due lettori indipendenti: 324/625 contro 331776/390625 | `Universe.ReaderIndependence.marginals_insufficient`, `Universe.ReaderIndependence.below_product` |
 
 ## Che cosa è dimostrato
 

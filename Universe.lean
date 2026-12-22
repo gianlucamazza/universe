@@ -169,6 +169,9 @@ unitari arbitrari, con `blind_iff` che lo lega alla matrice incrociata di
 tutti i registri; `trace_overlap` identifica il peso della matrice incrociata.
 `Universe.JointReaders.visibility_bound` limita ogni porta con le distribuzioni
 congiunte dei lettori, e `visibility_equality` dà il caso di uguaglianza.
+`Universe.ReaderIndependence.exact_mul` fattorizza il limite per lettori
+condizionatamente indipendenti; `marginals_insufficient` mostra che senza ipotesi
+sulle correlazioni il prodotto non vale in nessuna delle due direzioni.
 -/
 import Universe.Angle
 import Universe.Recovery
@@ -205,3 +208,4 @@ import Universe.VisibilityCut
 import Universe.Recoverability
 import Universe.Coherence
 import Universe.JointReaders
+import Universe.ReaderIndependence
