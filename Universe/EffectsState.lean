@@ -65,7 +65,8 @@ theorem normalized_unique_cal {f g : Matrix n → Rat}
 /-- Rational quadratic-form positivity, including Hermiticity. -/
 def PSD (A : Matrix n) : Prop := Herm A ∧ ∀ v, 0 ≤ quad A v
 
-private def column (A : Matrix n) (k : Fin n) : Col n := fun i => A i k
+/-- The k-th column of a matrix. -/
+def column (A : Matrix n) (k : Fin n) : Col n := fun i => A i k
 
 private def form (A : Matrix n) (x y : Col n) : Gauss :=
   total (List.finRange n) fun j => inner x (column A j) * y j
@@ -116,13 +117,13 @@ private theorem form_diff (A : Matrix n) (x y : Col n) (a : Gauss) :
   simp only [diff]
   ext <;> simp <;> grind
 
-private theorem diag_real {A : Matrix n} (h : Herm A) (k : Fin n) :
+theorem diag_real {A : Matrix n} (h : Herm A) (k : Fin n) :
     A k k = real (A k k).re := by
   have e := congrArg Gauss.im (h k k)
   simp [Gauss.conj] at e
   ext <;> simp <;> grind
 
-private theorem quad_basis_eq (A : Matrix n) (k : Fin n) :
+theorem quad_basis_eq (A : Matrix n) (k : Fin n) :
     quad A (basis k) = (A k k).re := by
   unfold quad
   rw [basis_inner, act_basis]
@@ -141,7 +142,7 @@ private theorem quad_shift {A : Matrix n} (h : Herm A) (k : Fin n)
 
 /-- A zero diagonal of a positive matrix forces the corresponding column to
 vanish. Uses a rational test vector, not a square root or spectral theorem. -/
-private theorem zero_column {A : Matrix n} (h : PSD A) (k : Fin n)
+theorem zero_column {A : Matrix n} (h : PSD A) (k : Fin n)
     (hz : (A k k).re = 0) : ∀ i, A i k = 0 := by
   intro i
   let z := inner (column A k) (basis i)
@@ -175,7 +176,7 @@ private theorem zero_column {A : Matrix n} (h : PSD A) (k : Fin n)
   grind
 
 /-- Removing the rank-one term of a strictly positive pivot preserves PSD. -/
-private theorem schur_psd {A : Matrix n} (h : PSD A) (k : Fin n)
+theorem schur_psd {A : Matrix n} (h : PSD A) (k : Fin n)
     (hp : 0 < (A k k).re) :
     PSD (add A (smul (-(A k k).re⁻¹) (proj (column A k)))) := by
   refine ⟨herm_add h.1 (herm_smul _ (herm_proj _)), ?_⟩
@@ -200,8 +201,7 @@ private theorem schur_psd {A : Matrix n} (h : PSD A) (k : Fin n)
   rw [cancel] at q
   grind
 
-
-private theorem schur_zero_col {A : Matrix n} (h : Herm A) (k : Fin n)
+theorem schur_zero_col {A : Matrix n} (h : Herm A) (k : Fin n)
     (hp : 0 < (A k k).re) (i : Fin n) :
     add A (smul (-(A k k).re⁻¹) (proj (column A k))) i k = 0 := by
   have hd := Rat.mul_inv_cancel _ (Rat.ne_of_gt hp)
@@ -217,7 +217,7 @@ private theorem sum_zero_fun {α : Type} (s : List α) : sum s (fun _ => 0) = 0 
   | nil => rfl
   | cons i s ih => rw [sum_cons, ih]; grind
 
-private theorem tr_zero_right (rho : Matrix n) : tr rho zero = 0 := by
+theorem tr_zero_right (rho : Matrix n) : tr rho zero = 0 := by
   unfold tr
   rw [← sum_zero_fun (List.finRange n)]
   apply sum_congr

@@ -315,3 +315,5 @@ import Universe.CollectiveCopies
 import Universe.RedundancyCount
 import Universe.StateRealization
 import Universe.CollectiveTightness
+import Universe.PsdDecision
+import Universe.StateMinimality
