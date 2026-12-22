@@ -31,7 +31,9 @@ distinct levels.
 
 For two accessible words, let G be the 2×2 cross matrix, F the sum of
 the squared moduli of its entries, and D = |det G|². The real supremum
-of V² is F + 2√D. The rational threshold theorem
+of V² is F + 2√D. This is the squared trace norm of the cross matrix,
+and for a two-dimensional accessible space it is the erasure bound of
+Miatto et al. (2014), cited in section 6. The rational threshold theorem
 `Universe.RationalCut.cut` constructs a rational unitary beating
 every rational threshold strictly below that bound, including when
 no maximizing rational unitary exists. The attainment criterion
@@ -84,7 +86,9 @@ and `Universe.DecoderRobustness.decoder_mixed_samples`. This is a
 necessary sample bound, not a sufficient protocol. If V = 0, the
 phase cannot be distinguished by this model of quadrature sampling.
 Unknown gain, correlated copies, and general collective measurements
-are outside this theorem.
+are outside this theorem. For independent copies the standard
+Helstrom bound already covers collective measurements; that is not
+formalized here.
 
 ## 4. Why joint information does not imply objectivity
 
@@ -93,7 +97,9 @@ having different accessibility to a proper fragment. See
 `Universe.RecordSeparation.separation`. At fixed symmetric individual
 error e the minimum squared joint affinity for two arbitrary correlated
 binary records is min(4e², e(1−2e)); the minimum for three or more
-is zero. These results concern probability-law bounds and arbitrary
+is zero. The first is an elementary extremal computation over laws
+with fixed marginals, whose closed form we did not find elsewhere; the
+second is the parity construction. These results concern probability-law bounds and arbitrary
 correlations, not locality of preparation.
 
 At e = 9/25, the least two-reader squared affinity bound is 63/625,
@@ -114,7 +120,10 @@ individual errors are research tasks, not results of this release.
 ## 5. Measurement
 
 For rational qubit effects, additivity plus four specified calibrations
-fixes the response; three are insufficient. The relevant theorems are
+fixes the response; three are insufficient. This is known: it is the
+rational step of the Gleason-type theorems of Busch (2003) and of
+Caves, Fuchs, Manne and Renes (2004), and the count four is the
+dimension of the 2×2 Hermitian matrices. The relevant theorems are
 `Universe.EffectsGeneral.unique` and
 `Universe.EffectsGeneral.three_not_enough`. This does not derive the
 calibrations from dynamics, generalize the theorem to arbitrary
@@ -126,7 +135,15 @@ dimensions, or select a unique experimental outcome.
 - Fuchs and van de Graaf (1999), [Cryptographic Distinguishability Measures](https://arxiv.org/abs/quant-ph/9712042): classical and quantum distance/fidelity comparisons provide the background to the decoder inequality.
 - Watrous, [The Theory of Quantum Information](https://johnwatrous.com/wp-content/uploads/TQI.pdf): Uhlmann's theorem and trace norms provide the complex-amplitude optimization background.
 - Schmutz (2008), [Rational Points on the Unit Sphere](https://doi.org/10.2478/s11533-008-0038-4): density of Gaussian-rational unitary matrices predates the rational threshold construction.
-- Le and Olaya-Castro (2019), [Strong Quantum Darwinism and Strong Independence](https://arxiv.org/abs/1803.08936), with the [2021 correction](https://arxiv.org/abs/2101.10756): objectivity of quantum records is not merely collective distinguishability.
+- Le and Olaya-Castro (2019), [Strong Quantum Darwinism and Strong Independence](https://arxiv.org/abs/1803.08936), with their [2021 reply to a comment](https://arxiv.org/abs/2101.10756), which concedes that one expression for strong independence was only necessary: objectivity of quantum records is not merely collective distinguishability.
+- Miatto, Piché, Brougham and Boyd (2014), [The optimal bound of quantum erasure with limited means](https://arxiv.org/abs/1410.2313): the bound F + 2√D for a two-dimensional accessible space.
+- Busch (2003), [Quantum states and generalized observables: a simple proof of Gleason's theorem](https://arxiv.org/abs/quant-ph/9909073), and Caves, Fuchs, Manne and Renes (2004), [Gleason-Type Derivations of the Quantum Probability Rule for Generalized Measurements](https://arxiv.org/abs/quant-ph/0306179): additivity on effects gives the trace rule, also for qubits and over rational fields.
+- Ay, Polani and Virgo (2019), [Information Decomposition based on Cooperative Game Theory](https://arxiv.org/abs/1910.05979): cooperative-game allocations of information precede the reader contribution on `main`.
+
+A [claim-by-claim review](prior-art-review.md) classifies each result as
+known, a corollary, or not found elsewhere. Not found elsewhere, and
+elementary: the attainment criterion over ℚ(i), the closed form of the
+two-reader minimum, and the block-parity redundancy spectrum.
 
 The project contribution is a small explicit rational model, precise
 computable witnesses, negative examples and a machine-checked chain

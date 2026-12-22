@@ -81,7 +81,7 @@ Milestone 4 of [`universe-2.md`](universe-2.md).
 
 - Promote general theorems to the certificate and the contracts. `Universe.ResearchPoints` holds sample points: the certificate now also holds point claims for the least joint bound of two readers, general effects, the two-word optimum and the obstructed matrix, three readers, and the decoder ceiling.
 - Done for the candidate: [the formal research note](../papers/universe-2.md) summarizes the chain, examples, limitations and initial prior-art comparison.
-- Review each claim of novelty against the literature, then release 2.0.0.
+- Review each claim of novelty against the literature, then release 2.0.0. The review is done, see [`prior-art-review.md`](../papers/prior-art-review.md): most results are known or corollaries, and the paper now cites them. Left: the 2.0.0 release.
 
 ## Order
 
@@ -92,10 +92,10 @@ Phases 1 and 3 are done within the limits stated above, and so is the second ite
 | Priority | Task                                                                  | Acceptance                                                                                                                                                                                                                        |
 | -------- | --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Done     | Review the three-reader and decoder robustness changes                | Statements read, combined Python and Lean checks run on both Pythons, all on `main`. The notes distinguish the joint affinity ceiling from achievable visibility and global decoding from local objectivity.                      |
-| P1       | Generalize the fixed-marginal classification to unequal reader errors | Derive feasible extrema or exhibit a counterexample; enumerate small rational laws independently and formalize the resulting theorem or obstruction.                                                                              |
+| Done     | Generalize the fixed-marginal classification to unequal reader errors | Derive feasible extrema or exhibit a counterexample; enumerate small rational laws independently and formalize the resulting theorem or obstruction.                                                                              |
 | Done     | Order-independent observer contribution                               | Implement an exact Shapley average over marginal information increments; prove efficiency, symmetry and nonnegativity; check copies, parity and mixed structures. Compare with attribution literature.                            |
 | P1       | Complete rational state realizability and gain attainment             | Separate four-square probability realization from the existence of rational maximizing gates; specify the arithmetic prerequisites; the rational-unitary approximation for the two-word cut is done (`Universe.RationalCut.cut`). |
 | P2       | Physical noise and phase identification                               | Derive perturbation bounds for explicit channels, distinguish decoder estimates from known gain and test unknown-phase/gain identifiability.                                                                                      |
-| P2       | Publication and certificate                                           | Ten point claims are in the certificate and the candidate note is written. Left: review earlier results against the literature, and decide whether general theorems, not only points, get contracts.                              |
+| P2       | Publication and certificate                                           | Ten point claims are in the certificate and the candidate note is written. The literature review is done. Left: decide whether general theorems, not only points, get contracts.                                                  |
 
 Internal clocks and emergent geometry stay exploratory, as in [`universe-2.md`](universe-2.md).

@@ -13,11 +13,11 @@ Every result is checked twice, by two independent implementations:
 - a Python program, the certificate, recomputes it with exact fractions and fails if anything is off;
 - a Lean 4 proof is checked by a machine.
 
-They check at different levels: Python checks finite samples of some statements that Lean proves for arbitrary inputs.
+They check at different levels: Python checks finite samples of some statements that Lean proves for arbitrary inputs, and the newest general theorems are Lean proofs with Python tests on examples and no certificate line.
 
 ![Map of the project: states, law and observation, each law checked by Python and by Lean](papers/figures/mappa.svg)
 
-**Nothing here is new physics.** Every statement is textbook quantum mechanics. What is new is the object: a small model with explicit assumptions. Squared amplitudes define the weights. The model derives the apparatus readings and does not select a single outcome.
+**Nothing here is new physics.** The physics is textbook quantum mechanics. A few exact statements over the Gauss rationals, such as when the best recovery is attained, were not found in the literature; the [prior-art review](papers/prior-art-review.md) says which. What is new is the object: a small model with explicit assumptions. Squared amplitudes define the weights. The model derives the apparatus readings and does not select a single outcome.
 
 ### Universe 2.0 release candidate
 
