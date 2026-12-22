@@ -41,6 +41,8 @@ Resta fuori dalla formalizzazione:
 
 ## Domande aperte
 
+- Una misura quantitativa del contributo di ciascun osservatore. Il [criterio esatto](contributo-osservatore.md) `Universe.ObserverContribution.contribution_iff` dice solo se il contributo è nullo.
+- Il minimo del limite congiunto a errori individuali fissati.
 - La statistica finita: quante prove servono per stimare la fase con precisione data, in funzione di ∣g∣.
 - Il rumore e le porte imperfette.
 - Il costo di decomporre la porta ottimale in porte elementari.

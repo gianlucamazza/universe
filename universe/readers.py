@@ -41,3 +41,18 @@ def affinity(table: Table, scale: int = 10**30) -> tuple[Fraction, Fraction]:
         low += root
         high += root + (root * root != square)
     return Fraction(low, scale), Fraction(high, scale)
+
+
+def informative(
+    table: Mapping[tuple[Hashable, Hashable], tuple[Fraction, Fraction]],
+) -> bool:
+    """Criterio esatto: il secondo osservatore restringe il limite del primo.
+
+    Basta confrontare ogni esito con la massa totale della sua riga: tutti i
+    rapporti P:Q coincidono se e solo se ciascuno coincide con quello totale.
+    """
+    rows: dict[Hashable, tuple[Fraction, Fraction]] = {}
+    for (x, _), (p, q) in table.items():
+        a, b = rows.get(x, (Fraction(), Fraction()))
+        rows[x] = a + p, b + q
+    return any(p * rows[x][1] != q * rows[x][0] for (x, _), (p, q) in table.items())

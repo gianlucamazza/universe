@@ -172,6 +172,8 @@ congiunte dei lettori, e `visibility_equality` dà il caso di uguaglianza.
 `Universe.ReaderIndependence.exact_mul` fattorizza il limite per lettori
 condizionatamente indipendenti; `marginals_insufficient` mostra che senza ipotesi
 sulle correlazioni il prodotto non vale in nessuna delle due direzioni.
+`Universe.ObserverContribution.contribution_iff` dice quando un lettore in più
+restringe strettamente il limite.
 -/
 import Universe.Angle
 import Universe.Recovery
@@ -209,3 +211,4 @@ import Universe.Recoverability
 import Universe.Coherence
 import Universe.JointReaders
 import Universe.ReaderIndependence
+import Universe.ObserverContribution

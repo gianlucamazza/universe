@@ -1,10 +1,11 @@
+import random
 from fractions import Fraction as F
 from itertools import product
 
 import pytest
 
 from universe.interference import error, overlap, weight
-from universe.readers import affinity, joint_table
+from universe.readers import affinity, informative, joint_table
 from universe.ring import g
 
 ZERO = g()
@@ -85,6 +86,42 @@ def test_equality_needs_aligned_phases():
     assert weight(overlap(u, v)) == F(288, 625) < high**2 == F(576, 625)
     aligned = (v[0], ZERO, ZERO, v[3] * g(0, -1))
     assert weight(overlap(u, aligned)) == high**2
+
+
+def test_contribution_criterion_on_arbitrary_correlations():
+    rng = random.Random(0)
+    seen = {True: 0, False: 0}
+    for _ in range(4000):
+        table = {
+            (x, y): (F(rng.randrange(4), 7), F(rng.randrange(4), 7))
+            for x in range(2)
+            for y in range(2)
+        }
+        coarse = {
+            x: (
+                table[x, 0][0] + table[x, 1][0],
+                table[x, 0][1] + table[x, 1][1],
+            )
+            for x in range(2)
+        }
+        low, high = affinity(table)
+        low0, high0 = affinity(coarse)
+        pairwise = any(
+            table[x, 0][0] * table[x, 1][1] != table[x, 1][0] * table[x, 0][1]
+            for x in range(2)
+        )
+        assert informative(table) == pairwise
+        assert low <= high0
+        # A trenta cifre l'intervallo separa ogni scarto di queste tabelle.
+        assert (high < low0) == pairwise
+        seen[pairwise] += 1
+    assert min(seen.values()) > 50
+
+
+def test_copied_reader_is_silent():
+    p, q = F(16, 25), F(9, 25)
+    assert not informative({(0, 0): (p, q), (1, 1): (q, p)})
+    assert informative({(0, 0): (p, q), (0, 1): (q, p)})
 
 
 def test_reject_invalid_inputs():
