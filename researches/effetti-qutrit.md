@@ -127,7 +127,7 @@ Il codice Python è [`universe/effects_qutrit.py`](../universe/effects_qutrit.py
 
 Limiti:
 
-- Vale per `d = 3`. La dimensione generale non è formalizzata. L'argomento delle combinazioni non dipende da `d`, e suggerisce `d²` calibrazioni. Il criterio dei minori è scritto a mano per `d = 3`.
+- Vale per `d = 3`. La dimensione qualsiasi, con `d²` calibrazioni ma senza criterio dei minori, è in [effetti-dimensione.md](effetti-dimensione.md). L'argomento delle combinazioni non dipende da `d`, e suggerisce `d²` calibrazioni. Il criterio dei minori è scritto a mano per `d = 3`.
 - `Universe.EffectsQutrit.eight_not_enough` toglie una calibrazione, `Y12`. Per le altre otto la coppia analoga è controllata solo in Python.
 - Effetti, vettori e risposte sono razionali. Una `ρ` con elementi irrazionali non è una risposta di questo tipo. Sugli effetti reali l'additività da sola non basta: lì serve la positività, o la continuità.
 - La positività è verificata sui vettori di `ℚ(i)³`. L'equivalenza con la positività su `ℂ³` è classica, ma non è formalizzata.
