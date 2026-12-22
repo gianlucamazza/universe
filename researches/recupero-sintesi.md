@@ -31,10 +31,10 @@ Il sistema è proporzionale a ∣0⟩u + z∣1⟩v. I rami u e v vivono sui siti
 
 Tutti i teoremi citati sono in Lean e dipendono solo da `propext`, `Classical.choice` e `Quot.sound`. Python li riproduce con razionali di Gauss esatti. Le due rappresentazioni dei rami, ad albero in `LocalRecovery` e per colonne in `RationalRecovery`, sono confrontate dai test: la matrice di Gram coincide con la matrice incrociata.
 
-Restano fuori dalla formalizzazione alcuni passi:
+Il [legame fra guadagno e coerenza del sistema](coerenza-osservabile.md) e l'uguaglianza ∑∣G∣² = Tr(ρᵤ ρᵥ) sono dimostrati in `Universe.Coherence.bridge` e `Universe.Coherence.trace_overlap`.
 
-- il legame fra guadagno e coerenza del sistema, verificato in Python sullo stato congiunto;
-- l'uguaglianza ∑∣G∣² = Tr(ρᵤ ρᵥ), verificata in Python dalle matrici ridotte;
+Resta fuori dalla formalizzazione:
+
 - la fedeltà di Uhlmann come valore dell'ottimo su ℂ e la convergenza della ricerca di [ottimizzazione-locale](ottimizzazione-locale.md), argomentate in prosa.
 
 ## Domande aperte
