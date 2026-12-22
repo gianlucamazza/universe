@@ -85,8 +85,14 @@ nascoste. `Universe.BlockStates.reduced_blind` dice che, se manca un bit in
 ogni blocco, la matrice ridotta è la stessa nei due rami, fuori diagonale
 compresa. `Universe.BlockStates.blind_error` dice che ogni peso M sulle
 configurazioni visibili risponde allo stesso modo nei due rami: i due errori
-sommano alla traccia, quindi l'errore è 1/2. `Universe.BlockStates.full_block_reads`
-è il lato positivo: un blocco tutto visibile divide la massa in a² e b².
+sommano alla traccia, quindi l'errore è 1/2. `Universe.BlockStates.full_block_reads_layout`
+è il lato positivo: un blocco tutto visibile divide la massa in a² e b²,
+anche quando altri blocchi sono del tutto nascosti. Se il blocco non ha
+bit visibili lo scambio delle parità avviene nella somma sulle assegnazioni
+nascoste; altrimenti si inverte il primo bit visibile. `validLayout`
+esclude blocchi fisici vuoti e richiede una parola visibile per ogni blocco
+(eventualmente la parola vuota). `full_block_mass_layout` somma le masse
+accoppiate su una lista di configurazioni.
 Le ampiezze in Lean sono razionali e non normalizzate; il fattore comune è
 2^(m−r).
 

@@ -22,6 +22,10 @@ READABLE = [
     ((1, 1), (1, 0)),
     ((2, 1, 1), (0, 1, 0)),
     ((1, 2, 1), (1, 0, 0)),
+    # A complete block can coexist with entirely inaccessible blocks.
+    ((1, 0), (0, 2)),
+    ((0, 2, 0), (1, 0, 2)),
+    ((0, 1, 1), (2, 0, 1)),
 ]
 
 
@@ -100,9 +104,12 @@ def test_full_block_reads(a, b, visible, hidden):
         else:
             assert mass == b * b * entry(F(0), F(1), hidden, xs, xs)
             odd += mass
-        if all(xs):
-            flipped = tuple((1 - x[0], *x[1:]) for x in xs)
-            assert entry(F(0), F(1), hidden, flipped, flipped) == entry(
+        flipped = tuple((1 - x[0], *x[1:]) if x else x for x in xs)
+        assert entry(F(0), F(1), hidden, flipped, flipped) == entry(
+            F(1), F(0), hidden, xs, xs
+        )
+        if sum(xs[j]) % 2 == 0:
+            assert entry(a, b, hidden, flipped, flipped) == b * b * entry(
                 F(1), F(0), hidden, xs, xs
             )
     # Reading the parity of the visible block errs with probability b².

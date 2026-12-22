@@ -359,4 +359,129 @@ theorem full_block_mass (a b : Rat) (ks : List Nat) (j : Nat) (cs : List (List (
     obtain ⟨x, hx, hp⟩ := even xs h
     exact (full_block_reads a b ks xs j x hk hx hp (hne xs h) (len xs h)).2
 
+
+/-- Exactly one visible word per block. A physical block has at least one
+bit, visible or hidden; a wholly hidden block has an empty visible word. -/
+def validLayout : List Nat → List (List Bool) → Prop
+  | [], [] => True
+  | k :: ks, x :: xs => (0 < k ∨ x ≠ []) ∧ validLayout ks xs
+  | _, _ => False
+
+theorem layout_visible (ks : List Nat) (xs : List (List Bool)) (j : Nat)
+    (x : List Bool) (h : validLayout ks xs)
+    (hk : ks[j]? = some 0) (hx : xs[j]? = some x) : x ≠ [] := by
+  induction ks generalizing xs j with
+  | nil => simp at hk
+  | cons k ks ih =>
+    cases xs with
+    | nil => simp [validLayout] at h
+    | cons y ys =>
+      obtain ⟨head, tail⟩ := h
+      cases j with
+      | zero =>
+        simp at hk hx
+        subst k
+        subst y
+        exact head.resolve_left (by omega)
+      | succ j =>
+        exact ih ys j tail (by simpa using hk) (by simpa using hx)
+
+/-- Flip a visible bit if present, or relabel the hidden parity if the
+entire block is inaccessible. Only diagonal entries are needed here. -/
+theorem pre_flip_layout (a b : Rat) (ks : List Nat) (xs : List (List Bool))
+    (s : List Bool) (layout : validLayout ks xs) (hs : ks ≠ [] ∨ s ≠ []) :
+    pre a b ks (xs.map flipHead) (xs.map flipHead) (s.map Bool.not) (s.map Bool.not) =
+      pre b a ks xs xs s s := by
+  induction ks generalizing xs s with
+  | nil =>
+    rw [pre_nil, pre_nil, swap a b s (hs.resolve_left (by simp))]
+  | cons k ks ih =>
+    cases xs with
+    | nil => simp [validLayout] at layout
+    | cons x xs =>
+      obtain ⟨head, tail⟩ := layout
+      simp only [List.map_cons]
+      rw [pre_cons, pre_cons]
+      simp only [List.tail_cons, List.headD_cons]
+      cases x with
+      | nil =>
+        have pos : 0 < k := head.resolve_right (by simp)
+        rw [← toggle _ pos]
+        apply congrArg (cube k)
+        funext p
+        simp only [flipHead, parity, Bool.false_bne]
+        have step := ih xs (s ++ [p]) tail (Or.inr (by simp))
+        simpa using step
+      | cons bit word =>
+        apply congrArg (cube k)
+        funext p
+        have eq (z : Bool) : ((!z) ^^ p) = !(z ^^ p) := by cases z <;> cases p <;> rfl
+        rw [parity_flipHead _ (by simp), eq]
+        have step := ih xs (s ++ [parity (bit :: word) ^^ p]) tail (Or.inr (by simp))
+        simpa using step
+
+theorem visible_flip_layout (a b : Rat) (ks : List Nat) (xs : List (List Bool))
+    (ne : ks ≠ []) (layout : validLayout ks xs) :
+    entry a b ks (xs.map flipHead) (xs.map flipHead) = entry b a ks xs xs := by
+  rw [entry_pre, entry_pre]
+  exact pre_flip_layout a b ks xs [] layout (.inl ne)
+
+/-- Mass pairing for a complete readable block, including layouts with
+other blocks entirely hidden. Empty physical blocks are excluded. -/
+theorem full_block_reads_layout (a b : Rat) (ks : List Nat) (xs : List (List Bool))
+    (j : Nat) (x : List Bool) (hk : ks[j]? = some 0) (hx : xs[j]? = some x)
+    (hp : parity x = false) (layout : validLayout ks xs) :
+    entry a b ks xs xs = a * a * entry 1 0 ks xs xs ∧
+    entry a b ks (xs.map flipHead) (xs.map flipHead) = b * b * entry 1 0 ks xs xs := by
+  have ne : ks ≠ [] := by
+    intro e
+    simp [e] at hk
+  have xn := layout_visible ks xs j x layout hk hx
+  refine ⟨full_block_even a b ks xs j x hk hx hp, ?_⟩
+  rw [full_block_odd a b ks (xs.map flipHead) j (flipHead x) hk (by simp [hx])
+    (by rw [parity_flipHead x xn, hp]; rfl),
+    visible_flip_layout 0 1 ks xs ne layout]
+
+theorem full_block_mass_layout (a b : Rat) (ks : List Nat) (j : Nat)
+    (cs : List (List (List Bool))) (hk : ks[j]? = some 0)
+    (even : ∀ xs ∈ cs, ∃ x, xs[j]? = some x ∧ parity x = false)
+    (layouts : ∀ xs ∈ cs, validLayout ks xs) :
+    sum cs (fun xs => entry a b ks xs xs) = a * a * trace 1 0 ks cs ∧
+    sum cs (fun xs => entry a b ks (xs.map flipHead) (xs.map flipHead)) =
+      b * b * trace 1 0 ks cs := by
+  unfold trace
+  rw [← sum_mul, ← sum_mul]
+  constructor
+  · apply sum_congr
+    intro xs h
+    obtain ⟨x, hx, hp⟩ := even xs h
+    exact (full_block_reads_layout a b ks xs j x hk hx hp (layouts xs h)).1
+  · apply sum_congr
+    intro xs h
+    obtain ⟨x, hx, hp⟩ := even xs h
+    exact (full_block_reads_layout a b ks xs j x hk hx hp (layouts xs h)).2
+
+
+/-- A wholly hidden two-bit block leaves the first block readable.
+The unnormalized diagonal masses are 32/25 and 18/25; the total is 2. -/
+theorem whole_hidden_example :
+    validLayout [0,2] [[false],[]] ∧
+    entry (4/5) (3/5) [0,2] [[false],[]] [[false],[]] = 32/25 ∧
+    entry (4/5) (3/5) [0,2] [[true],[]] [[true],[]] = 18/25 := by
+  refine ⟨?_, ?_, ?_⟩
+  · simp [validLayout]
+  · decide +kernel
+  · decide +kernel
+
+/-- Pairing visible configurations is an involution, including the empty
+visible words of wholly hidden blocks. -/
+theorem flipHead_involution (xs : List (List Bool)) :
+    (xs.map flipHead).map flipHead = xs := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    cases x with
+    | nil => simp [flipHead, ih]
+    | cons b w => simp [flipHead, ih]
+
 end Universe.BlockStates
