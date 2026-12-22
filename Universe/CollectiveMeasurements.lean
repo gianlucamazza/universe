@@ -41,7 +41,7 @@ def accept (a : Gauss) (E : Herm) : Rat := response a.re a.im 0 E
 /-- Somma dei due errori quando `E` accetta `a`: il doppio dell'errore a prior uguali. -/
 def errorSum (a b : Gauss) (E : Herm) : Rat := (1 - accept a E) + accept b E
 
-private theorem quarter (p q n : Rat) (p0 : 0 ≤ p) (p1 : p ≤ 1) (q0 : 0 ≤ q) (q1 : q ≤ 1)
+theorem quarter (p q n : Rat) (p0 : 0 ≤ p) (p1 : p ≤ 1) (q0 : 0 ≤ q) (q1 : q ≤ 1)
     (h0 : n ≤ p * q) (h1 : n ≤ (1 - p) * (1 - q)) : 4 * n ≤ 1 := by
   have s := sq_nonneg (p - q)
   rcases (Rat.le_total : p + q ≤ 1 ∨ 1 ≤ p + q) with h | h
@@ -147,7 +147,7 @@ structure Effect (E : Mat) : Prop where
   nonneg : ∀ v, 0 ≤ (form E v v).re
   le_one : ∀ v, (form E v v).re ≤ norm2 v
 
-private theorem psd2 (P Q : Rat) (f : Gauss)
+theorem psd2 (P Q : Rat) (f : Gauss)
     (h : ∀ s t : Gauss, 0 ≤ normSq s * P + normSq t * Q + (s.conj * t * f).re) :
     0 ≤ P ∧ 0 ≤ Q ∧ normSq f ≤ 4 * (P * Q) := by
   have hP : 0 ≤ P := by
@@ -179,7 +179,7 @@ private theorem psd2 (P Q : Rat) (f : Gauss)
       rw [e] at a3
       grind
 
-private theorem mul_le {x y z w : Rat} (x0 : 0 ≤ x) (z0 : 0 ≤ z) (xy : x ≤ y) (zw : z ≤ w) :
+theorem mul_le {x y z w : Rat} (x0 : 0 ≤ x) (z0 : 0 ≤ z) (xy : x ≤ y) (zw : z ≤ w) :
     x * z ≤ y * w := by
   have := Rat.mul_nonneg (show 0 ≤ y - x by grind) (show 0 ≤ w by grind)
   have := Rat.mul_nonneg x0 (show 0 ≤ w - z by grind)
@@ -376,7 +376,7 @@ theorem antipodal (a : Gauss) (E : Mat) (hE : Effect E) :
 def proj (x : Vec) (n : Rat) : Mat := fun i j =>
   ⟨(x i * (x j).conj).re / n, (x i * (x j).conj).im / n⟩
 
-private theorem proj_form (x v : Vec) (n : Rat) :
+theorem proj_form (x v : Vec) (n : Rat) :
     (form (proj x n) v v).re = normSq (dot x v) / n := by
   simp [form, proj, dot, apply, sum4, Gauss.conj, normSq]
   grind
