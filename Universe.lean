@@ -239,6 +239,7 @@ import Universe.Recoverability
 import Universe.Coherence
 import Universe.JointReaders
 import Universe.ReaderIndependence
+import Universe.TripleReaders
 import Universe.ObserverContribution
 import Universe.BlockRecords
 import Universe.AccessRecords
