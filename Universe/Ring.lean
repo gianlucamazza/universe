@@ -223,6 +223,36 @@ theorem flat_swap_tail (a c b d : Gauss) :
     ((a + c) + b) + d = (a + c) + (d + b) := by
   ext <;> simp <;> grind
 
+/-- `|z|² = re² + im²`, razionale. -/
+def normSq (z : Gauss) : Rat := z.re * z.re + z.im * z.im
+
+theorem normSq_zero : normSq 0 = 0 := by simp [normSq]; grind
+
+theorem normSq_nonneg (z : Gauss) : 0 ≤ normSq z := by
+  have sq (x : Rat) : 0 ≤ x * x := by
+    rcases (Rat.le_total : (0 : Rat) ≤ x ∨ x ≤ 0) with h | h
+    · exact Rat.mul_nonneg h h
+    · have := Rat.mul_nonneg (by grind : (0 : Rat) ≤ -x) (by grind : (0 : Rat) ≤ -x)
+      grind
+  exact Rat.add_nonneg (sq _) (sq _)
+
+theorem normSq_eq_zero {z : Gauss} (h : normSq z = 0) : z = 0 := by
+  have sq (x : Rat) : 0 ≤ x * x := by
+    rcases (Rat.le_total : (0 : Rat) ≤ x ∨ x ≤ 0) with h | h
+    · exact Rat.mul_nonneg h h
+    · have := Rat.mul_nonneg (by grind : (0 : Rat) ≤ -x) (by grind : (0 : Rat) ≤ -x)
+      grind
+  have zero (x : Rat) (hx : x * x = 0) : x = 0 := by
+    rcases Rat.mul_eq_zero.mp hx with h | h <;> exact h
+  unfold normSq at h
+  have hr : z.re * z.re = 0 := Rat.le_antisymm (by grind [sq z.im]) (sq _)
+  have hi : z.im * z.im = 0 := Rat.le_antisymm (by grind [sq z.re]) (sq _)
+  exact Gauss.ext (zero _ hr) (zero _ hi)
+
+theorem normSq_mul (z w : Gauss) : normSq (z * w) = normSq z * normSq w := by
+  simp only [normSq, re_mul, im_mul]
+  grind
+
 end Gauss
 
 end Universe.Ring

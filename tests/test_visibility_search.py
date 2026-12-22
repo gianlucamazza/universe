@@ -2,8 +2,8 @@ from fractions import Fraction as Q
 
 import pytest
 
-from universe.local_recovery import norm_sq, signal, strings
-from universe.ring import g
+from universe.local_recovery import signal, strings
+from universe.ring import g, norm_sq
 from universe.visibility_bounds import direct
 from universe.visibility_search import beat_threshold, phase, search
 

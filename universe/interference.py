@@ -3,11 +3,11 @@
 from collections.abc import Sequence
 from fractions import Fraction
 
-from universe.ring import Gauss, g
+from universe.ring import Gauss, g, norm_sq
 
 
 def weight(z: Gauss) -> Fraction:
-    return z.re * z.re + z.im * z.im
+    return norm_sq(z)
 
 
 def _check(u: Sequence[Gauss], v: Sequence[Gauss]) -> None:

@@ -36,7 +36,7 @@ def sig : {k : Nat} → List Letter → Mat k → Gauss
   | _, .X :: p, .block _ b c _ => sig p b + sig p c
   | _, .Y :: p, .block _ b c _ => sig p c - sig p b
 
-def normSq (z : Gauss) : Rat := z.re * z.re + z.im * z.im
+export Universe.Ring.Gauss (normSq normSq_zero normSq_nonneg normSq_eq_zero normSq_mul)
 
 /-- `Σ |G_{aa'}|²`. Per una matrice di Gram è `Tr(ρ_u ρ_v)` sul resto. -/
 def weight : {k : Nat} → Mat k → Rat
@@ -113,33 +113,6 @@ theorem total_le (k : Nat) (f : List Letter → Rat) :
 theorem zero_add_zero : (0 : Gauss) + 0 = 0 := by ext <;> simp <;> grind
 
 theorem zero_sub_zero : (0 : Gauss) - 0 = 0 := by ext <;> simp <;> grind
-
-theorem normSq_zero : normSq 0 = 0 := by simp [normSq]; grind
-
-theorem normSq_nonneg (z : Gauss) : 0 ≤ normSq z := by
-  have sq (x : Rat) : 0 ≤ x * x := by
-    rcases (Rat.le_total : (0 : Rat) ≤ x ∨ x ≤ 0) with h | h
-    · exact Rat.mul_nonneg h h
-    · have := Rat.mul_nonneg (by grind : (0 : Rat) ≤ -x) (by grind : (0 : Rat) ≤ -x)
-      grind
-  exact Rat.add_nonneg (sq _) (sq _)
-
-theorem normSq_eq_zero {z : Gauss} (h : normSq z = 0) : z = 0 := by
-  have sq (x : Rat) : 0 ≤ x * x := by
-    rcases (Rat.le_total : (0 : Rat) ≤ x ∨ x ≤ 0) with h | h
-    · exact Rat.mul_nonneg h h
-    · have := Rat.mul_nonneg (by grind : (0 : Rat) ≤ -x) (by grind : (0 : Rat) ≤ -x)
-      grind
-  have zero (x : Rat) (hx : x * x = 0) : x = 0 := by
-    rcases Rat.mul_eq_zero.mp hx with h | h <;> exact h
-  unfold normSq at h
-  have hr : z.re * z.re = 0 := Rat.le_antisymm (by grind [sq z.im]) (sq _)
-  have hi : z.im * z.im = 0 := Rat.le_antisymm (by grind [sq z.re]) (sq _)
-  exact Gauss.ext (zero _ hr) (zero _ hi)
-
-theorem normSq_mul (z w : Gauss) : normSq (z * w) = normSq z * normSq w := by
-  simp only [normSq, re_mul, im_mul]
-  grind
 
 /-- `|a + b|² + |a − b|² = 2|a|² + 2|b|²`. -/
 theorem parallelogram (a b : Gauss) :

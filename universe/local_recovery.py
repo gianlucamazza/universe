@@ -9,12 +9,12 @@ poi X^x, quindi sui siti di x & z agisce XZ.
 from collections.abc import Sequence
 from fractions import Fraction
 
-from universe.ring import ZERO_G, Gauss
+from universe.ring import ZERO_G, Gauss, norm_sq
 
 Vector = Sequence[Gauss]
 
 
-def _check(u: Vector, v: Vector, access: int) -> None:
+def check_branches(u: Vector, v: Vector, access: int) -> None:
     size = len(u)
     if not size or size & (size - 1) or size != len(v):
         raise ValueError("serve una dimensione comune 2^n")
@@ -27,17 +27,13 @@ def _check(u: Vector, v: Vector, access: int) -> None:
             raise ValueError("ramo nullo")
 
 
-def _submasks(mask: int) -> list[int]:
+def submasks(mask: int) -> list[int]:
     out, s = [], mask
     while True:
         out.append(s)
         if not s:
             return out
         s = (s - 1) & mask
-
-
-def norm_sq(z: Gauss) -> Fraction:
-    return z.re * z.re + z.im * z.im
 
 
 def apply_pauli(v: Vector, x: int, z: int) -> list[Gauss]:
@@ -50,7 +46,7 @@ def apply_pauli(v: Vector, x: int, z: int) -> list[Gauss]:
 
 def signal(u: Vector, v: Vector, x: int, z: int) -> Gauss:
     """⟨u| X^x Z^z v⟩, cioè g nella coerenza g z / 2 del sistema."""
-    _check(u, v, x | z)
+    check_branches(u, v, x | z)
     total = ZERO_G
     for a, b in zip(u, apply_pauli(v, x, z), strict=True):
         total = total + a.conj() * b
@@ -59,10 +55,10 @@ def signal(u: Vector, v: Vector, x: int, z: int) -> Gauss:
 
 def gram(u: Vector, v: Vector, access: int) -> dict[tuple[int, int], Gauss]:
     """G[a, a'] = ⟨u_a, v_a'⟩ sulle componenti inaccessibili."""
-    _check(u, v, access)
+    check_branches(u, v, access)
     hidden = (len(u) - 1) ^ access
-    words = _submasks(access)
-    rest = _submasks(hidden)
+    words = submasks(access)
+    rest = submasks(hidden)
     out = {}
     for a in words:
         for b in words:
@@ -80,7 +76,7 @@ def weight(u: Vector, v: Vector, access: int) -> Fraction:
 
 def collision(u: Vector, v: Vector, access: int) -> Fraction:
     """Tr(ρ_u ρ_v) sui siti inaccessibili, dalle matrici ridotte."""
-    _check(u, v, access)
+    check_branches(u, v, access)
     hidden = (len(u) - 1) ^ access
 
     def reduced(w: Vector) -> dict[tuple[int, int], Gauss]:
@@ -103,13 +99,13 @@ def collision(u: Vector, v: Vector, access: int) -> Fraction:
 
 def strings(access: int) -> list[tuple[int, int]]:
     """Le 4^|A| stringhe di Pauli sull'accesso."""
-    masks = _submasks(access)
+    masks = submasks(access)
     return [(x, z) for x in masks for z in masks]
 
 
 def witness(u: Vector, v: Vector, access: int) -> tuple[int, int] | None:
     """Una stringa con segnale non nullo, o None se il resto è un registro perfetto."""
-    _check(u, v, access)
+    check_branches(u, v, access)
     for x, z in strings(access):
         if not signal(u, v, x, z).is_zero():
             return x, z
@@ -118,8 +114,8 @@ def witness(u: Vector, v: Vector, access: int) -> tuple[int, int] | None:
 
 def flip_witness(u: Vector, v: Vector, access: int) -> int | None:
     """Solo X: il repertorio di FragmentCriterion."""
-    _check(u, v, access)
-    for x in _submasks(access):
+    check_branches(u, v, access)
+    for x in submasks(access):
         if not signal(u, v, x, 0).is_zero():
             return x
     return None
@@ -127,7 +123,7 @@ def flip_witness(u: Vector, v: Vector, access: int) -> int | None:
 
 def best(u: Vector, v: Vector, access: int) -> tuple[tuple[int, int], Fraction]:
     """La stringa con il massimo |g|²; vale almeno Σ|G|² / 2^|A|."""
-    _check(u, v, access)
+    check_branches(u, v, access)
     return max(
         ((s, norm_sq(signal(u, v, *s))) for s in strings(access)),
         key=lambda item: item[1],
@@ -136,7 +132,7 @@ def best(u: Vector, v: Vector, access: int) -> tuple[tuple[int, int], Fraction]:
 
 def coherence(u: Vector, v: Vector, x: int, z: int, phase: Gauss) -> Gauss:
     """Entrata (1,0) del sistema per ∣0⟩u + phase ∣1⟩v dopo la stringa controllata."""
-    _check(u, v, x | z)
+    check_branches(u, v, x | z)
     size = len(u)
     state = list(u) + [phase * a for a in apply_pauli(v, x, z)]
     total = ZERO_G

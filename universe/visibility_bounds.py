@@ -3,9 +3,9 @@
 from dataclasses import dataclass
 from fractions import Fraction
 
-from universe.local_recovery import Vector, _check, _submasks, gram, norm_sq
+from universe.local_recovery import Vector, check_branches, gram, submasks
 from universe.rational_recovery import _dot, _exact
-from universe.ring import ONE_G, ZERO_G, Gauss, g
+from universe.ring import ONE_G, ZERO_G, Gauss, g, norm_sq
 
 Row = tuple[Gauss, ...]
 Matrix = tuple[Row, ...]
@@ -31,12 +31,12 @@ def _validate(v: Vector, n: int) -> None:
 
 
 def _problem(u: Vector, v: Vector, access: int) -> Matrix:
-    _check(u, v, access)
+    check_branches(u, v, access)
     for branch in (u, v):
         _exact(branch)
         if _dot(branch, branch) != ONE_G:
             raise ValueError("servono rami normalizzati")
-    words = sorted(_submasks(access))
+    words = sorted(submasks(access))
     table = gram(u, v, access)
     return tuple(tuple(table[i, j] for j in words) for i in words)
 
@@ -105,12 +105,12 @@ class Certificate:
 
 def direct(u: Vector, v: Vector, access: int, gate: Matrix) -> Certificate:
     """Fattorizzazione di riferimento, una coppia per ogni parola nascosta."""
-    _check(u, v, access)
-    words = sorted(_submasks(access))
+    check_branches(u, v, access)
+    words = sorted(submasks(access))
     terms = tuple(
         Term(
             tuple(u[i | b] for i in words), tuple(v[i | b] for i in words), Fraction(1)
         )
-        for b in _submasks((len(v) - 1) ^ access)
+        for b in submasks((len(v) - 1) ^ access)
     )
     return Certificate(gate, terms)

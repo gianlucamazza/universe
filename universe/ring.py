@@ -58,6 +58,11 @@ class Gauss:
         return self.re == 0 and self.im == 0
 
 
+def norm_sq(z: Gauss) -> Fraction:
+    """|z|² = re² + im², razionale."""
+    return z.re * z.re + z.im * z.im
+
+
 def g(real: int | Fraction = 0, imag: int | Fraction = 0) -> Gauss:
     return Gauss(Fraction(real), Fraction(imag))
 

@@ -3,9 +3,9 @@
 from dataclasses import dataclass
 from fractions import Fraction
 
-from universe.local_recovery import Vector, _check, norm_sq
+from universe.local_recovery import Vector, check_branches
 from universe.rational_recovery import Recovery, _exact, synthesize
-from universe.ring import ZERO_G, Gauss, g
+from universe.ring import ZERO_G, Gauss, g, norm_sq
 
 
 @dataclass(frozen=True)
@@ -16,7 +16,7 @@ class Profile:
 
 
 def _sector(v: Vector, access: int, target: int) -> list[Gauss]:
-    _check(v, v, access)
+    check_branches(v, v, access)
     _exact(v)
     if type(target) is not int or not 0 <= target < len(v):
         raise ValueError("bersaglio fuori dal registro")

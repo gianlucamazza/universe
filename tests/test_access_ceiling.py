@@ -4,8 +4,8 @@ from itertools import product
 import pytest
 
 from universe.access_ceiling import improve, profile, saturate
-from universe.local_recovery import best, norm_sq, weight
-from universe.ring import g
+from universe.local_recovery import best, weight
+from universe.ring import g, norm_sq
 
 ZERO, ONE, IM = g(), g(1), g(0, 1)
 

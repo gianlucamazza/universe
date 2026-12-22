@@ -2,8 +2,8 @@
 
 from fractions import Fraction as Q
 
-from universe.local_recovery import Vector, norm_sq
-from universe.ring import ONE_G, ZERO_G, Gauss, g
+from universe.local_recovery import Vector
+from universe.ring import ONE_G, ZERO_G, Gauss, g, norm_sq
 from universe.visibility_bounds import (
     Certificate,
     Matrix,

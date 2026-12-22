@@ -11,6 +11,9 @@ open Universe.Ring
 
 def weight (a : Gauss) := a.re * a.re + a.im * a.im
 
+/-- Lo stesso modulo quadro di `Universe.Ring.Gauss.normSq`. -/
+theorem weight_eq (a : Gauss) : weight a = Gauss.normSq a := rfl
+
 structure Phase where
   z : Gauss
   unit : weight z = 1

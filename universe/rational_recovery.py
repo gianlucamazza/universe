@@ -3,8 +3,8 @@
 from dataclasses import dataclass
 from fractions import Fraction
 
-from universe.local_recovery import Vector, _check, _submasks, norm_sq
-from universe.ring import ZERO_G, Gauss, g
+from universe.local_recovery import Vector, check_branches, submasks
+from universe.ring import ZERO_G, Gauss, g, norm_sq
 
 
 def _dot(x: Vector, y: Vector) -> Gauss:
@@ -12,8 +12,8 @@ def _dot(x: Vector, y: Vector) -> Gauss:
 
 
 def _columns(v: Vector, access: int) -> list[tuple[Gauss, ...]]:
-    words = _submasks(access)
-    return [tuple(v[a | b] for a in words) for b in _submasks((len(v) - 1) ^ access)]
+    words = submasks(access)
+    return [tuple(v[a | b] for a in words) for b in submasks((len(v) - 1) ^ access)]
 
 
 def _exact(v: Vector) -> None:
@@ -45,9 +45,9 @@ class Recovery:
         if len(v) != self.size or any(not isinstance(x, Gauss) for x in v):
             raise ValueError("ingresso incompatibile")
         _exact(v)
-        words = _submasks(self.access)
+        words = submasks(self.access)
         out = [ZERO_G] * self.size
-        for b in _submasks((self.size - 1) ^ self.access):
+        for b in submasks((self.size - 1) ^ self.access):
             col = tuple(v[a | b] for a in words)
             for step in self.steps:
                 col = step.apply(col)
@@ -61,7 +61,7 @@ def synthesize(u: Vector, v: Vector, access: int) -> Recovery | None:
 
     Rami non nulli, anche non normalizzati. Non accede al resto in esecuzione.
     """
-    _check(u, v, access)
+    check_branches(u, v, access)
     _exact(u)
     _exact(v)
     target, source = _columns(u, access), _columns(v, access)

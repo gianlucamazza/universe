@@ -53,15 +53,8 @@ theorem phase_distance (cs : List Cell) (z w : Gauss) :
   simp only [weight, Gauss.re_sub, Gauss.im_sub, Gauss.re_mul, Gauss.im_mul]
   grind
 
-private theorem sq (x : Rat) : 0 ≤ x*x := by
-  by_cases h : 0 ≤ x
-  · exact Rat.mul_nonneg h h
-  · have k : 0 ≤ -x := by grind
-    rw [show x*x = -x * -x by grind]
-    exact Rat.mul_nonneg k k
-
 theorem weight_nonneg (a : Gauss) : 0 ≤ weight a :=
-  Rat.add_nonneg (sq _) (sq _)
+  Gauss.normSq_nonneg a
 
 /-- Somma di quadrati per cella, senza radici quadrate. -/
 def slack (d : Rat) (z : Gauss) (c : Cell) : Rat :=
@@ -123,13 +116,8 @@ theorem threshold (cs : List Cell) (h : Normalized cs) (ε : Rat)
   have := duality cs h
   grind
 
-private theorem zero_weight (a : Gauss) (h : weight a ≤ 0) : a = 0 := by
-  have x := sq a.re
-  have y := sq a.im
-  unfold weight at h
-  have hx : a.re*a.re = 0 := by grind
-  have hy : a.im*a.im = 0 := by grind
-  ext <;> simp only [Gauss.re_zero, Gauss.im_zero] <;> grind [Rat.mul_eq_zero]
+private theorem zero_weight (a : Gauss) (h : weight a ≤ 0) : a = 0 :=
+  Gauss.normSq_eq_zero (Rat.le_antisymm h (Gauss.normSq_nonneg a))
 
 theorem perfect (cs : List Cell) (h : Normalized cs) (ok : total wrong cs = 0) :
     overlap cs = 0 ∧ ∀ z, readout cs z = 0 := by
