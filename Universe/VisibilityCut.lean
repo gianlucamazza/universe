@@ -31,7 +31,8 @@ private theorem descent (a b : Int) (hb : 0 < b) (h : a*a = 2*b*b) : False := by
 termination_by b.toNat
 decreasing_by omega
 
-private theorem irrational (r : Rat) : r*r ≠ 2 := by
+/-- Nessun razionale ha quadrato 2. -/
+theorem irrational (r : Rat) : r*r ≠ 2 := by
   intro h
   have hp := Int.natCast_pos.mpr r.den_pos
   have hn : (↑(r.den : Int) : Rat) ≠ 0 := by

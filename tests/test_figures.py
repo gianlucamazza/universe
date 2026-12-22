@@ -3,10 +3,14 @@
 import xml.etree.ElementTree as ET
 from fractions import Fraction as F
 from itertools import product
+from math import log10
 from pathlib import Path
 
+from universe import research_points
 from universe.angle import circle_gap, remainder
+from universe.decoder_robustness import visibility_ceiling
 from universe.effects import diagonal_weight
+from universe.effects_general import UNIT, UP, X_PLUS, Y_PLUS, state_response
 from universe.interaction import controlled
 from universe.observer import purity, reduced
 from universe.ontology import Operator, State, tensor_state
@@ -15,6 +19,8 @@ from universe.readers import affinity
 from universe.records import record_coherence
 from universe.recovery import undo_records
 from universe.ring import Ring, g
+from universe.visibility_optimum import det_norm, frobenius, optimum, visibility_sq
+from universe.visibility_rational_cut import threshold_gate
 
 FIGURES = Path(__file__).resolve().parents[1] / "papers" / "figures"
 ring = Ring(())
@@ -144,3 +150,59 @@ def test_correlated_readers_bounds_and_trial_factors():
     assert low**2 < least < high**2 and high - low <= F(4, 10**30)
     assert labels(svg, "split") == [str(least), str(1 / least)]
     assert F(576, 625) > F(331776, 390625) > F(324, 625) > least == F(63, 625)
+
+
+def test_two_word_optimum_examples_and_gaps():
+    svg = figure("ottimo")
+    best = research_points.optimum_point()
+    assert labels(svg, "attained") == [str(best.frobenius), str(best.value)]
+    assert best.value == best.frobenius + 2 * best.delta == best.attained
+    cut = ((g(F(1, 6), -F(1, 6)), g(0)), (g(0), g(F(2, 3))))
+    assert labels(svg, "cut") == [str(frobenius(cut))]
+    assert det_norm(cut) == F(2, 81) and optimum(cut) is None
+    blocked = research_points.obstructed_point().point
+    bound = blocked.frobenius + 2 * blocked.delta
+    assert blocked.attained is None and bound == F(3, 4)
+    assert labels(svg, "blocked") == [
+        str(blocked.frobenius),
+        str(bound),
+        str(blocked.value),
+    ]
+    # The log axis runs from a gap of 1/100 at x = 520 to 1/10^7 at x = 860.
+    matrix = research_points.OBSTRUCTED
+    gaps = [bound - blocked.value]
+    for threshold in (F(7, 10), F(37, 50), F(299, 400)):
+        gate = threshold_gate(matrix, threshold)
+        assert gate is not None
+        value = visibility_sq(gate, matrix)
+        assert threshold < value < bound
+        gaps.append(bound - value)
+    assert gaps == sorted(gaps, reverse=True)
+    dots = svg.find(".//{*}g[@class='gaps']").findall("{*}circle")
+    expected = [round(520 + (-2 - log10(gap)) / 5 * 340, 1) for gap in gaps]
+    assert [float(dot.get("cx")) for dot in dots] == expected
+
+
+def test_decoder_ceiling_points():
+    svg = figure("decodificatore")
+    errors = [F(0), F(1, 5), F(9, 25), F(1, 2)]
+    assert labels(svg, "error") == [str(e) for e in errors]
+    assert labels(svg, "ceiling") == [str(visibility_ceiling(e)) for e in errors]
+    point = research_points.decoder_point()
+    assert point.error == errors[1] and point.visibility == point.ceiling
+    # One reader with error 9/25 is a decoder: same bound as the readers figure.
+    assert visibility_ceiling(errors[2]) == 4 * errors[2] * (1 - errors[2])
+
+
+def test_four_calibrations_point_and_pair():
+    svg = figure("calibrazioni")
+    point = research_points.effects_point()
+    assert labels(svg, "calib") == [str(value) for value in point.calibrations]
+    assert labels(svg, "value") == [str(point.response)]
+    assert point.response == point.calibrated
+    assert labels(svg, "pair") == [str(point.y_zero), str(point.y_one)]
+    x, y, z = F(0), -F(24, 25), -F(7, 25)
+    assert labels(svg, "bloch") == [f"({x}, {y}, {z})"]
+    assert x * x + y * y + z * z == 1
+    marked = state_response(x, y, z)
+    assert tuple(marked(e) for e in (UNIT, UP, X_PLUS, Y_PLUS)) == point.calibrations

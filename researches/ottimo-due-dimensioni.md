@@ -36,6 +36,8 @@ W è unitaria e g(W) = c. Con M = Gᵀ la formula è W = (M† + ω · adj M) / 
 
 **Rango uno.** Se det G = 0 il limite è F. È raggiunto se e solo se F è somma di due quadrati razionali. È il caso del [limite di accesso](limite-accesso.md) letto sulla matrice incrociata.
 
+![Tre matrici incrociate: limite raggiunto a 576/625, irrazionale a 1/2 + 2√2/9, razionale ma mai raggiunto a 3/4](../papers/figures/ottimo.svg)
+
 ## Idea della prova
 
 Il limite. La matrice N = W Gᵀ ha la stessa F e la stessa D di G, perché W conserva le norme e |det W| = 1. Per N qualsiasi

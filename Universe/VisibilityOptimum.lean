@@ -514,36 +514,6 @@ theorem branches_upper {m : Nat} (u v : Fin m → Col 2) (W : Matrix 2)
 
 /-! ### Tre esempi -/
 
-private theorem even_root (a : Int) (h : (a*a) % 2 = 0) : a = 2*(a/2) := by
-  rw [Int.mul_emod] at h
-  have ha : a % 2 = 0 ∨ a % 2 = 1 := by omega
-  rcases ha with e|e <;> rw [e] at h <;> omega
-
-private theorem descent (a b : Int) (hb : 0 < b) (h : a*a = 2*b*b) : False := by
-  have ha := even_root a (by rw [h, Int.mul_assoc]; omega)
-  have he : b*b = 2*((a/2)*(a/2)) := by rw [ha] at h; grind
-  have h2 := even_root b (by rw [he]; omega)
-  exact descent (a/2) (b/2) (by omega) (by rw [h2] at he; grind)
-termination_by b.toNat
-decreasing_by omega
-
-private theorem irrational (r : Rat) : r*r ≠ 2 := by
-  intro h
-  have hp := Int.natCast_pos.mpr r.den_pos
-  have hn : (↑(r.den : Int) : Rat) ≠ 0 := by
-    intro e
-    have := Rat.intCast_inj.mp (show (↑(r.den : Int) : Rat) = ↑(0:Int) from e)
-    omega
-  have e := r.num_divInt_den
-  rw [Rat.divInt_eq_div] at e
-  have hh : r * (↑(r.den : Int) : Rat) = ↑r.num := by
-    exact (congrArg (fun x : Rat => x * (↑(r.den : Int) : Rat)) e.symm).trans
-      (Rat.div_mul_cancel hn)
-  apply descent r.num r.den hp
-  apply Rat.intCast_inj.mp
-  simp only [Rat.intCast_mul, Rat.intCast_ofNat, ← hh]
-  grind
-
 /-- La matrice incrociata di `Universe.VisibilityCut`: diagonale, con
 entrate `(1 − i)/6` e `2/3`. -/
 def cutMatrix : Matrix 2 := cross (branches VisibilityCut.u VisibilityCut.v)
@@ -563,7 +533,7 @@ theorem cut_not_attained (W : Matrix 2) (h : Unitary (act W)) :
     rw [cut_invariants.1, ← e]; exact h1, by
     rw [cut_invariants.1, cut_invariants.2, ← e, h2]; decide +kernel⟩
   rw [cut_invariants.2] at hδ
-  exact irrational (9 * δ) (by grind)
+  exact VisibilityCut.irrational (9 * δ) (by grind)
 
 /-- La matrice incrociata di `Universe.VisibilityBounds.Example`:
 diagonale, con entrate `12/25` e `12i/25`. -/

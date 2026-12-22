@@ -41,6 +41,8 @@ classica tra affinità e variazione totale; il limite tramite I può
 essere più stretto. Il contributo del progetto è il collegamento
 formale, nell'identico modello razionale, con il vincolo sui campioni.
 
+![Un decodificatore del ramo con errore e limita la visibilità a 4e(1 − e)](../papers/figures/decodificatore.svg)
+
 ## Conseguenza per l'identificabilità di fase
 
 Siano z,w due fasi unitarie, n copie fresche, guadagno fisso g e

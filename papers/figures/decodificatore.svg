@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img">
+  <title>A decoder of the branch bounds the visibility</title>
+  <desc>A decoder guesses the branch from the records the gate cannot reach and is wrong with probability e. Whatever the correlations among the records, the recoverable visibility satisfies V² at most 4e(1 − e) and the branch information is at least (1 − 2e)². The curve is 4e(1 − e) for e from 0 to 1/2. Four points: e = 0 gives 0, as for three readers whose parity decodes the branch; e = 1/5 gives 16/25, reached exactly by an explicit example; e = 9/25 gives 576/625, the bound of one reader alone; e = 1/2 gives 1, no record at all.</desc>
+  <rect width="920" height="500" fill="#faf8f4"/>
+  <style>
+    text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
+    .base { stroke: #1a1814; stroke-width: 1.4; fill: none; }
+    .guide { stroke: #b8b0a2; stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+    .curve { stroke: #8c3a2f; stroke-width: 2.2; fill: none; }
+    .fill { fill: #8c3a2f; }
+    .open { fill: #faf8f4; stroke: #8c3a2f; stroke-width: 2.2; }
+    .span { stroke: #8c3a2f; stroke-width: 6; stroke-linecap: round; opacity: 0.28; }
+    .head { font-size: 18px; }
+    .big { font-size: 21px; }
+    .small { font-size: 15px; }
+    .tiny { font-size: 13px; }
+    .muted { fill: #6b6458; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+  </style>
+
+  <text class="head" x="36" y="44">a decoder guesses the branch</text>
+  <text class="small" x="36" y="80">It reads the records the gate cannot reach,</text>
+  <text class="small" x="36" y="100">all together, and is wrong with probability e.</text>
+  <text class="big" x="36" y="144">V² ≤ 4e (1 − e)</text>
+  <text class="lemma" x="36" y="166">DecoderRobustness.error_ceiling</text>
+  <text class="big" x="36" y="210">(1 − 2e)² ≤ I</text>
+  <text class="lemma" x="36" y="232">DecoderRobustness.decoder_information</text>
+  <text class="small" x="36" y="270">Nothing is assumed about how the records</text>
+  <text class="small" x="36" y="290">are correlated: any decoder gives a bound.</text>
+  <text class="small" x="36" y="328">The better the branch can be guessed, the</text>
+  <text class="small" x="36" y="348">less interference comes back, and the more</text>
+  <text class="small" x="36" y="368">trials it takes to tell two phases apart.</text>
+  <text class="lemma" x="36" y="390">DecoderRobustness.decoder_samples</text>
+
+  <text class="head" x="450" y="44">largest V² any gate can recover</text>
+  <text class="tiny muted" x="450" y="64">against the error e of the best decoder of the branch</text>
+  <line class="guide" x1="500" y1="130" x2="860" y2="130"/>
+  <line class="base" x1="500" y1="410" x2="860" y2="410"/>
+  <line class="base" x1="500" y1="410" x2="500" y2="120"/>
+  <text class="tiny muted end" x="492" y="134">1</text>
+  <text class="tiny muted end" x="492" y="116">V²</text>
+  <text class="tiny muted" x="886" y="430">e</text>
+  <polyline class="curve" points="500.0,410.0 507.2,398.9 514.4,388.0 521.6,377.4 528.8,367.0 536.0,356.8 543.2,346.8 550.4,337.1 557.6,327.6 564.8,318.3 572.0,309.2 579.2,300.4 586.4,291.7 593.6,283.3 600.8,275.2 608.0,267.2 615.2,259.5 622.4,252.0 629.6,244.7 636.8,237.6 644.0,230.8 651.2,224.2 658.4,217.8 665.6,211.6 672.8,205.7 680.0,200.0 687.2,194.5 694.4,189.2 701.6,184.2 708.8,179.4 716.0,174.8 723.2,170.4 730.4,166.3 737.6,162.4 744.8,158.7 752.0,155.2 759.2,152.0 766.4,148.9 773.6,146.1 780.8,143.6 788.0,141.2 795.2,139.1 802.4,137.2 809.6,135.5 816.8,134.0 824.0,132.8 831.2,131.8 838.4,131.0 845.6,130.4 852.8,130.1 860.0,130.0"/>
+  <line class="guide" x1="500.0" y1="410" x2="500.0" y2="410.0"/>
+  <circle class="fill" cx="500.0" cy="410.0" r="5"/>
+  <text class="tiny mid error" x="500.0" y="430">0</text>
+  <text class="tiny ceiling" text-anchor="end" x="490.0" y="402.0">0</text>
+  <text class="tiny muted" text-anchor="end" x="490.0" y="418.0">three readers, parity</text>
+  <line class="guide" x1="644.0" y1="410" x2="644.0" y2="230.8"/>
+  <circle class="fill" cx="644.0" cy="230.8" r="5"/>
+  <text class="tiny mid error" x="644.0" y="430">1/5</text>
+  <text class="tiny ceiling" text-anchor="start" x="656.0" y="235.8">16/25</text>
+  <text class="tiny muted" text-anchor="start" x="656.0" y="251.8">reached exactly</text>
+  <line class="guide" x1="759.2" y1="410" x2="759.2" y2="152.0"/>
+  <circle class="fill" cx="759.2" cy="152.0" r="5"/>
+  <text class="tiny mid error" x="759.2" y="430">9/25</text>
+  <text class="tiny ceiling" text-anchor="start" x="769.2" y="170.0">576/625</text>
+  <text class="tiny muted" text-anchor="start" x="769.2" y="186.0">one reader alone</text>
+  <line class="guide" x1="860.0" y1="410" x2="860.0" y2="130.0"/>
+  <circle class="fill" cx="860.0" cy="130.0" r="5"/>
+  <text class="tiny mid error" x="860.0" y="430">1/2</text>
+  <text class="tiny ceiling" text-anchor="end" x="852.0" y="102.0">1</text>
+  <text class="tiny muted" text-anchor="end" x="852.0" y="118.0">no record</text>
+  <circle r="4" fill="#1a1814"><animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path="M500.0,410.0 L507.2,398.9 L514.4,388.0 L521.6,377.4 L528.8,367.0 L536.0,356.8 L543.2,346.8 L550.4,337.1 L557.6,327.6 L564.8,318.3 L572.0,309.2 L579.2,300.4 L586.4,291.7 L593.6,283.3 L600.8,275.2 L608.0,267.2 L615.2,259.5 L622.4,252.0 L629.6,244.7 L636.8,237.6 L644.0,230.8 L651.2,224.2 L658.4,217.8 L665.6,211.6 L672.8,205.7 L680.0,200.0 L687.2,194.5 L694.4,189.2 L701.6,184.2 L708.8,179.4 L716.0,174.8 L723.2,170.4 L730.4,166.3 L737.6,162.4 L744.8,158.7 L752.0,155.2 L759.2,152.0 L766.4,148.9 L773.6,146.1 L780.8,143.6 L788.0,141.2 L795.2,139.1 L802.4,137.2 L809.6,135.5 L816.8,134.0 L824.0,132.8 L831.2,131.8 L838.4,131.0 L845.6,130.4 L852.8,130.1 L860.0,130.0"/></circle>
+</svg>

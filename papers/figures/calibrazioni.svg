@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img">
+  <title>Four calibrations fix the response on every rational qubit effect</title>
+  <desc>An effect is a 2 by 2 Hermitian matrix E between 0 and I, with diagonal p, q and off-diagonal re + i im. An additive response f on rational effects is fixed by its values on four of them: I, the projector Π₀, (I + X)/2 and (I + Y)/2. Normalized, it is the trace of ρE for a point of the Bloch ball, and it is nonnegative exactly inside the ball. The disc is the slice x = 0 of the ball, with y across and z up. The reference state is the boundary point (0, −24/25, −7/25); its calibrations are 1, 9/25, 1/2 and 1/50, and on the effect with p = 3/5, q = 2/5 and off-diagonal 1/5 − 2i/5 it gives 11/125. The centre and the point y = 1 agree on the first three calibrations and differ on (I + Y)/2, 1/2 against 1: three calibrations are not enough.</desc>
+  <rect width="920" height="500" fill="#faf8f4"/>
+  <style>
+    text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
+    .base { stroke: #1a1814; stroke-width: 1.4; fill: none; }
+    .guide { stroke: #b8b0a2; stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+    .curve { stroke: #8c3a2f; stroke-width: 2.2; fill: none; }
+    .fill { fill: #8c3a2f; }
+    .open { fill: #faf8f4; stroke: #8c3a2f; stroke-width: 2.2; }
+    .span { stroke: #8c3a2f; stroke-width: 6; stroke-linecap: round; opacity: 0.28; }
+    .head { font-size: 18px; }
+    .big { font-size: 21px; }
+    .small { font-size: 15px; }
+    .tiny { font-size: 13px; }
+    .muted { fill: #6b6458; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+  </style>
+
+  <text class="head" x="36" y="44">four calibrations fix the response</text>
+  <text class="small" x="36" y="80">E has diagonal p, q and off-diagonal re + i·im.</text>
+  <text class="small" x="36" y="100">f is additive: f(E + F) = f(E) + f(F).</text>
+  <text class="small" x="36" y="134">f(E) = p f(Π₀) + q (f(I) − f(Π₀))</text>
+  <text class="small" x="78" y="156">+ re (2 f((I+X)/2) − f(I))</text>
+  <text class="small" x="78" y="178">− im (2 f((I+Y)/2) − f(I))</text>
+  <text class="lemma" x="36" y="200">EffectsGeneral.linear</text>
+  <text class="small" x="36" y="232">I</text><text class="small calib" x="150" y="232">1</text>
+  <text class="small" x="36" y="254">Π₀</text><text class="small calib" x="150" y="254">9/25</text>
+  <text class="small" x="36" y="276">(I + X)/2</text><text class="small calib" x="150" y="276">1/2</text>
+  <text class="small" x="36" y="298">(I + Y)/2</text><text class="small calib" x="150" y="298">1/50</text>
+  <text class="tiny muted" x="200" y="254">the four values</text>
+  <text class="tiny muted" x="200" y="272">of the marked state</text>
+  <text class="small" x="36" y="338">On p = 3/5, q = 2/5, re + i·im = 1/5 − 2i/5</text>
+  <text class="small" x="36" y="360">they give f(E) =</text><text class="small value" x="150" y="360">11/125</text>
+  <text class="small" x="36" y="398">No continuity or positivity is assumed.</text>
+  <text class="small" x="36" y="418">f ≥ 0 exactly inside the ball.</text>
+  <text class="lemma" x="36" y="440">EffectsGeneral.unique, state_iff</text>
+
+  <text class="head" x="450" y="44">the free data are the points of a ball</text>
+  <text class="tiny muted" x="450" y="64">slice x = 0: y across, from (I + Y)/2; z up, from Π₀</text>
+  <circle class="base" cx="680" cy="270" r="150"/>
+  <line class="guide" x1="510" y1="270" x2="850" y2="270"/>
+  <line class="guide" x1="680" y1="100" x2="680" y2="440"/>
+  <text class="tiny muted" x="856" y="274">y</text>
+  <text class="tiny muted mid" x="680" y="94">z</text>
+  <circle class="fill" cx="536.0" cy="312.0" r="6"/>
+  <text class="tiny bloch" x="550.0" y="320.0">(0, −24/25, −7/25)</text>
+  <text class="tiny muted" x="550.0" y="338.0">the marked state</text>
+  <line class="span" x1="680.0" y1="270.0" x2="830.0" y2="270.0"/>
+  <circle class="open" cx="680.0" cy="270.0" r="6"/>
+  <circle class="open" cx="830.0" cy="270.0" r="6"/>
+  <text class="tiny mid pair" x="680.0" y="256.0">1/2</text>
+  <text class="tiny mid pair" x="816.0" y="256.0">1</text>
+  <text class="tiny muted mid" x="755.0" y="294.0">same on I, Π₀, (I + X)/2;</text>
+  <text class="tiny muted mid" x="755.0" y="310.0">different on (I + Y)/2</text>
+  <text class="lemma" x="450" y="470">EffectsGeneral.three_not_enough</text>
+  <circle r="4" fill="#1a1814"><animateMotion dur="8s" repeatCount="indefinite" keyPoints="0;1;0" keyTimes="0;0.5;1" calcMode="linear" path="M680.0,270.0 L830.0,270.0"/></circle>
+</svg>

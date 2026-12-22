@@ -45,6 +45,8 @@ La positività vincola i dati. Se `f ≥ 0` sugli effetti e `f(I) = 1`, allora `
 
 Tre calibrazioni non bastano. Le risposte con vettori `(0, 0, 0)` e `(0, 1, 0)` sono additive, normalizzate e non negative. Coincidono su `I`, `Π₀` e `(I + X)/2`. Su `(I + Y)/2` valgono `1/2` e `1`.
 
+![Quattro calibrazioni fissano la risposta; i dati liberi sono i punti della palla di Bloch](../papers/figures/calibrazioni.svg)
+
 ## Idea della prova
 
 **Omogeneità.** Per un effetto `A` e `0 ≤ s ≤ 1` razionale, `s A` è un effetto. La funzione `s ↦ f(s A)` è additiva sull'intervallo. Il lemma del caso diagonale dà `f(s A) = s f(A)`: si sommano copie di `A/d`, dove `d` è il denominatore di `s`. È algebra, perché gli scalari sono razionali.

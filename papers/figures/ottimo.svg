@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 500" role="img">
+  <title>Two accessible words: the best recoverable visibility read off the cross matrix</title>
+  <desc>For a 2 by 2 cross matrix G, with F the sum of the squared moduli of its entries and D the squared modulus of its determinant, every gate has V² at most F + 2√D, and rational gates come as close to it as wanted. Three examples on a line from 0 to 1. In the first F = 288/625 and the bound 576/625 is reached by an explicit gate. In the second F = 1/2 and D = 2/81 is not a rational square: the bound 1/2 + 2√2/9 is irrational and no rational gate reaches it. In the third F = 3/8 and D is a square, but F + 2δ = 3/4 is not a sum of two rational squares: no gate reaches it, one explicit gate gives 121/162, and further gates leave a gap that shrinks below any threshold.</desc>
+  <rect width="920" height="500" fill="#faf8f4"/>
+  <style>
+    text { font-family: Palatino, "Palatino Linotype", Georgia, serif; fill: #1a1814; }
+    .base { stroke: #1a1814; stroke-width: 1.4; fill: none; }
+    .guide { stroke: #b8b0a2; stroke-width: 1; stroke-dasharray: 4 4; fill: none; }
+    .curve { stroke: #8c3a2f; stroke-width: 2.2; fill: none; }
+    .fill { fill: #8c3a2f; }
+    .open { fill: #faf8f4; stroke: #8c3a2f; stroke-width: 2.2; }
+    .span { stroke: #8c3a2f; stroke-width: 6; stroke-linecap: round; opacity: 0.28; }
+    .head { font-size: 18px; }
+    .big { font-size: 21px; }
+    .small { font-size: 15px; }
+    .tiny { font-size: 13px; }
+    .muted { fill: #6b6458; }
+    .mid { text-anchor: middle; }
+    .end { text-anchor: end; }
+    .lemma { font-family: "DejaVu Sans Mono", Menlo, monospace; font-size: 13px; fill: #8c3a2f; }
+  </style>
+
+  <text class="head" x="36" y="44">two accessible words</text>
+  <text class="small" x="36" y="80">G is the 2 × 2 cross matrix of the branches</text>
+  <text class="small" x="36" y="104">F = Σ |Gᵢⱼ|²</text><text class="small" x="150" y="104">D = |det G|²</text>
+  <text class="big" x="36" y="148">V² ≤ F + 2√D</text>
+  <text class="lemma" x="36" y="170">VisibilityOptimum.upper</text>
+  <text class="small" x="36" y="208">Gates over ℚ(i) come as close to the bound</text>
+  <text class="small" x="36" y="228">as wanted.</text>
+  <text class="lemma" x="36" y="250">RationalCut.cut</text>
+  <text class="small" x="36" y="288">They reach it exactly when</text>
+  <text class="big" x="36" y="322">D = δ²   and   F + 2δ = a² + b²</text>
+  <text class="small" x="36" y="346">with δ, a, b rational.</text>
+  <text class="lemma" x="36" y="368">RationalCut.maximum_iff</text>
+  <text class="small" x="36" y="406">A tick marks F, the band runs up to the bound.</text>
+  <text class="small" x="36" y="426">Full dot: reached. Ring: never reached.</text>
+
+  <text class="head" x="450" y="44">three cross matrices, V² from 0 to 1</text>
+  <text class="tiny muted" x="450" y="64">same rule, three different arithmetic outcomes</text>
+  <text class="tiny muted mid" x="470" y="128">0</text><text class="tiny muted mid" x="880" y="128">1</text>
+  <text class="small" x="450" y="106">the bound is reached</text>
+  <line class="base" x1="470" y1="140" x2="880" y2="140"/>
+  <line class="span" x1="658.9" y1="140" x2="847.9" y2="140"/>
+  <line class="base" x1="658.9" y1="133" x2="658.9" y2="147"/>
+  <text class="tiny mid attained f" x="658.9" y="164">288/625</text>
+  <circle class="fill" cx="847.9" cy="140" r="6"/>
+  <text class="tiny mid attained sup" x="847.9" y="164">576/625</text>
+
+  <text class="small" x="450" y="206">irrational: no gate reaches it</text>
+  <line class="base" x1="470" y1="240" x2="880" y2="240"/>
+  <line class="span" x1="675.0" y1="240" x2="803.9" y2="240"/>
+  <line class="base" x1="675.0" y1="233" x2="675.0" y2="247"/>
+  <text class="tiny mid cut f" x="675.0" y="264">1/2</text>
+  <circle class="open" cx="803.9" cy="240" r="6"/>
+  <text class="tiny mid" x="803.9" y="264">1/2 + 2√2/9</text>
+
+  <text class="small" x="450" y="306">rational, yet not reached: 3/4 is not a sum of two squares</text>
+  <line class="base" x1="470" y1="340" x2="880" y2="340"/>
+  <line class="span" x1="623.8" y1="340" x2="777.5" y2="340"/>
+  <line class="base" x1="623.8" y1="333" x2="623.8" y2="347"/>
+  <text class="tiny mid blocked f" x="623.8" y="364">3/8</text>
+  <circle class="open" cx="777.5" cy="340" r="6"/>
+  <text class="tiny mid blocked sup" x="777.5" y="364">3/4</text>
+
+  <text class="tiny muted" x="450" y="398">third matrix: gap 3/4 − V² left by four explicit gates, log scale; the first gives V² =</text>
+  <text class="tiny blocked gate" x="532.7" y="420">121/162</text>
+  <line class="base" x1="520" y1="444" x2="860" y2="444"/>
+  <line class="base" x1="520.0" y1="439" x2="520.0" y2="449"/><text class="tiny mid muted" x="520.0" y="466">1/10²</text><line class="base" x1="588.0" y1="439" x2="588.0" y2="449"/><text class="tiny mid muted" x="588.0" y="466">1/10³</text><line class="base" x1="656.0" y1="439" x2="656.0" y2="449"/><text class="tiny mid muted" x="656.0" y="466">1/10⁴</text><line class="base" x1="724.0" y1="439" x2="724.0" y2="449"/><text class="tiny mid muted" x="724.0" y="466">1/10⁵</text><line class="base" x1="792.0" y1="439" x2="792.0" y2="449"/><text class="tiny mid muted" x="792.0" y="466">1/10⁶</text><line class="base" x1="860.0" y1="439" x2="860.0" y2="449"/><text class="tiny mid muted" x="860.0" y="466">1/10⁷</text>
+  <g class="gaps">
+    <circle class="fill" cx="554.7" cy="444" r="5"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.1;0.14;1" dur="8s" repeatCount="indefinite"/></circle>
+    <circle class="fill" cx="644.1" cy="444" r="5"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.3;0.34;1" dur="8s" repeatCount="indefinite"/></circle>
+    <circle class="fill" cx="747.3" cy="444" r="5"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.5;0.54;1" dur="8s" repeatCount="indefinite"/></circle>
+    <circle class="fill" cx="825.2" cy="444" r="5"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.7;0.74;1" dur="8s" repeatCount="indefinite"/></circle>
+  </g>
+</svg>
