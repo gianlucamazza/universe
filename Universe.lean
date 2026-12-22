@@ -167,6 +167,8 @@ unitari arbitrari, con `blind_iff` che lo lega alla matrice incrociata di
 `VisibilityBounds`, e `full_iff` il recupero integrale.
 `Universe.Coherence.bridge` lega il guadagno alla coerenza del sistema, tracciando
 tutti i registri; `trace_overlap` identifica il peso della matrice incrociata.
+`Universe.JointReaders.visibility_bound` limita ogni porta con le distribuzioni
+congiunte dei lettori, e `visibility_equality` dà il caso di uguaglianza.
 -/
 import Universe.Angle
 import Universe.Recovery
@@ -202,3 +204,4 @@ import Universe.VisibilityBounds
 import Universe.VisibilityCut
 import Universe.Recoverability
 import Universe.Coherence
+import Universe.JointReaders
