@@ -17,7 +17,7 @@ Three weaknesses set the order of the work.
 
 - Most of the physics is known, and the notes say so. What is specific to this project is the exact, machine-checked form, the chain from records to trial counts, and the arithmetic of ℚ(i).
 - The latest results were wider than they were deep. Phase 1 has closed the main gap: the blind reduced state is now derived from the partial trace.
-- The certificate holds four point claims.
+- The certificate holds ten point claims, all regressions at one rational point: the general theorems are not in it.
 
 ## Phases
 
@@ -79,7 +79,7 @@ State: done for the qubit. `Universe.EffectsGeneral.unique` fixes an additive re
 
 Milestone 4 of [`universe-2.md`](universe-2.md).
 
-- Promote general theorems to the certificate and the contracts. `Universe.ResearchPoints` holds sample points.
+- Promote general theorems to the certificate and the contracts. `Universe.ResearchPoints` holds sample points: the certificate now also holds point claims for the least joint bound of two readers, general effects, the two-word optimum and the obstructed matrix, three readers, and the decoder ceiling.
 - Write one formal note for the chain above, as `papers/qubit.md` is for 1.0.
 - Review each claim of novelty against the literature, then release 2.0.0.
 
