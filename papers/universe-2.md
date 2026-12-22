@@ -168,8 +168,10 @@ open: the least bound for readers with unequal errors
 (`Universe.TwoUnequalReaders.least_cut`), an order-independent
 contribution of each reader (`Universe.ShapleyReaders.readers_share`),
 and the estimate of the coherence with an unknown gain
-(`Universe.UnknownGain.amplitude_risk`). They are not part of the
-candidate.
+(`Universe.UnknownGain.amplitude_risk`), explicit noise channels
+(`Universe.NoiseChannels.bit_flip_mixing`), and the qutrit form of the
+calibration theorem (`Universe.EffectsQutrit.unique`). They are not
+part of the candidate.
 
 The candidate is not the final 2.0 release. The remaining criteria are
 tracked in [the 2.0 plan](../plans/universe-2.md) and

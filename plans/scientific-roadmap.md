@@ -62,7 +62,7 @@ Milestone 3 of [`universe-2.md`](universe-2.md).
 
 Done when there is either the uniqueness proof with its hypotheses or two assignments that satisfy them and disagree on a concrete effect.
 
-State: done for the qubit. `Universe.EffectsGeneral.unique` fixes an additive response from four calibrations with no continuity, positivity or normalization; `Universe.EffectsGeneral.born` gives the trace form, `Universe.EffectsGeneral.state_iff` the Bloch ball, and `Universe.EffectsGeneral.three_not_enough` the counterexample with three. See [`effetti-generali.md`](../researches/effetti-generali.md). Left: higher dimensions, and deriving the calibration from the state.
+State: done for the qubit and the qutrit. `Universe.EffectsGeneral.unique` fixes an additive response from four calibrations with no continuity, positivity or normalization; `Universe.EffectsGeneral.born` gives the trace form, `Universe.EffectsGeneral.state_iff` the Bloch ball, and `Universe.EffectsGeneral.three_not_enough` the counterexample with three. See [`effetti-generali.md`](../researches/effetti-generali.md). For the qutrit the same holds with nine calibrations and eight are not enough (`Universe.EffectsQutrit.unique`, `Universe.EffectsQutrit.born`, `Universe.EffectsQutrit.eight_not_enough`), and the calibrations come from a state exactly when the principal minors are nonnegative (`Universe.EffectsQutrit.state_iff`); see [`effetti-qutrit.md`](../researches/effetti-qutrit.md). Left: general dimension, and deriving the calibration from the state.
 
 ### 4. Who knows what
 

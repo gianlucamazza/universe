@@ -50,7 +50,7 @@ L'[informazione sul ramo](informazione-osservatori.md) I = ½ ∑ (P − Q)²/(P
 
 Per la statistica finita, [ogni decisione fra due fasi](campioni-finiti.md) con n quadrature, anche adattive, ha 4 (1 − 2ε)² ≤ n V² ∣z − w∣², in `Universe.AdaptivePhase.adaptive_samples`, e per strategie casuali in `Universe.MixedStrategies.mixed_samples`; con l'informazione I dei lettori al posto di V², 4 (1 − 2ε)² ≤ n (1 − I) ∣z − w∣², in `Universe.RecordSeparation.information_samples`. Il [rischio esatto dello stimatore a due quadrature](stima-fase.md), (2 − V²)/(n V²), è in `Universe.PhaseEstimator.phase_risk`.
 
-Per la regola di misura, su [effetti razionali qualsiasi](effetti-generali.md) di un qubit l'additività fissa la risposta da quattro calibrazioni, in `Universe.EffectsGeneral.unique`; con la normalizzazione è Tr(ρE), in `Universe.EffectsGeneral.born`.
+Per la regola di misura, su [effetti razionali qualsiasi](effetti-generali.md) di un qubit l'additività fissa la risposta da quattro calibrazioni, in `Universe.EffectsGeneral.unique`; con la normalizzazione è Tr(ρE), in `Universe.EffectsGeneral.born`. Per il [qutrit](effetti-qutrit.md) servono nove calibrazioni e otto non bastano, in `Universe.EffectsQutrit.unique` e `Universe.EffectsQutrit.eight_not_enough`.
 
 Resta fuori dalla formalizzazione:
 
