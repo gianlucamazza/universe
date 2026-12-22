@@ -16,7 +16,7 @@ The 2.0 results form one chain, proved in Lean over exact Gaussian rationals.
 Three weaknesses set the order of the work.
 
 - Most of the physics is known, and the notes say so. What is specific to this project is the exact, machine-checked form, the chain from records to trial counts, and the arithmetic of ℚ(i).
-- The latest results are wider than they are deep. For the redundancy spectrum and the access families Lean proves the ingredients, and the statements on states are in prose.
+- The latest results were wider than they were deep. Phase 1 has closed the main gap: the blind reduced state is now derived from the partial trace.
 - Milestone 3 has not started, and the certificate holds four point claims.
 
 ## Phases
@@ -24,6 +24,13 @@ Three weaknesses set the order of the work.
 ### 1. Close the formal gaps
 
 No new results. Every claim in the notes becomes a Lean theorem or is marked as prose.
+
+State: done for rational amplitudes, with two items left in prose.
+
+- Done: `Universe.BlockStates.reduced_blind` derives the blind reduced state from the partial trace, `Universe.BlockStates.blind_error` gives error `1/2` for every weight on the fragment, and `Universe.BlockStates.full_block_reads` is the readable side. `Universe.MixedStrategies.mixed_samples` covers randomized strategies.
+- Left: the bound of `Universe.BlockRecords.optimal` for a general effect, and the statements at irrational thresholds.
+
+The original list:
 
 - State the [redundancy spectrum](../researches/spettro-ridondanza.md) and the [access families](../researches/accesso-registri.md) on states, for rational amplitude pairs such as `(4/5, 3/5)`. Derive the pairing identities of `Universe.BlockRecords.blind` and `Universe.AccessRecords.hidden_entry` from the partial trace of those states.
 - Prove that equal reduced states give error `1/2` for every effect on the fragment, and the two-state error bound for pure states that `Universe.BlockRecords.optimal` assumes in diagonal form.
