@@ -222,6 +222,7 @@ import Universe.Coherence
 import Universe.JointReaders
 import Universe.ReaderIndependence
 import Universe.ObserverContribution
+import Universe.BlockRecords
 import Universe.ObserverInformation
 import Universe.FiniteIdentifiability
 import Universe.AdaptivePhase
