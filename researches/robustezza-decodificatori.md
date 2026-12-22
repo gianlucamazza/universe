@@ -62,9 +62,8 @@ copie correlate o un guadagno ignoto.
 
 ## Parità con errore non nullo e marginali fissati
 
-Si parta dalle due leggi speculari di parità disgiunta proposte in
-[#50](https://github.com/gianlucamazza/universe/pull/50) e
-[#51](https://github.com/gianlucamazza/universe/pull/51).
+Si parta dalle due leggi speculari di parità disgiunta dei
+[tre lettori](tre-lettori.md).
 Per un errore individuale di base a, siano P0,Q0 quelle leggi.
 Poniamo P=(1−δ)P0+δQ0 e Q=(1−δ)Q0+δP0. Per qualsiasi legge di partenza,
 il mescolamento simmetrico ha

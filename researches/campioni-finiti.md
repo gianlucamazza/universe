@@ -54,4 +54,4 @@ quindi P(|ẑ − z|² ≥ δ²) ≤ (2 − V²) / (n V² δ²). I due versi han
 
 La scala 1/(V² δ²) è quella attesa dall'informazione di Fisher, e la costante 4 è quella attesa dalla fedeltà quantistica di [Fuchs e Caves](https://arxiv.org/abs/quant-ph/9604001). Il contributo è la versione esatta, senza numeri reali, e il legame con il limite dei lettori. Non rivendichiamo priorità.
 
-La [robustezza dei decodificatori](robustezza-decodificatori.md) propone di ricavare il maggiorante T direttamente da un limite certificato all'errore del decoder dei registri inaccessibili, senza assumere lettori indipendenti.
+La [robustezza dei decodificatori](robustezza-decodificatori.md) ricava il maggiorante T direttamente da un limite certificato all'errore del decoder dei registri inaccessibili, senza assumere lettori indipendenti.

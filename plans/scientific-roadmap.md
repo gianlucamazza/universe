@@ -70,7 +70,7 @@ State: done for the qubit. `Universe.EffectsGeneral.unique` fixes an additive re
 
 ### 5. Realism
 
-- Noise and imperfect gates. A proposed [decoder robustness theorem and exact noisy parity family](../researches/robustezza-decodificatori.md) bound the phase sample count by the branch decoder error. Review the formal decoder inequalities independently of the probabilistic noise model; a physical noisy-channel realization is still open.
+- Noise and imperfect gates. The [decoder robustness theorem and the exact noisy parity family](../researches/robustezza-decodificatori.md) bound the visibility and the phase sample count by the error of any decoder of the branch (`Universe.DecoderRobustness.error_ceiling`, `Universe.DecoderRobustness.decoder_samples`). The noise there is a symmetric mixing of the record laws; a physical noisy-channel realization is still open.
 - An unknown gain: estimate the gain and the phase together. `Universe.PhaseEstimator.phase_risk` assumes the gain.
 - Collective measurements on several copies, general POVMs and correlated copies.
 
@@ -90,7 +90,7 @@ Phases 1 and 3 are done within the limits stated above, and so is the second ite
 
 | Priority | Task                                                                  | Acceptance                                                                                                                                                                                                                          |
 | -------- | --------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| P0       | Review #50/#51 and the decoder robustness changes                     | Check all theorem statements, run combined Python/Lean gates, explicitly distinguish the joint affinity ceiling from achievable visibility and global decoding from local objectivity.                                              |
+| Done     | Review the three-reader and decoder robustness changes                | Statements read, combined Python and Lean checks run on both Pythons, all on `main`. The notes distinguish the joint affinity ceiling from achievable visibility and global decoding from local objectivity.                        |
 | P1       | Generalize the fixed-marginal classification to unequal reader errors | Derive feasible extrema or exhibit a counterexample; enumerate small rational laws independently and formalize the resulting theorem or obstruction.                                                                                |
 | P1       | Order-independent observer contribution                               | Implement an exact Shapley average over marginal information increments; prove efficiency, symmetry and nonnegativity; check copies, parity and mixed structures. Compare with attribution literature.                              |
 | P1       | Complete rational state realizability and gain attainment             | Separate four-square probability realization from the existence of rational maximizing gates; specify the arithmetic prerequisites; establish rational-unitary approximation for the two-word cut when its maximum is not attained. |
