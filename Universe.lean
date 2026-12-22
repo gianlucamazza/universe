@@ -199,6 +199,9 @@ individuali fissati, `min(4e², e(1 − 2e))`; a `9/25` vale `63/625` e `approac
 mostra che è un estremo superiore mai raggiunto su ℚ(i).
 `Universe.EffectsGeneral.unique` fissa una risposta additiva su tutti gli effetti
 razionali di un qubit da quattro calibrazioni; `born` ne dà la forma `Tr(ρE)`.
+`Universe.VisibilityOptimum.criterion` decide, dalla matrice incrociata di un
+accesso a due parole, se il limite `F + 2√D` sulla visibilità è raggiunto su ℚ(i):
+serve che `D` sia un quadrato razionale `δ²` e `F + 2δ` una somma di due quadrati.
 -/
 import Universe.Angle
 import Universe.Recovery
@@ -249,3 +252,4 @@ import Universe.BlockStates
 import Universe.MixedStrategies
 import Universe.LeastJointBound
 import Universe.EffectsGeneral
+import Universe.VisibilityOptimum
