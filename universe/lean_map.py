@@ -6,6 +6,18 @@ lines and that every name is declared in `Universe/`.
 """
 
 LEAN: dict[str, tuple[str, ...]] = {
+    "2.0: visibilità entangled ottima 576/625": (
+        "Universe.ResearchPoints.visibility_point",
+    ),
+    "2.0: copie e parità, errori dei lettori": (
+        "Universe.ResearchPoints.readers_point",
+    ),
+    "2.0: le fasi +i e −i sono distinguibili con XX e XY": (
+        "Universe.ResearchPoints.phase_point",
+    ),
+    "2.0: errore esatto di una quadratura e limite sui campioni": (
+        "Universe.ResearchPoints.sample_point",
+    ),
     "(1+i)(1−i) = 2": ("Universe.Ring.Gauss.one_add_i_mul_one_sub_i",),
     "c² + s² − 1 ≡ 0": (
         "Universe.Dynamics.inIdeal_gC",

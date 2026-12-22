@@ -10,6 +10,7 @@ import Universe.Angle
 import Universe.Epistemology
 import Universe.Interaction
 import Universe.Symmetry
+import Universe.ResearchPoints
 
 namespace Universe.Points
 
@@ -663,9 +664,50 @@ def sampleW3 : Gauss :=
 
 example : sampleW3 = ⟨(16 : Rat) / 25, 0⟩ := point_cnot_sample.2.2.2.2.2.2.2
 
-/-- Ogni punto con la sua chiave, in ordine di chiave. -/
+/-- The research values directly use the point-theorem left-hand sides. -/
+def researchVisibility : Gauss := ⟨ResearchPoints.visibility, 0⟩
+example : researchVisibility = ⟨576/625, 0⟩ := by
+  unfold researchVisibility
+  rw [ResearchPoints.visibility_point.1]
+
+def researchCopiesLeft : Gauss := ⟨ResearchPoints.copiesLeft, 0⟩
+example : researchCopiesLeft = 0 := by
+  unfold researchCopiesLeft
+  rw [ResearchPoints.readers_point.1]
+  rfl
+
+def researchParityLeft : Gauss := ⟨ResearchPoints.parityLeft, 0⟩
+example : researchParityLeft = ⟨1/2, 0⟩ := by
+  unfold researchParityLeft
+  rw [ResearchPoints.readers_point.2.1]
+
+def researchParityXor : Gauss := ⟨ResearchPoints.parityXor, 0⟩
+example : researchParityXor = 0 := by
+  unfold researchParityXor
+  rw [ResearchPoints.readers_point.2.2]
+  rfl
+
+def researchPhasePlus : Gauss := ResearchPoints.phasePlus
+example : researchPhasePlus = Gauss.i := ResearchPoints.phase_point.1
+
+def researchPhaseMinus : Gauss := ResearchPoints.phaseMinus
+example : researchPhaseMinus = -Gauss.i := ResearchPoints.phase_point.2
+
+def researchSampleError : Gauss := ⟨ResearchPoints.sampleError, 0⟩
+example : researchSampleError = ⟨2/5, 0⟩ := by
+  unfold researchSampleError
+  rw [ResearchPoints.sample_point.1]
+
+/- Ogni punto con la sua chiave, in ordine di chiave. -/
 def table : List (String × Gauss) :=
-  [ ("axes.a", axesAmp),
+  [("research.visibility", researchVisibility),
+    ("research.copies.left", researchCopiesLeft),
+    ("research.parity.left", researchParityLeft),
+    ("research.parity.xor", researchParityXor),
+    ("research.phase.plus", researchPhasePlus),
+    ("research.phase.minus", researchPhaseMinus),
+    ("research.samples.error", researchSampleError),
+    ("axes.a", axesAmp),
     ("axes.bx", axesBx),
     ("axes.by", axesBy),
     ("axes.bz", axesBz),

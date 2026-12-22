@@ -48,4 +48,4 @@ Resta fuori dalla formalizzazione:
 - Il costo di decomporre la porta ottimale in porte elementari.
 - Un criterio esatto dell'ottimo per rami entangled arbitrari, oltre agli esempi con matrice incrociata diagonale.
 
-Nessuno di questi risultati è ancora nel certificato 2.0.
+I primi quattro punti di ricerca sono nel certificato (visibilità dell’esempio entangled, copie/parità, firma di fase, errore a una prova); la promozione dei risultati generali è ancora aperta.
