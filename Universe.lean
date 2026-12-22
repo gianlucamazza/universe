@@ -285,6 +285,7 @@ import Universe.LeastJointBound
 import Universe.EffectsGeneral
 import Universe.VisibilityOptimum
 import Universe.VisibilityMaximum
+import Universe.VisibilityPolar
 import Universe.RationalCut
 import Universe.UnknownGain
 import Universe.ShapleyReaders

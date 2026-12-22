@@ -66,13 +66,32 @@ def outer(u: Sequence[Gauss], v: Sequence[Gauss]) -> Matrix:
     return tuple(tuple(x * y.conj() for y in v) for x in u)
 
 
+def _square_exact(a: Matrix, n: int) -> None:
+    if n <= 0 or len(a) != n or any(len(row) != n for row in a):
+        raise ValueError(
+            "serve una matrice quadrata non vuota di dimensione compatibile"
+        )
+    if any(
+        not isinstance(z, Gauss)
+        or type(z.re) not in (int, Fraction)
+        or type(z.im) not in (int, Fraction)
+        for row in a
+        for z in row
+    ):
+        raise TypeError("servono componenti razionali esatte")
+
+
 def mixture(terms: Sequence[tuple[Fraction, Matrix]], rho: Matrix) -> Matrix:
     """Canale a unitari casuali: ρ ↦ Σ w K ρ K†, con pesi razionali di somma 1."""
+    if any(type(w) not in (int, Fraction) for w, _ in terms):
+        raise TypeError("servono pesi razionali esatti")
     if any(w < 0 for w, _ in terms) or sum(w for w, _ in terms) != 1:
         raise ValueError("i pesi devono essere non negativi e sommare a uno")
     n = len(rho)
+    _square_exact(rho, n)
     out = [[ZERO] * n for _ in range(n)]
     for w, k in terms:
+        _square_exact(k, n)
         if matmul(dagger(k), k) != identity(n):
             raise ValueError("ogni termine deve essere unitario")
         image = matmul(matmul(k, rho), dagger(k))

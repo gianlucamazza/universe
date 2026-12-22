@@ -6,7 +6,7 @@ Which observations can an internal observer recover from a specified subset of t
 
 ## First review batch
 
-These are independently reviewable proposals against the 1.0 baseline. They can be merged in any order. Review the corrections before interpreting the new results. The final 2.0.0 release remains gated by the criteria below. A scoped v2.0.0-rc.1 research prerelease records the verified snapshot without marking unfinished milestones complete.
+These are independently reviewable proposals against the 1.0 baseline. They can be merged in any order. Review the corrections before interpreting the new results. The final 2.0.0 release remains gated by the criteria below. The scoped research prereleases v2.0.0-rc.1 and v2.0.0-rc.2 record verified snapshots without marking unfinished milestones complete.
 
 | Change                                                   | Result to review                                                                                                                    | Boundary to check                                                                                               |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |

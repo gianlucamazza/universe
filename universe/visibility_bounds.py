@@ -69,8 +69,22 @@ class Certificate:
     terms: tuple[Term, ...]
 
     def verify(self, u: Vector, v: Vector, access: int) -> Bounds:
-        table = _problem(u, v, access)
+        bound = self.verify_matrix(_problem(u, v, access))
+        upper = min(Fraction(1), bound.upper)
+        if upper < bound.lower:
+            raise ArithmeticError("limiti incoerenti")
+        return Bounds(bound.gain, bound.lower, upper)
+
+    def verify_matrix(self, table: Matrix) -> Bounds:
+        """Check the generic factor certificate without the physical cap V²≤1.
+
+        An arbitrary cross matrix need not originate in normalized branches.
+        """
         n = len(table)
+        if n == 0:
+            raise ValueError("matrice vuota")
+        for row in table:
+            _validate(row, n)
         if len(self.gate) != n:
             raise ValueError("dimensione della porta errata")
         for row in self.gate:
@@ -97,7 +111,7 @@ class Certificate:
             ZERO_G,
         )
         lower = norm_sq(gain)
-        upper = min(Fraction(1), cost_x * cost_y)
+        upper = cost_x * cost_y
         if upper < lower:
             raise ArithmeticError("limiti incoerenti")
         return Bounds(gain, lower, upper)

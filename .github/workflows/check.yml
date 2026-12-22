@@ -60,3 +60,20 @@ jobs:
       - run: lake env lean Audit.lean
       # The bridge: Lean prints the rational points from its own definitions.
       - run: lake exe points | diff - points.txt
+
+  descent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: cmp lean-toolchain descent/lean-toolchain
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1.7.1
+        with:
+          lake-package-directory: descent
+          test: false
+          use-mathlib-cache: true
+          build-args: "--wfail"
+      - run: lake env lean Audit.lean
+        working-directory: descent

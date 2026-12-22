@@ -87,10 +87,19 @@ def test_regression_points():
     assert expected_visibility(g(F(3, 5)), 2) == F(9, 25)
 
 
-def test_one_copy_says_nothing_about_visibility():
+def test_one_copy_squared_amplitude_is_constant_not_the_full_law():
     for x, y in product(((False,), (True,)), repeat=2):
         assert norm_sq(amplitude(x, y)) == 2
-    assert visibility((False, True), (True, False)) == -2
+    plus = ((True,), (True,))
+    assert joint_law(g(F(3, 5)), 1)[plus] == F(2, 5)
+    assert joint_law(g(1), 1)[plus] == F(1, 2)
+
+
+def test_zero_amplitude_has_positive_probability():
+    o = ((False, True), (True, False))
+    assert amplitude(*o) == g()
+    assert joint_law(g(F(3, 5)), 2)[o] == F(1, 25)
+    assert visibility(*o) == -2
 
 
 def test_phase_risk_is_the_amplitude_risk_over_the_gain():
