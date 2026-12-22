@@ -185,7 +185,7 @@ tracked in [the 2.0 plan](../plans/universe-2.md) and
 main after the tag contains [multi-record noise](../researches/rumore-registri.md),
 [block effects and threshold cuts](../researches/spettro-ridondanza.md)
 and [general-dimensional calibration uniqueness](../researches/effetti-dimensione.md).
-The exact redundancy count as one theorem, general multi-qubit threshold,
+The threshold cut for mixed states above dimension two,
 normalized-state minimality, post-tag certificate promotion
 and an independent external review of novelty remain open. The tagged
 candidate and main are different snapshots.

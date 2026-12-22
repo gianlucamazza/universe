@@ -220,6 +220,8 @@ n² bastano e ciascuna serve. `Universe.EffectsState.normalized_state_iff` dà i
 di stato: matrice positiva e traccia uno.
 `Universe.BlockEffects.optimal_reading` dà la lettura ottima di un frammento contro ogni
 effetto; `block_cut` e `qubit_cut` scrivono la soglia come taglio senza radici.
+`Universe.RedundancyCount.redundancy_count` conta i frammenti disgiunti che leggono;
+`two_state_cut` è il taglio per due stati puri in ogni dimensione.
 `Universe.NoiseRecords.independent_flips` deriva la legge prodotto dai flip indipendenti
 su n registri; `damp_ceiling` tratta lo smorzamento d'ampiezza, non unitale.
 `Universe.CollectiveMeasurements.collective_samples` mostra che su due copie una misura

@@ -29,7 +29,8 @@ State: substantial progress for rational amplitudes; the remaining steps are lis
 
 - Done: `Universe.BlockStates.reduced_blind` derives the blind reduced state from the partial trace, `Universe.BlockStates.blind_error` gives error `1/2` for every weight on the fragment, and `Universe.BlockStates.full_block_reads` is the readable side. `Universe.MixedStrategies.mixed_samples` covers randomized strategies.
 - Done: against every effect on the fragment, for any block layout, the parity reading of a whole block is optimal and a fragment with a bit missing in every block is blind (`Universe.BlockEffects.every_effect`, `Universe.BlockEffects.optimal_reading`). The threshold is stated as a cut with no roots: `Universe.BlockEffects.block_cut` for blocks, `Universe.BlockEffects.qubit_cut` and `Universe.BlockEffects.threshold_cut` for any two qubit states, where it can be irrational (`Universe.BlockEffects.irrational_point`). See [`spettro-ridondanza.md`](../researches/spettro-ridondanza.md).
-- Left: the block construction at irrational amplitudes, the redundancy count `R(ε) = r` as a single statement, and the cut for two states of more than one qubit.
+- Done: the redundancy count as one statement on actual disjoint fragments, `0` below the threshold, the number of blocks from the threshold up to `1/2`, and every index at `1/2` (`Universe.RedundancyCount.redundancy_count`, `Universe.RedundancyCount.reads_iff`); the cut for two pure states in any dimension, with no extra hypothesis (`Universe.RedundancyCount.two_state_cut`, `Universe.RedundancyCount.two_state_maximum`); and the fixed-marginal noisy parity for three readers (`Universe.RedundancyCount.fixed_marginal_parity`).
+- Left: the block construction at irrational amplitudes, the cut for two mixed states above dimension two, and effects restricted to a proper fragment of two arbitrary states.
 
 The original list:
 
