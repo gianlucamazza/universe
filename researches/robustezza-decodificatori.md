@@ -114,9 +114,16 @@ Il modulo Lean `Universe.DecoderRobustness` formalizza
 `mix_normalized`, `mix_nonneg`, `mixture_wrong`,
 `mixture_information`, `mixture_sharp` e un esempio razionale di saturazione del
 limite su contributi compatibili a errore 1/5. La specializzazione
-alla famiglia di parità a marginali fissati, la continuità sul
-dominio reale e l'argomento in variazione totale sono esplicitati
-sopra in prosa. Il codice Python verifica esattamente leggi e
+alla famiglia di parità a marginali fissati è
+`Universe.RedundancyCount.fixed_marginal_parity`, per tre lettori: per
+0 ≤ δ ≤ e ≤ 1/2 esiste un errore di base a con (1−2δ)a = e−δ tale che ogni
+lettore sbaglia esattamente con probabilità e, la parità congiunta con
+probabilità δ, nessun decodificatore fa meglio e I = (1−2δ)².
+`Universe.RedundancyCount.noisy_parity` è la stessa famiglia con a libero e
+`Universe.RedundancyCount.disjoint_information` dice che leggi normalizzate a
+supporti disgiunti hanno I = 1. I lettori aggiuntivi che copiano il terzo
+bit, la continuità sul dominio reale e l'argomento in variazione totale
+restano in prosa. Il codice Python verifica esattamente leggi e
 decodificatori, anche ai bordi e con errori asimmetrici; i test finiti
 non sono sostituti del teorema.
 

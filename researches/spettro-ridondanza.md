@@ -162,23 +162,122 @@ I punti di regressione sono `Universe.BlockEffects.single_block_point`
 (blocchi (2,2,1), ultimo blocco: massa 4, somma degli errori 72/25, errore
 9/25) e `Universe.BlockEffects.blind_point`.
 
-Resta in prosa:
+## Il conteggio come enunciato unico
+
+[RedundancyCount.lean](../Universe/RedundancyCount.lean) compone i due moduli
+precedenti. I qubit sono gli indici da 0 a m−1, divisi in blocchi contigui di
+lunghezze `ns`. Un frammento è una maschera sugli indici
+(`Universe.RedundancyCount.Mask`), cioè un predicato di
+`Universe.BlockRecords` (`Universe.RedundancyCount.on`).
+`Universe.RedundancyCount.cut` taglia la maschera nei blocchi;
+`Universe.RedundancyCount.hidden` e `Universe.RedundancyCount.visible` contano
+i bit nascosti e visibili di ogni blocco e sono la disposizione di
+`Universe.BlockEffects`. La matrice ridotta del frammento è scritta con ogni
+bit al suo posto: `Universe.RedundancyCount.weave` ricompone la parola di un
+blocco dai bit visibili e da quelli nascosti, ogni parola del blocco si
+ottiene così (`Universe.RedundancyCount.weave_pick`), e
+`Universe.RedundancyCount.reduced` somma sulle parole nascoste.
+`Universe.RedundancyCount.reduced_entry` è il ponte: coincide con
+`Universe.BlockStates.entry`, perché l'ampiezza dipende solo dalle parità.
+Un blocco non ha bit nascosti esattamente quando il frammento lo contiene
+(`Universe.RedundancyCount.full_iff`).
+
+Un frammento legge a errore ε (`Universe.RedundancyCount.Reads`) se qualche
+effetto sulle sue configurazioni ha somma degli errori al più 2ε volte la
+massa. Con blocchi non vuoti, b² ≤ a² e a² + b² > 0:
+
+- `Universe.RedundancyCount.reads_iff`: per ε < 1/2 il frammento legge
+  esattamente quando b² ≤ ε(a²+b²) e contiene un blocco intero. Se manca un
+  bit in ogni blocco nessun effetto scende sotto 1/2;
+- `Universe.RedundancyCount.below_threshold`: se ε(a²+b²) < b² nessun
+  frammento legge, nemmeno l'intero ambiente;
+- `Universe.RedundancyCount.reads_half`: per ε ≥ 1/2 ogni frammento legge,
+  senza ipotesi.
+
+Una famiglia (`Universe.RedundancyCount.Family`) è una lista di frammenti a
+due a due disgiunti, ciascuno con almeno un qubit e ciascuno che legge a
+errore ε. `Universe.RedundancyCount.Count` dice che una famiglia ha r membri
+e nessuna ne ha di più; il valore è unico
+(`Universe.RedundancyCount.count_unique`). Il teorema è
+
+`Universe.RedundancyCount.redundancy_count`: R(ε) = 0 se ε(a²+b²) < b²;
+R(ε) = numero dei blocchi se b² ≤ ε(a²+b²), ε < 1/2 e a²+b² > 0;
+R(ε) = m se ε ≥ 1/2.
+
+I tre casi sono le tre righe della tabella per la famiglia a blocchi su ℚ,
+con la soglia e = b²/(a²+b²) inclusa nel secondo. Il limite superiore del caso
+centrale è `Universe.BlockRecords.packing_bound` applicato ai frammenti che
+leggono; quello dell'ultimo è `Universe.BlockRecords.universal_upper`. Per
+a² = b² la soglia è 1/2 e il caso centrale è vuoto.
+`Universe.RedundancyCount.count_point` è l'esempio (2,2,1) con (4/5, 3/5):
+R(8/25) = 0, R(9/25) = 3, R(1/2) = 5. Leggere vuol dire raggiungere l'errore
+con un effetto: su ℚ l'ottimo dei blocchi è raggiunto, quindi coincide con
+l'estremo inferiore.
+
+## Due stati puri in dimensione qualunque
+
+Per due vettori u, v di ℚ(i)ⁿ, con ν = ⟨u,u⟩, ν′ = ⟨v,v⟩ e g = ⟨u,v⟩, un
+effetto è una matrice hermitiana E con 0 ≤ ⟨z,Ez⟩ ≤ ⟨z,z⟩
+(`Universe.EffectsDimension.Valid`). Sul piano di u e v la forma di E è la
+forma della sua compressione (`Universe.RedundancyCount.quad_comb`) e la norma
+è la forma della matrice di Gram (`Universe.RedundancyCount.norm_comb`): è la
+sesquilinearità che mancava. Segue
+
+`Universe.RedundancyCount.two_state_upper`: per ogni effetto
+(pν′ − qν)² ≤ νν′(νν′ − |g|²), con p = ⟨u,Eu⟩ e q = ⟨v,Ev⟩.
+
+Il verso opposto non richiede una base ortonormale razionale del piano.
+L'effetto I/2 + μ(ν′|u⟩⟨u| − ν|v⟩⟨v|) (`Universe.RedundancyCount.helstrom`) è
+razionale per ogni μ razionale. È un effetto quando 4μ²νν′(νν′ − |g|²) ≤ 1
+(`Universe.RedundancyCount.helstrom_valid`): per un vettore z la differenza
+ν′|⟨u,z⟩|² − ν|⟨v,z⟩|² è limitata dallo stesso limite a due stati applicato
+al raggio di z (`Universe.RedundancyCount.ray_gap`). Il suo guadagno è
+2μνν′(νν′ − |g|²) (`Universe.RedundancyCount.helstrom_gain`). Quindi
+
+`Universe.RedundancyCount.two_state_cut`: per t ≥ 0 razionale e vettori non
+nulli, qualche effetto ha guadagno normalizzato almeno t esattamente quando
+t²νν′ ≤ νν′ − |g|², cioè t² ≤ 1 − V².
+
+`Universe.RedundancyCount.two_state_threshold` è la forma in ε: l'errore
+ε ≤ 1/2 è raggiunto esattamente quando |g|² ≤ 4ε(1−ε)νν′.
+`Universe.RedundancyCount.two_state_maximum` dice che il taglio ha un massimo
+esattamente quando νν′(νν′ − |g|²) è un quadrato razionale. Su due qubit, per
+|00⟩ contro |00⟩ + |11⟩ si ha V² = 1/2: l'errore 3/20 è raggiunto, 7/50 no, e
+nessun effetto raggiunge la soglia (`Universe.RedundancyCount.bell_point`).
+Vale in ogni dimensione, quindi per m qubit con n = 2^m, e per vettori non
+normalizzati. `Universe.BlockEffects.qubit_cut` resta più generale su un
+qubit, dove copre anche gli stati misti.
+
+Resta in prosa o non dimostrato:
 
 - la costruzione con r blocchi quando e è irrazionale. Richiede ampiezze
   reali a = √(1−e), b = √e. La prova è la stessa perché ogni passaggio è
-  un'identità o una disuguaglianza polinomiale in a e b, ma Lean la enuncia
-  solo su ℚ;
-- il conteggio R(ε) = r come enunciato unico. `Universe.BlockRecords.spectrum`
-  conta i frammenti che contengono un blocco e
-  `Universe.BlockEffects.optimal_reading` dà l'errore ottimo di ogni
-  disposizione; i due non sono composti, perché il primo descrive i frammenti
-  come predicati sugli indici e il secondo come liste di ampiezze;
-- il legame fra `Universe.BlockEffects.two_state_bound` e un effetto su
-  vettori in dimensione n, cioè la sesquilinearità che dà p, q e f, e
-  l'estensione di un effetto del qubit al piano generato da due stati di m
-  qubit. `Universe.BlockEffects.qubit_cut` è enunciato per m = 1;
+  un'identità o una disuguaglianza polinomiale in a e b, ma Lean enuncia il
+  conteggio solo su ℚ, dove la soglia b²/(a²+b²) è razionale;
+- il taglio per due stati misti in dimensione maggiore di due. L'ottimo è
+  metà della norma di traccia della differenza, radice di un polinomio di
+  grado alto. L'effetto I/2 + λ(ρ − ρ′) dà solo un limite inferiore, e
+  `Universe.RedundancyCount.two_state_upper` non si applica. Non è dimostrato;
+- gli effetti accessibili a un frammento proprio di due stati puri qualunque.
+  Gli stati ridotti sono misti: vale il limite superiore, perché un effetto
+  locale è un effetto globale, ma questa estensione con l'identità e il
+  taglio locale non sono formalizzati. Per la famiglia a blocchi il caso
+  locale è chiuso da `Universe.RedundancyCount.reads_iff`;
 - il cambio di base da u+v e u−v e l'uguaglianza delle due invarianti (2ab e
-  I = 1−V²) al variare di r, verificate solo dai test.
+  I = 1−V²) al variare di r, verificate solo dai test;
+- la tabella iniziale al variare di tutte le coppie di stati con m e V
+  fissati. Lean dimostra i valori realizzati dalla famiglia a blocchi su ℚ e
+  i limiti universali; non l'enunciato sui reali.
+
+[I test](../tests/test_redundancy_count.py) non usano la disposizione: lo
+stato è un vettore su tutte le parole, le matrici ridotte sono tracce
+parziali con ogni bit al suo indice, e l'errore ottimo di ogni frammento è
+certificato da un proiettore che commuta con la differenza delle due matrici
+ridotte e la separa in parte positiva e negativa. Il conteggio è il massimo
+per enumerazione su tutte le maschere, per ogni composizione di m da 1 a 4,
+quattro coppie di ampiezze ed errori sul bordo (soglia, soglia ± 10⁻⁶, 1/2,
+1/2 − 10⁻⁶), con copie contro parità e blocchi disuguali a m = 5.
+[Il codice](../universe/redundancy_count.py) è esatto.
 
 [I test](../tests/test_block_effects.py) confrontano i limiti con effetti
 razionali casuali su undici disposizioni e quattro coppie di ampiezze, e il
