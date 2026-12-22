@@ -57,6 +57,17 @@ più affidabile. Per un lettore il valore è fisso. Per due lettori ogni
 valore intermedio reale è realizzabile per continuità sul rettangolo.
 Il codice confronta i minimi senza arrotondare le radici.
 
+La formalizzazione non usa numeri reali: per ogni v razionale nonnegativo,
+`Universe.TwoUnequalReaders.least_cut` dimostra che v è un minorante
+certificato per tutte le tabelle ammissibili se e solo se v²≤4ab e
+esistono due razionali nonnegativi x,y con x²≤a(1−a−b),
+y²≤a(b−a) e v≤x+y. È il taglio razionale del minimo, non la
+promessa che ogni radice sia razionale. La completezza delle tabelle è
+`Universe.TwoUnequalReaders.law_complete`; la riduzione ai quattro
+vertici segue dalla concavità geometrica formalizzata in
+`Universe.TwoUnequalReaders.geometric_mix` e
+`Universe.TwoUnequalReaders.corner_iff`.
+
 ## Evidenze e limiti
 
 - Python: `universe/unequal_readers.py` costruisce tabelle esatte, stati
@@ -67,8 +78,9 @@ Il codice confronta i minimi senza arrotondare le radici.
   Dimostra le quattro costruzioni a tre lettori, l'estensione dei
   supporti, l'errore esatto del decoder di miscela e la sua ottimalità,
   nonché il taglio inferiore razionale e il limite superiore via decoder.
-  La classificazione a due lettori rimane dimostrata qui e testata in
-  Python, non formalizzata in Lean.
+  La classificazione a due lettori è formalizzata come taglio razionale
+  nella nuova libreria `Universe/TwoUnequalReaders.lean` e verificata
+  anche su griglie di correlazioni interne in Python.
 - Sono risultati su leggi classiche condizionate e sulla loro affinità,
   non un'equivalenza con il massimo di una porta razionale su ogni
   possibile stato quantistico. Non assumono dinamica locale, copie

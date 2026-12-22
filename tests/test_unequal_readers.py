@@ -178,3 +178,27 @@ def test_two_reader_corners():
                 _, bound = affinity(corner)
                 assert lo <= bound
                 assert hi - lo <= F(4, 10**30)
+
+
+def test_two_reader_interior():
+    """Enumerate interior rational laws, not only the four candidate vertices."""
+    from universe.unequal_readers import two_reader_minimum_table
+
+    for den in range(1, 11):
+        for a, b in product([F(n, den) for n in range(den // 2 + 1)], repeat=2):
+            lo, _ = affinity(two_reader_minimum_table((a, b)))
+            correlations = [F(n, den) for n in range(int(min(a, b) * den) + 1)]
+            for t, u in product(correlations, repeat=2):
+                p = (1 - a - b + t, b - t, a - t, t)
+                q = (u, a - u, b - u, 1 - a - b + u)
+                law = dict(
+                    zip(product((0, 1), repeat=2), zip(p, q, strict=True), strict=True)
+                )
+                assert all(x >= 0 and y >= 0 for x, y in law.values())
+                assert (
+                    sum(x for x, _ in law.values())
+                    == sum(y for _, y in law.values())
+                    == 1
+                )
+                _, hi = affinity(law)
+                assert lo <= hi
