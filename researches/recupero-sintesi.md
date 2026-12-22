@@ -43,7 +43,7 @@ Resta fuori dalla formalizzazione:
 
 - Una misura quantitativa del contributo di ciascun osservatore. Il [criterio esatto](contributo-osservatore.md) `Universe.ObserverContribution.contribution_iff` dice solo se il contributo è nullo.
 - Il minimo del limite congiunto a errori individuali fissati.
-- La statistica finita: quante prove servono per stimare la fase con precisione data, in funzione di ∣g∣.
+- La statistica finita ha un [primo limite](campioni-finiti.md), `Universe.FiniteIdentifiability.phase_samples`. Restano la costante ottimale, le scelte adattive e le misure collettive.
 - Il rumore e le porte imperfette.
 - Il costo di decomporre la porta ottimale in porte elementari.
 - Un criterio esatto dell'ottimo per rami entangled arbitrari, oltre agli esempi con matrice incrociata diagonale.
