@@ -19,7 +19,8 @@ lake build --wfail
 lake env lean Audit.lean  # solo assiomi standard
 ```
 
-Né `./check.sh` nella radice né la CI compilano questo sottoprogetto: va
-controllato con i comandi qui sopra.
+Il job CI `descent` esegue build e audit separatamente dal nucleo.
+In locale `./check.sh` verifica solo il nucleo. Per il sottoprogetto
+eseguire anche i comandi qui sopra.
 La versione di Lean è la stessa del nucleo e quella di Mathlib è fissata in
 `lake-manifest.json`; vanno aggiornate insieme.

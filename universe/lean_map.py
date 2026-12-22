@@ -36,6 +36,24 @@ LEAN: dict[str, tuple[str, ...]] = {
     "2.0: decodificatore a errore 1/5, il tetto 4e(1−e) = 16/25 è raggiunto": (
         "Universe.ResearchPoints.decoder_point",
     ),
+    "2.0: due lettori diseguali, il taglio minimo è 16/81 misto e 16/125 speculare": (
+        "Universe.ResearchPoints.two_unequal_point",
+    ),
+    "2.0: tre lettori diseguali, affinità zero e 9/25 a errore congiunto 1/10": (
+        "Universe.ResearchPoints.three_unequal_point",
+    ),
+    "2.0: copie e parità, stessa quota di Shapley 49/1250 e dividendi ∓49/625": (
+        "Universe.ResearchPoints.shapley_point",
+    ),
+    "2.0: guadagno ignoto, rischi 41/25 e 41/50 e visibilità stimata 9/25": (
+        "Universe.ResearchPoints.gain_point",
+    ),
+    "2.0: canali di rumore, fattori 9/25 e 16/25 e tetto 576/625 raggiunto": (
+        "Universe.ResearchPoints.noise_point",
+    ),
+    "2.0: nove calibrazioni fissano la risposta 13/81 su un effetto del qutrit": (
+        "Universe.ResearchPoints.qutrit_point",
+    ),
     "(1+i)(1−i) = 2": ("Universe.Ring.Gauss.one_add_i_mul_one_sub_i",),
     "c² + s² − 1 ≡ 0": (
         "Universe.Dynamics.inIdeal_gC",

@@ -49,8 +49,9 @@ e solo se t è somma di due quadrati razionali.** Vale anche per C singolare o n
 Inoltre t è il massimo sulle unitarie complesse e l'estremo superiore sulle porte
 di ℚ(i); se il criterio fallisce, su ℚ(i) non esiste nessun massimo.
 
-Rispetto al punto 3 serve sapere che, se t è razionale, R = √(C†C)/√t ha entrate
-in ℚ(i). Il lemma vale per ogni sottocampo F di ℂ:
+Rispetto al punto 3 serve sapere che, se t è razionale e positivo, R = √(C†C)/√t ha entrate
+in ℚ(i). Se t = 0, ogni porta raggiunge il supremo zero e non si divide per √t.
+Il lemma vale per ogni sottocampo F di ℂ:
 
 > se B è semidefinita positiva e B² e tr B stanno in F, allora B sta in F.
 
@@ -67,7 +68,8 @@ nucleo `Universe` resta senza dipendenze e non lo importa.
 
 Prima della prova il lemma è stato cercato in errore, senza trovarlo: su matrici
 casuali 3×3 a entrate in ℤ[i], 75.947 casi con t intero (64.907 con √t irrazionale)
-danno tutti una R in ℚ(i), verificata in aritmetica esatta.
+danno tutti una R in ℚ(i), verificata in aritmetica esatta. La selezione
+dei casi è in virgola mobile. Questo controllo non sostituisce la prova.
 
 ## L'ostacolo dipende dal campo
 

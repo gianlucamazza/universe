@@ -213,6 +213,8 @@ qualunque decodificatore del ramo, `V² ≤ 4e(1 − e)`, e `decoder_samples` ne
 il numero di campioni.
 `Universe.UnknownGain.amplitude_risk` dà il rischio esatto `(2 − V²)/n` della stima della
 coerenza quando il guadagno non è noto; una sola direzione non basta, due sì.
+`Universe.CollectiveMeasurements.collective_samples` mostra che su due copie una misura
+congiunta non supera il limite delle quadrature adattive; con copie correlate sì.
 `Universe.EffectsQutrit.unique` porta il teorema delle calibrazioni al qutrit: nove
 bastano, otto no.
 `Universe.NoiseChannels.bit_flip_mixing` realizza la mescolanza simmetrica come canale
@@ -288,3 +290,4 @@ import Universe.UnknownGain
 import Universe.ShapleyReaders
 import Universe.NoiseChannels
 import Universe.EffectsQutrit
+import Universe.CollectiveMeasurements
