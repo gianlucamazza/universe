@@ -88,8 +88,8 @@ phase cannot be distinguished by this model of quadrature sampling.
 Unknown gain, correlated copies, and general collective measurements
 are outside this theorem. For independent copies the standard
 Helstrom bound already covers collective measurements. Since the
-candidate, `main` proves the cases of one and two copies
-(`Universe.CollectiveMeasurements.collective_samples`).
+candidate, `main` proves it for any number of copies of equal modulus
+(`Universe.CollectiveCopies.joint_sharp`).
 
 ## 4. Why joint information does not imply objectivity
 

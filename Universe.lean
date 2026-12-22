@@ -213,6 +213,8 @@ qualunque decodificatore del ramo, `V² ≤ 4e(1 − e)`, e `decoder_samples` ne
 il numero di campioni.
 `Universe.UnknownGain.amplitude_risk` dà il rischio esatto `(2 − V²)/n` della stima della
 coerenza quando il guadagno non è noto; una sola direzione non basta, due sì.
+`Universe.CollectiveCopies.joint_sharp` estende il limite a ogni misura congiunta su n
+copie; `povm_copies` copre le misure con più esiti.
 `Universe.EffectsDimension.unique` porta il teorema delle calibrazioni a ogni dimensione:
 n² bastano e ciascuna serve.
 `Universe.BlockEffects.optimal_reading` dà la lettura ottima di un frammento contro ogni
