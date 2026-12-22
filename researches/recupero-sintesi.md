@@ -58,7 +58,7 @@ Resta fuori dalla formalizzazione:
 
 - Una misura del contributo di ciascun osservatore che non dipenda dall'ordine. Il [criterio esatto](contributo-osservatore.md) `Universe.ObserverContribution.contribution_iff` dice se il contributo è nullo; l'[informazione sul ramo](informazione-osservatori.md) lo misura lungo un ordine fissato.
 - Lo [spettro della ridondanza](spettro-ridondanza.md) a visibilità qualunque, con soglia irrazionale, e la classificazione delle [famiglie di accesso](accesso-registri.md). Per ampiezze razionali la cecità dei frammenti è dimostrata sullo stato, in `Universe.BlockStates.reduced_blind`.
-- La statistica finita oltre le quadrature su copie fresche: POVM generali, misure collettive, copie correlate e guadagno ignoto.
+- La statistica finita oltre le quadrature su copie fresche: POVM generali, misure collettive e copie correlate. Con [guadagno ignoto](guadagno-ignoto.md) la coerenza si stima con rischio esatto (2 − V²)/n, in `Universe.UnknownGain.amplitude_risk`; il rischio esatto della fase resta aperto.
 - Il rumore e le porte imperfette.
 - Il costo di decomporre la porta ottimale in porte elementari.
 - Un criterio esatto dell'ottimo per rami entangled arbitrari, oltre agli esempi con matrice incrociata diagonale.

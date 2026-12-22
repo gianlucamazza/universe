@@ -50,7 +50,7 @@ quindi P(|ẑ − z|² ≥ δ²) ≤ (2 − V²) / (n V² δ²). I due versi han
 
 - **Strategie casuali.** Una strategia casuale è una miscela di deterministiche, e (1 − 2ε)² è convessa in ε, quindi il limite resta: `Universe.MixedStrategies.mixed_sharp` e `Universe.MixedStrategies.mixed_samples`, per miscele finite con pesi razionali estratte all'inizio. Una scelta casuale a ogni passo si riduce a questo caso; la riduzione non è formalizzata.
 - **Misure.** Solo quadrature nel piano X, Y su copie fresche e indipendenti. Restano fuori basi fuori dal piano, POVM generali, misure collettive su più copie e copie correlate.
-- **Stimatore.** Il rischio è esatto per guadagno noto. Non è dimostrato che lo stimatore sia ottimale, né è trattato un guadagno ignoto.
+- **Stimatore.** Il rischio è esatto per guadagno noto. Non è dimostrato che lo stimatore sia ottimale. Il caso di [guadagno ignoto](guadagno-ignoto.md) è trattato a parte.
 
 La scala 1/(V² δ²) è quella attesa dall'informazione di Fisher, e la costante 4 è quella attesa dalla fedeltà quantistica di [Fuchs e Caves](https://arxiv.org/abs/quant-ph/9604001). Il contributo è la versione esatta, senza numeri reali, e il legame con il limite dei lettori. Non rivendichiamo priorità.
 

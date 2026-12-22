@@ -72,7 +72,7 @@ State: done for the qubit. `Universe.EffectsGeneral.unique` fixes an additive re
 ### 5. Realism
 
 - Noise and imperfect gates. The [decoder robustness theorem and the exact noisy parity family](../researches/robustezza-decodificatori.md) bound the visibility and the phase sample count by the error of any decoder of the branch (`Universe.DecoderRobustness.error_ceiling`, `Universe.DecoderRobustness.decoder_samples`). The noise there is a symmetric mixing of the record laws; a physical noisy-channel realization is still open.
-- An unknown gain: estimate the gain and the phase together. `Universe.PhaseEstimator.phase_risk` assumes the gain.
+- An unknown gain: estimate the gain and the phase together. Done in part, see [`guadagno-ignoto.md`](../researches/guadagno-ignoto.md): one quadrature direction fixes neither the phase nor the visibility (`Universe.UnknownGain.one_direction_witness`), two directions fix the coherence `a = g z` (`Universe.UnknownGain.two_directions`), and its estimator has exact risk `(2 − V²)/n` without knowing the gain (`Universe.UnknownGain.amplitude_risk`), the same data as `Universe.PhaseEstimator.phase_risk`. The sample bound with the constant 4 fails when the two moduli differ (`Universe.UnknownGain.modulus_counterexample`). Left: the exact risk of the phase `â/|â|`, which needs square roots, and an adaptive gain-free bound.
 - Collective measurements on several copies, general POVMs and correlated copies.
 
 ### 6. Publication
