@@ -18,9 +18,7 @@ def test_same_policy_uses_history_and_exact_multiplicative_budget():
     def choose(word):
         return g(0, 1) if word and word[-1] else g(1)
 
-    error, cap = sampling.adaptive_phase_budget(
-        choose, g(F(3, 5)), g(1), g(0, 1), 2
-    )
+    error, cap = sampling.adaptive_phase_budget(choose, g(F(3, 5)), g(1), g(0, 1), 2)
     # Each first outcome has masses 1/5,4/5 under z and 1/2,1/2 under w.
     # The four minima are 1/25, 4/25, 1/10 and 2/5.
     assert error == F(7, 10)
@@ -31,9 +29,10 @@ def test_same_policy_uses_history_and_exact_multiplicative_budget():
 def test_zero_trials_and_no_signal():
     args = (lambda _: g(1), g(F(3, 5)), g(1), g(-1))
     assert sampling.adaptive_phase_budget(*args, 0) == (F(1), F(0))
-    assert sampling.adaptive_phase_budget(
-        lambda _: g(1), g(0), g(1), g(-1), 3
-    ) == (F(1), F(0))
+    assert sampling.adaptive_phase_budget(lambda _: g(1), g(0), g(1), g(-1), 3) == (
+        F(1),
+        F(0),
+    )
     with pytest.raises(ValueError):
         sampling.adaptive_phase_budget(*args, -1)
 
