@@ -294,9 +294,9 @@ def linear_response(values: Sequence[Sequence[Fraction]]) -> Response:
 def is_psd(a: Matrix) -> bool:
     """Exact positive semidefiniteness, by Schur complements.
 
-    This is the classical elimination. It is not formalized in Lean for
-    general dimension; `Universe.EffectsDimension.psd_of_nonneg` is only the
-    easy half of the state criterion.
+    This is the classical elimination. The decision algorithm itself is not
+    formalized in Lean; the mathematical state criterion is proved in
+    `Universe.EffectsState.normalized_state_iff`.
     """
     a = matrix(a)
     if not is_hermitian(a):
@@ -322,3 +322,39 @@ def is_psd(a: Matrix) -> bool:
 def is_effect(a: Matrix) -> bool:
     """0 <= E <= I, decided by elimination."""
     return is_psd(a) and is_psd(complement(a))
+
+
+def complete_normalized_grid(
+    values: Sequence[Sequence[Fraction | None]], missing: int
+) -> Grid:
+    """Recover one missing diagonal calibration from the trace-one constraint.
+
+    Exactly one entry, at (missing, missing), must be None. The completed
+    grid need not describe a positive state.
+    """
+    n = len(values)
+    if type(missing) is not int:
+        raise TypeError("expected an integer index")
+    if not 0 <= missing < n or any(len(row) != n for row in values):
+        raise ValueError("expected a square grid and an index in range")
+    if values[missing][missing] is not None:
+        raise ValueError("missing diagonal must be None")
+    if any(
+        v is None
+        for i, row in enumerate(values)
+        for j, v in enumerate(row)
+        if (i, j) != (missing, missing)
+    ):
+        raise ValueError("only one diagonal may be missing")
+    result = [
+        [Fraction(0) if i == j == missing else _exact(v) for j, v in enumerate(row)]
+        for i, row in enumerate(values)
+    ]
+    result[missing][missing] = 1 - sum((result[k][k] for k in range(n)), Fraction(0))
+    return _grid(result)
+
+
+def is_state_grid(values: Sequence[Sequence[Fraction]]) -> bool:
+    """Does the calibration grid specify a trace-one PSD rational matrix?"""
+    rho = density(values)
+    return trace(rho, identity(len(rho))) == 1 and is_psd(rho)

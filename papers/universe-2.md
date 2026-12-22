@@ -129,7 +129,7 @@ dimension of the 2×2 Hermitian matrices. The relevant theorems are
 `Universe.EffectsGeneral.three_not_enough`. This does not derive the
 calibrations from dynamics or select a unique experimental outcome.
 Since the candidate, `main` has the theorem in any dimension, with n²
-calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² values concerns arbitrary additive responses, not normalized positive states: the latter have trace one and therefore one fewer independent linear parameter. The general positivity converse is not yet formalized.
+calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² values concerns arbitrary additive responses, not normalized positive states: the latter have trace one and therefore one fewer independent linear parameter. The general rational positivity converse, the normalized state criterion, and sufficiency of n² − 1 grid calibrations given normalization are formalized in `Universe.EffectsState`. Universal minimality for normalized states and correctness of the executable PSD algorithm remain open.
 
 ## 6. Prior art and scope of contribution
 

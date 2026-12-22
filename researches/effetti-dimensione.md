@@ -36,13 +36,28 @@ Gli `n²` valori sono liberi. Ogni scelta di `n²` razionali è realizzata da un
 
 Nessuna calibrazione è superflua. Per ogni posizione `(a, b)` della griglia esistono due risposte additive che coincidono sulle altre `n² − 1` calibrazioni e differiscono su quella. Nel qutrit questo era dimostrato per una sola delle nove.
 
-Della positività è dimostrato un solo verso. Se `Re Tr(ρ E) ≥ 0` su ogni effetto, allora `⟨v, ρ v⟩ ≥ 0` su ogni vettore razionale. Una risposta additiva e non negativa ha quindi una `ρ` positiva sui vettori razionali.
+La positività è ora caratterizzata in entrambe le direzioni. Se la risposta
+è non negativa su ogni effetto allora la forma quadratica della matrice
+ricostruita è non negativa su tutti i vettori razionali. Viceversa una
+matrice hermitiana razionale con forma quadratica non negativa dà una
+risposta non negativa su ogni effetto. Con traccia uno, i valori sono fra
+zero e uno. La dimostrazione di Schur è in [EffectsState.lean](../Universe/EffectsState.lean):
+elimina un pivot positivo senza radici e mostra che un pivot nullo annulla
+la corrispondente colonna. Il residuo resta positivo, quindi per induzione
+sulle colonne attive la traccia del prodotto di due matrici positive è
+non negativa. Incluse le matrici singolari.
+
+Se la normalizzazione è già nota non servono tutte le n² calibrazioni:
+una qualsiasi diagonale mancante si ricava dalla somma delle altre.
+`Universe.EffectsState.normalized_unique_cal` dimostra l'unicità sugli effetti
+dalle n² − 1 calibrazioni rimanenti e dalla normalizzazione.
+Questo non contraddice `fewer_not_enough`, che riguarda risposte additive arbitrarie.
 
 ## Differenze dal qutrit
 
 - La prova del qutrit limita le coordinate di un effetto in `[−1/2, 1/2]` e sceglie pesi fissi, con il divisore 32. In dimensione `n` i limiti servirebbero per ogni coppia, e il divisore crescerebbe con `n`. Qui non si limita nulla: i pesi negativi passano dall'altro lato dell'uguaglianza e si divide per la somma dei pesi, che dipende da `E`.
 - Non servono i complementi `I − B`. Compaiono solo le calibrazioni.
-- Il criterio dei sette minori non ha un analogo dimostrato. Per `n = 3` resta quello della nota sul qutrit.
+- Il criterio specifico dei sette minori resta quello del qutrit. In dimensione generale si dimostra la positività tramite l’eliminazione di Schur; non è formalizzata l’equivalenza con tutti i minori principali né la correttezza dell’algoritmo Python.
 - Le due risposte che differiscono su una calibrazione sono solo additive. Nel qutrit erano anche normalizzate e non negative.
 
 Per `n = 3` il risultato del qutrit si ritrova. Le nove coordinate si immergono nelle matrici 3×3, gli effetti corrispondono agli effetti, e le nove calibrazioni del qutrit sono `I` più otto delle nove della griglia. Da qui l'unicità del qutrit è ridimostrata a partire da quella generale. Il qubit è il blocco `{0, 1}` del qutrit, come nella nota precedente.
@@ -96,7 +111,7 @@ Il codice Python è [`universe/effects_dimension.py`](../universe/effects_dimens
 
 Limiti:
 
-- Il verso difficile della positività non è dimostrato: che una `ρ` positiva sui vettori razionali dia `Re Tr(ρ E) ≥ 0` su ogni effetto. In Python è controllato su campioni, con un test di positività per eliminazione che non è formalizzato.
+- Il converso della positività è formalizzato in `Universe.EffectsState.psd_response_iff`; la correttezza dell'algoritmo Python per eliminazione non è formalizzata.
 - Non c'è un criterio con i minori in dimensione `n`.
 - `Universe.EffectsDimension.fewer_not_enough` dà due risposte additive. Non dice che siano non negative. Con i proiettori diagonali come calibrazioni, togliere un `Πk` cambia anche `f(I)`: in quel caso le due risposte non possono essere entrambe normalizzate.
 - Il numero `n²` è il numero delle posizioni della griglia. Che le calibrazioni siano distinte segue da `Universe.EffectsDimension.fewer_not_enough`, ma non è enunciato a parte.
@@ -115,10 +130,30 @@ Il contributo della nota è la verifica formale, senza Mathlib, su `ℚ(i)` e pe
 
 ## Che cosa resta aperto
 
-- Il verso difficile della positività in dimensione `n`, e un criterio senza radici che generalizzi i sette minori del qutrit.
-- La minimalità per risposte normalizzate e non negative. La traccia uno fissa la somma delle calibrazioni diagonali: non possono esistere due stati normalizzati che differiscono su una sola calibrazione diagonale. Se le altre n² − 1 calibrazioni sono note, quella diagonale mancante è determinata. Resta da formalizzare il criterio minimo per gli stati fisici, distinto dalle risposte additive arbitrarie.
+- La formalizzazione del decisore eseguibile di semidefinita positività e l’equivalenza con tutti i minori principali. Il converso della positività per la regola della traccia è invece dimostrato.
+- La necessità uniforme di tutte le n² − 1 calibrazioni rimanenti quando la traccia è nota. I test costruiscono perturbazioni positive normalizzate in dimensioni 2–5; una sola diagonale non può variare tenendo fisse tutte le altre calibrazioni e la traccia.
 - La derivazione delle calibrazioni dallo stato.
 - Il passaggio dagli effetti razionali a quelli reali, che richiede un'ipotesi in più.
+
+## Nuova evidenza formale e numerica
+
+- `Universe.EffectsState.psd_trace_nonneg`: prodotto di due matrici
+  semidefinite positive, traccia reale non negativa.
+- `Universe.EffectsState.psd_response_iff`: equivalenza fra positività
+  della risposta su ogni effetto e positività della matrice hermitiana.
+- `Universe.EffectsState.normalized_state_iff`: criterio necessario e
+  sufficiente per una risposta additiva normalizzata e non negativa.
+- `Universe.EffectsState.state_probability_bounds`: valori in [0,1].
+- `Universe.EffectsState.diagonal_from_normalization` e
+  `Universe.EffectsState.normalized_unique_cal`: una diagonale è ridondante
+  con normalizzazione nota.
+
+Il codice Python `complete_normalized_grid` e `is_state_grid` ricostruisce
+la diagonale e controlla traccia e PSD. I nuovi test confrontano il
+controllo PSD con un oracolo indipendente basato sui determinanti dei
+minori principali, oltre a casi singolari, funzioni di risposta e
+perturbazioni delle calibrazioni. I teoremi sono generali; i test sono
+finiti. Nessuna nuova rivendicazione di priorità per la teoria di Gleason.
 
 ## Fonti
 
