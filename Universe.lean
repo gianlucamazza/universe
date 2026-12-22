@@ -319,3 +319,5 @@ import Universe.StateRealization
 import Universe.CollectiveTightness
 import Universe.PsdDecision
 import Universe.StateMinimality
+import Universe.KrausChannels
+import Universe.AdaptiveGain

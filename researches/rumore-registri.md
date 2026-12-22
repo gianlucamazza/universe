@@ -139,7 +139,7 @@ Limiti:
 - **Tetti con più registri.** (1 − s²)ⁿ è un maggiorante per guadagni compatibili. È mostrato raggiungibile solo per n = 1, con l'ambiente accessibile.
 - **Sistema smorzato.** In Lean c'è il fattore s sulla coerenza e ci sono i limiti con guadagno s g. Che le quadrature dipendano solo dalla coerenza è il modello delle note sui campioni, non un teorema nuovo.
 - **Interazione.** Un solo caso: bit flip sul sistema fra due scritture. È dimostrata la legge congiunta di lettura, non il blocco di coerenza né il recupero. Rumore continuo nel tempo, altri canali e più di due scritture non sono trattati.
-- **Canali generali.** Un canale generico in forma di Kraus, e il guadagno massimo dopo di esso, restano aperti.
+- **Canali generali.** Un canale generico in forma di Kraus, il massimo su tutte le porte per questi canali sulle copie e il rumore correlato sono nella nota sui [canali di Kraus](canali-kraus.md); il guadagno massimo dopo un canale generico resta aperto.
 
 ## Che cosa è noto
 
