@@ -112,6 +112,11 @@ discesa, `Descent.complex_maximum` il massimo complesso, `Descent.rational_supre
 densità, `Descent.criterion` e `Descent.maximum_iff` il criterio,
 `Descent.odd_maximum_iff` la dimensione dispari.
 
-Che le unitarie ottime siano i fattori polari è algebra lineare standard. Una breve
+Che le unitarie ottime siano i fattori polari è algebra lineare standard. Il caso
+diagonale della discesa, in cui una somma razionale di radici quadrate positive di
+razionali ha tutti gli addendi razionali, è classico: rientra nei risultati di
+Besicovitch (1940) e Mordell (1953) sui radicali, citati nella
+[tesi di Blömer](https://cs.nyu.edu/~exact/pap/rootBounds/sumOfSqrts/bloemerThesis.pdf).
+Il lemma matriciale ne è una generalizzazione naturale e potrebbe essere noto. Una breve
 ricerca non ha trovato il criterio aritmetico, ma non è una revisione della
 letteratura e non stabilisce originalità.
