@@ -1,0 +1,75 @@
+# Scientific roadmap after the first 2.0 results
+
+This plan orders the open research. The milestones and release criteria stay in [`universe-2.md`](universe-2.md); the results and their examples are mapped in [`recupero-sintesi.md`](../researches/recupero-sintesi.md).
+
+## Where the research stands
+
+The 2.0 results form one chain, proved in Lean over exact Gaussian rationals.
+
+| Link                                 | Statement                                                                                                       | Lean                                                                                        |
+| ------------------------------------ | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Records limit recovery               | a signal comes back exactly when the unreached records are not a perfect record; all of it when they look alike | `Universe.Recoverability.levels`                                                            |
+| Readers bound the visibility         | `V² ≤ (Σ√(P₀P₁))²` and `V² + I ≤ 1`, with any correlations                                                      | `Universe.JointReaders.visibility_bound`, `Universe.ObserverInformation.readers_visibility` |
+| Visibility sets the cost of reading  | `4(1 − 2ε)² ≤ n V² \|z − w\|²` for adaptive quadratures, and the constant is reached                            | `Universe.AdaptivePhase.adaptive_samples`, `Universe.AdaptivePhase.sharp_example`           |
+| Global information is not redundancy | copies and parity share gain and information; only copies can be read from a proper fragment                    | `Universe.RecordSeparation.separation`                                                      |
+
+Three weaknesses set the order of the work.
+
+- Most of the physics is known, and the notes say so. What is specific to this project is the exact, machine-checked form, the chain from records to trial counts, and the arithmetic of ℚ(i).
+- The latest results are wider than they are deep. For the redundancy spectrum and the access families Lean proves the ingredients, and the statements on states are in prose.
+- Milestone 3 has not started, and the certificate holds four point claims.
+
+## Phases
+
+### 1. Close the formal gaps
+
+No new results. Every claim in the notes becomes a Lean theorem or is marked as prose.
+
+- State the [redundancy spectrum](../researches/spettro-ridondanza.md) and the [access families](../researches/accesso-registri.md) on states, for rational amplitude pairs such as `(4/5, 3/5)`. Derive the pairing identities of `Universe.BlockRecords.blind` and `Universe.AccessRecords.hidden_entry` from the partial trace of those states.
+- Prove that equal reduced states give error `1/2` for every effect on the fragment, and the two-state error bound for pure states that `Universe.BlockRecords.optimal` assumes in diagonal form.
+- Extend the sample bound to randomized strategies. The convexity step is in prose in [`campioni-finiti.md`](../researches/campioni-finiti.md).
+
+Done when the open question on formalization leaves the map of the results.
+
+### 2. The arithmetic of recoverability
+
+The candidate headline: these effects come from working over ℚ(i) and have no obvious precedent.
+
+- Classify when the best visibility is attained over ℚ(i). The two known cases are `Universe.AccessCeiling.no_three_quarters` and `Universe.VisibilityCut.no_maximum`.
+- Prove that the upper certificates of `Universe.VisibilityBounds.upper` are complete, at least for two hidden dimensions: the supremum equals the least certificate cost. This is an exact form of Uhlmann's theorem.
+- Give the exact optimum for entangled branches whose cross matrix is not diagonal.
+
+Done when a theorem decides, from the cross matrix, whether the supremum is rational and whether it is attained.
+
+### 3. Measurement assumptions
+
+Milestone 3 of [`universe-2.md`](universe-2.md).
+
+- For non-diagonal rational effects, decide whether additivity and one calibration fix the response. On ℚ an additive map is ℚ-linear, so a uniqueness theorem may need no continuity hypothesis.
+
+Done when there is either the uniqueness proof with its hypotheses or two assignments that satisfy them and disagree on a concrete effect.
+
+### 4. Who knows what
+
+- Define a contribution of each observer that does not depend on the order. `Universe.ObserverInformation.contribution` depends on it. Copies should come out as redundancy and parity as synergy.
+- Find the least joint bound at fixed individual errors. For error `9/25` the value `324/625` of `Universe.ReaderIndependence.below_product` is the least in one family; prove or refute that it is the least overall.
+
+### 5. Realism
+
+- Noise and imperfect gates.
+- An unknown gain: estimate the gain and the phase together. `Universe.PhaseEstimator.phase_risk` assumes the gain.
+- Collective measurements on several copies, general POVMs and correlated copies.
+
+### 6. Publication
+
+Milestone 4 of [`universe-2.md`](universe-2.md).
+
+- Promote general theorems to the certificate and the contracts. `Universe.ResearchPoints` holds sample points.
+- Write one formal note for the chain above, as `papers/qubit.md` is for 1.0.
+- Review each claim of novelty against the literature, then release 2.0.0.
+
+## Order
+
+Phase 1 comes first: it protects the rule that every law is a proved theorem. Phases 2 and 3 can then run in parallel, and they are where an original result looks reachable. Phases 4 and 5 widen the results and can wait. Phase 6 closes the release.
+
+Internal clocks and emergent geometry stay exploratory, as in [`universe-2.md`](universe-2.md).

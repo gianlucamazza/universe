@@ -409,6 +409,7 @@ Proved in Lean and reproduced by the Python tests; selected exact points now app
 - [`plans/roadmap.md`](plans/roadmap.md): the road to 1.0, and what "complete" means here.
 - [`plans/contracts.md`](plans/contracts.md): how to review a certificate line against its Lean contract.
 - [`plans/universe-2.md`](plans/universe-2.md): the 2.0 research question, the first review batch and the release criteria.
+- [`plans/scientific-roadmap.md`](plans/scientific-roadmap.md): the open research after the first 2.0 results, in order.
 - [`plans/`](plans/): the finished work plans, one per step of the roadmap.
 
 ## License

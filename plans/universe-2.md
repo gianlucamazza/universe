@@ -42,4 +42,6 @@ Every theorem of the 2.0 modules depends only on `propext`, `Classical.choice` a
 - The combined branch passes the entire workflow and all exact point comparisons. Individual pull requests passing separately are insufficient evidence of integration.
 - Review external claims, update the formal note, then synchronize version metadata and the citation file in a dedicated release change.
 
+The order of the open research is in [`scientific-roadmap.md`](scientific-roadmap.md).
+
 Internal clocks, emergent geometry, general POVMs and selection of a single outcome remain exploratory. They are outside the release criteria above.
