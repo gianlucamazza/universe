@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Verify every commit about to be pushed. Turn on with ./verify.sh --install-hook.
+set -euo pipefail
+root=$(git rev-parse --show-toplevel)
+while read -r _ local_sha _ _; do
+  [[ "$local_sha" =~ ^0+$ ]] && continue # a deleted branch has nothing to verify
+  "$root/verify.sh" --if-needed "$local_sha" </dev/null
+done
