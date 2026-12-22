@@ -54,6 +54,71 @@ LEAN: dict[str, tuple[str, ...]] = {
     "2.0: nove calibrazioni fissano la risposta 13/81 su un effetto del qutrit": (
         "Universe.ResearchPoints.qutrit_point",
     ),
+    "2.0: porta massima allineata sull'esempio, traccia 24/25 e valore 576/625": (
+        "Universe.ResearchPoints.maximum_point",
+        "Universe.VisibilityMaximum.criterion",
+    ),
+    "2.0: certificato polare, tetto 576/625 raggiunto e 3/4 non è una norma": (
+        "Universe.ResearchPoints.polar_point",
+        "Universe.VisibilityPolar.certified_optimum",
+    ),
+    "2.0: due copie, effetto collettivo a errore 11/16 e limite 25/256 raggiunto": (
+        "Universe.ResearchPoints.collective_point",
+        "Universe.CollectiveMeasurements.collective_two",
+    ),
+    "2.0: tre copie a maggioranza, errore 26/125 sotto il limite 11529/15625": (
+        "Universe.ResearchPoints.joint_copies_point",
+        "Universe.CollectiveCopies.joint_copies",
+        "Universe.CollectiveCopies.povm_copies",
+    ),
+    "2.0: moduli diversi, infedeltà certificata 1/10 e guadagno 9/16 sotto 3/4": (
+        "Universe.ResearchPoints.tightness_point",
+        "Universe.CollectiveTightness.joint_fidelity",
+    ),
+    "2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25": (
+        "Universe.ResearchPoints.records_point",
+        "Universe.NoiseRecords.damp_ceiling",
+    ),
+    "2.0: canali di Kraus, flip correlato a 16/25 e rotazione 49/50 contro 1/2": (
+        "Universe.ResearchPoints.kraus_point",
+        "Universe.KrausChannels.correlated_ceiling",
+        "Universe.KrausChannels.copy_best_gain",
+    ),
+    "2.0: guadagno ignoto, il rischio della direzione scalata va da 9/5 a 41/50": (
+        "Universe.ResearchPoints.adaptive_point",
+        "Universe.AdaptiveGain.adaptive_amplitude_samples",
+        "Universe.AdaptiveGain.scaled_direction_risk",
+    ),
+    "2.0: blocchi contro ogni effetto, errore minimo 72/25 e frammento cieco a 4": (
+        "Universe.ResearchPoints.blocks_point",
+        "Universe.BlockEffects.whole_block",
+    ),
+    "2.0: ridondanza dei blocchi (2, 2, 1), zero sotto 9/25, tre da lì e 5 da 1/2": (
+        "Universe.ResearchPoints.redundancy_point",
+        "Universe.RedundancyCount.redundancy_count",
+    ),
+    "2.0: sedici calibrazioni fissano la risposta 1/2 su un effetto di due qubit": (
+        "Universe.ResearchPoints.dimension_point",
+        "Universe.EffectsDimension.unique_cal",
+        "Universe.EffectsDimension.born",
+    ),
+    "2.0: stato normalizzato, la traccia rende la calibrazione diagonale 2/5": (
+        "Universe.ResearchPoints.state_point",
+        "Universe.EffectsState.normalized_unique_cal",
+        "Universe.EffectsState.state_probability_bounds",
+    ),
+    "2.0: due stati di un qubit diversi su una sola calibrazione, 11/20 contro 1/2": (
+        "Universe.ResearchPoints.minimal_point",
+        "Universe.StateMinimality.minimal_count",
+    ),
+    "2.0: decisione di positività, pivot −3 rifiutato e pivot singolare 0 ammesso": (
+        "Universe.ResearchPoints.psd_point",
+        "Universe.PsdDecision.psd_iff",
+    ),
+    "2.0: la legge (1/4, 3/4) è realizzata con un bit ancillare e non senza": (
+        "Universe.ResearchPoints.realization_point",
+        "Universe.StateRealization.realizable_iff",
+    ),
     "(1+i)(1−i) = 2": ("Universe.Ring.Gauss.one_add_i_mul_one_sub_i",),
     "c² + s² − 1 ≡ 0": (
         "Universe.Dynamics.inIdeal_gC",

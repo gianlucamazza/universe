@@ -157,8 +157,14 @@ note. No experimental validation or new law of physics is claimed.
 
 ## 7. Executable evidence and release boundary
 
-The research certificate has sixteen point claims, 40 research keys, and
-98 total lines. The exact Python–Lean point table has 135 entries.
+At the tagged candidate the research certificate has sixteen point claims,
+40 research keys, and 98 total lines, and the exact Python–Lean point table
+has 135 entries. On `main` after the tag a further promotion adds fifteen
+point claims and 42 keys, one claim for each post-candidate module: 31 point
+claims, 82 research keys, 113 lines and 177 points. Each added claim is a
+checked instance, not a new general proof; the general theorem behind it has
+an explicit type contract. The table of claims, theorems, contracts, keys and
+tests is in [the release gates](../plans/release-2.0-gates.md).
 Six of the point claims, with type contracts and perturbation tests, are in
 [PR #58](https://github.com/gianlucamazza/universe/pull/58). The six after
 them cover two and three unequal readers, Shapley contributions, the
@@ -188,6 +194,7 @@ main after the tag contains [multi-record noise](../researches/rumore-registri.m
 [block effects and threshold cuts](../researches/spettro-ridondanza.md)
 and [general-dimensional calibration uniqueness](../researches/effetti-dimensione.md).
 The threshold cut for mixed states above dimension two,
-the principal-minor criterion above dimension three, post-tag certificate promotion
-and an independent external review of novelty remain open. The tagged
+the principal-minor criterion above dimension three, the review of the
+post-tag certificate promotion and an independent external review of novelty
+remain open. The tagged
 candidate and main are different snapshots.

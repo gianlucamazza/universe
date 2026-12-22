@@ -1,0 +1,98 @@
+Calcolo: (1+i)(1−i) = 2
+Calcolo: c² + s² − 1 ≡ 0
+Calcolo: nx² + ny² + nz² − 1 ≡ 0
+Legge: H† = H
+Legge: H² = I
+Legge: H³ = H
+Legge: H⁴ = I
+Legge: (n·σ)(m·σ) = (n·m) I + i (n×m)·σ nell'anello libero
+Legge: U†U = I
+Legge: UU† = I
+Legge: det U = 1
+Legge: ‖Uψ‖² = ‖ψ‖² per ogni ampiezza
+Legge: UH = HU nell'anello libero
+Legge: ⟨Uψ|H|Uψ⟩ = ⟨ψ|H|ψ⟩
+Osservazione: P(0) + P(1) = 1 sullo stato fondamentale evoluto
+Osservazione: sulla sfera unitaria, P(0) + P(1) = 1
+Osservazione: P(0) e P(1) sono reali
+Osservazione: |z|² è la somma dei quadrati delle parti reale e immaginaria
+Osservazione: ⟨ψ|Π₀|ψ⟩ = |α|²
+Osservazione: asse x: P(0) = 1 − s², P(1) = s²
+Osservazione: asse z: |0⟩ è autostato, P(0) = 1
+Composizione: (A⊗B)⊗C e A⊗(B⊗C) sono lo stesso stato
+Composizione: |0⟩ ⊗ |0⟩ = |00⟩
+Composizione: (U ⊗ I)(|ψ⟩ ⊗ |0⟩) riproduce le probabilità del primo fattore
+Composizione: (I ⊗ U)(|0⟩ ⊗ |ψ⟩) riproduce le probabilità del secondo fattore
+Composizione: U su un qubit qualsiasi di n conserva la norma, n ≤ 4
+Composizione: porte su qubit diversi commutano, n ≤ 4
+Osservatore: CNOT² = I
+Osservatore: ‖CNOT v‖² = ‖v‖² su uno stato generico
+Osservatore: |ψ⟩ ⊗ |φ⟩ ha determinante zero
+Osservatore: nel punto razionale, det CNOT(Φ|0⟩ ⊗ |0⟩) = −12/25 i
+Osservatore: dopo CNOT il sistema ridotto è diagonale, con i pesi di Born
+Osservatore: l'apparato legge P(Φ|ψ⟩) su |0⟩ e sullo stato generico
+Osservatore: nel punto, la purezza del sistema ridotto è 337/625
+Osservatore: due osservatori non sono mai in disaccordo
+Osservatore: Wigner, leggendo l'amico, legge il sistema
+Osservatore: Wigner e l'amico non sono mai in disaccordo
+Osservatore: disfare l'amico restituisce la coerenza α β̄
+Osservatore: dopo la copia, disfare l'amico lascia il sistema diagonale
+Osservatore: Wigner conserva il peso di Born
+Osservatore: nel punto, disfare l'amico dà coerenza 12/25 i e purezza 1
+Osservatore: nel punto, dopo la copia: coerenza 0, purezza 337/625, pesi 9/25 e 16/25
+Osservatore: un unitario locale sull'apparato non cambia i pesi del sistema
+Osservatore: un unitario sul qubit di Wigner non cambia i pesi del sistema
+Osservatore: un unitario sul qubit dell'amico non cambia i pesi del sistema
+Osservatore: un unitario su un altro qubit non cambia il marginale, n ≤ 4
+Osservatore: la diagonale dello stato ridotto è il marginale, n ≤ 4
+Osservatore: su un prodotto lo stato ridotto è ‖resto‖² |ψ⟩⟨ψ|, n ≤ 4
+Osservatore: il fan-out su |ψ⟩ ⊗ |0…0⟩ è α|0…0⟩ + β|1…1⟩, n ≤ 5
+Osservatore: nel fan-out ogni coppia di osservatori concorda, n ≤ 5
+Osservatore: dopo il fan-out il sistema è diagonale con i pesi di Born, n ≤ 5
+Corollario: c = 3/5, s = 4/5, n = e_x: U†U = I nei razionali di Gauss
+Corollario: nello stesso punto, P(0) = 9/25 e P(1) = 16/25
+Corollario: n = e_x: ⟨H⟩ = 0; n = e_z: ⟨H⟩ = 1, prima e dopo Φ
+Interazione: G³ = G e G² = |1⟩⟨1| ⊗ I
+Interazione: (1 − G²) + c G² − i s G = |0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ U
+Interazione: nel punto c = 0, s = 1, n = e_x: α|00⟩ − i β|11⟩
+Interazione: la coerenza parziale è α β̄ · conj(⟨0|U|0⟩)
+Interazione: la diagonale parziale è il peso di Born
+Interazione: tre punti della misura parziale, lungo e_x
+Interazione: dopo CNOT, la lettura 0 è (α, 0) e la lettura 1 è (0, β)
+Interazione: una seconda lettura ripete l'esito e azzera l'altro
+Interazione: nel punto, lo stato condizionato è 3/5|0⟩ e −4/5 i|1⟩
+Interazione: nel punto, la seconda lettura ripete 9/25 e 16/25
+Simmetria: V(Uψ) = (V U V†)(Vψ) nell'anello libero
+Simmetria: i pesi di Born di Vψ nella base V|k⟩ sono quelli di ψ
+Simmetria: nel punto, V(U|0⟩) = −7/25 |0⟩ − 24/25 i |1⟩, pesi 1 e 0
+Simmetria: V(Uψ) − (V U V†)(Vψ) sta in (gC, gN), con V = U
+Simmetria: i pesi di Born di Vψ nella base V|k⟩ e quelli di ψ stanno in (gC, gN)
+Simmetria: U(c₁, s₁) U(c₂, s₂) − U(c, s) sta nell'ideale di gN
+Simmetria: U(c₁, s₁, n) U(c₂, s₂, m) = a I − i (b·σ) nell'anello libero
+Simmetria: a² + |b|² − 1 sta in (gC, gN, gC2, gM)
+Simmetria: nel punto, a = 9/25, b = (12/25, −16/25, 12/25) e UₙUₘ|0⟩ = (9/25 − 12/25 i)|0⟩ + (−16/25 − 12/25 i)|1⟩
+Simmetria: UₙUₘ|0⟩ e UₘUₙ|0⟩ differiscono su |1⟩, con pesi 9/25 e 16/25
+Simmetria: se le due coppie stanno sul cerchio, ci sta (c, s)
+Simmetria: nel punto, U|0⟩ = −7/25 |0⟩ − 24/25 i |1⟩ con c = −7/25, s = 24/25
+Tempo: la legge di addizione di coseno e seno, a ogni grado
+Tempo: per N ≤ 12, C_N² + S_N² − 1 è la coda e |scarto| ≤ resto
+Tempo: a φ = 1, N = 8: C = 4357/8064, S = 4241/5040, scarto = −6991/1625702400, resto = 373426/212837625
+Tempo: per N ≤ 12, lo scarto della legge di gruppo sta sotto la coda di exp(|x| + |y|)
+Tempo: se 2|x| ≤ (N + 2) / 2, il resto sta sotto il doppio del primo termine
+Tempo: lungo e_x, i pesi di U|0⟩ in (C_N(φ), S_N(φ)) sono C_N² e S_N², entro il resto da 1
+Ricerca 2.0: 2.0: visibilità entangled ottima 576/625
+Ricerca 2.0: 2.0: copie e parità, errori dei lettori
+Ricerca 2.0: 2.0: le fasi +i e −i sono distinguibili con XX e XY
+Ricerca 2.0: 2.0: errore esatto di una quadratura e limite sui campioni
+Ricerca 2.0: 2.0: due lettori a errore 9/25, limite congiunto minimo 63/625 mai raggiunto
+Ricerca 2.0: 2.0: quattro calibrazioni fissano la risposta su un effetto non diagonale
+Ricerca 2.0: 2.0: ottimo con due parole accessibili, massimo 576/625 raggiunto
+Ricerca 2.0: 2.0: matrice ostruita, estremo 3/4 mai raggiunto e porta a 121/162
+Ricerca 2.0: 2.0: tre lettori a errore 9/25, limite congiunto zero e informazione uno
+Ricerca 2.0: 2.0: decodificatore a errore 1/5, il tetto 4e(1−e) = 16/25 è raggiunto
+Ricerca 2.0: 2.0: due lettori diseguali, il taglio minimo è 16/81 misto e 16/125 speculare
+Ricerca 2.0: 2.0: tre lettori diseguali, affinità zero e 9/25 a errore congiunto 1/10
+Ricerca 2.0: 2.0: copie e parità, stessa quota di Shapley 49/1250 e dividendi ∓49/625
+Ricerca 2.0: 2.0: guadagno ignoto, rischi 41/25 e 41/50 e visibilità stimata 9/25
+Ricerca 2.0: 2.0: canali di rumore, fattori 9/25 e 16/25 e tetto 576/625 raggiunto
+Ricerca 2.0: 2.0: nove calibrazioni fissano la risposta 13/81 su un effetto del qutrit

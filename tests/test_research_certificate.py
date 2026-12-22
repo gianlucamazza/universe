@@ -1,4 +1,5 @@
 from fractions import Fraction as F
+from pathlib import Path
 
 import pytest
 
@@ -174,7 +175,7 @@ def test_another_table_or_gain_fails_the_decoder_line(monkeypatch):
 
 
 def test_the_research_section_is_the_tail_of_the_certificate():
-    assert prove()[-16:] == research_theorems()
+    assert prove()[-31:] == research_theorems()
 
 
 TWO = "2.0: due lettori diseguali, il taglio minimo è 16/81 misto e 16/125 speculare"
@@ -214,8 +215,6 @@ def test_third_batch_lines_and_points():
     }
     for key, value in expected.items():
         assert table[key] == (value, F(0))
-    assert len([key for key in table if key.startswith("research.")]) == 40
-    assert len(table) == 135
 
 
 def test_third_batch_evidence():
@@ -372,3 +371,358 @@ def test_a_formula_that_drops_a_calibration_fails_the_qutrit_line(monkeypatch):
     original = research.qutrit.linear_response
     monkeypatch.setattr(research.qutrit, "linear_response", without_x12)
     assert _failed() == {QUTRIT}
+
+
+MAXIMUM = "2.0: porta massima allineata sull'esempio, traccia 24/25 e valore 576/625"
+POLAR = "2.0: certificato polare, tetto 576/625 raggiunto e 3/4 non è una norma"
+COLLECTIVE = (
+    "2.0: due copie, effetto collettivo a errore 11/16 e limite 25/256 raggiunto"
+)
+NCOPIES = "2.0: tre copie a maggioranza, errore 26/125 sotto il limite 11529/15625"
+TIGHTNESS = "2.0: moduli diversi, infedeltà certificata 1/10 e guadagno 9/16 sotto 3/4"
+RECORDS = "2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25"
+KRAUS = "2.0: canali di Kraus, flip correlato a 16/25 e rotazione 49/50 contro 1/2"
+ADAPTIVE = "2.0: guadagno ignoto, il rischio della direzione scalata va da 9/5 a 41/50"
+BLOCKS = "2.0: blocchi contro ogni effetto, errore minimo 72/25 e frammento cieco a 4"
+REDUNDANCY = (
+    "2.0: ridondanza dei blocchi (2, 2, 1), zero sotto 9/25, tre da lì e 5 da 1/2"
+)
+DIMENSION = (
+    "2.0: sedici calibrazioni fissano la risposta 1/2 su un effetto di due qubit"
+)
+STATE = "2.0: stato normalizzato, la traccia rende la calibrazione diagonale 2/5"
+MINIMAL = (
+    "2.0: due stati di un qubit diversi su una sola calibrazione, 11/20 contro 1/2"
+)
+PSD = "2.0: decisione di positività, pivot −3 rifiutato e pivot singolare 0 ammesso"
+REALIZATION = "2.0: la legge (1/4, 3/4) è realizzata con un bit ancillare e non senza"
+FOURTH = (
+    MAXIMUM,
+    POLAR,
+    COLLECTIVE,
+    NCOPIES,
+    TIGHTNESS,
+    RECORDS,
+    KRAUS,
+    ADAPTIVE,
+    BLOCKS,
+    REDUNDANCY,
+    DIMENSION,
+    STATE,
+    MINIMAL,
+    PSD,
+    REALIZATION,
+)
+
+
+def test_fourth_batch_lines_and_points():
+    results = {r.name: r.holds for r in research_theorems()}
+    assert all(results.get(label) is True for label in FOURTH)
+    table = points()
+    expected = {
+        "research.maximum.gain": F(24, 25),
+        "research.maximum.value": F(576, 625),
+        "research.polar.upper": F(576, 625),
+        "research.polar.obstructed": F(3, 4),
+        "research.collective.error": F(11, 16),
+        "research.collective.gain": F(25, 256),
+        "research.collective.antipodal": F(2, 5),
+        "research.ncopies.vote": F(26, 125),
+        "research.ncopies.bound": F(11529, 15625),
+        "research.ncopies.four": F(7, 8),
+        "research.tightness.infidelity": F(1, 10),
+        "research.tightness.loose": F(9, 50),
+        "research.tightness.gain": F(9, 16),
+        "research.tightness.bound": F(3, 4),
+        "research.records.flip": F(9, 100),
+        "research.records.damp": F(144, 625),
+        "research.records.purified": F(16, 25),
+        "research.records.during": F(1, 10),
+        "research.kraus.correlated": F(16, 25),
+        "research.kraus.rotation.plus": F(49, 50),
+        "research.kraus.rotation.mixed": F(1, 2),
+        "research.kraus.damp": F(9, 25),
+        "research.adaptive.risk.one": F(9, 5),
+        "research.adaptive.risk.best": F(41, 50),
+        "research.blocks.trace": F(4),
+        "research.blocks.error": F(72, 25),
+        "research.blocks.blind": F(4),
+        "research.redundancy.threshold": F(9, 25),
+        "research.redundancy.blocks": F(3),
+        "research.redundancy.bits": F(5),
+        "research.dimension.response": F(1, 2),
+        "research.dimension.x": F(2, 5),
+        "research.dimension.y": F(7, 10),
+        "research.state.trace": F(1),
+        "research.state.diagonal": F(2, 5),
+        "research.minimal.bumped": F(11, 20),
+        "research.minimal.flat": F(1, 2),
+        "research.minimal.count": F(3),
+        "research.psd.pivot.indefinite": F(-3),
+        "research.psd.pivot.singular": F(0),
+        "research.realization.mass.zero": F(1, 4),
+        "research.realization.mass.one": F(3, 4),
+    }
+    assert len(expected) == 42
+    for key, value in expected.items():
+        assert table[key] == (value, F(0))
+    assert len([key for key in table if key.startswith("research.")]) == 82
+    assert len(table) == 177
+
+
+def test_fourth_batch_keeps_the_earlier_points():
+    # The 135 points of the release candidate keep their names and values.
+    root = Path(__file__).resolve().parent.parent
+    before = (root / "tests" / "data" / "points-rc2.txt").read_text().splitlines()
+    after = (root / "points.txt").read_text().splitlines()
+    assert len(before) == 135 and len(after) == 177
+    assert set(before) <= set(after)
+    added = sorted(set(after) - set(before))
+    assert len(added) == 42 and all(line.startswith("research.") for line in added)
+
+
+def test_fourth_batch_keeps_the_earlier_lines():
+    root = Path(__file__).resolve().parent.parent
+    before = (root / "tests" / "data" / "certificate-rc2.txt").read_text().splitlines()
+    names = [f"{r.section}: {r.name}" for r in prove()]
+    assert len(before) == 98 and names[:98] == before
+    assert [name.split(": ", 1)[1] for name in names[98:]] == list(FOURTH)
+
+
+def test_fourth_batch_evidence():
+    # The example matrix is diagonal with equal moduli: the root is I/2.
+    best = research.maximum_point()
+    assert best.gain == g(F(24, 25)) and best.value == research.MAXIMUM_VALUE
+    # The adaptive policy reaches the collective optimum of two copies.
+    pair = research.collective_point()
+    assert pair.adaptive == pair.error and (1 - pair.error) ** 2 == pair.bound
+    # Three copies beat the bound for one and for two copies, 9/25.
+    copies = research.joint_copies_point()
+    assert F(9, 25) < (1 - copies.vote) ** 2 < copies.bound
+    # The correlated ceiling is above the product ceiling of independent flips.
+    channel = research.kraus_point()
+    assert channel.product < channel.ceiling
+    # Normalization returns the calibration that was left out.
+    state = research.state_point()
+    assert state.diagonal == state.measured
+    # The effect of two qubits is a normalized projector outside the grid.
+    effect = research.dimension_effect()
+    n = len(effect)
+    assert research.dimension.trace(effect, research.dimension.identity(n)) == 1
+    grid = {research.dimension.calibration(n, k, j) for k in range(n) for j in range(n)}
+    assert effect not in grid
+    # 3/4 is a sum of four rational squares and not of two.
+    assert sum(x * x for x in (F(1, 2), F(1, 2), F(1, 2), F(0))) == F(3, 4)
+    assert research.optimal.two_squares(F(3, 4)) is None
+
+
+def test_another_gate_fails_the_maximum_line(monkeypatch):
+    # The identity is unitary and not aligned with the example matrix.
+    monkeypatch.setattr(research, "MAXIMUM_GATE", ((g(1), g()), (g(), g(1))))
+    point = research.maximum_point()
+    assert (point.gain, point.value) == (g(F(12, 25), F(12, 25)), F(288, 625))
+    assert point.unitary and not point.aligned
+    assert _failed() == {MAXIMUM}
+    monkeypatch.undo()
+    # Twice the gate has the alignment and is not unitary.
+    monkeypatch.setattr(research, "MAXIMUM_GATE", ((g(2), g()), (g(), g(0, -2))))
+    assert research.maximum_point().aligned and not research.maximum_point().unitary
+    assert _failed() == {MAXIMUM}
+
+
+def test_a_wrong_root_is_rejected(monkeypatch):
+    root = ((g(F(1, 4)), g()), (g(), g(F(3, 4))))
+    monkeypatch.setattr(research, "MAXIMUM_ROOT", root)
+    with pytest.raises(ValueError):
+        research.polar_point()
+    assert {MAXIMUM, POLAR} <= _failed()
+
+
+def test_another_value_fails_the_polar_line(monkeypatch):
+    # The example matrix in place of the obstructed one: 576/625 is a norm.
+    monkeypatch.setattr(
+        research, "POLAR_OBSTRUCTED", research.optimal.cross(*research.EXAMPLE, 1)
+    )
+    assert research.polar_point().norm
+    assert _failed() == {POLAR}
+
+
+def test_other_coherences_fail_the_collective_line(monkeypatch):
+    monkeypatch.setattr(research, "COLLECTIVE_ANTIPODAL", g(F(4, 5)))
+    assert research.collective_point().antipodal == F(1, 5)
+    assert _failed() == {COLLECTIVE}
+    monkeypatch.undo()
+    # The pair is shared with the four-outcome measurement on one copy.
+    monkeypatch.setattr(research, "COLLECTIVE", (g(F(3, 5)), g(F(-3, 5))))
+    assert _failed() == {COLLECTIVE, NCOPIES}
+
+
+def test_a_product_effect_fails_the_collective_line(monkeypatch):
+    def product(a, b):
+        return research.collective.projector((g(1),) * 4)
+
+    monkeypatch.setattr(research.collective, "optimal_effect", product)
+    assert research.collective_point().error > F(11, 16)
+    assert _failed() == {COLLECTIVE}
+
+
+def test_two_copies_fail_the_joint_copies_line(monkeypatch):
+    monkeypatch.setattr(research, "JOINT_COPIES", (g(F(3, 5)), 2))
+    assert research.joint_copies_point().vote == F(2, 5)
+    assert _failed() == {NCOPIES}
+
+
+def test_another_multiplier_fails_the_tightness_line(monkeypatch):
+    monkeypatch.setattr(research, "TIGHT", (g(F(3, 5)), g(), F(1)))
+    assert research.tightness_point().infidelity == F(9, 50)
+    assert _failed() == {TIGHTNESS}
+    monkeypatch.undo()
+    # A multiplier above 5/4 has negative slack: no certificate.
+    monkeypatch.setattr(research, "TIGHT", (g(F(3, 5)), g(), F(3, 2)))
+    with pytest.raises(ValueError):
+        research.tightness_point()
+    assert TIGHTNESS in _failed()
+
+
+def test_other_noise_fails_the_records_line(monkeypatch):
+    monkeypatch.setattr(research, "RECORDS_FLIP", F(1, 5))
+    assert research.records_point().flip == F(4, 25)
+    assert _failed() == {RECORDS}
+    monkeypatch.undo()
+    monkeypatch.setattr(research, "RECORDS_DAMP", (F(4, 5), F(3, 5)))
+    assert research.records_point().purified == F(9, 25)
+    assert _failed() == {RECORDS}
+    monkeypatch.undo()
+    monkeypatch.setattr(research, "RECORDS_DURING", F(1, 10))
+    assert research.records_point().during == g(F(1, 20))
+    assert _failed() == {RECORDS}
+
+
+def test_other_channels_fail_the_kraus_line(monkeypatch):
+    monkeypatch.setattr(research, "KRAUS_FLIP", F(1, 10))
+    assert research.kraus_point().ceiling == F(9, 25)
+    assert _failed() == {KRAUS}
+    monkeypatch.undo()
+    monkeypatch.setattr(research, "KRAUS_DAMP", F(4, 5))
+    assert research.kraus_point().damp == F(16, 25)
+    assert _failed() == {KRAUS}
+    monkeypatch.undo()
+
+    # Independent flips in place of the joint one: the product ceiling holds.
+    def independent(p):
+        return research.kraus.on_each(research.kraus.flip_terms(p))
+
+    monkeypatch.setattr(research.kraus, "joint_flip_terms", independent)
+    assert research.kraus_point().correlated == F(256, 625)
+    assert _failed() == {KRAUS}
+
+
+def test_another_scale_fails_the_adaptive_line(monkeypatch):
+    monkeypatch.setattr(research, "ADAPTIVE_SCALE", F(1, 2))
+    assert research.adaptive_point().risks == (F(9, 5), F(9, 10))
+    assert not research.adaptive_point().least
+    assert _failed() == {ADAPTIVE}
+    monkeypatch.undo()
+    monkeypatch.setattr(research, "ADAPTIVE", (g(F(4, 5)), g(1)))
+    assert _failed() == {ADAPTIVE}
+
+
+def test_other_fragments_fail_the_blocks_line(monkeypatch):
+    # With a whole block in view the second fragment is not blind.
+    monkeypatch.setattr(research, "BLOCKS_BLIND", ((1, 1, 0), (1, 1, 1)))
+    assert research.blocks_point().blind_optimum < research.blocks_point().blind
+    assert _failed() == {BLOCKS}
+    monkeypatch.undo()
+    # The amplitudes are shared with the redundancy count.
+    monkeypatch.setattr(research, "BLOCKS", (F(12, 13), F(5, 13)))
+    assert research.redundancy_point().threshold == F(25, 169)
+    assert _failed() == {BLOCKS, REDUNDANCY}
+
+
+def test_other_blocks_fail_the_redundancy_line(monkeypatch):
+    monkeypatch.setattr(research, "REDUNDANCY_SIZES", (2, 2))
+    assert research.redundancy_point().counts == (0, 2, 4)
+    assert _failed() == {REDUNDANCY}
+
+
+def test_a_wrong_count_fails_the_redundancy_line(monkeypatch):
+    # Counting the fragments without asking that they be disjoint.
+    monkeypatch.setattr(research.counting, "packing", len)
+    assert research.redundancy_point().counts[1] > 3
+    assert _failed() == {REDUNDANCY}
+
+
+def test_another_effect_fails_the_dimension_line(monkeypatch):
+    vector = (g(1), g(1), g(), g(1))
+    monkeypatch.setattr(research, "DIMENSION_VECTOR", vector)
+    assert research.dimension_point().response == F(3, 10)
+    assert _failed() == {DIMENSION}
+
+
+def test_another_state_fails_the_dimension_lines(monkeypatch):
+    # An indefinite matrix of trace one: Hermitian, with a coherence too large.
+    rows = [list(row) for row in research.DIMENSION_STATE]
+    rows[0][3], rows[3][0] = g(0, F(-1, 2)), g(0, F(1, 2))
+    monkeypatch.setattr(research, "DIMENSION_STATE", tuple(map(tuple, rows)))
+    assert not research.state_point().state
+    assert _failed() == {DIMENSION, STATE, PSD}
+
+
+def test_another_missing_diagonal_fails_the_state_line(monkeypatch):
+    monkeypatch.setattr(research, "STATE_MISSING", 1)
+    assert research.state_point().diagonal == F(1, 10)
+    assert _failed() == {STATE}
+
+
+def test_a_grid_without_the_trace_fails_the_state_line(monkeypatch):
+    def unnormalized(values, missing):
+        return tuple(tuple(v or F(0) for v in row) for row in values)
+
+    monkeypatch.setattr(research.dimension, "complete_normalized_grid", unnormalized)
+    assert research.state_point().diagonal == 0
+    assert _failed() == {STATE}
+
+
+def test_another_dimension_fails_the_minimal_line(monkeypatch):
+    monkeypatch.setattr(research, "MINIMAL", (3, 2, 0, 1))
+    point = research.minimal_point()
+    assert (point.bumped, point.flat, point.count) == (F(16, 45), F(1, 3), 8)
+    assert point.states and point.agree
+    assert _failed() == {MINIMAL}
+    monkeypatch.undo()
+    # The omitted diagonal is fixed by normalization: no displacement there.
+    monkeypatch.setattr(research, "MINIMAL", (2, 1, 1, 1))
+    with pytest.raises(ValueError):
+        research.minimal_point()
+    assert MINIMAL in _failed()
+
+
+def test_other_matrices_fail_the_psd_line(monkeypatch):
+    half = g(F(1, 2))
+    monkeypatch.setattr(research, "PSD_INDEFINITE", ((g(1), half), (half, g(1))))
+    assert research.psd_point().indefinite
+    assert research.psd_point().pivot == F(3, 4)
+    assert _failed() == {PSD}
+    monkeypatch.undo()
+    monkeypatch.setattr(research, "PSD_SKEW", research.PSD_INDEFINITE)
+    assert _failed() == set()
+    monkeypatch.setattr(research, "PSD_SKEW", ((g(1), g()), (g(), g(1))))
+    assert _failed() == {PSD}
+
+
+def test_a_test_without_hermiticity_fails_the_psd_line(monkeypatch):
+    monkeypatch.setattr(research.dimension, "is_hermitian", lambda a: True)
+    assert research.psd_point().skew
+    assert _failed() == {PSD}
+
+
+def test_another_state_or_law_fails_the_realization_line(monkeypatch):
+    flat = {False: (g(F(1, 2)), g()), True: (g(F(1, 2), F(1, 2)), g())}
+    monkeypatch.setattr(research, "REALIZATION_STATE", flat)
+    assert research.realization_point().masses == (F(1, 4), F(1, 2))
+    assert _failed() == {REALIZATION}
+    monkeypatch.undo()
+    # (1/2, 1/2) needs no ancilla: both masses are sums of two squares.
+    monkeypatch.setattr(research, "REALIZATION_LAW", {False: F(1, 2), True: F(1, 2)})
+    assert research.realization_point().flat == (True, True)
+    assert _failed() == {REALIZATION}

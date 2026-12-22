@@ -863,6 +863,216 @@ example : researchQutritTilted = ⟨0, 0⟩ := by
   unfold researchQutritTilted
   rw [ResearchPoints.qutrit_point.2.2.2.2.2.2.2.2.2.2.2.2]
 
+/-- Fourth research batch: the same convention. Counts are cast to rationals. -/
+def researchMaximumGain : Gauss := ResearchPoints.maximumGain
+example : researchMaximumGain = ⟨24/25, 0⟩ := ResearchPoints.maximum_point.1
+
+def researchMaximumValue : Gauss := ⟨ResearchPoints.maximumValue, 0⟩
+example : researchMaximumValue = ⟨576/625, 0⟩ := by
+  unfold researchMaximumValue
+  rw [ResearchPoints.maximum_point.2.1]
+
+def researchPolarUpper : Gauss := ⟨ResearchPoints.polarUpper, 0⟩
+example : researchPolarUpper = ⟨576/625, 0⟩ := by
+  unfold researchPolarUpper
+  rw [ResearchPoints.polar_point.2.2.2.1]
+
+def researchPolarObstructed : Gauss := ⟨ResearchPoints.polarObstructed, 0⟩
+example : researchPolarObstructed = ⟨3/4, 0⟩ := by
+  unfold researchPolarObstructed
+  rw [ResearchPoints.polar_point.2.2.2.2.2.2.1]
+
+def researchCollectiveError : Gauss := ⟨ResearchPoints.collectiveError, 0⟩
+example : researchCollectiveError = ⟨11/16, 0⟩ := by
+  unfold researchCollectiveError
+  rw [ResearchPoints.collective_point.2.1]
+
+def researchCollectiveGain : Gauss := ⟨ResearchPoints.collectiveGain, 0⟩
+example : researchCollectiveGain = ⟨25/256, 0⟩ := by
+  unfold researchCollectiveGain
+  rw [ResearchPoints.collective_point.2.2.1]
+
+def researchCollectiveAntipodal : Gauss := ⟨ResearchPoints.collectiveAntipodal, 0⟩
+example : researchCollectiveAntipodal = ⟨2/5, 0⟩ := by
+  unfold researchCollectiveAntipodal
+  rw [ResearchPoints.collective_point.2.2.2.2.2.1]
+
+def researchJointCopiesVote : Gauss := ⟨ResearchPoints.jointCopiesVote, 0⟩
+example : researchJointCopiesVote = ⟨26/125, 0⟩ := by
+  unfold researchJointCopiesVote
+  rw [ResearchPoints.joint_copies_point.2.1]
+
+def researchJointCopiesBound : Gauss := ⟨ResearchPoints.jointCopiesBound, 0⟩
+example : researchJointCopiesBound = ⟨11529/15625, 0⟩ := by
+  unfold researchJointCopiesBound
+  rw [ResearchPoints.joint_copies_point.2.2.1]
+
+def researchJointCopiesFour : Gauss := ⟨ResearchPoints.jointCopiesFour, 0⟩
+example : researchJointCopiesFour = ⟨7/8, 0⟩ := by
+  unfold researchJointCopiesFour
+  rw [ResearchPoints.joint_copies_point.2.2.2.2.2.2.1]
+
+def researchTightInfidelity : Gauss := ⟨ResearchPoints.tightInfidelity, 0⟩
+example : researchTightInfidelity = ⟨1/10, 0⟩ := by
+  unfold researchTightInfidelity
+  rw [ResearchPoints.tightness_point.1]
+
+def researchTightLoose : Gauss := ⟨ResearchPoints.tightLoose, 0⟩
+example : researchTightLoose = ⟨9/50, 0⟩ := by
+  unfold researchTightLoose
+  rw [ResearchPoints.tightness_point.2.2.1]
+
+def researchTightGain : Gauss := ⟨ResearchPoints.tightGain, 0⟩
+example : researchTightGain = ⟨9/16, 0⟩ := by
+  unfold researchTightGain
+  rw [ResearchPoints.tightness_point.2.2.2.1]
+
+def researchTightBound : Gauss := ⟨ResearchPoints.tightBound, 0⟩
+example : researchTightBound = ⟨3/4, 0⟩ := by
+  unfold researchTightBound
+  rw [ResearchPoints.tightness_point.2.2.2.2.1]
+
+def researchRecordsFlip : Gauss := ⟨ResearchPoints.recordsFlip, 0⟩
+example : researchRecordsFlip = ⟨9/100, 0⟩ := by
+  unfold researchRecordsFlip
+  rw [ResearchPoints.records_point.1]
+
+def researchRecordsDamp : Gauss := ⟨ResearchPoints.recordsDamp, 0⟩
+example : researchRecordsDamp = ⟨144/625, 0⟩ := by
+  unfold researchRecordsDamp
+  rw [ResearchPoints.records_point.2.1]
+
+def researchRecordsPurified : Gauss := ⟨ResearchPoints.recordsPurified, 0⟩
+example : researchRecordsPurified = ⟨16/25, 0⟩ := by
+  unfold researchRecordsPurified
+  rw [ResearchPoints.records_point.2.2.1]
+
+def researchRecordsDuring : Gauss := ResearchPoints.recordsDuring
+example : researchRecordsDuring = ⟨1/10, 0⟩ := ResearchPoints.records_point.2.2.2.2.2.2.1
+
+def researchKrausCorrelated : Gauss := ⟨ResearchPoints.krausCorrelated, 0⟩
+example : researchKrausCorrelated = ⟨16/25, 0⟩ := by
+  unfold researchKrausCorrelated
+  rw [ResearchPoints.kraus_point.2.1]
+
+def researchKrausPlus : Gauss := ⟨ResearchPoints.krausPlus, 0⟩
+example : researchKrausPlus = ⟨49/50, 0⟩ := by
+  unfold researchKrausPlus
+  rw [ResearchPoints.kraus_point.2.2.2.2.2.2.1]
+
+def researchKrausMixed : Gauss := ⟨ResearchPoints.krausMixed, 0⟩
+example : researchKrausMixed = ⟨1/2, 0⟩ := by
+  unfold researchKrausMixed
+  rw [ResearchPoints.kraus_point.2.2.2.2.2.2.2.1]
+
+def researchKrausDamp : Gauss := ⟨ResearchPoints.krausDamp, 0⟩
+example : researchKrausDamp = ⟨9/25, 0⟩ := by
+  unfold researchKrausDamp
+  rw [ResearchPoints.kraus_point.2.2.2.2.2.2.2.2.1]
+
+def researchAdaptiveRiskOne : Gauss := ⟨ResearchPoints.adaptiveRiskOne, 0⟩
+example : researchAdaptiveRiskOne = ⟨9/5, 0⟩ := by
+  unfold researchAdaptiveRiskOne
+  rw [ResearchPoints.adaptive_point.1]
+
+def researchAdaptiveRiskBest : Gauss := ⟨ResearchPoints.adaptiveRiskBest, 0⟩
+example : researchAdaptiveRiskBest = ⟨41/50, 0⟩ := by
+  unfold researchAdaptiveRiskBest
+  rw [ResearchPoints.adaptive_point.2.1]
+
+def researchBlocksTrace : Gauss := ⟨ResearchPoints.blocksTrace, 0⟩
+example : researchBlocksTrace = ⟨4, 0⟩ := by
+  unfold researchBlocksTrace
+  rw [ResearchPoints.blocks_point.2.1]
+
+def researchBlocksError : Gauss := ⟨ResearchPoints.blocksError, 0⟩
+example : researchBlocksError = ⟨72/25, 0⟩ := by
+  unfold researchBlocksError
+  rw [ResearchPoints.blocks_point.2.2.1]
+
+def researchBlocksBlind : Gauss := ⟨ResearchPoints.blocksBlind, 0⟩
+example : researchBlocksBlind = ⟨4, 0⟩ := by
+  unfold researchBlocksBlind
+  rw [ResearchPoints.blocks_point.2.2.2.2.1]
+
+def researchRedundancyThreshold : Gauss := ⟨ResearchPoints.redundancyThreshold, 0⟩
+example : researchRedundancyThreshold = ⟨9/25, 0⟩ := by
+  unfold researchRedundancyThreshold
+  rw [ResearchPoints.redundancy_point.1]
+
+def researchRedundancyBlocks : Gauss := ⟨(ResearchPoints.redundancyBlocks : Nat), 0⟩
+example : researchRedundancyBlocks = ⟨3, 0⟩ := by
+  unfold researchRedundancyBlocks
+  rw [ResearchPoints.redundancy_point.2.1]
+  rfl
+
+def researchRedundancyBits : Gauss := ⟨(ResearchPoints.redundancyBits : Nat), 0⟩
+example : researchRedundancyBits = ⟨5, 0⟩ := by
+  unfold researchRedundancyBits
+  rw [ResearchPoints.redundancy_point.2.2.1]
+  rfl
+
+def researchDimensionResponse : Gauss := ⟨ResearchPoints.dimensionResponse, 0⟩
+example : researchDimensionResponse = ⟨1/2, 0⟩ := by
+  unfold researchDimensionResponse
+  rw [ResearchPoints.dimension_point.2.1]
+
+def researchDimensionX : Gauss := ⟨ResearchPoints.dimensionX, 0⟩
+example : researchDimensionX = ⟨2/5, 0⟩ := by
+  unfold researchDimensionX
+  rw [ResearchPoints.dimension_point.2.2.1]
+
+def researchDimensionY : Gauss := ⟨ResearchPoints.dimensionY, 0⟩
+example : researchDimensionY = ⟨7/10, 0⟩ := by
+  unfold researchDimensionY
+  rw [ResearchPoints.dimension_point.2.2.2.1]
+
+def researchStateTrace : Gauss := ⟨ResearchPoints.stateTrace, 0⟩
+example : researchStateTrace = ⟨1, 0⟩ := by
+  unfold researchStateTrace
+  rw [ResearchPoints.state_point.2.1]
+
+def researchStateDiagonal : Gauss := ⟨ResearchPoints.stateDiagonal, 0⟩
+example : researchStateDiagonal = ⟨2/5, 0⟩ := by
+  unfold researchStateDiagonal
+  rw [ResearchPoints.state_point.2.2.1]
+
+def researchMinimalBumped : Gauss := ⟨ResearchPoints.minimalBumped, 0⟩
+example : researchMinimalBumped = ⟨11/20, 0⟩ := by
+  unfold researchMinimalBumped
+  rw [ResearchPoints.minimal_point.2.2.2.2.2.1]
+
+def researchMinimalFlat : Gauss := ⟨ResearchPoints.minimalFlat, 0⟩
+example : researchMinimalFlat = ⟨1/2, 0⟩ := by
+  unfold researchMinimalFlat
+  rw [ResearchPoints.minimal_point.2.2.2.2.2.2.1]
+
+def researchMinimalCount : Gauss := ⟨(ResearchPoints.minimalCount : Nat), 0⟩
+example : researchMinimalCount = ⟨3, 0⟩ := by
+  unfold researchMinimalCount
+  rw [ResearchPoints.minimal_point.2.2.2.2.2.2.2.1]
+  rfl
+
+def researchPsdPivot : Gauss := ⟨ResearchPoints.psdPivot, 0⟩
+example : researchPsdPivot = ⟨-3, 0⟩ := by
+  unfold researchPsdPivot
+  rw [ResearchPoints.psd_point.2.2.1]
+
+def researchPsdSingularPivot : Gauss := ⟨ResearchPoints.psdSingularPivot, 0⟩
+example : researchPsdSingularPivot = ⟨0, 0⟩ := by
+  unfold researchPsdSingularPivot
+  rw [ResearchPoints.psd_point.2.2.2.2.2.1]
+
+def researchRealizationZero : Gauss := ⟨ResearchPoints.realizationZero, 0⟩
+example : researchRealizationZero = ⟨1/4, 0⟩ := by
+  unfold researchRealizationZero
+  rw [ResearchPoints.realization_point.1]
+
+def researchRealizationOne : Gauss := ⟨ResearchPoints.realizationOne, 0⟩
+example : researchRealizationOne = ⟨3/4, 0⟩ := by
+  unfold researchRealizationOne
+  rw [ResearchPoints.realization_point.2.1]
+
 /- Ogni punto con la sua chiave, in ordine di chiave. -/
 def table : List (String × Gauss) :=
   [("research.visibility", researchVisibility),
@@ -905,6 +1115,48 @@ def table : List (String × Gauss) :=
     ("research.qutrit.response", researchQutritResponse),
     ("research.qutrit.y.mixed", researchQutritMixed),
     ("research.qutrit.y.tilted", researchQutritTilted),
+    ("research.maximum.gain", researchMaximumGain),
+    ("research.maximum.value", researchMaximumValue),
+    ("research.polar.upper", researchPolarUpper),
+    ("research.polar.obstructed", researchPolarObstructed),
+    ("research.collective.error", researchCollectiveError),
+    ("research.collective.gain", researchCollectiveGain),
+    ("research.collective.antipodal", researchCollectiveAntipodal),
+    ("research.ncopies.vote", researchJointCopiesVote),
+    ("research.ncopies.bound", researchJointCopiesBound),
+    ("research.ncopies.four", researchJointCopiesFour),
+    ("research.tightness.infidelity", researchTightInfidelity),
+    ("research.tightness.loose", researchTightLoose),
+    ("research.tightness.gain", researchTightGain),
+    ("research.tightness.bound", researchTightBound),
+    ("research.records.flip", researchRecordsFlip),
+    ("research.records.damp", researchRecordsDamp),
+    ("research.records.purified", researchRecordsPurified),
+    ("research.records.during", researchRecordsDuring),
+    ("research.kraus.correlated", researchKrausCorrelated),
+    ("research.kraus.rotation.plus", researchKrausPlus),
+    ("research.kraus.rotation.mixed", researchKrausMixed),
+    ("research.kraus.damp", researchKrausDamp),
+    ("research.adaptive.risk.one", researchAdaptiveRiskOne),
+    ("research.adaptive.risk.best", researchAdaptiveRiskBest),
+    ("research.blocks.trace", researchBlocksTrace),
+    ("research.blocks.error", researchBlocksError),
+    ("research.blocks.blind", researchBlocksBlind),
+    ("research.redundancy.threshold", researchRedundancyThreshold),
+    ("research.redundancy.blocks", researchRedundancyBlocks),
+    ("research.redundancy.bits", researchRedundancyBits),
+    ("research.dimension.response", researchDimensionResponse),
+    ("research.dimension.x", researchDimensionX),
+    ("research.dimension.y", researchDimensionY),
+    ("research.state.trace", researchStateTrace),
+    ("research.state.diagonal", researchStateDiagonal),
+    ("research.minimal.bumped", researchMinimalBumped),
+    ("research.minimal.flat", researchMinimalFlat),
+    ("research.minimal.count", researchMinimalCount),
+    ("research.psd.pivot.indefinite", researchPsdPivot),
+    ("research.psd.pivot.singular", researchPsdSingularPivot),
+    ("research.realization.mass.zero", researchRealizationZero),
+    ("research.realization.mass.one", researchRealizationOne),
     ("axes.a", axesAmp),
     ("axes.bx", axesBx),
     ("axes.by", axesBy),

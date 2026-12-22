@@ -1,4 +1,4 @@
-"""Certificato eseguibile del primo universo. Stampa 98 righe.
+"""Certificato eseguibile del primo universo. Stampa 113 righe.
 
 Una riga algebrica è dimostrata quando il resto è zero e l'espansione
 libera dei cofattori ridà il polinomio. Le righe della sezione Tempo non
@@ -1423,6 +1423,21 @@ def research_theorems() -> list[Theorem]:
         "2.0: guadagno ignoto, rischi 41/25 e 41/50 e visibilità stimata 9/25",
         "2.0: canali di rumore, fattori 9/25 e 16/25 e tetto 576/625 raggiunto",
         "2.0: nove calibrazioni fissano la risposta 13/81 su un effetto del qutrit",
+        "2.0: porta massima allineata sull'esempio, traccia 24/25 e valore 576/625",
+        "2.0: certificato polare, tetto 576/625 raggiunto e 3/4 non è una norma",
+        "2.0: due copie, effetto collettivo a errore 11/16 e limite 25/256 raggiunto",
+        "2.0: tre copie a maggioranza, errore 26/125 sotto il limite 11529/15625",
+        "2.0: moduli diversi, infedeltà certificata 1/10 e guadagno 9/16 sotto 3/4",
+        "2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25",
+        "2.0: canali di Kraus, flip correlato a 16/25 e rotazione 49/50 contro 1/2",
+        "2.0: guadagno ignoto, il rischio della direzione scalata va da 9/5 a 41/50",
+        "2.0: blocchi contro ogni effetto, errore minimo 72/25 e frammento cieco a 4",
+        "2.0: ridondanza dei blocchi (2, 2, 1), zero sotto 9/25, tre da lì e 5 da 1/2",
+        "2.0: sedici calibrazioni fissano la risposta 1/2 su un effetto di due qubit",
+        "2.0: stato normalizzato, la traccia rende la calibrazione diagonale 2/5",
+        "2.0: due stati di un qubit diversi su una sola calibrazione, 11/20 contro 1/2",
+        "2.0: decisione di positività, pivot −3 rifiutato e pivot singolare 0 ammesso",
+        "2.0: la legge (1/4, 3/4) è realizzata con un bit ancillare e non senza",
     )
     try:
         research, upper = research_points()
@@ -1439,6 +1454,21 @@ def research_theorems() -> list[Theorem]:
         gain = research_module.gain_point()
         channel = research_module.noise_point()
         qutrit = research_module.qutrit_point()
+        best = research_module.maximum_point()
+        certificate = research_module.polar_point()
+        pair = research_module.collective_point()
+        copies = research_module.joint_copies_point()
+        tight = research_module.tightness_point()
+        register = research_module.records_point()
+        kraus = research_module.kraus_point()
+        scaled = research_module.adaptive_point()
+        block = research_module.blocks_point()
+        count = research_module.redundancy_point()
+        two_qubits = research_module.dimension_point()
+        normalized = research_module.state_point()
+        minimal = research_module.minimal_point()
+        psd = research_module.psd_point()
+        realized = research_module.realization_point()
     except (ValueError, ArithmeticError) as reason:
         for line in research_lines:
             add("Ricerca 2.0", line, False, str(reason))
@@ -1619,6 +1649,141 @@ def research_theorems() -> list[Theorem]:
         and qutrit.density
         and qutrit.agree
         and (qutrit.y_mixed, qutrit.y_tilted) == (Fraction(1, 3), Fraction(0)),
+    )
+    # Modules merged after the release candidate. Each line checks one
+    # instance of the general Lean theorem named in the map, not the theorem.
+    top = Fraction(576, 625)
+    add(
+        "Ricerca 2.0",
+        research_lines[16],
+        best.unitary
+        and best.gain == g(Fraction(24, 25))
+        and best.value == top
+        and best.aligned
+        and best.attained
+        and best.squares,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[17],
+        certificate.factors == (Fraction(1, 2), Fraction(1, 2))
+        and certificate.unitary
+        and certificate.lower == certificate.upper == top
+        and certificate.obstructed == Fraction(3, 4)
+        and not certificate.norm,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[18],
+        pair.effect
+        and pair.error == pair.adaptive == Fraction(11, 16)
+        and (1 - pair.error) ** 2 == pair.bound == Fraction(25, 256)
+        and pair.antipodal == Fraction(2, 5)
+        and (1 - pair.antipodal) ** 2 == pair.single == nine,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[19],
+        copies.povm
+        and copies.vote == Fraction(26, 125)
+        and nine < (1 - copies.vote) ** 2 < copies.bound == Fraction(11529, 15625)
+        and copies.four_povm
+        and copies.four == Fraction(7, 8)
+        and (1 - copies.four) ** 2 < copies.single,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[20],
+        tight.infidelity == Fraction(1, 10)
+        and tight.slack == 0
+        and tight.loose == tight.formula == Fraction(9, 50)
+        and tight.gain == Fraction(9, 16)
+        and tight.gain < tight.bound == Fraction(3, 4),
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[21],
+        register.flip == register.flip_law == Fraction(9, 100)
+        and register.damp == register.damp_law == Fraction(144, 625)
+        and register.purified == register.ceiling == Fraction(16, 25)
+        and register.gate == nine
+        and register.during == register.during_law == g(Fraction(1, 10))
+        and register.late == g(Fraction(1, 10)),
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[22],
+        kraus.channel
+        and kraus.correlated == kraus.ceiling == Fraction(16, 25)
+        and kraus.product == Fraction(256, 625)
+        and kraus.same_law
+        and (kraus.plus, kraus.mixed) == (Fraction(49, 50), Fraction(1, 2))
+        and kraus.damp == kraus.best == nine,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[23],
+        scaled.risks == scaled.formula == (Fraction(9, 5), Fraction(41, 50))
+        and scaled.least
+        and not scaled.normalizer
+        and scaled.ceiling == Fraction(9, 8),
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[24],
+        block.trace == 4
+        and block.error == block.optimum == block.lower == Fraction(72, 25)
+        and block.blind == block.blind_error == block.blind_optimum == 4,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[25],
+        count.threshold == nine
+        and count.counts == count.predicted == (0, count.blocks, count.bits)
+        and (count.blocks, count.bits) == (3, 5),
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[26],
+        two_qubits.effect
+        and two_qubits.response == two_qubits.calibrated == Fraction(1, 2)
+        and two_qubits.density
+        and (two_qubits.x, two_qubits.y) == (Fraction(2, 5), Fraction(7, 10)),
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[27],
+        normalized.trace == 1
+        and normalized.state
+        and normalized.diagonal == normalized.measured == Fraction(2, 5)
+        and normalized.response == two_qubits.response
+        and normalized.bounded,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[28],
+        minimal.states
+        and minimal.agree
+        and (minimal.bumped, minimal.flat) == (Fraction(11, 20), Fraction(1, 2))
+        and minimal.count == 3,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[29],
+        not psd.indefinite
+        and psd.pivot == -3
+        and psd.singular
+        and psd.singular_pivot == 0
+        and not psd.skew
+        and psd.state
+        and psd.effect,
+    )
+    add(
+        "Ricerca 2.0",
+        research_lines[30],
+        realized.masses == realized.law == (Fraction(1, 4), Fraction(3, 4))
+        and sum(realized.masses) == 1
+        and realized.flat == (True, False),
     )
 
     return proven
