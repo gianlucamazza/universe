@@ -271,7 +271,7 @@ The first 2.0 batch asks what an observer inside the model can recover from the 
 
 ![Signed parity: the flips cancel, the string XZ recovers the signal, and the squared signals add up to 2 Σ|G|²](papers/figures/interferenza.svg)
 
-**Bounds for entangled branches.** A candidate gate gives a lower bound on squared visibility. An exact factorization of the cross matrix gives an upper bound for every local unitary. [The bounds coincide at 576/625](researches/limiti-visibilita.md) for a pair of entangled branches.
+**Bounds for entangled branches.** A candidate gate gives a lower bound on squared visibility. An exact factorization of the cross matrix gives an upper bound for every local unitary. [The bounds coincide at 576/625](researches/limiti-visibilita.md) for a pair of entangled branches. For a [second entangled pair](researches/ottimizzazione-locale.md), the supremum is 1/2 + 2√2/9. Every rational threshold below it can be beaten by an explicit gate over ℚ(i), and every such gate can be improved.
 
 ## What is proved
 

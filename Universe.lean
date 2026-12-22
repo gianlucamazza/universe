@@ -193,3 +193,4 @@ import Universe.LocalRecovery
 import Universe.RationalRecovery
 import Universe.AccessCeiling
 import Universe.VisibilityBounds
+import Universe.VisibilityCut
