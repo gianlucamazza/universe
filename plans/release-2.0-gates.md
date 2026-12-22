@@ -41,6 +41,7 @@ What the instances do not cover:
 - `StateRealization`: there is no Python module; the Python side recomputes the two masses and the two-square test on the law `(1/4, 3/4)`. `Universe.StateRealization.lagrange_iff` assumes the statement of Lagrange as a hypothesis and is not in the certificate.
 - `PsdDecision`: the Python elimination is not extracted from Lean; the line compares the two on three matrices and on the state and the effect of the rows above.
 - `RedundancyCount`, `BlockEffects`: one layout, `(2, 2, 1)` with amplitudes `(4/5, 3/5)`.
+- `JointScope`: added after this promotion; it holds exact counterexamples and has no certificate line or shared points. Python checks them independently in `tests/test_joint_scope.py`.
 - `AdaptiveGain`: the instance of `Universe.AdaptiveGain.adaptive_amplitude_samples` is stated in Lean for the pair `±3/5`; Python checks the closed risk of the scaled estimator and the value of the bound, not every strategy.
 
 ## 2. Reproducibility record
