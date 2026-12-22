@@ -56,15 +56,10 @@ class Recovery:
         return out
 
 
-def synthesize(u: Vector, v: Vector, access: int) -> Recovery | None:
-    """Costruisce U con (U ⊗ I)v = u, oppure None se i ridotti differiscono.
-
-    Rami non nulli, anche non normalizzati. Non accede al resto in esecuzione.
-    """
-    check_branches(u, v, access)
-    _exact(u)
-    _exact(v)
-    target, source = _columns(u, access), _columns(v, access)
+def _align_steps(
+    source: list[tuple[Gauss, ...]], target: list[tuple[Gauss, ...]]
+) -> tuple[_Step, ...] | None:
+    """Common rational alignment construction; the caller checks the result."""
     steps: list[_Step] = []
     # Ordine della ricorsione build in Lean. Le colonne già allineate
     # rimangono fisse solo se il nuovo passo è compatibile con le precedenti.
@@ -79,8 +74,25 @@ def synthesize(u: Vector, v: Vector, access: int) -> Recovery | None:
         w = tuple(a - b for a, b in zip(x, y, strict=True))
         d = _dot(w, x)
         scale = norm_sq(d)
+        if not scale:
+            return None
         steps.append(_Step(w, g(Fraction(d.re) / scale, -Fraction(d.im) / scale)))
-    gate = Recovery(len(v), access, tuple(steps))
+    return tuple(steps)
+
+
+def synthesize(u: Vector, v: Vector, access: int) -> Recovery | None:
+    """Costruisce U con (U ⊗ I)v = u, oppure None se i ridotti differiscono.
+
+    Rami non nulli, anche non normalizzati. Non accede al resto in esecuzione.
+    """
+    check_branches(u, v, access)
+    _exact(u)
+    _exact(v)
+    target, source = _columns(u, access), _columns(v, access)
+    steps = _align_steps(source, target)
+    if steps is None:
+        return None
+    gate = Recovery(len(v), access, steps)
     # Controllo finale simultaneo anche in caso di diagonali uguali
     # e coerenze diverse. Ogni passo costruito è già unitario.
     return gate if gate.apply(v) == list(u) else None

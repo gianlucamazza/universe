@@ -121,3 +121,8 @@ progetto è il criterio aritmetico composito e il testimone
 diretto di soglia a due parole nel kernel razionale, senza
 dipendenze da radici reali o analisi numerica. Nessuna promozione
 automatica nel certificato 2.0.
+
+## Direzione in dimensione arbitraria
+
+La [proposta di criterio polare razionale](polare-razionale.md) separa
+il teorema candidato, i certificati eseguibili e le lacune formali.
