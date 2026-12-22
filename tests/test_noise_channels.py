@@ -224,3 +224,53 @@ def test_validation():
         purified_branches(F(1, 2), F(1, 2))
     with pytest.raises(ValueError):
         mixture([(F(1), ((g(2), g(0)), (g(0), g(1))))], RHOS[0])
+
+
+def test_mixture_rejects_rectangular_isometry():
+    # K†K = I₂, but K maps into a larger space. Truncating KρK† loses trace.
+    k = ((g(), g()), (g(1), g()), (g(), g(1)))
+    rho = ((g(), g()), (g(), g(1)))
+    with pytest.raises(ValueError):
+        mixture([(F(1), k)], rho)
+
+
+@pytest.mark.parametrize(
+    "rho", [(), ((g(1), g(), g()), (g(), g(1), g())), ((g(1),), (g(), g(1)))]
+)
+def test_mixture_rejects_non_square_operator(rho):
+    with pytest.raises(ValueError):
+        mixture([(F(1), IDENTITY)], rho)
+
+
+@pytest.mark.parametrize("weight", [1.0, True])
+def test_mixture_rejects_inexact_weights(weight):
+    with pytest.raises(TypeError):
+        mixture([(weight, IDENTITY)], RHOS[0])
+
+
+def test_mixture_rejects_inexact_matrix_components():
+    from universe.ring import Gauss
+
+    rho = ((Gauss(1.0, 0), g()), (g(), g()))
+    with pytest.raises(TypeError):
+        mixture([(F(1), IDENTITY)], rho)
+
+
+def test_mixture_rejects_inexact_gate_components():
+    from universe.ring import Gauss
+
+    gate = ((Gauss(1.0, 0), g()), (g(), g(1)))
+    with pytest.raises(TypeError):
+        mixture([(F(1), gate)], RHOS[0])
+
+
+def test_mixture_preserves_trace_of_arbitrary_cross_block():
+    # Off-diagonal branch block: no positivity, Hermiticity or trace-one
+    # requirement is appropriate here.
+    rho = ((g(0, 2), g(3)), (g(), g(1, -1)))
+    result = mixture([(F(1, 3), IDENTITY), (F(2, 3), PAULI_X)], rho)
+    assert trace(result) == g(1, 1)
+    assert result == (
+        (g(F(2, 3), 0), g(1)),
+        (g(2), g(F(1, 3), 1)),
+    )
