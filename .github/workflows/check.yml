@@ -57,5 +57,6 @@ jobs:
           test: false
           use-mathlib-cache: false
           build-args: "--wfail"
+      - run: lake env lean Audit.lean
       # The bridge: Lean prints the rational points from its own definitions.
       - run: lake exe points | diff - points.txt

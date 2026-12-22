@@ -8,8 +8,8 @@ authors:
     given-names: Gianluca
 license: MIT
 repository-code: "https://github.com/gianlucamazza/universe"
-version: 1.0.0
-date-released: 2026-10-12
+version: 2.0.0-rc.1
+date-released: 2026-12-22
 keywords:
   - lean4
   - formal-verification

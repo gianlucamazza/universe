@@ -6,7 +6,7 @@ Which observations can an internal observer recover from a specified subset of t
 
 ## First review batch
 
-These are independently reviewable proposals against the 1.0 baseline. They can be merged in any order. Review the corrections before interpreting the new results. The release version stays at 1.0.0 until the release criteria below are met.
+These are independently reviewable proposals against the 1.0 baseline. They can be merged in any order. Review the corrections before interpreting the new results. The final 2.0.0 release remains gated by the criteria below. A scoped v2.0.0-rc.1 research prerelease records the verified snapshot without marking unfinished milestones complete.
 
 | Change                                                   | Result to review                                                                                                                    | Boundary to check                                                                                               |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -34,6 +34,10 @@ Every theorem of the 2.0 modules depends only on `propext`, `Classical.choice` a
 2. **Quantify accessible information.** For two disjoint fragments define a decoding task in the pointer basis. Prove perfect agreement for perfect copies and exhibit a partial probe for which the same decoder fails. Derive a purity formula for arbitrary complex overlaps. Keep linear entropy distinct from von Neumann entropy and specify the input normalization. Treat quantum Darwinism as a research direction until an information measure and a redundancy threshold are defined and tested.
 3. **Strengthen the measurement assumptions.** For rational non-diagonal effects, identify which calibration data remain free. Supply either a uniqueness proof under explicit additional hypotheses or two assignments satisfying all stated assumptions and disagreeing on a concrete effect. Preserve the diagonal counterexample as a regression.
 4. **Publish the evidence.** Promote accepted results into the executable certificate, the reviewed type contracts and the rational-points table together. Derive the point values independently in both implementations. Keep the 1.0 keys stable and verify that changing a theorem type, a mapping or a printed value fails a check.
+
+## Release candidate
+
+The [2.0 research note](../papers/universe-2.md) summarizes the scope, hypotheses and prior art. The certificate promotion in PR #58 adds six point claims to the earlier four. A prerelease does not waive the open parts of milestone 2, the review requirements, or the final release gates.
 
 ## Release criteria
 
