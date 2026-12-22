@@ -15,8 +15,11 @@ def test_perfect_and_blind_records():
 def test_parity_synergy_and_duplicate_redundancy():
     from universe.observer_information import contribution
 
-    parity = {(x, y): (F(1, 2), F(0)) if x == y else (F(0), F(1, 2))
-              for x in range(2) for y in range(2)}
+    parity = {
+        (x, y): (F(1, 2), F(0)) if x == y else (F(0), F(1, 2))
+        for x in range(2)
+        for y in range(2)
+    }
     copies = {(0, 0): (F(1), F(0)), (1, 1): (F(0), F(1))}
     assert contribution(parity) == 1
     assert contribution(copies) == 0
@@ -51,8 +54,10 @@ def test_zero_increment_agrees_with_existing_likelihood_ratio_test():
 
     tables = [w for w in product(range(4), repeat=4) if sum(w) == 3]
     for p, q in product(tables, repeat=2):
-        table = {(i // 2, i % 2): (F(a, 3), F(b, 3))
-                 for i, (a, b) in enumerate(zip(p, q, strict=True))}
+        table = {
+            (i // 2, i % 2): (F(a, 3), F(b, 3))
+            for i, (a, b) in enumerate(zip(p, q, strict=True))
+        }
         extra = contribution(table)
         assert 0 <= extra <= 1
         assert (extra > 0) == informative(table)
