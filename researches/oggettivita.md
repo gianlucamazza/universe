@@ -20,3 +20,5 @@ Nella codifica a parità ogni singolo registro ha matrice I/2 condizionatamente 
 [Objectivity.lean](../Universe/Objectivity.lean) verifica normalizzazione dei rami, matrice ridotta del sistema, supporto dei due decodificatori e impossibilità di una decodifica locale perfetta per la parità. [Python](../universe/objectivity.py) calcola il peso degli errori. [I test](../tests/test_objectivity.py) ricostruiscono le due preparazioni con circuiti separati e ampiezze simboliche.
 
 La parità usa registri correlati. Un criterio per frammenti arbitrari, soglie di errore, stabilità temporale e selezione di un singolo esito richiedono altre ipotesi e altre prove.
+
+Per un numero arbitrario di registri e visibilità anche positiva si veda [la separazione tra informazione globale e accessibilità locale](separazione-registri.md).
