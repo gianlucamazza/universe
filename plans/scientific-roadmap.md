@@ -48,12 +48,12 @@ The candidate headline: these effects come from working over ℚ(i) and have no 
 
 Done when a theorem decides, from the cross matrix, whether the supremum is rational and whether it is attained.
 
-State: done for two accessible words.
+State: done in any dimension, with the general criterion in the separate Mathlib package `descent/` and the two-word case and the root characterization in the dependency-free core.
 
 - Done: for a 2×2 cross matrix `G`, with `F` the sum of the squared moduli and `D = |det G|²`, every gate has `V² ≤ F + 2√D` (`Universe.VisibilityOptimum.upper`). A gate over ℚ(i) reaches the bound exactly when `D = δ²` and `F + 2δ` is a sum of two rational squares (`Universe.VisibilityOptimum.criterion`), with an explicit gate; then it is the maximum (`Universe.VisibilityOptimum.maximum`). It applies to actual branches with any hidden dimension (`Universe.VisibilityOptimum.branches_criterion`), so non-diagonal cross matrices are covered. `Universe.VisibilityOptimum.obstructed_strict` shows the two conditions are independent. See [`ottimo-due-dimensioni.md`](../researches/ottimo-due-dimensioni.md).
 - Done: [the rational cut](../researches/taglio-razionale.md) proves by explicit rational witnesses that every value below `F + 2√D` is beaten by a gate over ℚ(i) (`Universe.RationalCut.cut`). So the bound is the supremum, a maximum exists exactly when the criterion holds (`Universe.RationalCut.maximum_iff`), and otherwise every gate can be improved (`Universe.RationalCut.no_maximum`).
 - Done, any dimension: [rational maxima](../researches/massimo-razionale.md). A nonzero maximum over ℚ(i) exists exactly when `C†C = |c|² R²` with `R` rational, positive and of trace one (`Universe.VisibilityMaximum.polar_iff`); given such an `R` and a value `t`, `t` is attained exactly when it is a sum of two rational squares (`Universe.VisibilityMaximum.criterion`). The separate Mathlib package [`descent/`](../descent/README.md) removes the hypothesis on `R`: in any dimension `(tr √(C†C))²` is the supremum over ℚ(i), and it is attained exactly when it is a sum of two rational squares (`Descent.criterion`). For invertible matrices of odd dimension a rational value is always attained (`Descent.odd_maximum_iff`). Open: the same criterion over other subfields of ℂ, and an independent prior-art review.
-- Left: more than two accessible words, complexity of the explicit high-precision gates, and completeness of the certificates of `Universe.VisibilityBounds.upper`.
+- Left: the general criterion without Mathlib, complexity of the explicit high-precision gates, and completeness of the certificates of `Universe.VisibilityBounds.upper`.
 
 ### 3. Measurement assumptions
 
@@ -86,7 +86,7 @@ Milestone 4 of [`universe-2.md`](universe-2.md).
 
 ## Order
 
-Phases 1 and 3 are done within the limits stated above, and so is the second item of phase 4. Phase 2 has both the criterion and the general threshold construction for two accessible words; higher dimensions remain open. The first item of phase 4 and phase 5 now have a concrete verification cycle, alongside the remaining arithmetic of phase 2. Phase 6 closes the final release. The v2.0.0-rc.1 and v2.0.0-rc.2 candidates are scoped research snapshots, not completion of the roadmap.
+Phases 1 and 3 are done within the limits stated above, and so is the second item of phase 4. Phase 2 has the criterion in any dimension, proved in the separate Mathlib package; in the core it is proved for two accessible words. The first item of phase 4 and the items of phase 5 are done within the limits stated above. Phase 6 closes the final release. The v2.0.0-rc.1 and v2.0.0-rc.2 candidates are scoped research snapshots, not completion of the roadmap.
 
 ## Next verification cycle
 
