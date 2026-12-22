@@ -46,3 +46,5 @@ La misura non è entropia di von Neumann né informazione mutua di Shannon;
 il risultato non costituisce una rivendicazione di nuova fisica.
 
 Lo [spettro della ridondanza](spettro-ridondanza.md) descrive quali conteggi di frammenti disgiunti sono compatibili con la stessa visibilità.
+
+Il [caso di tre lettori a errore fissato](tre-lettori.md) costruisce leggi speculari con I = 1 per ogni errore individuale comune, senza indipendenza condizionata.
