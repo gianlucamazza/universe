@@ -1,9 +1,10 @@
 """Recompute the exact points from accepted 2.0 research.
 
-The first batch is `research_points`. The second and third batches have one
-function per result: each one recomputes its values from the inputs named
-here in capital letters, so that changing an input changes or rejects the
-certificate line.
+The first batch is `research_points`. The later batches have one function
+per result: each one recomputes its values from the inputs named here in
+capital letters, so that changing an input changes or rejects the
+certificate line. The fourth batch covers the modules merged after the
+release candidate: every value is one checked instance, not a general proof.
 """
 
 from collections.abc import Hashable, Mapping
@@ -12,14 +13,24 @@ from fractions import Fraction as F
 from itertools import product
 from typing import TypeVar
 
+from universe import adaptive_gain as adaptive
+from universe import block_effects as blocks
+from universe import collective_copies as joint_copies
+from universe import collective_measurements as collective
+from universe import collective_tightness as tightness
 from universe import decoder_robustness as decoders
+from universe import effects_dimension as dimension
 from universe import effects_general as effects
 from universe import effects_qutrit as qutrit
+from universe import kraus_channels as kraus
 from universe import noise_channels as noise
+from universe import noise_records as records
+from universe import redundancy_count as counting
 from universe import shapley_readers as shapley
 from universe import unequal_readers as unequal
 from universe import unknown_gain as gains
 from universe import visibility_optimum as optimal
+from universe import visibility_polar as polar
 from universe.identifiability import correlations, phase_encode
 from universe.interference import error, overlap, weight
 from universe.objectivity import encode, error_weight
@@ -30,7 +41,14 @@ from universe.ring import Gauss, Ring, g, law_ring, norm_sq
 from universe.sampling import error_weight as testing_error
 from universe.sampling import law, mean
 from universe.triple_readers import parity_table
-from universe.visibility_bounds import Certificate, Matrix, Term
+from universe.visibility_bounds import (
+    Certificate,
+    Matrix,
+    Term,
+    adjoint,
+    identity,
+    multiply,
+)
 from universe.visibility_rational_cut import below, threshold_gate
 
 Branches = tuple[tuple[Gauss, ...], tuple[Gauss, ...]]
@@ -87,6 +105,69 @@ NOISE_MAJORITY = F(1, 10)
 # Universe.EffectsQutrit.sample and flat: the vectors of the two projectors.
 QUTRIT_STATE: qutrit.Vector = (g(F(1, 3)), g(0, F(2, 3)), g(F(2, 3)))
 QUTRIT_EFFECT: qutrit.Vector = (g(F(1, 3)), g(F(1, 3)), g(F(1, 3)))
+
+# Universe.ResearchPoints.maximumRoot: the positive root of trace one of the
+# example matrix, and the squared trace it certifies.
+MAXIMUM_ROOT: Matrix = ((g(F(1, 2)), g()), (g(), g(F(1, 2))))
+MAXIMUM_VALUE = F(576, 625)
+# Universe.VisibilityBounds.Example.gate, equal to optimumGate by
+# Universe.VisibilityOptimum.example_attained: the entries, not the formula.
+MAXIMUM_GATE: Matrix = ((g(1), g()), (g(), g(0, -1)))
+# Universe.VisibilityOptimum.obstructed, as read by polar_point.
+POLAR_OBSTRUCTED: Matrix = (
+    (g(F(1, 4), F(1, 4)), g(F(-1, 4))),
+    (g(F(1, 4)), g(F(1, 4), F(-1, 4))),
+)
+# Universe.ResearchPoints.collectiveA, collectiveB and the antipodal coherence.
+COLLECTIVE = (g(F(3, 4), F(1, 4)), g(F(3, 4), F(-1, 4)))
+COLLECTIVE_ANTIPODAL = g(F(3, 5))
+# Universe.CollectiveCopies.three_copies_point: coherence and number of copies.
+JOINT_COPIES = (g(F(3, 5)), 3)
+# Universe.CollectiveTightness.unequal_point: (a, b, multiplier), and the
+# coherence opposed to a = 1 on two copies.
+TIGHT = (g(F(3, 5)), g(), F(5, 4))
+TIGHT_OTHER = F(0)
+# Universe.NoiseRecords: flip on each of two registers, damping (s, t) with
+# s² + t² = 1, flip between the two writings.
+RECORDS_FLIP = F(1, 10)
+RECORDS_DAMP = (F(3, 5), F(4, 5))
+RECORDS_DURING = F(1, 5)
+# Universe.KrausChannels.correlated_sharp and reading_ceiling_not_gate.
+KRAUS_FLIP = F(1, 5)
+KRAUS_DAMP = F(3, 5)
+# Universe.AdaptiveGain.direction_point: coherence, direction, best scale.
+ADAPTIVE = (g(F(3, 5)), g(1))
+ADAPTIVE_SCALE = F(3, 10)
+# Universe.BlockEffects.single_block_point and blind_point: amplitudes, then
+# (hidden, visible) widths of the two fragments.
+BLOCKS = (F(4, 5), F(3, 5))
+BLOCKS_SINGLE = ((2, 2, 0), (0, 0, 1))
+BLOCKS_BLIND = ((1, 1, 1), (1, 1, 0))
+# Universe.RedundancyCount.count_point: the sizes of the blocks.
+REDUNDANCY_SIZES = (2, 2, 1)
+# Universe.ResearchPoints.dimensionState and dimensionVector, on two qubits.
+DIMENSION_STATE: dimension.Matrix = (
+    (g(F(2, 5)), g(), g(), g(0, F(-3, 10))),
+    (g(), g(F(1, 10)), g(), g()),
+    (g(), g(), g(F(1, 10)), g()),
+    (g(0, F(3, 10)), g(), g(), g(F(2, 5))),
+)
+DIMENSION_VECTOR: dimension.Vector = (g(1), g(1), g(), g(0, 1))
+# The diagonal calibration left out in Universe.ResearchPoints.state_point.
+STATE_MISSING = 3
+# Universe.ResearchPoints.minimal_point: (n, missing, k, l).
+MINIMAL = (2, 1, 0, 1)
+# Universe.ResearchPoints.psdIndefinite, psdSingular, psdSkew.
+PSD_INDEFINITE: dimension.Matrix = ((g(1), g(2)), (g(2), g(1)))
+PSD_SINGULAR: dimension.Matrix = ((g(1),) * 3,) * 3
+PSD_SKEW: dimension.Matrix = ((g(1), g(0, 1)), (g(0, 1), g(1)))
+# Universe.StateRealization.quarter and quarterState: the law of one bit and,
+# for each value, the amplitudes with the ancilla at 0 and at 1.
+REALIZATION_LAW = {False: F(1, 4), True: F(3, 4)}
+REALIZATION_STATE = {
+    False: (g(F(1, 2)), g()),
+    True: (g(F(1, 2), F(1, 2)), g(F(1, 2))),
+}
 
 
 def research_points() -> tuple[dict[str, Gauss], F]:
@@ -638,4 +719,549 @@ def third_batch() -> dict[str, Gauss]:
         "research.qutrit.response": g(effect.response),
         "research.qutrit.y.mixed": g(effect.y_mixed),
         "research.qutrit.y.tilted": g(effect.y_tilted),
+        **fourth_batch(),
+    }
+
+
+@dataclass(frozen=True)
+class Maximum:
+    """A rational maximum: the trace of the gate and the alignment test."""
+
+    gain: Gauss
+    value: F
+    unitary: bool
+    aligned: bool
+    attained: bool
+    squares: bool
+
+
+def maximum_point() -> Maximum:
+    m = optimal.cross(*EXAMPLE, 1)
+    w = MAXIMUM_GATE
+    n = len(w)
+    # pair W G = tr M with M = W Gᵀ, as in Universe.VisibilityMaximum.pair_trace.
+    product = multiply(w, polar.transpose(m))
+    gain = sum((product[i][i] for i in range(n)), g())
+    # Universe.VisibilityMaximum.Aligned: conj(tr M) M is Hermitian and positive.
+    turned = tuple(tuple(gain.conj() * z for z in row) for row in product)
+    return Maximum(
+        gain,
+        norm_sq(gain),
+        multiply(adjoint(w), w) == identity(n),
+        dimension.is_psd(turned),
+        polar.certify(m, MAXIMUM_ROOT, MAXIMUM_VALUE) is not None,
+        optimal.two_squares(MAXIMUM_VALUE) is not None,
+    )
+
+
+@dataclass(frozen=True)
+class Polar:
+    """A polar certificate: both bounds, then the obstructed value."""
+
+    factors: tuple[F, ...]
+    unitary: bool
+    lower: F
+    upper: F
+    obstructed: F | None
+    norm: bool
+
+
+def polar_point() -> Polar:
+    m = optimal.cross(*EXAMPLE, 1)
+    witness = polar.certify(m, MAXIMUM_ROOT, MAXIMUM_VALUE)
+    if witness is None:
+        raise ValueError("expected a sum of two rational squares")
+    bound = Certificate(witness.gate, witness.terms).verify_matrix(m)
+    delta = optimal.rational_sqrt(optimal.det_norm(POLAR_OBSTRUCTED))
+    value = None if delta is None else optimal.frobenius(POLAR_OBSTRUCTED) + 2 * delta
+    return Polar(
+        tuple(d for d, _ in polar.positive_terms(MAXIMUM_ROOT)),
+        optimal.is_unitary(witness.gate),
+        bound.lower,
+        bound.upper,
+        value,
+        value is not None and optimal.two_squares(value) is not None,
+    )
+
+
+@dataclass(frozen=True)
+class Collective:
+    """Two copies and one effect: the error sum against the collective bound."""
+
+    effect: bool
+    error: F
+    bound: F
+    adaptive: F
+    antipodal: F
+    single: F
+
+
+def collective_point() -> Collective:
+    a, b = COLLECTIVE
+    effect = collective.optimal_effect(a, b)
+    policy = collective.optimal_policy(a, b)
+    if effect is None or policy is None:
+        raise ValueError("expected a rational optimal effect and policy")
+    z = COLLECTIVE_ANTIPODAL
+    both_plus = collective.projector((g(1),) * 4)
+    return Collective(
+        collective.is_effect(effect),
+        collective.error_weight(collective.pair(a), collective.pair(b), effect),
+        collective.collective_bound(a, b),
+        collective.adaptive_weight(policy, a, b),
+        collective.error_weight(collective.pair(z), collective.pair(-z), both_plus),
+        collective.single_bound(z, -z),
+    )
+
+
+@dataclass(frozen=True)
+class JointCopies:
+    """n copies and many outcomes: the majority vote and a four-outcome POVM."""
+
+    povm: bool
+    vote: F
+    bound: F
+    four_povm: bool
+    four: F
+    single: F
+
+
+def joint_copies_point() -> JointCopies:
+    a, n = JOINT_COPIES
+    vote = joint_copies.vote(n)
+    x, y = COLLECTIVE
+    four = joint_copies.FOUR_OUTCOMES
+    return JointCopies(
+        joint_copies.is_povm(vote),
+        joint_copies.povm_weight(
+            joint_copies.copies(a, n), joint_copies.copies(-a, n), vote
+        ),
+        joint_copies.joint_bound(a, -a, n),
+        joint_copies.is_povm(four),
+        joint_copies.povm_weight(
+            joint_copies.copies(x, 1), joint_copies.copies(y, 1), four
+        ),
+        collective.single_bound(x, y),
+    )
+
+
+@dataclass(frozen=True)
+class Tightness:
+    """Unequal moduli: the certified infidelity and a pure point on two copies."""
+
+    infidelity: F
+    slack: F
+    loose: F
+    formula: F
+    gain: F
+    bound: F
+
+
+def tightness_point() -> Tightness:
+    a, b, multiplier = TIGHT
+    plus = tightness.plus_gain(TIGHT_OTHER, 2)
+    return Tightness(
+        1 - tightness.certified_fidelity(a, b, multiplier),
+        tightness.slack(a, b, multiplier),
+        1 - tightness.certified_fidelity(a, b),
+        tightness.unequal_infidelity(a, b),
+        plus * plus,
+        tightness.unequal_bound(g(1), g(TIGHT_OTHER), 2),
+    )
+
+
+@dataclass(frozen=True)
+class Records:
+    """Noise on several registers, damping, noise during the interaction."""
+
+    flip: F
+    flip_law: F
+    damp: F
+    damp_law: F
+    purified: F
+    ceiling: F
+    gate: F
+    during: Gauss
+    during_law: Gauss
+    late: Gauss
+
+
+def records_point() -> Records:
+    s, t = RECORDS_DAMP
+    # The joint matrix has the system first: the branch 0 with the registers
+    # at 01 is the index 1, the branch 1 with the registers at 01 the index 5.
+    flipped = records.noisy_records(noise.bit_flip_terms(RECORDS_FLIP), 2)
+    damped = records.noisy_records(records.damp_terms(s), 2)
+    cross = noise.outer((g(1), g()), (g(), g(1)))
+    plus = ((g(F(1, 2)),) * 2,) * 2
+    during = records.interaction(RECORDS_DURING, plus, True)
+    late = records.interaction(RECORDS_DURING, plus, False)
+    return Records(
+        flipped[1][1].re,
+        noise.flip_law(RECORDS_FLIP, False, 2)[(False, True)],
+        damped[5][5].re,
+        records.damp_law(s, True, 2)[(False, True)],
+        norm_sq(records.purified_damp_gain(s, t)),
+        records.damp_ceiling(s),
+        norm_sq(noise.gain(noise.PAULI_X, records.kraus(records.damp_terms(s), cross))),
+        during[5][5],
+        records.interaction_law(RECORDS_DURING, plus, True)[(True, False, True)],
+        late[4][4],
+    )
+
+
+@dataclass(frozen=True)
+class Kraus:
+    """Kraus channels: correlated flips, a rotation, the best gate after damping."""
+
+    channel: bool
+    correlated: F | None
+    ceiling: F
+    product: F
+    same_law: bool
+    plus: F
+    mixed: F
+    damp: F
+    best: F
+
+
+def kraus_point() -> Kraus:
+    joint = kraus.joint_flip_terms(KRAUS_FLIP)
+    zeros, ones = kraus.copies(False, 2), kraus.copies(True, 2)
+    p = kraus.reading(kraus.apply(joint, kraus.outer(zeros, zeros)))
+    q = kraus.reading(kraus.apply(joint, kraus.outer(ones, ones)))
+    turn = [(F(1), kraus.ROTATION)]
+    half = g(F(1, 2))
+    plus: Matrix = ((half, half), (half, half))
+    mixed: Matrix = ((half, g()), (g(), half))
+    block = kraus.apply(
+        kraus.damp_terms(KRAUS_DAMP), kraus.outer(kraus.KET0, kraus.KET1)
+    )
+    return Kraus(
+        kraus.is_complete(joint) and kraus.is_complete(turn),
+        kraus.affinity_sq(p, q),
+        kraus.ceiling(kraus.error(p, q)),
+        noise.independent_ceiling(KRAUS_FLIP, 2),
+        kraus.reading(plus) == kraus.reading(mixed),
+        kraus.reading(kraus.apply(turn, plus))[0],
+        kraus.reading(kraus.apply(turn, mixed))[0],
+        norm_sq(kraus.gain(kraus.PAULI_X, block)),
+        kraus.best_copy_gain("damp", KRAUS_DAMP),
+    )
+
+
+@dataclass(frozen=True)
+class Adaptive:
+    """Unknown gain: the risk of the scaled estimator of the direction."""
+
+    risks: tuple[F, F]
+    formula: tuple[F, F]
+    least: bool
+    normalizer: bool
+    ceiling: F
+
+
+def adaptive_point() -> Adaptive:
+    a, z = ADAPTIVE
+    scales = (F(1), ADAPTIVE_SCALE)
+    best = adaptive.scaled_direction_risk(a, z, ADAPTIVE_SCALE)
+    grid = [F(k, 20) for k in range(21)]
+    return Adaptive(
+        (adaptive.scaled_direction_risk(a, z, scales[0]), best),
+        (
+            adaptive.scaled_direction_formula(a, z, scales[0]),
+            adaptive.scaled_direction_formula(a, z, scales[1]),
+        ),
+        all(adaptive.scaled_direction_risk(a, z, r) >= best for r in grid),
+        adaptive.is_rational_square(F(1, 2)),
+        adaptive.necessary_ceiling(a, -a, norm_sq(a), 1),
+    )
+
+
+@dataclass(frozen=True)
+class Blocks:
+    """Block records against every effect: a whole block and a blind fragment."""
+
+    trace: F
+    error: F
+    optimum: F
+    lower: F
+    blind: F
+    blind_error: F
+    blind_optimum: F
+
+
+def blocks_point() -> Blocks:
+    a, b = BLOCKS
+    hidden, visible = BLOCKS_SINGLE
+    u, v = blocks.reduced(a, b, hidden, visible), blocks.reduced(b, a, hidden, visible)
+    parity = blocks.parity_effect(visible, len(visible) - 1)
+    dark, shown = BLOCKS_BLIND
+    x, y = blocks.reduced(a, b, dark, shown), blocks.reduced(b, a, dark, shown)
+    return Blocks(
+        blocks.trace(u),
+        blocks.error_sum(parity, u, v),
+        blocks.optimum(a, b, hidden, visible),
+        blocks.lower_bound(a, b, hidden, visible),
+        blocks.trace(x),
+        blocks.error_sum(blocks.parity_effect(shown, 0), x, y),
+        blocks.optimum(a, b, dark, shown),
+    )
+
+
+@dataclass(frozen=True)
+class Redundancy:
+    """The redundancy count below the threshold, at it and at one half."""
+
+    threshold: F
+    counts: tuple[int, int, int]
+    predicted: tuple[int, int, int]
+    blocks: int
+    bits: int
+
+
+def redundancy_point() -> Redundancy:
+    a, b = BLOCKS
+    sizes = REDUNDANCY_SIZES
+    cut = counting.threshold(a, b)
+    below, at, half = cut - F(1, 25), cut, F(1, 2)
+    return Redundancy(
+        cut,
+        (
+            counting.redundancy(sizes, a, b, below),
+            counting.redundancy(sizes, a, b, at),
+            counting.redundancy(sizes, a, b, half),
+        ),
+        (
+            counting.predicted_count(sizes, a, b, below),
+            counting.predicted_count(sizes, a, b, at),
+            counting.predicted_count(sizes, a, b, half),
+        ),
+        len(sizes),
+        sum(sizes),
+    )
+
+
+def dimension_effect() -> dimension.Matrix:
+    """Universe.ResearchPoints.dimensionEffect: the normalized projector."""
+    vector = DIMENSION_VECTOR
+    return dimension.scale(1 / dimension.norm(vector), dimension.projector(vector))
+
+
+@dataclass(frozen=True)
+class Dimension:
+    """An effect of two qubits: its response and the sixteen calibrations."""
+
+    effect: bool
+    response: F
+    calibrated: F
+    density: bool
+    x: F
+    y: F
+
+
+def dimension_point() -> Dimension:
+    state, effect = DIMENSION_STATE, dimension_effect()
+    n = len(state)
+    grid = dimension.calibrate(lambda e: dimension.trace(state, e), n)
+    return Dimension(
+        dimension.is_effect(effect),
+        dimension.trace(state, effect),
+        dimension.linear_response(grid)(effect),
+        dimension.density(grid) == state,
+        grid[0][n - 1],
+        grid[n - 1][0],
+    )
+
+
+@dataclass(frozen=True)
+class Normalized:
+    """A normalized state: one diagonal calibration comes from the trace."""
+
+    trace: F
+    state: bool
+    diagonal: F
+    measured: F
+    response: F
+    bounded: bool
+
+
+def state_point() -> Normalized:
+    state, effect = DIMENSION_STATE, dimension_effect()
+    n, a = len(state), STATE_MISSING
+    grid = dimension.calibrate(lambda e: dimension.trace(state, e), n)
+    partial = [
+        [None if k == j == a else grid[k][j] for j in range(n)] for k in range(n)
+    ]
+    completed = dimension.complete_normalized_grid(partial, a)
+    probabilities = [
+        dimension.trace(state, dimension.calibration(n, k, j))
+        for k in range(n)
+        for j in range(n)
+    ]
+    return Normalized(
+        dimension.trace(state, dimension.identity(n)),
+        dimension.is_state_grid(completed),
+        completed[a][a],
+        grid[a][a],
+        dimension.linear_response(completed)(effect),
+        all(0 <= x <= 1 for x in probabilities),
+    )
+
+
+@dataclass(frozen=True)
+class Minimal:
+    """Two states of a qubit that differ on one calibration only."""
+
+    states: bool
+    agree: bool
+    bumped: F
+    flat: F
+    count: int
+
+
+def minimal_point() -> Minimal:
+    n, missing, k, j = MINIMAL
+    centre, displaced = dimension.perturbation_pair(n, missing, k, j)
+    positions = [(r, c) for r in range(n) for c in range(n) if (r, c) != (missing,) * 2]
+
+    def value(rho: dimension.Matrix, r: int, c: int) -> F:
+        return dimension.trace(rho, dimension.calibration(n, r, c))
+
+    return Minimal(
+        all(
+            dimension.is_psd(rho) and dimension.trace(rho, dimension.identity(n)) == 1
+            for rho in (centre, displaced)
+        ),
+        all(
+            value(centre, r, c) == value(displaced, r, c)
+            for r, c in positions
+            if (r, c) != (k, j)
+        ),
+        value(displaced, k, j),
+        value(centre, k, j),
+        len(positions),
+    )
+
+
+def schur_pivot(a: dimension.Matrix) -> F:
+    """Entry (1, 1) after one Schur step on the pivot (0, 0), which is not zero."""
+    return (a[1][1] - g(1 / a[0][0].re) * a[1][0] * a[0][1]).re
+
+
+@dataclass(frozen=True)
+class Psd:
+    """The elimination on an indefinite, a singular and a skew matrix."""
+
+    indefinite: bool
+    pivot: F
+    singular: bool
+    singular_pivot: F
+    skew: bool
+    state: bool
+    effect: bool
+
+
+def psd_point() -> Psd:
+    return Psd(
+        dimension.is_psd(PSD_INDEFINITE),
+        schur_pivot(PSD_INDEFINITE),
+        dimension.is_psd(PSD_SINGULAR),
+        schur_pivot(PSD_SINGULAR),
+        dimension.is_psd(PSD_SKEW),
+        dimension.is_psd(DIMENSION_STATE)
+        and dimension.trace(DIMENSION_STATE, dimension.identity(4)) == 1,
+        dimension.is_effect(dimension_effect()),
+    )
+
+
+@dataclass(frozen=True)
+class Realization:
+    """A law of one bit realized with an ancilla and not without."""
+
+    masses: tuple[F, F]
+    law: tuple[F, F]
+    flat: tuple[bool, bool]
+
+
+def realization_point() -> Realization:
+    bits = (False, True)
+    return Realization(
+        (
+            sum((norm_sq(z) for z in REALIZATION_STATE[False]), F(0)),
+            sum((norm_sq(z) for z in REALIZATION_STATE[True]), F(0)),
+        ),
+        (REALIZATION_LAW[False], REALIZATION_LAW[True]),
+        (
+            optimal.two_squares(REALIZATION_LAW[bits[0]]) is not None,
+            optimal.two_squares(REALIZATION_LAW[bits[1]]) is not None,
+        ),
+    )
+
+
+def fourth_batch() -> dict[str, Gauss]:
+    best, certificate, pair, copies, tight = (
+        maximum_point(),
+        polar_point(),
+        collective_point(),
+        joint_copies_point(),
+        tightness_point(),
+    )
+    register, channel, scaled, block, count = (
+        records_point(),
+        kraus_point(),
+        adaptive_point(),
+        blocks_point(),
+        redundancy_point(),
+    )
+    effect, state, minimal, psd, realized = (
+        dimension_point(),
+        state_point(),
+        minimal_point(),
+        psd_point(),
+        realization_point(),
+    )
+    return {
+        "research.maximum.gain": best.gain,
+        "research.maximum.value": g(best.value),
+        "research.polar.upper": g(certificate.upper),
+        "research.polar.obstructed": g(_value(certificate.obstructed)),
+        "research.collective.error": g(pair.error),
+        "research.collective.gain": g((1 - pair.error) ** 2),
+        "research.collective.antipodal": g(pair.antipodal),
+        "research.ncopies.vote": g(copies.vote),
+        "research.ncopies.bound": g(copies.bound),
+        "research.ncopies.four": g(copies.four),
+        "research.tightness.infidelity": g(tight.infidelity),
+        "research.tightness.loose": g(tight.loose),
+        "research.tightness.gain": g(tight.gain),
+        "research.tightness.bound": g(tight.bound),
+        "research.records.flip": g(register.flip),
+        "research.records.damp": g(register.damp),
+        "research.records.purified": g(register.purified),
+        "research.records.during": register.during,
+        "research.kraus.correlated": g(_value(channel.correlated)),
+        "research.kraus.rotation.plus": g(channel.plus),
+        "research.kraus.rotation.mixed": g(channel.mixed),
+        "research.kraus.damp": g(channel.damp),
+        "research.adaptive.risk.one": g(scaled.risks[0]),
+        "research.adaptive.risk.best": g(scaled.risks[1]),
+        "research.blocks.trace": g(block.trace),
+        "research.blocks.error": g(block.error),
+        "research.blocks.blind": g(block.blind),
+        "research.redundancy.threshold": g(count.threshold),
+        "research.redundancy.blocks": g(F(count.counts[1])),
+        "research.redundancy.bits": g(F(count.counts[2])),
+        "research.dimension.response": g(effect.response),
+        "research.dimension.x": g(effect.x),
+        "research.dimension.y": g(effect.y),
+        "research.state.trace": g(state.trace),
+        "research.state.diagonal": g(state.diagonal),
+        "research.minimal.bumped": g(minimal.bumped),
+        "research.minimal.flat": g(minimal.flat),
+        "research.minimal.count": g(F(minimal.count)),
+        "research.psd.pivot.indefinite": g(psd.pivot),
+        "research.psd.pivot.singular": g(psd.singular_pivot),
+        "research.realization.mass.zero": g(realized.masses[0]),
+        "research.realization.mass.one": g(realized.masses[1]),
     }

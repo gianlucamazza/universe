@@ -205,6 +205,36 @@ open Universe
 -- refs Universe.ResearchPoints.noise_point
 -- claim 2.0: nove calibrazioni fissano la risposta 13/81 su un effetto del qutrit
 -- refs Universe.ResearchPoints.qutrit_point
+-- claim 2.0: porta massima allineata sull'esempio, traccia 24/25 e valore 576/625
+-- refs Universe.ResearchPoints.maximum_point Universe.VisibilityMaximum.criterion
+-- claim 2.0: certificato polare, tetto 576/625 raggiunto e 3/4 non è una norma
+-- refs Universe.ResearchPoints.polar_point Universe.VisibilityPolar.certified_optimum
+-- claim 2.0: due copie, effetto collettivo a errore 11/16 e limite 25/256 raggiunto
+-- refs Universe.ResearchPoints.collective_point Universe.CollectiveMeasurements.collective_two
+-- claim 2.0: tre copie a maggioranza, errore 26/125 sotto il limite 11529/15625
+-- refs Universe.ResearchPoints.joint_copies_point Universe.CollectiveCopies.joint_copies Universe.CollectiveCopies.povm_copies
+-- claim 2.0: moduli diversi, infedeltà certificata 1/10 e guadagno 9/16 sotto 3/4
+-- refs Universe.ResearchPoints.tightness_point Universe.CollectiveTightness.joint_fidelity
+-- claim 2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25
+-- refs Universe.ResearchPoints.records_point Universe.NoiseRecords.damp_ceiling
+-- claim 2.0: canali di Kraus, flip correlato a 16/25 e rotazione 49/50 contro 1/2
+-- refs Universe.ResearchPoints.kraus_point Universe.KrausChannels.correlated_ceiling Universe.KrausChannels.copy_best_gain
+-- claim 2.0: guadagno ignoto, il rischio della direzione scalata va da 9/5 a 41/50
+-- refs Universe.ResearchPoints.adaptive_point Universe.AdaptiveGain.adaptive_amplitude_samples Universe.AdaptiveGain.scaled_direction_risk
+-- claim 2.0: blocchi contro ogni effetto, errore minimo 72/25 e frammento cieco a 4
+-- refs Universe.ResearchPoints.blocks_point Universe.BlockEffects.whole_block
+-- claim 2.0: ridondanza dei blocchi (2, 2, 1), zero sotto 9/25, tre da lì e 5 da 1/2
+-- refs Universe.ResearchPoints.redundancy_point Universe.RedundancyCount.redundancy_count
+-- claim 2.0: sedici calibrazioni fissano la risposta 1/2 su un effetto di due qubit
+-- refs Universe.ResearchPoints.dimension_point Universe.EffectsDimension.unique_cal Universe.EffectsDimension.born
+-- claim 2.0: stato normalizzato, la traccia rende la calibrazione diagonale 2/5
+-- refs Universe.ResearchPoints.state_point Universe.EffectsState.normalized_unique_cal Universe.EffectsState.state_probability_bounds
+-- claim 2.0: due stati di un qubit diversi su una sola calibrazione, 11/20 contro 1/2
+-- refs Universe.ResearchPoints.minimal_point Universe.StateMinimality.minimal_count
+-- claim 2.0: decisione di positività, pivot −3 rifiutato e pivot singolare 0 ammesso
+-- refs Universe.ResearchPoints.psd_point Universe.PsdDecision.psd_iff
+-- claim 2.0: la legge (1/4, 3/4) è realizzata con un bit ancillare e non senza
+-- refs Universe.ResearchPoints.realization_point Universe.StateRealization.realizable_iff
 
 open Lean Elab Command
 
@@ -1719,3 +1749,445 @@ example : ∀ {n : Nat} {f g : VisibilityBounds.Matrix n → Rat},
       f (EffectsDimension.cal k l) = g (EffectsDimension.cal k l)) →
     ∀ E, EffectsDimension.Valid E → f E = g E :=
   @EffectsState.normalized_unique_cal
+
+contract Universe.AdaptiveGain.adaptive_amplitude_samples :
+  ∀ (choose : List Bool → FiniteIdentifiability.Quadrature) (a b : Ring.Gauss) (T : Rat),
+    a.normSq ≤ T →
+      b.normSq ≤ T →
+        T < 1 →
+          ∀ (guess : List Bool → Bool) (n : Nat),
+            have W := UnknownGain.test choose a b guess n [] 1 1;
+            2 * (1 - T) * ((1 - W) * (1 - W)) ≤ (↑n : Rat) * (a - b).normSq
+
+contract Universe.AdaptiveGain.scaled_direction_risk :
+  ∀ (a z : Ring.Gauss) (r : Rat),
+    (JointReaders.sum (ReaderIndependence.pairs (PhaseEstimator.outcomes 1) (PhaseEstimator.outcomes 1))
+        fun (o : List Bool × List Bool) ↦
+        PhaseEstimator.joint a.re a.im 1 o * (Ring.Gauss.mk r 0 * UnknownGain.amplitude 1 o - z).normSq) =
+      2 * (r * r) - 2 * r * (a.re * z.re + a.im * z.im) + z.normSq
+
+contract Universe.BlockEffects.whole_block :
+  ∀ (a b : Rat) (ks ws : List Nat) (j : Nat),
+    BlockEffects.physical ks ws →
+      ks[j]? = some 0 →
+        b * b ≤ a * a →
+          have cs := BlockEffects.configs ws;
+          have T := BlockStates.trace 1 0 ks cs;
+          BlockStates.trace a b ks cs = (a * a + b * b) * T ∧
+            (∀ (M : BlockEffects.Weight),
+                BlockEffects.Effect M cs → 2 * (b * b) * T ≤ BlockEffects.errorSum a b ks M cs) ∧
+              BlockEffects.Effect (BlockEffects.parityEffect j) cs ∧
+                BlockEffects.errorSum a b ks (BlockEffects.parityEffect j) cs = 2 * (b * b) * T
+
+contract Universe.CollectiveCopies.joint_copies :
+  ∀ (a b : Ring.Gauss),
+    a.normSq = b.normSq →
+      a.normSq ≤ 1 →
+        ∀ (n : Nat) (E : CollectiveCopies.Op),
+          CollectiveCopies.Effect n E →
+            have k := (a - b).normSq / 4;
+            have W := CollectiveCopies.errorSum a b n E;
+            (1 - W) * (1 - W) ≤ 1 - AdaptivePhase.survival k n
+
+contract Universe.CollectiveCopies.povm_copies :
+  ∀ (a b : Ring.Gauss),
+    a.normSq = b.normSq →
+      a.normSq ≤ 1 →
+        ∀ (n : Nat) (L : List (CollectiveCopies.Op × Bool)),
+          CollectiveCopies.Povm n L →
+            have k := (a - b).normSq / 4;
+            have W := CollectiveCopies.povmError a b n L;
+            (1 - W) * (1 - W) ≤ 1 - AdaptivePhase.survival k n
+
+contract Universe.CollectiveMeasurements.collective_two :
+  ∀ (a b : Ring.Gauss),
+    a.normSq = b.normSq →
+      ∀ (E : CollectiveMeasurements.Mat),
+        CollectiveMeasurements.Effect E →
+          have W := CollectiveMeasurements.errorSum2 (CollectiveMeasurements.pair a) (CollectiveMeasurements.pair b) E;
+          16 * ((1 - W) * (1 - W)) ≤ (a - b).normSq * (4 + (a + b).normSq)
+
+contract Universe.CollectiveTightness.joint_fidelity :
+  ∀ (a b : Ring.Gauss),
+    a.normSq ≤ 1 →
+      b.normSq ≤ 1 →
+        ∀ (l : Rat),
+          0 ≤ l →
+            l * l * (1 - a.normSq) ≤ 1 - b.normSq →
+              ∀ (n : Nat) (E : CollectiveCopies.Op),
+                CollectiveCopies.Effect n E →
+                  have W := CollectiveCopies.errorSum a b n E;
+                  (1 - W) * (1 - W) ≤ 1 - AdaptivePhase.survival (CollectiveTightness.infidelity a b l) n
+
+contract Universe.EffectsDimension.born :
+  ∀ {n : Nat} {f : VisibilityBounds.Matrix n → Rat},
+    EffectsDimension.Additive f →
+      ∀ (E : VisibilityBounds.Matrix n),
+        EffectsDimension.Valid E → f E = EffectsDimension.tr (EffectsDimension.density f) E
+
+contract Universe.EffectsDimension.unique_cal :
+  ∀ {n : Nat} {f g : VisibilityBounds.Matrix n → Rat},
+    EffectsDimension.Additive f →
+      EffectsDimension.Additive g →
+        (∀ (k l : Fin n), f (EffectsDimension.cal k l) = g (EffectsDimension.cal k l)) →
+          ∀ (E : VisibilityBounds.Matrix n), EffectsDimension.Valid E → f E = g E
+
+contract Universe.EffectsState.normalized_unique_cal :
+  ∀ {n : Nat} {f g : VisibilityBounds.Matrix n → Rat},
+    EffectsDimension.Additive f →
+      EffectsDimension.Additive g →
+        ∀ (a : Fin n),
+          f EffectsDimension.one = g EffectsDimension.one →
+            (∀ (k l : Fin n), k ≠ a ∨ l ≠ a → f (EffectsDimension.cal k l) = g (EffectsDimension.cal k l)) →
+              ∀ (E : VisibilityBounds.Matrix n), EffectsDimension.Valid E → f E = g E
+
+contract Universe.EffectsState.state_probability_bounds :
+  ∀ {n : Nat} {rho E : VisibilityBounds.Matrix n},
+    EffectsState.PSD rho →
+      EffectsDimension.tr rho EffectsDimension.one = 1 →
+        EffectsDimension.Valid E → 0 ≤ EffectsDimension.tr rho E ∧ EffectsDimension.tr rho E ≤ 1
+
+contract Universe.KrausChannels.copy_best_gain :
+  ∀ (p q s : Rat) (U : NoiseChannels.Op),
+    KrausChannels.Isometry KrausChannels.bits U →
+      (NoiseChannels.gain U (NoiseChannels.phaseFlip p NoiseChannels.cross)).normSq ≤ (1 - 2 * p) * (1 - 2 * p) ∧
+        (NoiseChannels.gain U (NoiseChannels.depolarize q NoiseChannels.cross)).normSq ≤ (1 - q) * (1 - q) ∧
+          (NoiseChannels.gain U (NoiseRecords.damp s NoiseChannels.cross)).normSq ≤ s * s
+
+contract Universe.KrausChannels.correlated_ceiling :
+  ∀ (p : Rat) (G : List Bool → Ring.Gauss),
+    (∀ (w : List Bool),
+        w ∈ KrausChannels.two →
+          (G w).normSq ≤
+            NoiseRecords.diag (KrausChannels.jointFlip p (NoiseRecords.copies false 2)) w *
+              NoiseRecords.diag (KrausChannels.jointFlip p (NoiseRecords.copies true 2)) w) →
+      (Recoverability.total KrausChannels.two G).normSq ≤ 4 * p * (1 - p)
+
+contract Universe.NoiseRecords.damp_ceiling :
+  ∀ (s : Rat) (G : Bool → Ring.Gauss),
+    (∀ (x : Bool),
+        (G x).normSq ≤
+          NoiseChannels.law (NoiseRecords.damp s (NoiseChannels.copy false)) x *
+            NoiseChannels.law (NoiseRecords.damp s (NoiseChannels.copy true)) x) →
+      (Recoverability.total [false, true] G).normSq ≤ 1 - s * s
+
+contract Universe.PsdDecision.psd_iff :
+  ∀ {n : Nat} (A : VisibilityBounds.Matrix n), PsdDecision.psd A = true ↔ EffectsState.PSD A
+
+contract Universe.RedundancyCount.redundancy_count :
+  ∀ (a b ε : Rat) (ns : List Nat),
+    ns ≠ [] →
+      (∀ (n : Nat), n ∈ ns → 0 < n) →
+        b * b ≤ a * a →
+          (ε * (a * a + b * b) < b * b → RedundancyCount.Count a b ns ε 0) ∧
+            (b * b ≤ ε * (a * a + b * b) → 2 * ε < 1 → 0 < a * a + b * b → RedundancyCount.Count a b ns ε ns.length) ∧
+              (1 ≤ 2 * ε → RedundancyCount.Count a b ns ε ns.sum)
+
+contract Universe.ResearchPoints.adaptive_point :
+  ResearchPoints.adaptiveRiskOne = 9 / 5 ∧
+    ResearchPoints.adaptiveRiskBest = 41 / 50 ∧
+      (∀ (r : Rat), ResearchPoints.adaptiveRisk r = 2 * (r * r) - 6 / 5 * r + 1) ∧
+        (¬∃ (r : Rat), 2 * (r * r) = 1) ∧
+          ∀ (choose : List Bool → FiniteIdentifiability.Quadrature) (guess : List Bool → Bool) (n : Nat),
+            2 * (1 - 9 / 25) *
+                ((1 - UnknownGain.test choose (Ring.Gauss.mk (3 / 5) 0) (Ring.Gauss.mk (-3 / 5) 0) guess n [] 1 1) *
+                  (1 - UnknownGain.test choose (Ring.Gauss.mk (3 / 5) 0) (Ring.Gauss.mk (-3 / 5) 0) guess n [] 1 1)) ≤
+              (↑n : Rat) * (Ring.Gauss.mk (3 / 5) 0 - Ring.Gauss.mk (-3 / 5) 0).normSq
+
+contract Universe.ResearchPoints.blocks_point :
+  BlockEffects.physical [2, 2, 0] [0, 0, 1] ∧
+    ResearchPoints.blocksTrace = 4 ∧
+      ResearchPoints.blocksError = 72 / 25 ∧
+        (∀ (M : BlockEffects.Weight),
+            BlockEffects.Effect M (BlockEffects.configs [0, 0, 1]) →
+              ResearchPoints.blocksError ≤
+                BlockEffects.errorSum (4 / 5) (3 / 5) [2, 2, 0] M (BlockEffects.configs [0, 0, 1])) ∧
+          ResearchPoints.blocksBlind = 4 ∧
+            ∀ (M : BlockEffects.Weight),
+              BlockEffects.errorSum (4 / 5) (3 / 5) [1, 1, 1] M (BlockEffects.configs [1, 1, 0]) =
+                ResearchPoints.blocksBlind
+
+contract Universe.ResearchPoints.collective_point :
+  CollectiveMeasurements.Effect CollectiveMeasurements.best ∧
+    ResearchPoints.collectiveError = 11 / 16 ∧
+      ResearchPoints.collectiveGain = 25 / 256 ∧
+        16 * ResearchPoints.collectiveGain =
+            (ResearchPoints.collectiveA - ResearchPoints.collectiveB).normSq *
+              (4 + (ResearchPoints.collectiveA + ResearchPoints.collectiveB).normSq) ∧
+          (∀ (E : CollectiveMeasurements.Mat),
+              CollectiveMeasurements.Effect E →
+                16 *
+                    ((1 -
+                        CollectiveMeasurements.errorSum2 (CollectiveMeasurements.pair ResearchPoints.collectiveA)
+                          (CollectiveMeasurements.pair ResearchPoints.collectiveB) E) *
+                      (1 -
+                        CollectiveMeasurements.errorSum2 (CollectiveMeasurements.pair ResearchPoints.collectiveA)
+                          (CollectiveMeasurements.pair ResearchPoints.collectiveB) E)) ≤
+                  16 * ResearchPoints.collectiveGain) ∧
+            ResearchPoints.collectiveAntipodal = 2 / 5 ∧
+              (1 - ResearchPoints.collectiveAntipodal) * (1 - ResearchPoints.collectiveAntipodal) =
+                (Ring.Gauss.mk (3 / 5) 0).normSq
+
+contract Universe.ResearchPoints.dimension_point :
+  EffectsDimension.Valid ResearchPoints.dimensionEffect ∧
+    ResearchPoints.dimensionResponse = 1 / 2 ∧
+      ResearchPoints.dimensionX = 2 / 5 ∧
+        ResearchPoints.dimensionY = 7 / 10 ∧
+          (∀ (f : VisibilityBounds.Matrix 4 → Rat),
+              EffectsDimension.Additive f →
+                (∀ (k l : Fin 4),
+                    f (EffectsDimension.cal k l) =
+                      EffectsDimension.tr ResearchPoints.dimensionState (EffectsDimension.cal k l)) →
+                  f ResearchPoints.dimensionEffect = ResearchPoints.dimensionResponse) ∧
+            EffectsDimension.tr (EffectsDimension.density (EffectsDimension.tr ResearchPoints.dimensionState))
+                ResearchPoints.dimensionEffect =
+              ResearchPoints.dimensionResponse
+
+contract Universe.ResearchPoints.joint_copies_point :
+  CollectiveCopies.Povm 3 CollectiveCopies.vote ∧
+    ResearchPoints.jointCopiesVote = 26 / 125 ∧
+      ResearchPoints.jointCopiesBound = 11529 / 15625 ∧
+        (1 - ResearchPoints.jointCopiesVote) * (1 - ResearchPoints.jointCopiesVote) < ResearchPoints.jointCopiesBound ∧
+          (∀ (L : List (CollectiveCopies.Op × Bool)),
+              CollectiveCopies.Povm 3 L →
+                (1 - CollectiveCopies.povmError (Ring.Gauss.mk (3 / 5) 0) (-Ring.Gauss.mk (3 / 5) 0) 3 L) *
+                    (1 - CollectiveCopies.povmError (Ring.Gauss.mk (3 / 5) 0) (-Ring.Gauss.mk (3 / 5) 0) 3 L) ≤
+                  ResearchPoints.jointCopiesBound) ∧
+            CollectiveCopies.PovmH CollectiveCopies.fourOutcomes ∧
+              ResearchPoints.jointCopiesFour = 7 / 8 ∧
+                4 * ((1 - ResearchPoints.jointCopiesFour) * (1 - ResearchPoints.jointCopiesFour)) <
+                  (Ring.Gauss.mk (3 / 4) (1 / 4) - Ring.Gauss.mk (3 / 4) (-1 / 4)).normSq
+
+contract Universe.ResearchPoints.kraus_point :
+  (∀ (w : List Bool),
+      w ∈ KrausChannels.two →
+        (ResearchPoints.krausGain w).normSq ≤
+          NoiseRecords.diag (KrausChannels.jointFlip (1 / 5) (NoiseRecords.copies false 2)) w *
+            NoiseRecords.diag (KrausChannels.jointFlip (1 / 5) (NoiseRecords.copies true 2)) w) ∧
+    ResearchPoints.krausCorrelated = 16 / 25 ∧
+      (4 * (1 / 5 * (1 - 1 / 5))) ^ 2 < ResearchPoints.krausCorrelated ∧
+        (∀ (G : List Bool → Ring.Gauss),
+            (∀ (w : List Bool),
+                w ∈ KrausChannels.two →
+                  (G w).normSq ≤
+                    NoiseRecords.diag (KrausChannels.jointFlip (1 / 5) (NoiseRecords.copies false 2)) w *
+                      NoiseRecords.diag (KrausChannels.jointFlip (1 / 5) (NoiseRecords.copies true 2)) w) →
+              (Recoverability.total KrausChannels.two G).normSq ≤ ResearchPoints.krausCorrelated) ∧
+          KrausChannels.Complete KrausChannels.bits [(1, KrausChannels.rotation)] ∧
+            (∀ (b : Bool), NoiseChannels.law KrausChannels.plus b = NoiseChannels.law KrausChannels.mixed b) ∧
+              ResearchPoints.krausPlus = 49 / 50 ∧
+                ResearchPoints.krausMixed = 1 / 2 ∧
+                  ResearchPoints.krausDamp = 9 / 25 ∧
+                    ∀ (U : NoiseChannels.Op),
+                      KrausChannels.Isometry KrausChannels.bits U →
+                        (NoiseChannels.gain U (NoiseRecords.damp (3 / 5) NoiseChannels.cross)).normSq ≤
+                          ResearchPoints.krausDamp
+
+contract Universe.ResearchPoints.maximum_point :
+  ResearchPoints.maximumGain = Ring.Gauss.mk (24 / 25) 0 ∧
+    ResearchPoints.maximumValue = 576 / 625 ∧
+      VisibilityMaximum.Maximum ResearchPoints.optimumGate VisibilityOptimum.exampleMatrix ∧
+        VisibilityMaximum.Aligned (VisibilityBounds.act ResearchPoints.optimumGate ∘ VisibilityOptimum.exampleMatrix) ∧
+          VisibilityMaximum.Positive ResearchPoints.maximumRoot ∧
+            VisibilityMaximum.trace ResearchPoints.maximumRoot = 1 ∧
+              (∀ (i j : Fin 2),
+                  RationalRecovery.reduced VisibilityOptimum.exampleMatrix i j =
+                    Ring.Gauss.mk (576 / 625) 0 * RationalRecovery.reduced ResearchPoints.maximumRoot i j) ∧
+                ((∃ (W : VisibilityBounds.Matrix 2),
+                    VisibilityMaximum.Maximum W VisibilityOptimum.exampleMatrix ∧
+                      (VisibilityBounds.pair W VisibilityOptimum.exampleMatrix).normSq = 576 / 625) ↔
+                  ∃ (x : Rat), ∃ (y : Rat), x * x + y * y = 576 / 625)
+
+contract Universe.ResearchPoints.minimal_point :
+  EffectsState.PSD ResearchPoints.minimalDisplaced ∧
+    EffectsDimension.tr ResearchPoints.minimalDisplaced EffectsDimension.one = 1 ∧
+      EffectsState.PSD ResearchPoints.minimalCentre ∧
+        EffectsDimension.tr ResearchPoints.minimalCentre EffectsDimension.one = 1 ∧
+          (∀ (i j : Fin 2),
+              i ≠ 1 ∨ j ≠ 1 →
+                i ≠ 0 ∨ j ≠ 1 →
+                  EffectsDimension.tr ResearchPoints.minimalDisplaced (EffectsDimension.cal i j) =
+                    EffectsDimension.tr ResearchPoints.minimalCentre (EffectsDimension.cal i j)) ∧
+            ResearchPoints.minimalBumped = 11 / 20 ∧
+              ResearchPoints.minimalFlat = 1 / 2 ∧
+                ResearchPoints.minimalCount = 3 ∧
+                  (∃ (Es : List (VisibilityBounds.Matrix 2)),
+                      Es.length = ResearchPoints.minimalCount ∧
+                        (∀ (E : VisibilityBounds.Matrix 2), E ∈ Es → EffectsDimension.Valid E) ∧
+                          ∀ (rho sigma : VisibilityBounds.Matrix 2),
+                            EffectsDimension.tr rho EffectsDimension.one = 1 →
+                              EffectsDimension.tr sigma EffectsDimension.one = 1 →
+                                (∀ (E : VisibilityBounds.Matrix 2),
+                                    E ∈ Es → EffectsDimension.tr rho E = EffectsDimension.tr sigma E) →
+                                  ∀ (F : VisibilityBounds.Matrix 2),
+                                    EffectsDimension.Valid F →
+                                      EffectsDimension.tr rho F = EffectsDimension.tr sigma F) ∧
+                    ∀ (Es : List (VisibilityBounds.Matrix 2)),
+                      Es.length < ResearchPoints.minimalCount →
+                        ∃ (rho : VisibilityBounds.Matrix 2),
+                          ∃ (sigma : VisibilityBounds.Matrix 2),
+                            EffectsState.PSD rho ∧
+                              EffectsDimension.tr rho EffectsDimension.one = 1 ∧
+                                EffectsState.PSD sigma ∧
+                                  EffectsDimension.tr sigma EffectsDimension.one = 1 ∧
+                                    (∀ (E : VisibilityBounds.Matrix 2),
+                                        E ∈ Es → EffectsDimension.tr rho E = EffectsDimension.tr sigma E) ∧
+                                      ∃ (F : VisibilityBounds.Matrix 2),
+                                        EffectsDimension.Valid F ∧
+                                          EffectsDimension.tr rho F ≠ EffectsDimension.tr sigma F
+
+contract Universe.ResearchPoints.polar_point :
+  RationalRecovery.reduced VisibilityOptimum.exampleMatrix = RationalRecovery.reduced ResearchPoints.polarTarget ∧
+    VisibilityMaximum.trace ResearchPoints.polarTarget = Ring.Gauss.mk (24 / 25) 0 ∧
+      VisibilityBounds.cross ResearchPoints.polarTerms = VisibilityOptimum.exampleMatrix ∧
+        ResearchPoints.polarUpper = 576 / 625 ∧
+          (∃ (W : VisibilityBounds.Matrix 2),
+              RationalRecovery.Unitary (VisibilityBounds.act W) ∧
+                VisibilityBounds.pair W VisibilityOptimum.exampleMatrix = Ring.Gauss.mk (24 / 25) 0) ∧
+            (∀ (W : VisibilityBounds.Matrix 2),
+                RationalRecovery.Unitary (VisibilityBounds.act W) →
+                  (VisibilityBounds.pair W VisibilityOptimum.exampleMatrix).normSq ≤ ResearchPoints.polarUpper) ∧
+              ResearchPoints.polarObstructed = 3 / 4 ∧
+                ¬∃ (W : VisibilityBounds.Matrix 2),
+                    RationalRecovery.Unitary (VisibilityBounds.act W) ∧
+                      (VisibilityBounds.pair W VisibilityOptimum.obstructed).normSq = ResearchPoints.polarObstructed
+
+contract Universe.ResearchPoints.psd_point :
+  PsdDecision.psd ResearchPoints.psdIndefinite = false ∧
+    ¬EffectsState.PSD ResearchPoints.psdIndefinite ∧
+      ResearchPoints.psdPivot = -3 ∧
+        PsdDecision.psd ResearchPoints.psdSingular = true ∧
+          EffectsState.PSD ResearchPoints.psdSingular ∧
+            ResearchPoints.psdSingularPivot = 0 ∧
+              PsdDecision.psd ResearchPoints.psdSkew = false ∧
+                ¬EffectsState.PSD ResearchPoints.psdSkew ∧
+                  PsdDecision.state ResearchPoints.dimensionState = true ∧
+                    PsdDecision.effect ResearchPoints.dimensionEffect = true
+
+contract Universe.ResearchPoints.realization_point :
+  ResearchPoints.realizationZero = 1 / 4 ∧
+    ResearchPoints.realizationOne = 3 / 4 ∧
+      (∀ (w : Bool), StateRealization.mass StateRealization.quarterState w = StateRealization.quarter w) ∧
+        JointReaders.sum [false, true] (StateRealization.mass StateRealization.quarterState) = 1 ∧
+          (¬∃ (φ : Bool → Ring.Gauss), ∀ (w : Bool), (φ w).normSq = StateRealization.quarter w) ∧
+            (∀ (w : Bool), StateRealization.FourSquares (StateRealization.quarter w)) ∧
+              ((∃ (ψ : Bool → Bool → Ring.Gauss),
+                  ∀ (w : Bool), StateRealization.mass ψ w = StateRealization.quarter w) ↔
+                ∀ (w : Bool), StateRealization.FourSquares (StateRealization.quarter w))
+
+contract Universe.ResearchPoints.records_point :
+  ResearchPoints.recordsFlip = 9 / 100 ∧
+    ResearchPoints.recordsDamp = 144 / 625 ∧
+      ResearchPoints.recordsPurified = 16 / 25 ∧
+        ResearchPoints.recordsPurified = 1 - 3 / 5 * (3 / 5) ∧
+          (∀ (G : Bool → Ring.Gauss),
+              (∀ (x : Bool),
+                  (G x).normSq ≤
+                    NoiseChannels.law (NoiseRecords.damp (3 / 5) (NoiseChannels.copy false)) x *
+                      NoiseChannels.law (NoiseRecords.damp (3 / 5) (NoiseChannels.copy true)) x) →
+                (Recoverability.total [false, true] G).normSq ≤ ResearchPoints.recordsPurified) ∧
+            (NoiseChannels.gain NoiseChannels.pauliX (NoiseRecords.damp (3 / 5) NoiseChannels.cross)).normSq = 9 / 25 ∧
+              ResearchPoints.recordsDuring = Ring.Gauss.mk (1 / 10) 0 ∧
+                NoiseRecords.late (1 / 5) (fun (_ _ : Bool) ↦ Ring.Gauss.mk (1 / 2) 0) [true, false, false]
+                    [true, false, false] =
+                  Ring.Gauss.mk (1 / 10) 0
+
+contract Universe.ResearchPoints.redundancy_point :
+  ResearchPoints.redundancyThreshold = 9 / 25 ∧
+    ResearchPoints.redundancyBlocks = 3 ∧
+      ResearchPoints.redundancyBits = 5 ∧
+        RedundancyCount.Count (4 / 5) (3 / 5) [2, 2, 1] (8 / 25) 0 ∧
+          RedundancyCount.Count (4 / 5) (3 / 5) [2, 2, 1] ResearchPoints.redundancyThreshold
+              ResearchPoints.redundancyBlocks ∧
+            RedundancyCount.Count (4 / 5) (3 / 5) [2, 2, 1] (1 / 2) ResearchPoints.redundancyBits
+
+contract Universe.ResearchPoints.state_point :
+  EffectsState.PSD ResearchPoints.dimensionState ∧
+    ResearchPoints.stateTrace = 1 ∧
+      ResearchPoints.stateDiagonal = 2 / 5 ∧
+        ResearchPoints.stateDiagonal =
+            ResearchPoints.stateTrace -
+              (EffectsDimension.tr ResearchPoints.dimensionState (EffectsDimension.cal 0 0) +
+                  EffectsDimension.tr ResearchPoints.dimensionState (EffectsDimension.cal 1 1) +
+                EffectsDimension.tr ResearchPoints.dimensionState (EffectsDimension.cal 2 2)) ∧
+          (∀ (E : VisibilityBounds.Matrix 4),
+              EffectsDimension.Valid E →
+                0 ≤ EffectsDimension.tr ResearchPoints.dimensionState E ∧
+                  EffectsDimension.tr ResearchPoints.dimensionState E ≤ 1) ∧
+            ∀ (f : VisibilityBounds.Matrix 4 → Rat),
+              EffectsDimension.Additive f →
+                f EffectsDimension.one = 1 →
+                  (∀ (k l : Fin 4),
+                      k ≠ 3 ∨ l ≠ 3 →
+                        f (EffectsDimension.cal k l) =
+                          EffectsDimension.tr ResearchPoints.dimensionState (EffectsDimension.cal k l)) →
+                    f (EffectsDimension.cal 3 3) = ResearchPoints.stateDiagonal ∧
+                      f ResearchPoints.dimensionEffect = ResearchPoints.dimensionResponse
+
+contract Universe.ResearchPoints.tightness_point :
+  ResearchPoints.tightInfidelity = 1 / 10 ∧
+    CollectiveTightness.slack (Ring.Gauss.mk (3 / 5) 0) 0 (5 / 4) = 0 ∧
+      ResearchPoints.tightLoose = 9 / 50 ∧
+        ResearchPoints.tightGain = 9 / 16 ∧
+          ResearchPoints.tightBound = 3 / 4 ∧
+            (∀ (n : Nat) (E : CollectiveCopies.Op),
+                CollectiveCopies.Effect n E →
+                  (1 - CollectiveCopies.errorSum (Ring.Gauss.mk (3 / 5) 0) 0 n E) *
+                      (1 - CollectiveCopies.errorSum (Ring.Gauss.mk (3 / 5) 0) 0 n E) ≤
+                    1 - AdaptivePhase.survival ResearchPoints.tightInfidelity n) ∧
+              ∀ (E : CollectiveCopies.Op),
+                CollectiveCopies.Effect 3 E →
+                  26 / 125 ≤ CollectiveCopies.errorSum (Ring.Gauss.mk (3 / 5) 0) (Ring.Gauss.mk (-3 / 5) 0) 3 E
+
+contract Universe.StateMinimality.minimal_count :
+  ∀ {n : Nat} (_ : Fin n),
+    (∃ (Es : List (VisibilityBounds.Matrix n)),
+        Es.length + 1 = n * n ∧
+          (∀ (E : VisibilityBounds.Matrix n), E ∈ Es → EffectsDimension.Valid E) ∧
+            ∀ (rho sigma : VisibilityBounds.Matrix n),
+              EffectsDimension.tr rho EffectsDimension.one = 1 →
+                EffectsDimension.tr sigma EffectsDimension.one = 1 →
+                  (∀ (E : VisibilityBounds.Matrix n),
+                      E ∈ Es → EffectsDimension.tr rho E = EffectsDimension.tr sigma E) →
+                    ∀ (F : VisibilityBounds.Matrix n),
+                      EffectsDimension.Valid F → EffectsDimension.tr rho F = EffectsDimension.tr sigma F) ∧
+      ∀ (Es : List (VisibilityBounds.Matrix n)),
+        Es.length + 1 < n * n →
+          ∃ (rho : VisibilityBounds.Matrix n),
+            ∃ (sigma : VisibilityBounds.Matrix n),
+              EffectsState.PSD rho ∧
+                EffectsDimension.tr rho EffectsDimension.one = 1 ∧
+                  EffectsState.PSD sigma ∧
+                    EffectsDimension.tr sigma EffectsDimension.one = 1 ∧
+                      (∀ (E : VisibilityBounds.Matrix n),
+                          E ∈ Es → EffectsDimension.tr rho E = EffectsDimension.tr sigma E) ∧
+                        ∃ (F : VisibilityBounds.Matrix n),
+                          EffectsDimension.Valid F ∧ EffectsDimension.tr rho F ≠ EffectsDimension.tr sigma F
+
+contract Universe.StateRealization.realizable_iff :
+  ∀ {ι : Type} (P : ι → Rat),
+    (∃ (ψ : ι → Bool → Ring.Gauss), ∀ (w : ι), StateRealization.mass ψ w = P w) ↔
+      ∀ (w : ι), StateRealization.FourSquares (P w)
+
+contract Universe.VisibilityMaximum.criterion :
+  ∀ {n : Nat} (G : VisibilityBounds.Matrix n) (r : VisibilityMaximum.Columns n) (t : Rat),
+    t ≠ 0 →
+      VisibilityMaximum.Positive r →
+        VisibilityMaximum.trace r = 1 →
+          (∀ (i j : Fin n), RationalRecovery.reduced G i j = Ring.Gauss.mk t 0 * RationalRecovery.reduced r i j) →
+            ((∃ (W : VisibilityBounds.Matrix n),
+                VisibilityMaximum.Maximum W G ∧ (VisibilityBounds.pair W G).normSq = t) ↔
+              ∃ (x : Rat), ∃ (y : Rat), x * x + y * y = t)
+
+contract Universe.VisibilityPolar.certified_optimum :
+  ∀ {n : Nat} (G : VisibilityBounds.Matrix n) (target : Fin n → RationalRecovery.Col n)
+    (ts : List (VisibilityBounds.Term n)) (c : Ring.Gauss),
+    RationalRecovery.reduced G = RationalRecovery.reduced target →
+      VisibilityMaximum.trace target = c →
+        VisibilityBounds.cross ts = G →
+          VisibilityBounds.cost VisibilityBounds.Term.x ts * VisibilityBounds.cost VisibilityBounds.Term.y ts =
+              c.normSq →
+            (∃ (W : VisibilityBounds.Matrix n),
+                RationalRecovery.Unitary (VisibilityBounds.act W) ∧ VisibilityBounds.pair W G = c) ∧
+              ∀ (W : VisibilityBounds.Matrix n),
+                RationalRecovery.Unitary (VisibilityBounds.act W) → (VisibilityBounds.pair W G).normSq ≤ c.normSq
