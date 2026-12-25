@@ -235,7 +235,7 @@ The paper's section 6 and the README already say that originality is not establi
 ## 7. Limits of this note
 
 - Most sources were read at abstract level. An abstract confirms the subject and the headline claim, not the exact inequality. Where the comparison depends on a formula, the text above says whether the formula was read.
-- The two candidate novel results were not searched beyond the sources listed and the two later searches ([arithmetic attainment](arithmetic-attainment/prior-art.md), [redundancy](prior-art-redundancy.md)); the second of these moved claim 14 out of the candidates. They are elementary enough to exist as lemmas or exercises under other names.
+- The two candidate novel results were not searched beyond the sources listed and the two later searches ([arithmetic attainment](arithmetic-attainment/prior-art.md), [redundancy](prior-art-redundancy.md)); the second of these moved claim 14 out of the candidates. A third search, for claim 17, is in [prior-art-readers.md](prior-art-readers.md); it found the maximum in the literature and not the minimum. They are elementary enough to exist as lemmas or exercises under other names.
 - The table of section 2 covers the implications the issue names and those the library touches. An implication that is absent from it is not thereby claimed false.
 - The model has two branches, a qubit system, and measurements with entries in ℚ(i). Statements about real or complex amplitudes are outside it unless a cut theorem is cited.
 - An independent review by someone outside the project is still required before any claim of this note is used as a novelty claim.
