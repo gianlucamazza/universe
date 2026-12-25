@@ -322,6 +322,9 @@ import Universe.CollectiveCopies
 import Universe.RedundancyCount
 import Universe.StateRealization
 import Universe.CollectiveTightness
+import Universe.CollectiveFidelity
+import Universe.CollectiveCommuting
+import Universe.CollectiveCorrelated
 import Universe.PsdDecision
 import Universe.StateMinimality
 import Universe.KrausChannels
