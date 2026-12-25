@@ -87,3 +87,17 @@ gruppi e due coppie di ampiezze. Confrontano matrici ridotte, errore della
 lettura computazionale e ridondanza. Per i qutrit verificano tre coppie
 di ampiezze eliminando il fattore comune 1/√3. L'impossibilità per tre
 qubit usa il risultato esterno citato, non un test numerico.
+
+## Letteratura
+
+La costruzione per una famiglia monotona qualunque non è nuova. È lo schema
+classico di condivisione di un segreto per una formula monotona di Benaloh e
+Leichter, [Generalized secret sharing and monotone functions](https://doi.org/10.1007/0-387-34799-2_3)
+(CRYPTO '88, LNCS 403, 27–35): lo stesso valore a ogni ingresso di un OR,
+addendi che sommano al segreto agli ingressi di un AND, e più quote a chi
+compare in più termini. Qui il segreto è un bit, la somma è la parità e le
+quote sono qubit. Che ogni struttura d'accesso generale sia realizzabile
+risale a Ito, Saito e Nishizeki, Secret sharing scheme realizing general
+access structure (Globecom '87, 99–102). I due lavori non sono stati letti:
+dati e descrizione vengono da fonti secondarie, elencate nella
+[ricerca bibliografica](../papers/prior-art-redundancy.md).
