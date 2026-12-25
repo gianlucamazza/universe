@@ -334,3 +334,6 @@ import Universe.PrincipalMinors
 import Universe.PsdShrink
 import Universe.FourSquares
 import Universe.CertificateCut
+import Universe.RedundancySquares
+import Universe.ParityReaders
+import Universe.MixedCut

@@ -106,6 +106,64 @@ variazione totale ≤η per ciascun ramo dà errore del decoder originale
 ≤η; per η≤1/2 segue lo stesso limite V²≤4η(1−η). Questo è un argomento
 matematico in prosa: non è una stima dell'errore sulle porte fisiche.
 
+## Più di tre lettori
+
+[ParityReaders.lean](../Universe/ParityReaders.lean) estende la famiglia a n
+lettori, uno per bit; il lettore i decide il ramo con il proprio bit.
+`Universe.ParityReaders.mixed_family` è la parte comune, su un insieme finito
+qualunque: mescolare con peso δ due leggi normalizzate a supporti disgiunti,
+lette senza errore da un decodificatore congiunto, porta ogni decodificatore
+di errore a all'errore δ+(1−2δ)a, il congiunto a δ, che per δ ≤ 1/2 è ottimo,
+e l'informazione a (1−2δ)².
+
+Per n dispari la legge di base del ramo l mette massa 1−2a sulla parola l…l
+e ripartisce 2a in parti uguali sulle 2^(n−1) parole di parità l
+(`Universe.ParityReaders.base`). Per n = 3 è la legge precedente. La parità di
+tutti i bit non sbaglia (`Universe.ParityReaders.base_parity`) e ogni lettore
+sbaglia con probabilità a (`Universe.ParityReaders.base_single`), perché metà
+delle parole di una classe di parità ha un dato valore di un dato bit
+(`Universe.ParityReaders.class_bit`).
+`Universe.ParityReaders.noisy_parity_odd` e
+`Universe.ParityReaders.fixed_marginal_parity_odd` sono la famiglia e la sua
+forma a marginali fissati per 2k+3 lettori, con gli stessi enunciati del caso
+di tre.
+
+Per n pari la parità di tutti i bit non può fare lo stesso.
+`Universe.ParityReaders.even_parity_obstruction`: se i due rami vivono su
+parole di parità opposta, gli errori dei lettori, ciascuno con il proprio bit
+e con polarità qualunque, sommano almeno a 1/2. L'errore medio è almeno
+1/(2n) e non tutti gli errori possono essere piccoli; con due lettori la
+media è almeno 1/4. La ragione è di conteggio: secondo la parità delle
+polarità, o ogni parola pari discorda con esse in qualche bit, o ogni parola
+dispari concorda con esse in qualche bit, e quel lettore sbaglia. Un lettore
+in più che copia il primo bit (`Universe.ParityReaders.copy`,
+`Universe.ParityReaders.copy_wrong`) dà invece la famiglia per 2k+4 lettori
+(`Universe.ParityReaders.noisy_parity_even`), letta dalla parità degli altri
+2k+3. I due casi insieme:
+
+`Universe.ParityReaders.fixed_marginal_parity_readers`: per ogni n ≥ 3 e
+0 ≤ δ ≤ e ≤ 1/2 esistono due leggi normalizzate sulle parole di n bit e un
+decodificatore congiunto tali che ogni lettore sbaglia esattamente con
+probabilità e, il congiunto con probabilità δ, nessun decodificatore fa
+meglio e I = (1−2δ)².
+
+Agli estremi: δ = 0 dà un decodificatore congiunto perfetto e I = 1;
+δ = e = 1/2 dà I = 0. `Universe.ParityReaders.five_readers_point` è la riga
+centrale della tabella, con cinque lettori: e = 9/25, δ = 1/100, I = (49/50)².
+
+Non è dimostrato quali errori individuali uguali siano compatibili, per n
+pari, con la parità di tutti gli n bit: c'è solo il limite sulla media. Per n
+pari la famiglia costruita non è simmetrica nei lettori, perché due bit sono
+sempre uguali. I decodificatori dei lettori sono il bit o la sua negazione;
+un lettore non ha altro. [I test](../tests/test_parity_readers.py) verificano
+la famiglia per n da 3 a 8 su una griglia di (e, δ), con l'errore di Bayes
+calcolato parola per parola come controllo indipendente e, per tre lettori,
+con tutti i 256 decodificatori; l'ostruzione è verificata per enumerazione su
+tutte le leggi di una griglia e tutte le polarità, per due e quattro lettori,
+dove il limite è raggiunto. [Il codice](../universe/parity_readers.py) è
+esatto. Leggere un bit con la parità di più registri è una costruzione
+classica; non si rivendica alcuna novità.
+
 ## Evidenze e anteriorità
 
 Il modulo Lean `Universe.DecoderRobustness` formalizza
@@ -121,9 +179,9 @@ lettore sbaglia esattamente con probabilità e, la parità congiunta con
 probabilità δ, nessun decodificatore fa meglio e I = (1−2δ)².
 `Universe.RedundancyCount.noisy_parity` è la stessa famiglia con a libero e
 `Universe.RedundancyCount.disjoint_information` dice che leggi normalizzate a
-supporti disgiunti hanno I = 1. I lettori aggiuntivi che copiano il terzo
-bit, la continuità sul dominio reale e l'argomento in variazione totale
-restano in prosa. Il codice Python verifica esattamente leggi e
+supporti disgiunti hanno I = 1. Per più di tre lettori si veda la sezione
+precedente. La continuità sul dominio reale e l'argomento in variazione
+totale restano in prosa. Il codice Python verifica esattamente leggi e
 decodificatori, anche ai bordi e con errori asimmetrici; i test finiti
 non sono sostituti del teorema.
 
