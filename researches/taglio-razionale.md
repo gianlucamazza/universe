@@ -95,6 +95,8 @@ una tolleranza desiderata è preferibile a sostituire ripetutamente
 la soglia con il valore dell'ultima porta, perché i denominatori
 possono crescere rapidamente. Non sono state dimostrate stime di
 complessità bit ottimali, né la generalizzazione a più di due parole.
+La crescita è misurata, non dimostrata, nella
+[nota sulla completezza dei certificati](completezza-certificati.md).
 
 ## Evidenze e anteriorità
 

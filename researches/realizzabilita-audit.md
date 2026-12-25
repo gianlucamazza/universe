@@ -7,7 +7,7 @@ Due domande sono state trattate finora sotto lo stesso nome e vanno separate.
 - **(b) Porta.** Dati due rami su ℚ(i), esiste una porta su ℚ(i) che nessun'altra
   porta su ℚ(i) supera?
 
-La (a) dipende da somme di **quattro** quadrati razionali e, ammesso il teorema di
+La (a) dipende da somme di **quattro** quadrati razionali e, per il teorema di
 Lagrange, non ha ostacoli se è disponibile un bit ancillare. La (b) dipende da somme
 di **due** quadrati e ha un ostacolo vero. Questa nota registra che cosa è dimostrato
 per ciascuna, l'audit indipendente di `descent/` e gli obiettivi ancora aperti.
@@ -38,10 +38,12 @@ Il modulo `Universe.StateRealization` dimostra, nel nucleo e senza Mathlib:
   `Universe.AccessCeiling.no_three_quarters`, ed è realizzata con un bit ancillare
   da ampiezze esplicite.
 
-Il teorema di Lagrange non è dimostrato nel nucleo: `lagrange_iff` lo prende come
-ipotesi e non come assioma. Senza quella ipotesi la costruzione vale per ogni legge
-di cui si esibiscono i testimoni. In Python `universe/triple_readers.py` li cerca per
-enumerazione.
+`lagrange_iff` prende il teorema di Lagrange come ipotesi e non come assioma. Il
+teorema è ora dimostrato nel nucleo, in `Universe.FourSquares.lagrange`, e
+`Universe.FourSquares.realizable_iff` è l'enunciato senza ipotesi: si veda la
+[nota sui quattro quadrati](quattro-quadrati.md). In Python
+`universe/triple_readers.py` cerca i testimoni per enumerazione e
+`universe/four_squares.py` li costruisce con la discesa della prova.
 
 Prima di questo modulo il nucleo conteneva solo leggi, come
 `Universe.TripleReaders.realizes_zero`, e stati espliciti per singoli esempi. La
@@ -165,21 +167,23 @@ manca.
 
 ## Obiettivi aperti, distinti
 
-1. **Lagrange nel nucleo.** Dimostrare `Universe.StateRealization.Lagrange` senza
-   Mathlib chiuderebbe la (a). Mathlib ha il teorema, ma il modulo non è nella
-   chiusura degli import attuali di `descent/`: usarlo cambia la chiave della cache.
+1. **Lagrange nel nucleo.** Chiuso: `Universe.FourSquares.lagrange`, senza Mathlib.
+   Si veda la [nota sui quattro quadrati](quattro-quadrati.md).
 2. **Criterio generale senza Mathlib.** Nel nucleo mancano due passi: la discesa, cioè
    che t razionale dia R su ℚ(i), e la densità in dimensione qualunque, che esiste
    solo per due parole in `Universe.RationalCut.cut`. Il primo richiede anche di
    enunciare t senza numeri reali.
-3. **Completezza dei certificati del limite superiore.** `Universe.VisibilityBounds.bound`
-   dà un limite per ogni fattorizzazione. Non è dimostrato che le fattorizzazioni su ℚ
-   arrivino vicino a t quanto si vuole quando t non è raggiunto o è irrazionale. Non è
-   dimostrata in Lean nemmeno l'esistenza dei fattori a partire da R positiva: in Python
-   li produce una decomposizione LDL.
+3. **Completezza dei certificati del limite superiore.** Chiusa per due parole
+   accessibili: `Universe.CertificateCut.cut` dà fattorizzazioni razionali esplicite
+   di costo vicino a F + 2√D quanto si vuole, senza decomposizione LDL. Si veda la
+   [nota sulla completezza](completezza-certificati.md). Con più di due parole resta
+   aperta, e non è dimostrata in Lean l'esistenza dei fattori a partire da R positiva:
+   in Python li produce una decomposizione LDL.
 4. **Grandezza dei denominatori.** Non c'è nessun limite dimostrato sui denominatori
-   della porta, dei fattori o dei quattro quadrati. Le ricerche di due e di quattro
-   quadrati sono esaustive, con costo che cresce con numeratore per denominatore.
+   della porta, dei fattori o dei quattro quadrati. Per la porta e il certificato a
+   due parole la crescita è misurata, lineare nel numero di cifre richieste, nella
+   [stessa nota](completezza-certificati.md). Le ricerche di due quadrati sono
+   esaustive, con costo che cresce con numeratore per denominatore.
 5. **Estrazione automatica di R e t** da una matrice qualunque: non implementata.
 6. **Altri campi di coefficienti.** Solo dopo i punti precedenti; in Lean la discesa
    è già per un sottocampo qualunque, il criterio no.

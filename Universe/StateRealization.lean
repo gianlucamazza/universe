@@ -9,8 +9,9 @@ condizione è che ogni massa sia somma di quattro quadrati razionali
 `(1/4, 3/4)` non è realizzabile (`ancilla_needed`).
 
 Che ogni razionale non negativo sia somma di quattro quadrati è il teorema di
-Lagrange. Qui non è dimostrato: è l'ipotesi `Lagrange` di `lagrange_iff`.
-`clear` la riduce agli interi e `euler` ai fattori.
+Lagrange. In questo modulo è l'ipotesi `Lagrange` di `lagrange_iff`; `clear` la
+riduce agli interi e `euler` ai fattori. La prova è in `Universe.FourSquares`,
+che dà l'enunciato senza ipotesi.
 
 Questo problema è distinto dall'esistenza di una porta razionale massima, che
 dipende da una somma di due quadrati (`Universe.VisibilityMaximum.criterion`).
