@@ -154,8 +154,9 @@ def best_multiplier(a: Gauss, b: Gauss, denominator: int) -> Fraction:
 def fidelity_bracket(a: Gauss, b: Gauss, denominator: int) -> tuple[Fraction, Fraction]:
     """Rational bounds lower <= F <= upper on the fidelity of one copy.
 
-    The lower one is certified in Lean. The upper one uses the qubit formula
-    F = (1 + Re(conj a b) + sqrt((1 - A)(1 - B))) / 2, which is not formalized.
+    Both come from rational cuts of sqrt((1 - A)(1 - B)) in the qubit formula
+    F = (1 + Re(conj a b) + sqrt((1 - A)(1 - B))) / 2. The certificate is below
+    every upper cut by `Universe.CollectiveFidelity.certificate_le_cut`.
     """
     lower = certified_fidelity(a, b, best_multiplier(a, b, denominator))
     product = (1 - norm_sq(a)) * (1 - norm_sq(b))
