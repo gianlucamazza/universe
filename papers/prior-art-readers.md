@@ -51,7 +51,7 @@ The earlier classification, "apparently new in this specific form, elementary", 
 2. `papers/joint-theorem-scope.md`, row 17: add these two sources to the column of closest work.
 3. Keep the label. Do not describe the result as a bound on observers.
 
-None of these changes is made in this commit.
+Items 1 and 2 were made in later commits. Item 3 needed no change in the repository: its documents say "least joint bound" at fixed individual errors; the wording to avoid appeared only in a status summary outside the repository.
 
 ## Limits
 
