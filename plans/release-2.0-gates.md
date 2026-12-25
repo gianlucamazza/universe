@@ -38,10 +38,11 @@ How the pieces are tied:
 What the instances do not cover:
 
 - `VisibilityMaximum` and `VisibilityPolar`: the instance is the two-word example matrix, whose positive root is `I/2`. The criterion in any dimension (`Descent.criterion`) is in the separate Mathlib package `descent/` and has no line here.
-- `StateRealization`: there is no Python module; the Python side recomputes the two masses and the two-square test on the law `(1/4, 3/4)`. `Universe.StateRealization.lagrange_iff` assumes the statement of Lagrange as a hypothesis and is not in the certificate.
+- `StateRealization`: there is no Python module; the Python side recomputes the two masses and the two-square test on the law `(1/4, 3/4)`. `Universe.StateRealization.lagrange_iff` assumes the statement of Lagrange as a hypothesis and is not in the certificate; after `v2.0.0-rc.3` that statement is proved in the core (`Universe.FourSquares.statement`), also outside the certificate.
 - `PsdDecision`: the Python elimination is not extracted from Lean; the line compares the two on three matrices and on the state and the effect of the rows above.
 - `RedundancyCount`, `BlockEffects`: one layout, `(2, 2, 1)` with amplitudes `(4/5, 3/5)`.
 - `JointScope`: added after this promotion; it holds exact counterexamples and has no certificate line or shared points. Python checks them independently in `tests/test_joint_scope.py`.
+- Fourteen modules added after `v2.0.0-rc.3` for issues #88–#92 have no certificate line, contract or shared point: `PrincipalMinors`, `PsdShrink`, `ParityReaders`, `RedundancySquares`, `MixedCut`, `FourSquares`, `CertificateCut`, `CollectiveFidelity`, `CollectiveCommuting`, `CollectiveCorrelated`, `CompletePositivity`, `CorrelatedRecords`, `ChannelOptimum`, `DirectionRisk`. They are built and audited with the rest of `Universe`, and each has its own Python tests. They are on `main` only and belong to no tagged snapshot.
 - `AdaptiveGain`: the instance of `Universe.AdaptiveGain.adaptive_amplitude_samples` is stated in Lean for the pair `±3/5`; Python checks the closed risk of the scaled estimator and the value of the bound, not every strategy.
 
 ## 2. Reproducibility record
