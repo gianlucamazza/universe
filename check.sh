@@ -19,4 +19,6 @@ lake build --wfail
 lake env lean Audit.lean
 # The bridge: Lean reprints points.txt; tests/test_points.py compares Python with it.
 lake exe points | diff - points.txt
+# The same for positivity: Lean reprints its verdicts; tests/test_psd_cases.py runs Python on them.
+lake exe psdcases | diff - psd-cases.txt
 echo "ok"

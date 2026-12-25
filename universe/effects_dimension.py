@@ -294,10 +294,11 @@ def linear_response(values: Sequence[Sequence[Fraction]]) -> Response:
 def is_psd(a: Matrix) -> bool:
     """Exact positive semidefiniteness, by Schur complements.
 
-    This is the classical elimination. `Universe.PsdDecision.psd_iff` proves
-    a fixed-dimension port of it correct, zero pivots included. This Python
-    function shrinks the matrix instead of keeping a list of active indices
-    and is not extracted from Lean: the tests compare the two.
+    This is the classical elimination. `Universe.PsdShrink.shrink` is this
+    recursion written in Lean, and `Universe.PsdShrink.shrink_iff` proves it
+    correct, zero pivots included. Those are theorems about the Lean text:
+    this function is not extracted from it. `tests/test_psd_cases.py` runs
+    both on the cases of `psd-cases.txt`, which Lean prints.
     """
     a = matrix(a)
     if not is_hermitian(a):

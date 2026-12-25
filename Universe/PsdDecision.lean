@@ -5,7 +5,8 @@ followed by Schur elimination on a list of active indices. A negative
 pivot rejects, a zero pivot requires a zero column, a positive pivot
 passes to the Schur residual. `psd_iff` proves that it decides
 `Universe.EffectsState.PSD`, singular matrices and zero pivots included.
-The principal-minor criterion is proved only for `n = 2` and `n = 3`.
+The principal-minor criterion is written out here for `n = 2` and `n = 3`;
+every dimension is in `Universe.PrincipalMinors`.
 -/
 import Universe.EffectsState
 namespace Universe.PsdDecision
