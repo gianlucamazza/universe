@@ -62,7 +62,7 @@ The classification in the earlier review, "apparently new in this specific form,
 4. Introduction, after Theorem 1.2: the scalar statement is attributed to "the circle of results of Besicovitch and Mordell". Their theorems are about linear independence of radicals; the scalar statement follows from them but is not stated there as far as this search could tell. Word it as a consequence.
 5. "Status of the claims": keep "we have not found"; add that the search covered square roots and polar factors over subfields, rational orthogonal and unitary groups, Hermitian forms over number fields, and exact synthesis.
 
-All five were applied to `main.tex` in a later commit. Liebeck–Osborne is 1991 (vol. 98, 131–133), from a citing paper; Landherr is Abh. Math. Sem. Univ. Hamburg 11 (1936) 245–248, from a citing paper. The sentence on Schmutz was weakened and carries an author note; the paper is still unread. The edited file was not compiled: no LaTeX is installed in the environment used.
+All five were applied to `main.tex` in a later commit. Liebeck–Osborne is 1991 (vol. 98, 131–133), from a citing paper; Landherr is Abh. Math. Sem. Univ. Hamburg 11 (1935) 245–248, doi:10.1007/BF02940728, as listed in the journal's own archive; a citing paper gives 1936. The sentence on Schmutz was weakened and carries an author note; the paper is still unread. The edited file was not compiled: no LaTeX is installed in the environment used.
 
 ## Limits
 
