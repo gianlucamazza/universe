@@ -93,4 +93,7 @@ vertici segue dalla concavità geometrica formalizzata in
 
 - Fuchs e van de Graaf, [Cryptographic Distinguishability Measures](https://arxiv.org/abs/quant-ph/9712042): affinità e distinguibilità.
 - Le e Olaya-Castro, [Strong Quantum Darwinism and Strong Independence](https://arxiv.org/abs/1803.08936): l'informazione collettiva non coincide con l'oggettività dei frammenti.
+- de Oliveira, Ishii e Lin, [Robust Aggregation of Correlated Information](https://arxiv.org/abs/2106.00088): a marginali noti e legge congiunta ignota, con stato binario, l'esperimento congiunto meno informativo è il supremo di Blackwell dei marginali. Per due lettori simmetrici è il lettore migliore, quindi il massimo 4e₀(1−e₀) non è nuovo.
+- Börgers, Hernando-Veciana e Krähmer, [When are Signals Complements or Substitutes?](https://mpra.ub.uni-muenchen.de/29124/) (J. Econ. Theory 148, 2013): classificano le stesse leggi congiunte di due segnali binari, con stato binario, secondo il valore dell'informazione. Non danno estremi dell'affinità.
+- La forma chiusa del minimo per due lettori non è stata trovata: si veda la [ricerca bibliografica](../papers/prior-art-readers.md).
 - La concavità della media geometrica e Cauchy–Schwarz sono gli ingredienti classici della prova. Questi riferimenti non costituiscono una ricerca esaustiva delle formule a marginali eterogenei.
