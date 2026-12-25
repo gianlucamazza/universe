@@ -329,3 +329,5 @@ import Universe.AdaptiveGain
 import Universe.JointScope
 import Universe.PrincipalMinors
 import Universe.PsdShrink
+import Universe.FourSquares
+import Universe.CertificateCut
