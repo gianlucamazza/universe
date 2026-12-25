@@ -248,26 +248,156 @@ Vale in ogni dimensione, quindi per m qubit con n = 2^m, e per vettori non
 normalizzati. `Universe.BlockEffects.qubit_cut` resta più generale su un
 qubit, dove copre anche gli stati misti.
 
+## Ampiezze date dai quadrati
+
+[RedundancySquares.lean](../Universe/RedundancySquares.lean) toglie l'ipotesi
+che a e b siano razionali. La famiglia è la stessa, che per blocchi uguali è
+l'esempio del codice di Shor di Riedel citato in fondo; cambia solo il dominio
+delle ampiezze. L'ipotesi di rappresentazione è scritta
+nell'enunciato: le ampiezze entrano solo attraverso A = a² e B = b², razionali
+con 0 ≤ B ≤ A, e attraverso il prodotto c = ab, che resta un simbolo. Nessuno
+dei tre è richiesto essere il quadrato o il prodotto di razionali. La matrice
+ridotta di un frammento è A·E + B·O + c·X, dove E e O sono le matrici dei rami
+(1,0) e (0,1) e X è il termine misto (`Universe.RedundancySquares.reducedSq`);
+per a e b razionali è la matrice ridotta
+(`Universe.RedundancySquares.reduced_squares`). Lo scambio dei rami scambia A
+e B e lascia c.
+
+Il simbolo c non entra nella massa, perché X non ha diagonale
+(`Universe.RedundancySquares.cross_mass`,
+`Universe.RedundancySquares.symbolic_mass`), né nella somma dei due errori di
+un peso (`Universe.RedundancySquares.symbolic_error`), per ogni peso e ogni
+valore di c. La somma degli errori è la funzione
+`Universe.RedundancySquares.errorSq` dei soli quadrati: A volte la somma degli
+errori del ramo (1,0) più B volte quella del ramo (0,1). Su ampiezze razionali
+coincide con `Universe.RedundancyCount.errorOf`
+(`Universe.RedundancySquares.error_squares`) e i due conteggi sono lo stesso
+enunciato (`Universe.RedundancySquares.count_squares`). Il teorema è
+
+`Universe.RedundancySquares.redundancy_count_squares`: R(ε) = 0 se
+ε(A+B) < B; R(ε) = numero dei blocchi se B ≤ ε(A+B), ε < 1/2 e A+B > 0;
+R(ε) = m se ε ≥ 1/2.
+
+I tre casi poggiano su `Universe.RedundancySquares.reads_iff_sq`,
+`Universe.RedundancySquares.below_threshold_sq` e
+`Universe.RedundancySquares.reads_half_sq`. La prova non rifà la teoria: usa
+i teoremi di `Universe.BlockEffects` nei due rami (1,0) e (0,1), dove la
+lettura ottima è già nota, e la linearità in A e B. La soglia B/(A+B) è
+razionale anche quando a, b e V = 2ab/(a²+b²) non lo sono.
+`Universe.RedundancySquares.irrational_count_point` è l'esempio con A = 2,
+B = 1 e blocchi (2,2,1): nessun razionale ha quadrato 2, V = 2√2/3, la soglia
+è 1/3, R(33/100) = 0, R(1/3) = 3, R(1/2) = 5.
+
+Due limiti restano. Lean dimostra l'indipendenza da c per ogni c razionale.
+Che valga per c = √(AB) irrazionale segue dal fatto che è un'identità lineare
+in c a coefficienti razionali, ma i reali non sono nel nucleo e questo passo è
+in prosa. Gli effetti sono pesi razionali: per pesi reali lo stesso limite
+inferiore vale per continuità, perché la somma degli errori è lineare nel
+peso, e l'ottimo è comunque raggiunto da un peso razionale, la parità del
+blocco. Nemmeno questo è formalizzato. [I test](../tests/test_redundancy_squares.py)
+coprono il primo passo con un calcolo indipendente: le ampiezze sono elementi
+dell'anello ℚ[a,b]/(a²−A, b²−B), di cui ogni coppia reale con quei quadrati è
+immagine omomorfa, lo stato è un vettore su tutte le parole e le matrici
+ridotte sono tracce parziali. La differenza delle due matrici ridotte risulta
+razionale, l'errore ottimo di ogni frammento è certificato dallo stesso
+proiettore dei test razionali e il conteggio è il massimo su tutte le
+maschere, per ogni composizione di m da 1 a 4 e cinque coppie (A,B), fra cui
+(2,1) e (3,2). [Il codice](../universe/redundancy_squares.py) è esatto.
+
+## Frammenti di due stati qualunque e stati misti
+
+[MixedCut.lean](../Universe/MixedCut.lean) contiene due risultati parziali e
+un controesempio. Il limite è quello di Helstrom e il caso che commuta è la
+variazione totale classica: non c'è nulla di nuovo oltre alla forma senza
+radici e alla prova nel nucleo.
+
+Frammenti. Un vettore di un sistema composto è dato dalle sue fette: per ogni
+parola h della parte esclusa, il vettore u_h del frammento. La matrice
+ridotta è Σ_h |u_h⟩⟨u_h| e un effetto E sul frammento risponde
+Σ_h ⟨u_h, E u_h⟩ (`Universe.MixedCut.respU`). È l'ipotesi di
+rappresentazione: lo stato ridotto è misto ed è dato da un insieme di
+vettori. Due stati sono una lista di coppie di fette
+(`Universe.MixedCut.Slices`).
+
+`Universe.MixedCut.fragment_upper`: ogni effetto sul frammento soddisfa
+(pν′ − qν)² ≤ νν′(νν′ − |g|²), dove g = Σ_h ⟨u_h, v_h⟩ è il prodotto interno
+dei due stati globali.
+
+È l'estensione con l'identità che mancava, senza indici tensoriali: la forma
+di una somma è la somma delle forme (`Universe.MixedCut.form2_sum`) e il
+limite è `Universe.BlockEffects.two_state_bound`.
+`Universe.MixedCut.fragment_necessary` e `Universe.MixedCut.fragment_threshold`
+sono le forme con il guadagno e con l'errore: un errore ε ≤ 1/2 raggiunto da
+un frammento richiede V² ≤ 4ε(1−ε), con V la visibilità globale. La condizione
+è solo necessaria. `Universe.MixedCut.blind_pair`: su due qubit gli stati
+|00⟩+|11⟩ e |10⟩+|01⟩ sono ortogonali, quindi il limite ammette una lettura
+perfetta, ma le matrici ridotte di un qubit coincidono e nessun effetto
+guadagna nulla. È il frammento cieco dei blocchi in piccolo.
+
+Stati che commutano. Per due matrici diagonali di diagonali p e q in
+dimensione qualunque (`Universe.MixedCut.diag`), con
+`Universe.MixedCut.tv` uguale a Σ_i (p_i − q_i)⁺:
+
+`Universe.MixedCut.diagonal_cut`: un razionale t è una differenza
+raggiungibile delle due risposte esattamente quando t ≤ Σ_i (p_i − q_i)⁺.
+
+Il limite superiore vale contro ogni effetto hermitiano, non solo diagonale
+(`Universe.MixedCut.diagonal_upper`): la risposta su uno stato diagonale vede
+solo la diagonale dell'effetto (`Universe.MixedCut.tr_diag`), che sta fra zero
+e uno (`Universe.MixedCut.diag_entry`). Il proiettore diagonale sugli indici
+con p_i ≥ q_i lo raggiunge (`Universe.MixedCut.diagonal_attained`). Il
+massimo è quindi razionale e sempre raggiunto
+(`Universe.MixedCut.diagonal_maximum`): per stati che commutano estremo
+superiore e massimo coincidono, a differenza di due stati puri, dove serve un
+quadrato razionale. `Universe.MixedCut.diagonal_threshold` è la forma in ε
+per stati di uguale massa.
+
+`Universe.MixedCut.mixed_point` unisce le due parti in dimensione tre. Per
+diag(1,1,0) e diag(0,1,1), di massa due, le fette (e₀,e₂) e (e₁,e₁) sono due
+stati globali con queste matrici ridotte e prodotto interno 1. Il limite a due
+stati ammette il guadagno normalizzato 3/4, perché (3/4)² ≤ 1 − 1/4. Nessun
+effetto lo raggiunge: il taglio è la variazione totale, il massimo è 1/2 ed è
+raggiunto. Il limite attraverso il prodotto interno non è il taglio degli
+stati misti, nemmeno quando commutano.
+
+[I test](../tests/test_mixed_cut.py) confrontano le fette con il calcolo
+globale, dove l'effetto è esteso con l'identità su n·k parole e la matrice
+ridotta è la somma dei proiettori, su vettori ed effetti casuali; per gli
+stati diagonali confrontano il taglio con il massimo su tutti i proiettori
+diagonali e con effetti hermitiani casuali. [Il codice](../universe/mixed_cut.py)
+è esatto.
+
 Resta in prosa o non dimostrato:
 
-- la costruzione con r blocchi quando e è irrazionale. Richiede ampiezze
-  reali a = √(1−e), b = √e. La prova è la stessa perché ogni passaggio è
-  un'identità o una disuguaglianza polinomiale in a e b, ma Lean enuncia il
-  conteggio solo su ℚ, dove la soglia b²/(a²+b²) è razionale;
-- il taglio per due stati misti in dimensione maggiore di due. L'ottimo è
-  metà della norma di traccia della differenza, radice di un polinomio di
-  grado alto. L'effetto I/2 + λ(ρ − ρ′) dà solo un limite inferiore, e
-  `Universe.RedundancyCount.two_state_upper` non si applica. Non è dimostrato;
-- gli effetti accessibili a un frammento proprio di due stati puri qualunque.
-  Gli stati ridotti sono misti: vale il limite superiore, perché un effetto
-  locale è un effetto globale, ma questa estensione con l'identità e il
-  taglio locale non sono formalizzati. Per la famiglia a blocchi il caso
-  locale è chiuso da `Universe.RedundancyCount.reads_iff`;
+- il conteggio con ampiezze irrazionali sui reali. Lean lo enuncia attraverso
+  i quadrati razionali, con il prodotto ab come simbolo e pesi razionali; il
+  passaggio ai reali è descritto sopra e non è formalizzato. Quadrati
+  irrazionali non sono trattati: servirebbe un campo ordinato astratto, che il
+  nucleo non ha;
+- il taglio per due stati misti che non commutano in dimensione maggiore di
+  due. L'ottimo è la somma degli autovalori positivi di ρ − σ, radici di un
+  polinomio caratteristico di grado n. Per n = 2 c'è un solo radicale
+  quadratico e il taglio è `Universe.BlockEffects.qubit_cut`; per stati
+  diagonali gli autovalori sono razionali. In generale non conosciamo una
+  condizione senza radici sugli elementi, e il proiettore ottimo non è
+  razionale. Servirebbe una decisione del segno delle radici del polinomio
+  caratteristico, oppure la dualità: t è raggiungibile solo se t ≤ tr A per
+  ogni A ≥ 0 con A ≥ ρ − σ. Il verso debole è elementare, ma l'assenza di
+  scarto sui razionali richiede un argomento di densità. Nessuna delle due
+  strade è nel nucleo;
+- il taglio locale esatto di un frammento proprio di due stati puri qualunque.
+  È lo stesso problema, perché gli stati ridotti sono misti qualunque. Sono
+  dimostrati il limite necessario `Universe.MixedCut.fragment_upper` e il
+  fatto che non è sufficiente. Per la famiglia a blocchi il caso locale è
+  chiuso da `Universe.RedundancyCount.reads_iff`;
+- il legame fra le fette e gli indici tensoriali: che Σ_h ⟨u_h, E u_h⟩ sia la
+  risposta dell'effetto esteso con l'identità è la definizione di traccia
+  parziale ed è verificato solo dai test;
 - il cambio di base da u+v e u−v e l'uguaglianza delle due invarianti (2ab e
   I = 1−V²) al variare di r, verificate solo dai test;
 - la tabella iniziale al variare di tutte le coppie di stati con m e V
-  fissati. Lean dimostra i valori realizzati dalla famiglia a blocchi su ℚ e
-  i limiti universali; non l'enunciato sui reali.
+  fissati. Lean dimostra i valori realizzati dalla famiglia a blocchi e i
+  limiti universali; non l'enunciato sui reali.
 
 [I test](../tests/test_redundancy_count.py) non usano la disposizione: lo
 stato è un vettore su tutte le parole, le matrici ridotte sono tracce
