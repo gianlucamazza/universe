@@ -277,6 +277,32 @@ def test_block_states_as_two_pure_states():
         assert (1 - 2 * eps) ** 2 * scale == gap(u, v)
 
 
+def test_hadamard_gives_ghz_blocks():
+    """A Hadamard gate on every qubit turns the block state into GHZ blocks.
+
+    The result is ``a [|0..0> + |1..1>]^r + b [|0..0> - |1..1>]^r`` over the
+    blocks, the Shor-code state of Riedel (2017) when the blocks are equal.
+    The transform is the unnormalized one, so everything stays rational.
+    """
+    a, b = F(4, 5), F(3, 5)
+    for sizes in [(1,), (3,), (2, 2), (3, 3, 3), (2, 2, 1), (1, 3), (1, 1, 1)]:
+        m = sum(sizes)
+        psi = state(sizes, a, b)
+        blocks = block_masks(sizes)
+        scale = 1 << (m - len(sizes))
+        for y in range(1 << m):
+            got = sum((-1) ** (x & y).bit_count() * amp for x, amp in enumerate(psi))
+            parts = [y & block for block in blocks]
+            if all(
+                part in (0, block) for part, block in zip(parts, blocks, strict=True)
+            ):
+                ones = sum(part != 0 for part in parts)
+                want = scale * (a + (-1) ** ones * b)
+            else:
+                want = 0
+            assert got == want
+
+
 def test_fixed_marginal_parity():
     """`Universe.RedundancyCount.fixed_marginal_parity`."""
     grid = [F(0), F(1, 100), F(1, 5), F(9, 25), F(1, 2)]

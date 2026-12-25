@@ -146,8 +146,11 @@ calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² valu
 
 A [claim-by-claim review](prior-art-review.md) classifies each result as
 known, a corollary, or not found elsewhere. Not found elsewhere, and
-elementary: the attainment criterion over ℚ(i), the closed form of the
-two-reader minimum, and the block-parity redundancy spectrum.
+elementary: the attainment criterion over ℚ(i) and the closed form of the
+two-reader minimum. The block-parity states are, up to Hadamard gates, the
+Shor-code example of [Riedel (2017)](https://arxiv.org/abs/1608.05377),
+which counts one record per block; the count under an error threshold was
+[not found](prior-art-redundancy.md).
 
 The project contribution is a small explicit rational model, precise
 computable witnesses, negative examples and a machine-checked chain

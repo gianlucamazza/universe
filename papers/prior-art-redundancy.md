@@ -12,7 +12,7 @@ The repository's environment state is `u = aE + bO`, where `E` is the uniform su
 
 `H^{⊗m} u ∝ a [|0⟩^{⊗n} + |1⟩^{⊗n}]^{⊗r} + b [|0⟩^{⊗n} − |1⟩^{⊗n}]^{⊗r}`.
 
-This is Eq. (23) of Riedel's Appendix C with `α = a`, `β = b`, `M = r`, `M′ = n`: the Shor encoding of the qubit `a|0⟩ + b|1⟩`. The computation above is mine and is two lines. I checked it numerically, outside the repository, for blocks (3,3,3), (2,2,2) and (2,3) with amplitudes (4/5, 3/5); the same identity holds block by block for unequal lengths. It is not checked in Lean or in the tests.
+This is Eq. (23) of Riedel's Appendix C with `α = a`, `β = b`, `M = r`, `M′ = n`: the Shor encoding of the qubit `a|0⟩ + b|1⟩`. The computation above is mine and is two lines. I checked it numerically, outside the repository, for blocks (3,3,3), (2,2,2) and (2,3) with amplitudes (4/5, 3/5); the same identity holds block by block for unequal lengths. It is not checked in Lean.
 
 Riedel states that in this state the logical `σ_z` "is recorded redundantly (M-fold times)", one record per block of `M′` qubits, and defines the redundancy of a set of records as their number, on pairwise disjoint regions. That is the statement "the count is the number of blocks" for equal blocks and for the observable that separates `E` from `O`.
 
@@ -56,7 +56,7 @@ Overall: "extension of a known example, with an exact count under an error thres
 5. Prove the Hadamard identification in Lean or add it to the tests, since the reclassification rests on it.
 6. `researches/accesso-registri.md`: cite the classical construction for monotone access structures after verifying the two references.
 
-None of these changes is made in this commit.
+Items 1, 2, 3 and 5 were made in a later commit: claim 14 is now labelled a corollary of a known result, and `tests/test_redundancy_count.py::test_hadamard_gives_ghz_blocks` checks the identification exactly, for equal and unequal blocks. Item 4 (the text of issue #93) and item 6 (two references not yet verified) are open.
 
 ## Limits
 

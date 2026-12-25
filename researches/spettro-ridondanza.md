@@ -294,6 +294,14 @@ Il problema della ridondanza è precedente a questa costruzione, si vedano
 [Blume-Kohout e Zurek](https://arxiv.org/abs/quant-ph/0408147) e
 [Riedel](https://arxiv.org/abs/1608.05377). Il singolo blocco è legato
 agli [stati GHZ generalizzati](https://arxiv.org/abs/0707.4428).
+La famiglia non è nuova. Una porta di Hadamard su ogni qubit porta lo
+stato a blocchi in a[|0…0⟩+|1…1⟩]^⊗r + b[|0…0⟩−|1…1⟩]^⊗r, che per blocchi
+uguali è lo stato del codice di Shor dell'Eq. (8) e dell'Appendice C di
+Riedel, dove si conta un record per blocco
+([test](../tests/test_redundancy_count.py), `test_hadamard_gives_ghz_blocks`).
+Non abbiamo trovato altrove il conteggio con soglia d'errore, contro ogni
+effetto e con blocchi disuguali: si veda la
+[ricerca bibliografica](../papers/prior-art-redundancy.md).
 La soglia qui riguarda l'errore binario, senza vincoli geometrici,
 dinamici o di non disturbo. Non si rivendica priorità scientifica.
 
