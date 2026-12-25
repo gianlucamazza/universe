@@ -6,7 +6,7 @@ Which observations can an internal observer recover from a specified subset of t
 
 ## First review batch
 
-These are independently reviewable proposals against the 1.0 baseline. They can be merged in any order. Review the corrections before interpreting the new results. The final 2.0.0 release remains gated by the criteria below. The scoped research prereleases v2.0.0-rc.1, v2.0.0-rc.2 and v2.0.0-rc.3 record verified snapshots without marking unfinished milestones complete.
+These are independently reviewable proposals against the 1.0 baseline. They can be merged in any order. Review the corrections before interpreting the new results. The final 2.0.0 release remains gated by the criteria below. The scoped research prereleases v2.0.0-rc.1, v2.0.0-rc.2, v2.0.0-rc.3 and v2.0.0-rc.4 record verified snapshots without marking unfinished milestones complete.
 
 | Change                                                   | Result to review                                                                                                                    | Boundary to check                                                                                               |
 | -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
@@ -37,7 +37,7 @@ Every theorem of the 2.0 modules depends only on `propext`, `Classical.choice` a
 
 ## Release candidate
 
-The [2.0 research note](../papers/universe-2.md) summarizes the scope, hypotheses and prior art. The certificate promotion in PR #58 adds six point claims to the earlier four; a later promotion adds six more. These sixteen are the certificate of the tagged `v2.0.0-rc.2`. The tagged `v2.0.0-rc.3` adds fifteen more, one checked instance for each post-candidate module; [`release-2.0-gates.md`](release-2.0-gates.md) lists them with the reproducibility record and the items that still block a stable release. A prerelease does not waive the open parts of milestone 2, the review requirements, or the final release gates.
+The [2.0 research note](../papers/universe-2.md) summarizes the scope, hypotheses and prior art. The certificate promotion in PR #58 adds six point claims to the earlier four; a later promotion adds six more. These sixteen are the certificate of the tagged `v2.0.0-rc.2`. The tagged `v2.0.0-rc.3` adds fifteen more, one checked instance for each post-candidate module; the tagged `v2.0.0-rc.4` adds fourteen Lean modules and no certificate line; [`release-2.0-gates.md`](release-2.0-gates.md) lists them with the reproducibility record and the items that still block a stable release. A prerelease does not waive the open parts of milestone 2, the review requirements, or the final release gates.
 
 ## Release criteria
 

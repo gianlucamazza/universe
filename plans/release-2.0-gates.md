@@ -2,7 +2,7 @@
 
 This file tracks the checklist of [issue #94](https://github.com/gianlucamazza/universe/issues/94). It records evidence. It does not recommend a release: the items in the last section still block one.
 
-The tagged prerelease `v2.0.0-rc.2` has a certificate of 98 lines (82 from 1.0 and sixteen research claims) and 135 exact shared points (95 stable and 40 `research.*`). The prerelease `v2.0.0-rc.3` has 113 lines and 177 points: the 98 lines and the 135 points of the tag, unchanged in name and value, and the fifteen claims and 42 keys listed below.
+The tagged prerelease `v2.0.0-rc.2` has a certificate of 98 lines (82 from 1.0 and sixteen research claims) and 135 exact shared points (95 stable and 40 `research.*`). The prerelease `v2.0.0-rc.3` has 113 lines and 177 points: the 98 lines and the 135 points of the tag, unchanged in name and value, and the fifteen claims and 42 keys listed below. The prerelease `v2.0.0-rc.4` has the same certificate and the same points as `v2.0.0-rc.3`.
 
 ## 1. Post-candidate claims
 
@@ -42,7 +42,7 @@ What the instances do not cover:
 - `PsdDecision`: the Python elimination is not extracted from Lean; the line compares the two on three matrices and on the state and the effect of the rows above.
 - `RedundancyCount`, `BlockEffects`: one layout, `(2, 2, 1)` with amplitudes `(4/5, 3/5)`.
 - `JointScope`: added after this promotion; it holds exact counterexamples and has no certificate line or shared points. Python checks them independently in `tests/test_joint_scope.py`.
-- Fourteen modules added after `v2.0.0-rc.3` for issues #88–#92 have no certificate line, contract or shared point: `PrincipalMinors`, `PsdShrink`, `ParityReaders`, `RedundancySquares`, `MixedCut`, `FourSquares`, `CertificateCut`, `CollectiveFidelity`, `CollectiveCommuting`, `CollectiveCorrelated`, `CompletePositivity`, `CorrelatedRecords`, `ChannelOptimum`, `DirectionRisk`. They are built and audited with the rest of `Universe`, and each has its own Python tests. They are on `main` only and belong to no tagged snapshot.
+- Fourteen modules added after `v2.0.0-rc.3` for issues #88–#92 have no certificate line, contract or shared point: `PrincipalMinors`, `PsdShrink`, `ParityReaders`, `RedundancySquares`, `MixedCut`, `FourSquares`, `CertificateCut`, `CollectiveFidelity`, `CollectiveCommuting`, `CollectiveCorrelated`, `CompletePositivity`, `CorrelatedRecords`, `ChannelOptimum`, `DirectionRisk`. They are built and audited with the rest of `Universe`, and each has its own Python tests. They are in the tagged `v2.0.0-rc.4`, whose certificate is that of `v2.0.0-rc.3`.
 - `AdaptiveGain`: the instance of `Universe.AdaptiveGain.adaptive_amplitude_samples` is stated in Lean for the pair `±3/5`; Python checks the closed risk of the scaled estimator and the value of the bound, not every strategy.
 
 ## 2. Reproducibility record

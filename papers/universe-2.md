@@ -1,6 +1,6 @@
 # Universe 2.0: recovery, records and phase identification
 
-Research release candidate 2.0.0-rc.3, 23 December 2026. This note describes the
+Research release candidate 2.0.0-rc.4, 25 December 2026. This note describes the
 mathematical model implemented in the repository, not a cosmology or a
 claim of new physical laws. Arithmetic in the kernel is exact over
 Gaussian rationals. A general Lean theorem is not a proof of Python
@@ -174,7 +174,9 @@ Six of the point claims, with type contracts and perturbation tests, are in
 [PR #58](https://github.com/gianlucamazza/universe/pull/58). The six after
 them cover two and three unequal readers, Shapley contributions, the
 unknown gain, noise channels and qutrit effects.
-All previously printed keys are retained.
+All previously printed keys are retained. The fourth candidate, `v2.0.0-rc.4`,
+has the same certificate and the same points as the third: the fourteen Lean
+modules it adds have no certificate line, contract or shared point.
 
 Run `./check-pythons.sh` (Python 3.11 and 3.14), the pinned Lean
 toolchain, `lake env lean Audit.lean`, and `lake exe points | diff - points.txt`. The audit checks the transitive axioms of every theorem declaration rooted at the Universe namespace. Lean's standard
@@ -198,7 +200,10 @@ tracked in [the 2.0 plan](../plans/universe-2.md) and
 the third candidate contains [multi-record noise](../researches/rumore-registri.md),
 [block effects and threshold cuts](../researches/spettro-ridondanza.md)
 and [general-dimensional calibration uniqueness](../researches/effetti-dimensione.md).
-The threshold cut for mixed states above dimension two,
-the principal-minor criterion above dimension three, the review of the
+The fourth candidate adds the principal-minor criterion in any dimension
+(`Universe.PrincipalMinors.psd_iff_minors`), the threshold cut for commuting
+mixed states (`Universe.MixedCut.diagonal_cut`) and the modules listed in
+[the release gates](../plans/release-2.0-gates.md). The threshold cut for
+noncommuting mixed states above dimension two, the review of the
 latest certificate promotion and an independent external review of novelty
 remain open.
