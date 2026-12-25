@@ -60,6 +60,8 @@ jobs:
       - run: lake env lean Audit.lean
       # The bridge: Lean prints the rational points from its own definitions.
       - run: lake exe points | diff - points.txt
+      # The same for positivity: Lean prints its verdicts on shared exact cases.
+      - run: lake exe psdcases | diff - psd-cases.txt
 
   descent:
     runs-on: ubuntu-latest

@@ -67,7 +67,7 @@ decisione».
 
 - La prova del qutrit limita le coordinate di un effetto in `[−1/2, 1/2]` e sceglie pesi fissi, con il divisore 32. In dimensione `n` i limiti servirebbero per ogni coppia, e il divisore crescerebbe con `n`. Qui non si limita nulla: i pesi negativi passano dall'altro lato dell'uguaglianza e si divide per la somma dei pesi, che dipende da `E`.
 - Non servono i complementi `I − B`. Compaiono solo le calibrazioni.
-- Il criterio specifico dei sette minori resta quello del qutrit. In dimensione generale la positività si decide con l’eliminazione di Schur, dimostrata corretta in `Universe.PsdDecision.psd_iff`. L’equivalenza con i minori principali è dimostrata solo per `n = 2` e `n = 3`.
+- Il criterio specifico dei sette minori resta quello del qutrit. In dimensione generale la positività si decide con l’eliminazione di Schur, dimostrata corretta in `Universe.PsdDecision.psd_iff`. L’equivalenza con i minori principali è scritta per esteso per `n = 2` e `n = 3`, e dimostrata per ogni `n` in `Universe.PrincipalMinors.psd_iff_minors`.
 - Le due risposte di `Universe.EffectsDimension.fewer_not_enough` sono solo additive. Con la traccia nota, `Universe.StateMinimality.grid_lower_bound` le dà normalizzate e non negative, come nel qutrit.
 
 Per `n = 3` il risultato del qutrit si ritrova. Le nove coordinate si immergono nelle matrici 3×3, gli effetti corrispondono agli effetti, e le nove calibrazioni del qutrit sono `I` più otto delle nove della griglia. Da qui l'unicità del qutrit è ridimostrata a partire da quella generale. Il qubit è il blocco `{0, 1}` del qutrit, come nella nota precedente.
@@ -121,8 +121,8 @@ Il codice Python è [`universe/effects_dimension.py`](../universe/effects_dimens
 
 Limiti:
 
-- Il converso della positività è formalizzato in `Universe.EffectsState.psd_response_iff`. La funzione `Universe.PsdDecision.psd` è una trascrizione in Lean dell'eliminazione, dimostrata corretta. La funzione Python `is_psd` non è estratta da Lean: riduce la matrice invece di tenere una lista di indici attivi, e la sua uguaglianza con `Universe.PsdDecision.psd` è controllata dai test, non dimostrata.
-- Non c'è un criterio con i minori in dimensione `n`. Nel nucleo non è definito il determinante di ordine `n`. I casi `n = 2` e `n = 3` sono `Universe.PsdDecision.minors_two` e `Universe.PsdDecision.minors_three`.
+- Il converso della positività è formalizzato in `Universe.EffectsState.psd_response_iff`. La funzione `Universe.PsdDecision.psd` è una trascrizione in Lean dell'eliminazione, dimostrata corretta. La funzione Python `is_psd` non è estratta da Lean: riduce la matrice invece di tenere una lista di indici attivi. La sua ricorsione è riscritta in Lean come `Universe.PsdShrink.shrink`, uguale a `Universe.PsdDecision.psd` per `Universe.PsdShrink.shrink_eq_psd`. Che il testo Python calcoli `shrink` è controllato dai test, non dimostrato.
+- Il criterio con i minori in dimensione `n` è `Universe.PrincipalMinors.psd_iff_minors`, con il determinante `Universe.PrincipalMinors.det`. Del determinante è dimostrato solo quanto serve: non il prodotto, non la trasposta, non l'uguaglianza con la somma sulle permutazioni. I casi `n = 2` e `n = 3` sono `Universe.PsdDecision.minors_two` e `Universe.PsdDecision.minors_three`.
 - `Universe.EffectsDimension.fewer_not_enough` dà due risposte additive. Non dice che siano non negative. Con i proiettori diagonali come calibrazioni, togliere un `Πk` cambia anche `f(I)`: in quel caso le due risposte non possono essere entrambe normalizzate. Il limite inferiore per gli stati è `Universe.StateMinimality.grid_lower_bound`.
 - Il numero `n²` è il numero delle posizioni della griglia. Che le calibrazioni siano distinte segue da `Universe.EffectsDimension.fewer_not_enough`, ma non è enunciato a parte.
 - Il legame con il qubit passa dal qutrit, tramite `Universe.EffectsQutrit.embed_valid` e `Universe.EffectsQutrit.restrict_qubit`. Non c'è un lemma diretto per `n = 2`.
@@ -140,8 +140,8 @@ Il contributo della nota è la verifica formale, senza Mathlib, su `ℚ(i)` e pe
 
 ## Che cosa resta aperto
 
-- L’equivalenza della positività con tutti i minori principali per `n > 3`. Richiede il determinante di ordine `n`, che nel nucleo non c'è.
-- Un legame dimostrato, non solo provato sui campioni, fra la funzione Python `is_psd` e `Universe.PsdDecision.psd`.
+- Che i minori principali di una matrice hermitiana qualsiasi siano reali. Serve il determinante della trasposta coniugata, che nel nucleo non c'è. Il criterio è enunciato sulla parte reale.
+- Un legame dimostrato fra il testo Python di `is_psd` e una funzione Lean. Servirebbe una semantica formale di Python, o l'estrazione del codice da Lean. Il legame ottenuto è descritto nella sezione «Minori in ogni dimensione e forma di Python».
 - La derivazione delle calibrazioni dallo stato.
 - Il passaggio dagli effetti razionali a quelli reali, che richiede un'ipotesi in più.
 
@@ -191,16 +191,62 @@ La prova è un conteggio di dimensioni senza algebra lineare di libreria. `Unive
 
 **Decisione eseguibile.** `Universe.PsdDecision.psd` è una funzione calcolabile su `Matrix n`: controlla l'hermiticità (`Universe.PsdDecision.hermB`), poi elimina su una lista di indici attivi (`Universe.PsdDecision.elim`). Un pivot negativo rifiuta. Un pivot nullo richiede che la colonna sia nulla (`Universe.PsdDecision.zeroCol`). Un pivot positivo passa al residuo di Schur (`Universe.PsdDecision.schur`). `Universe.PsdDecision.psd_iff` dimostra che `psd A = true` equivale a `Universe.EffectsState.PSD`, nei due versi, matrici singolari comprese. Usa `Universe.EffectsState.zero_column`, `Universe.EffectsState.schur_psd` e `Universe.EffectsState.schur_zero_col`, che ora sono pubblici. `Universe.PsdDecision.effect_iff` decide `Universe.EffectsDimension.Valid`, e `Universe.PsdDecision.state_iff` con `Universe.PsdDecision.response_state_iff` decide il criterio di stato.
 
-Vanno tenute distinte tre cose. Il teorema matematico è `Universe.EffectsState.psd_trace_nonneg`. La correttezza dell'algoritmo è `Universe.PsdDecision.psd_iff`, e riguarda la funzione Lean. La funzione Python `is_psd` è un'altra implementazione della stessa eliminazione: i test la confrontano con una trascrizione di `Universe.PsdDecision.psd` e con i minori principali.
+Vanno tenute distinte tre cose. Il teorema matematico è `Universe.EffectsState.psd_trace_nonneg`. La correttezza dell'algoritmo è `Universe.PsdDecision.psd_iff`, e riguarda la funzione Lean. La funzione Python `is_psd` è un'altra implementazione della stessa eliminazione: i test la confrontano con una trascrizione di `Universe.PsdDecision.psd` e con i minori principali. La sua forma ricorsiva è trattata più sotto.
 
-**Minori principali.** `Universe.PsdDecision.minors_two`: per `n = 2` la positività equivale a hermiticità, diagonale non negativa e `|A₀₁|² ≤ A₀₀ A₁₁`. `Universe.PsdDecision.minors_three` e `Universe.PsdDecision.minors_three_matrix`: per `n = 3` equivale ai sette minori di `Universe.EffectsQutrit.Pos`. `Universe.PsdDecision.psd_two` e `Universe.PsdDecision.psd_three` lo dicono per l'eliminazione, e `Universe.PsdDecision.psd_three_state` la confronta con `Universe.EffectsQutrit.state_iff`. Per `n > 3` l'equivalenza non è dimostrata.
+**Minori principali.** `Universe.PsdDecision.minors_two`: per `n = 2` la positività equivale a hermiticità, diagonale non negativa e `|A₀₁|² ≤ A₀₀ A₁₁`. `Universe.PsdDecision.minors_three` e `Universe.PsdDecision.minors_three_matrix`: per `n = 3` equivale ai sette minori di `Universe.EffectsQutrit.Pos`. `Universe.PsdDecision.psd_two` e `Universe.PsdDecision.psd_three` lo dicono per l'eliminazione, e `Universe.PsdDecision.psd_three_state` la confronta con `Universe.EffectsQutrit.state_iff`. Per ogni `n` l'equivalenza è nella sezione che segue.
 
 **Codice e test.** `bump`, `box_state` e `perturbation_pair` in [`universe/effects_dimension.py`](../universe/effects_dimension.py) costruiscono gli spostamenti e le coppie di stati. [`tests/test_state_minimality.py`](../tests/test_state_minimality.py) li controlla per `n` da 1 a 4 con un oracolo indipendente, il determinante di Leibniz di ogni minore principale. Controlla il margine, il bordo esatto della positività, gli ingressi malformati, il caso `n = 1`, i casi singolari e con pivot nullo, e per `n = 2, 3` costruisce due stati che una famiglia casuale di meno di `n² − 1` effetti non distingue. Sono controlli finiti.
 
 Nulla di questo è nuovo. Che uno stato di dimensione `n` abbia `n² − 1` parametri reali, e che servano altrettante medie per fissarlo, è il conteggio standard della tomografia. Il criterio di Sylvester e l'eliminazione di Schur sono classici. Il contributo è la verifica formale sui razionali di Gauss, senza Mathlib.
+
+## Minori in ogni dimensione e forma di Python
+
+I moduli sono [`Universe/PrincipalMinors.lean`](../Universe/PrincipalMinors.lean) e [`Universe/PsdShrink.lean`](../Universe/PsdShrink.lean). Non usano Mathlib e dipendono solo da `propext`, `Classical.choice` e `Quot.sound`.
+
+**Determinante.** `Universe.PrincipalMinors.det` prende una lista di indici di riga e una lista di colonne, e sviluppa lungo la prima riga con `Universe.PrincipalMinors.lap`, la somma di Laplace a segni alterni. Vale 1 su due liste vuote e 0 su liste di lunghezza diversa. È la definizione ricorsiva usuale, senza permutazioni. `Universe.PrincipalMinors.minor` è il minore principale di `A` su una lista di indici `s`: righe `s`, colonne di `A` nello stesso ordine. `Universe.PrincipalMinors.minor_one` e `Universe.PrincipalMinors.minor_pair` sono gli ordini uno e due, e `Universe.PrincipalMinors.minor_three` dice che all'ordine tre è `Universe.EffectsQutrit.det`.
+
+Del determinante sono dimostrate tre proprietà, tutte nelle colonne. È lineare in ogni colonna (`Universe.PrincipalMinors.det_lin`). Si annulla su due colonne uguali adiacenti (`Universe.PrincipalMinors.det_rep`): nello sviluppo i due termini che le contengono si cancellano, e gli altri si annullano per induzione. Da queste due segue che lo scambio di due colonne adiacenti cambia il segno (`Universe.PrincipalMinors.swap`), quindi che due colonne uguali in posizioni qualsiasi danno zero (`Universe.PrincipalMinors.rep_far`), quindi che sommare alle altre colonne un multiplo della prima non cambia nulla (`Universe.PrincipalMinors.shear_all`). Queste conseguenze sono enunciate per una funzione qualsiasi con le due proprietà `Universe.PrincipalMinors.Lin` e `Universe.PrincipalMinors.Rep`.
+
+**Identità di Schur.** `Universe.PrincipalMinors.minor_schur`: se `A` è hermitiana e `A k k ≠ 0`, allora
+
+```
+minor A (k :: s) = A k k · minor (schur A k) s
+```
+
+dove `schur A k` è il residuo di `Universe.PsdDecision.schur`. Si sottrae dalle colonne di `s` il multiplo della colonna `k` che azzera la riga `k`; il minore non cambia, e lo sviluppo lungo la riga `k` ha un solo termine (`Universe.PrincipalMinors.det_pivot`). Le colonne ottenute sono quelle del residuo.
+
+**Criterio.** `Universe.PrincipalMinors.psd_iff_minors`: per ogni `n`, una matrice razionale di Gauss `A` è semidefinita positiva se e solo se è hermitiana e `0 ≤ Re (minor A t)` per ogni sottolista `t` di `List.finRange n`. Le sottoliste sono le liste crescenti di indici: i `2ⁿ` minori principali, ciascuno una volta, compreso quello vuoto che vale 1. Non ci sono altre ipotesi.
+
+I due versi sono la stessa eliminazione.
+
+- `Universe.PrincipalMinors.psd_minor`: se `A` è positiva, `minor A s` è reale e non negativo per ogni lista `s`, in qualsiasi ordine e anche con ripetizioni. Se il pivot è nullo la colonna è nulla per `Universe.EffectsState.zero_column`, e il minore è zero per `Universe.PrincipalMinors.lin_zero`. Se è positivo si usa l'identità di Schur e `Universe.EffectsState.schur_psd`.
+- `Universe.PrincipalMinors.minors_elim`: se `A` è hermitiana e i minori sulle sottoliste della lista attiva sono non negativi, l'eliminazione `Universe.PsdDecision.elim` accetta. Il minore di ordine uno dà il pivot non negativo. Con pivot nullo, il minore di ordine due `A k k · A i i − |A i k|²` azzera la colonna. Con pivot positivo, l'identità di Schur passa l'ipotesi al residuo. Poi si conclude con `Universe.PsdDecision.elim_iff`.
+
+`Universe.PrincipalMinors.minors_real` aggiunge che, se il criterio vale, tutti i minori sono reali. `Universe.PrincipalMinors.minorsB` è il criterio come funzione booleana, con le sottoliste di `Universe.PrincipalMinors.subs`. `Universe.PrincipalMinors.minorsB_iff` dice che decide la positività, e `Universe.PrincipalMinors.psd_eq_minorsB` che è la stessa funzione di `Universe.PsdDecision.psd`.
+
+I soli minori di testa non bastano. `Universe.PrincipalMinors.leading_not_enough`: `diag(0, −1)`, in `Universe.PrincipalMinors.lead`, ha minori di testa `1, 0, 0` e non è positiva, perché il minore sull'indice 1 è `−1`.
+
+**La forma di Python.** `is_psd` in [`universe/effects_dimension.py`](../universe/effects_dimension.py) non tiene una lista di indici attivi. Controlla l'hermiticità, guarda l'elemento `(0, 0)` e richiama sé stessa su una matrice più piccola di uno: il blocco `a[1:][1:]` se il pivot è nullo e la prima riga è nulla, il complemento di Schur `a[i][j] − a[i][0] a[0][j] / a[0][0]` se il pivot è positivo. `Universe.PsdShrink.shrink` è questa ricorsione scritta in Lean passo per passo, sulla dimensione, con `Universe.PsdShrink.tail`, `Universe.PsdShrink.reduce` e `Universe.PsdShrink.zeroRow`. Anche qui l'hermiticità è ricontrollata a ogni livello, e il complemento è scritto con lo stesso ordine dei prodotti.
+
+`Universe.PsdShrink.shrink_eq_psd`: per ogni `n` e ogni matrice, hermitiana o no, `shrink n A = psd A`. `Universe.PsdShrink.shrink_iff`: `shrink n A = true` equivale a `Universe.EffectsState.PSD`. La prova non ripassa dalla forma quadratica. Su una matrice con la prima riga nulla, eliminare sugli indici successivi è eliminare sul blocco (`Universe.PsdShrink.tail_elim`), e per una matrice hermitiana il complemento di Python è il blocco del residuo (`Universe.PsdShrink.tail_schur`). `Universe.PsdShrink.shrink_elim` mette insieme i due passi per induzione sulla dimensione.
+
+Il legame ottenuto è di questo tipo, e non di più. Sono dimostrati tre fatti su funzioni Lean: `psd`, `shrink` e `minorsB` sono la stessa funzione booleana, e decidono la positività. Non è dimostrato nulla sul testo Python. Che `is_psd` calcoli `shrink` si legge accostando i due testi, che hanno gli stessi rami nello stesso ordine, e si controlla su casi condivisi. La funzione Python in più convalida l'ingresso e solleva un'eccezione su ingressi malformati; `shrink` è definita solo su matrici quadrate di razionali di Gauss.
+
+**Casi condivisi.** `lake exe psdcases`, con sorgente [`PsdCases.lean`](../PsdCases.lean), stampa [`psd-cases.txt`](../psd-cases.txt): 301 matrici di dimensione da 0 a 5, generate in Lean da una ricorrenza lineare fissa. Ci sono matrici hermitiane con la diagonale spostata, matrici di Gram di ogni rango, matrici di Gram con una diagonale perturbata di `±1/7` e di `±1/1000000007`, pivot nulli con riga nulla e non nulla, matrici non hermitiane. Ogni riga porta la matrice, i tre verdetti calcolati da Lean e il determinante `minor A (List.finRange n)`. `./check.sh` confronta il file con una nuova stampa. [`tests/test_psd_cases.py`](../tests/test_psd_cases.py) legge il file e su ogni matrice esegue `is_psd` e un oracolo senza eliminazione, i minori principali come somme sulle permutazioni. Confronta i verdetti, e confronta il determinante stampato da Lean con la somma sulle permutazioni. Controlla anche che i casi coprano i rami: accettati singolari, accettati con pivot nullo, rifiutati con determinante non negativo, rifiutati con tutti i minori di testa non negativi. 118 dei 301 casi sono rifiutati. Sono controlli finiti.
+
+**Che cosa non è fatto.**
+
+- Non è dimostrato che i minori principali di una matrice hermitiana qualsiasi siano reali. È vero, ma richiede che il determinante della trasposta coniugata sia il coniugato del determinante, cioè lo sviluppo lungo una colonna, che non c'è. Per questo il criterio è enunciato con `Re`. Per le matrici positive, e quindi per quelle che soddisfano il criterio, la parte immaginaria è zero per `Universe.PrincipalMinors.minors_real`. Nei 301 casi i determinanti delle matrici hermitiane sono reali.
+- Del determinante mancano il prodotto, la trasposta, l'alternanza nelle righe e l'uguaglianza con la somma sulle permutazioni. Quest'ultima è controllata sui 301 casi, non dimostrata.
+- Non è enunciato il criterio di Sylvester per le matrici definite positive, con i soli minori di testa strettamente positivi.
+- Il criterio non è un algoritmo utile: i minori sono `2ⁿ`. La decisione resta l'eliminazione.
+- Il legame con Python non è una prova sul codice Python. Servirebbe una semantica formale del linguaggio, o codice estratto da Lean.
+
+Nulla di questo è nuovo. Lo sviluppo di Laplace, la formula del determinante con il complemento di Schur e il criterio dei minori principali per le matrici semidefinite sono nei manuali di algebra lineare, per esempio Horn e Johnson, _Matrix Analysis_. Il contributo è la verifica formale sui razionali di Gauss, senza Mathlib e senza radici.
 
 ## Fonti
 
 - P. Busch, «Quantum states and generalized observables: a simple proof of Gleason's theorem», _Phys. Rev. Lett._ 91, 120403 (2003), arXiv:quant-ph/9909073.
 - C. M. Caves, C. A. Fuchs, K. K. Manne, J. M. Renes, «Gleason-type derivations of the quantum probability rule for generalized measurements», _Found. Phys._ 34, 193 (2004), arXiv:quant-ph/0306179.
 - A. M. Gleason, «Measures on the closed subspaces of a Hilbert space», _J. Math. Mech._ 6, 885 (1957).
+- R. A. Horn, C. R. Johnson, _Matrix Analysis_, seconda edizione, Cambridge University Press (2013).

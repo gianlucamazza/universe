@@ -328,3 +328,4 @@ import Universe.KrausChannels
 import Universe.AdaptiveGain
 import Universe.JointScope
 import Universe.PrincipalMinors
+import Universe.PsdShrink

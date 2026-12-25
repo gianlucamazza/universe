@@ -15,3 +15,7 @@ root = "Main"
 
 [[lean_lib]]
 name = "Contracts"
+
+[[lean_exe]]
+name = "psdcases"
+root = "PsdCases"
