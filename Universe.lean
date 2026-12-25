@@ -329,6 +329,10 @@ import Universe.PsdDecision
 import Universe.StateMinimality
 import Universe.KrausChannels
 import Universe.AdaptiveGain
+import Universe.CompletePositivity
+import Universe.CorrelatedRecords
+import Universe.ChannelOptimum
+import Universe.DirectionRisk
 import Universe.JointScope
 import Universe.PrincipalMinors
 import Universe.PsdShrink
