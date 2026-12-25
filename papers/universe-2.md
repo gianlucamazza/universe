@@ -142,12 +142,17 @@ calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² valu
 - Le and Olaya-Castro (2019), [Strong Quantum Darwinism and Strong Independence](https://arxiv.org/abs/1803.08936), with their [2021 reply to a comment](https://arxiv.org/abs/2101.10756), which concedes that one expression for strong independence was only necessary: objectivity of quantum records is not merely collective distinguishability.
 - Miatto, Piché, Brougham and Boyd (2014), [The optimal bound of quantum erasure with limited means](https://arxiv.org/abs/1410.2313): the bound F + 2√D for a two-dimensional accessible space.
 - Busch (2003), [Quantum states and generalized observables: a simple proof of Gleason's theorem](https://arxiv.org/abs/quant-ph/9909073), and Caves, Fuchs, Manne and Renes (2004), [Gleason-Type Derivations of the Quantum Probability Rule for Generalized Measurements](https://arxiv.org/abs/quant-ph/0306179): additivity on effects gives the trace rule, also for qubits and over rational fields.
+- de Oliveira, Ishii and Lin (2021), [Robust Aggregation of Correlated Information](https://arxiv.org/abs/2106.00088): with known marginal experiments and an unknown joint law, the least informative joint experiment for a binary state is the Blackwell supremum of the marginals. This gives the largest joint affinity of readers with fixed individual errors; the smallest one for two readers was [not found](prior-art-readers.md).
+- Börgers, Hernando-Veciana and Krähmer (2013), [When are Signals Complements or Substitutes?](https://mpra.ub.uni-muenchen.de/29124/): the same joint laws of two binary signals, classified by the value of information.
 - Ay, Polani and Virgo (2019), [Information Decomposition based on Cooperative Game Theory](https://arxiv.org/abs/1910.05979): cooperative-game allocations of information precede the reader contribution on `main`.
 
 A [claim-by-claim review](prior-art-review.md) classifies each result as
 known, a corollary, or not found elsewhere. Not found elsewhere, and
-elementary: the attainment criterion over ℚ(i), the closed form of the
-two-reader minimum, and the block-parity redundancy spectrum.
+elementary: the attainment criterion over ℚ(i) and the closed form of the
+two-reader minimum. The block-parity states are, up to Hadamard gates, the
+Shor-code example of [Riedel (2017)](https://arxiv.org/abs/1608.05377),
+which counts one record per block; the count under an error threshold was
+[not found](prior-art-redundancy.md).
 
 The project contribution is a small explicit rational model, precise
 computable witnesses, negative examples and a machine-checked chain
