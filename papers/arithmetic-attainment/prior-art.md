@@ -8,13 +8,13 @@ Result in one line: no source was found that states the criterion, the descent l
 
 ## Claims examined
 
-| Id  | Statement in `main.tex`                                                                                                                                             |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| T1  | Theorem 1.1 and 4.1. For `C` over `ℚ(i)` (or over `F ⊄ ℝ`, `F̄ = F`), the supremum of `\|tr(UC)\|²` over `U_n(F)` is `t = ‖C‖₁²`, and is attained iff `t` is a norm. |
-| T2  | Theorem 1.2 (descent). `B` positive semidefinite, `B² ∈ M_n(F)`, `tr B ∈ F` imply `B ∈ M_n(F)`.                                                                     |
-| T3  | Theorems 1.3 and 6.1. `t^r = d(V) d(im C)` in `F₀ˣ/N(Fˣ)`; for invertible `C` of odd size, attained iff `t ∈ F`; obstruction in every even size.                    |
-| T4  | Theorem 5.1. A rational unitary is a maximum iff `c̄·WC` is positive semidefinite; then it is a maximum over `U(n)`.                                                 |
-| T5  | Proposition 7.1. Norms from `ℚ(i, √2)`: primes `p ≡ 7 (mod 8)` to even power.                                                                                       |
+| Id  | Statement in `main.tex`                                                                                                                                                                  |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| T1  | Theorem 1.1 and 4.1. For `C` over `ℚ(i)` (or over `F ⊄ ℝ`, `F̄ = F`), the supremum of `\|tr(UC)\|²` over `U_n(F)` is `t = ‖C‖₁²`, and is attained iff `t` is a norm.                      |
+| T2  | Theorem 1.2 (descent). `B` positive semidefinite, `B² ∈ M_n(F)`, `tr B ∈ F` imply `B ∈ M_n(F)`.                                                                                          |
+| T3  | Theorems 1.3 and 6.1. `t^r = d(V) d(im C)` in `F₀ˣ/N(Fˣ)`; for invertible `C` of odd size, attained iff `t ∈ F`; obstruction in every even size.                                         |
+| T4  | Theorem 5.1. With `c = tr(WC) ≠ 0`, a rational unitary `W` is a maximum iff `c̄·WC` is positive semidefinite; then it is a maximum over `U(n)`. With `c = 0` it is a maximum iff `C = 0`. |
+| T5  | Proposition 7.1. Norms from `ℚ(i, √2)`: primes `p ≡ 7 (mod 8)` to even power.                                                                                                            |
 
 ## Queries
 
