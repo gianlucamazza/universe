@@ -91,9 +91,10 @@ $B^2\in\M_n(F)$ and $\tr B\in F$, then $B\in\M_n(F)$.
 \end{theorem}
 
 For diagonal $B$ and $F=\Q$ this says that if a sum of nonnegative square roots of
-rational numbers is rational, then each of them is rational. That is classical and belongs to the circle of
-results of Besicovitch~\cite{Besicovitch} and Mordell~\cite{Mordell} on linear independence of
-radicals. Theorem~\ref{thm:descent} is a matrix form of it. Both hypotheses are needed:
+rational numbers is rational, then each of them is rational. That is classical. It follows from the linear independence
+over $\Q$ of the square roots of distinct squarefree positive integers, a special case of the theorems of
+Besicovitch~\cite{Besicovitch} and Mordell~\cite{Mordell} on radicals, because the coefficients
+are nonnegative. Theorem~\ref{thm:descent} is a matrix form of it. Both hypotheses are needed:
 $B=\sqrt2\,I$ has a rational square but an irrational trace, and
 $B=\operatorname{diag}(\sqrt2,-\sqrt2)$ has a rational square and trace zero but is not positive.
 
@@ -122,7 +123,9 @@ the supremum is always approached, it sets no limit on what can be recovered phy
 \subsection*{Status of the claims}
 The formula \eqref{eq:trace}, the density of rational unitaries, and the extension of isometries are known, and we include short proofs only
 where the exact form is needed. We have not found Theorems~\ref{thm:main}, \ref{thm:descent} and~\ref{thm:odd} in the
-literature. Our search was limited and we make no claim of priority. Section~\ref{sec:lean} says exactly which
+literature. Our search covered square roots and polar factors over subfields, rational orthogonal and
+unitary groups, Hermitian forms over number fields, and exact synthesis. It was limited and we make no
+claim of priority. Section~\ref{sec:lean} says exactly which
 statements are machine-checked.
 
 \section{Preliminaries}\label{sec:prelim}
@@ -172,7 +175,10 @@ $1+K_k$ is invertible because $K_k$ has purely imaginary eigenvalues, so
 $U_k=(1-K_k)(1+K_k)^{-1}\in\U_n(F)$ converges to $\omega U$.
 \end{proof}
 
-For $F=\Q(i)$, density in $\U(n)$ itself is due to Schmutz~\cite{Schmutz}. A phase does not change
+The Cayley transform is the classical way to produce rational orthogonal matrices \cite{LiebeckOsborne}, and the
+same argument gives the density of $\mathrm{SO}_n(\Q)$ in $\mathrm{SO}(n)$ \cite[Proposition~8]{Dokovic}. For
+$F=\Q(i)$, approximation of unitary matrices by elements of $\U_n(\Q(i))$ is treated by Schmutz~\cite{Schmutz}.
+% AUTHOR: the statement of Schmutz was checked against the abstract only; read the paper before submission. A phase does not change
 $\abs{\tr(UC)}$, so Lemma~\ref{lem:density} and \eqref{eq:trace} give the following.
 
 \begin{corollary}\label{cor:sup}
@@ -285,6 +291,9 @@ $\U(n)$, so $W$ is a maximum over $\U(n)$. Finally $C^\dagger C=M^\dagger M=\abs
 
 For a subspace $V\subset F^n$ with basis matrix $P$, let $\disc(V)\in\Fr^\times/\N(F^\times)$ be the class
 of $\det(P^\dagger P)$. Changing the basis multiplies this by a norm, so $\disc(V)$ is well defined. In particular $\disc(F^n)=1$, and we set $\disc(0)=1$.
+This is the discriminant of the Hermitian form restricted to $V$. Over a number field it is, with the dimension and the
+signatures, a complete invariant of Hermitian forms, by Landherr's theorem \cite{Landherr}; see \cite{Scharlau}. The dependence on parity
+found below also appears in a different problem, the realization of complex hyperbolic groups over a field \cite{CanoCastroGusevskii}.
 
 \begin{theorem}\label{thm:disc}
 Let $C\in\M_n(F)$ have rank $r\ge1$, let $V=(\ker C)^\perp$, and suppose $t=t(C)\in F$. Then
@@ -412,11 +421,23 @@ AI assistants were used in the exploration of the problem, in writing the Lean p
 \bibitem{Besicovitch}
 A.~S. Besicovitch, \emph{On the linear independence of fractional powers of integers}, J. London Math. Soc. \textbf{15} (1940), 3--6.
 
+\bibitem{CanoCastroGusevskii}
+A. Cano, H. Castro and N. Gusevskii, \emph{Splitting fields of complex hyperbolic groups: matrix extraction, Hermitian descent, and spectral fields}, preprint (2026). \href{https://arxiv.org/abs/2610.10894}{arXiv:2610.10894}.
+
+\bibitem{Dokovic}
+D.~\v{Z}. \DJ okovi\'c, S. Severini and F. Sz\"oll\H{o}si, \emph{Rational orthogonal versus real orthogonal}, Electron. J. Linear Algebra \textbf{18} (2009), 649--673. \href{https://arxiv.org/abs/0903.2853}{arXiv:0903.2853}.
+
 \bibitem{GilesSelinger}
 B. Giles and P. Selinger, \emph{Exact synthesis of multiqubit Clifford+$T$ circuits}, Phys. Rev. A \textbf{87} (2013), 032332. \href{https://arxiv.org/abs/1212.0506}{arXiv:1212.0506}.
 
 \bibitem{Higham}
 N.~J. Higham, \emph{Functions of Matrices: Theory and Computation}, SIAM, Philadelphia, 2008.
+
+\bibitem{Landherr}
+W. Landherr, \emph{\"Aquivalenz Hermitescher Formen \"uber einem beliebigen algebraischen Zahlk\"orper}, Abh. Math. Sem. Univ. Hamburg \textbf{11} (1936), 245--248.
+
+\bibitem{LiebeckOsborne}
+H. Liebeck and A. Osborne, \emph{The generation of all rational orthogonal matrices}, Amer. Math. Monthly \textbf{98} (1991), 131--133.
 
 \bibitem{Mathlib}
 The mathlib Community, \emph{The Lean mathematical library}, Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
@@ -426,6 +447,9 @@ L.~J. Mordell, \emph{On the linear independence of algebraic numbers}, Pacific J
 
 \bibitem{Lean}
 L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, Automated Deduction -- CADE 28, LNCS 12699 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{Scharlau}
+W. Scharlau, \emph{Quadratic and Hermitian Forms}, Grundlehren der mathematischen Wissenschaften 270, Springer, Berlin, 1985.
 
 \bibitem{Schmutz}
 E. Schmutz, \emph{Rational points on the unit sphere}, Cent. Eur. J. Math. \textbf{6} (2008), 482--487. \href{https://doi.org/10.2478/s11533-008-0038-4}{doi:10.2478/s11533-008-0038-4}.
