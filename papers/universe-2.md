@@ -117,8 +117,9 @@ symmetric law mixing is not a demonstration of a physical noise channel.
 See [three readers](../researches/tre-lettori.md),
 [independence](../researches/indipendenza-lettori.md) and
 [decoder robustness](../researches/robustezza-decodificatori.md).
-A precise order-independent allocation of information and heterogeneous
-individual errors are research tasks, not results of this release.
+Order-independent allocation and unequal errors are covered by
+`Universe.ShapleyReaders.readers_share` and `Universe.TwoUnequalReaders.least_cut`.
+See the [candidate audit](candidate-audit.md) for the scope of the minimum.
 
 ## 5. Measurement
 
