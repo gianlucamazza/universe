@@ -1,4 +1,4 @@
-"""Certificato eseguibile del primo universo. Stampa 113 righe.
+"""Certificato eseguibile del primo universo. Stampa 127 righe.
 
 Una riga algebrica è dimostrata quando il resto è zero e l'espansione
 libera dei cofattori ridà il polinomio. Le righe della sezione Tempo non
@@ -1472,6 +1472,7 @@ def research_theorems() -> list[Theorem]:
     except (ValueError, ArithmeticError) as reason:
         for line in research_lines:
             add("Ricerca 2.0", line, False, str(reason))
+        proven.extend(batch_theorems())
         return proven
     visibility = research["research.visibility"].re
     add(
@@ -1786,7 +1787,24 @@ def research_theorems() -> list[Theorem]:
         and realized.flat == (True, False),
     )
 
+    proven.extend(batch_theorems())
     return proven
+
+
+def batch_theorems() -> list[Theorem]:
+    from universe import batch_points as batch
+
+    try:
+        values = batch.batch_points()
+    except (ValueError, ArithmeticError) as reason:
+        return [
+            Theorem("Ricerca 2.0", label, False, str(reason))
+            for label, _ in batch.CLAIMS.values()
+        ]
+    return [
+        Theorem("Ricerca 2.0", label, values.get(key) == target)
+        for key, (label, target) in batch.CLAIMS.items()
+    ]
 
 
 @dataclass(frozen=True)

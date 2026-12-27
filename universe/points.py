@@ -15,6 +15,7 @@ from universe.angle import (
     group_witness,
     remainder_witness,
 )
+from universe.batch_points import batch_points
 from universe.proofs import (
     axes_point,
     bell_point,
@@ -77,6 +78,7 @@ def points(world: QubitUniverse | None = None) -> dict[str, tuple[Fraction, Frac
     research, _ = research_points()
     return {
         **{key: _pair(value) for key, value in research.items()},
+        **{f"research.batch.{k}": _real(v) for k, v in batch_points().items()},
         # Universe.Symmetry.point_axes
         "axes.a": _pair(axes.amplitude),
         # Universe.Symmetry.point_axes

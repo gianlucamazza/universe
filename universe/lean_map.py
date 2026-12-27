@@ -6,6 +6,62 @@ lines and that every name is declared in `Universe/`.
 """
 
 LEAN: dict[str, tuple[str, ...]] = {
+    "2.0: minore negativo con minori iniziali non negativi": (
+        "Universe.BatchPoints.minor_point",
+        "Universe.PrincipalMinors.leading_not_enough",
+    ),
+    "2.0: riduzione PSD respinge diag(0,−1)": (
+        "Universe.BatchPoints.shrink_point",
+        "Universe.PsdShrink.shrink_iff",
+    ),
+    "2.0: informazione di parità con cinque lettori": (
+        "Universe.BatchPoints.parity_point",
+        "Universe.ParityReaders.five_readers_point",
+    ),
+    "2.0: tre blocchi alla soglia 1/3": (
+        "Universe.BatchPoints.redundancy_point",
+        "Universe.RedundancySquares.irrational_count_point",
+    ),
+    "2.0: distanza di due miscele diagonali normalizzate": (
+        "Universe.BatchPoints.mixed_point",
+        "Universe.MixedCut.mixed_point",
+    ),
+    "2.0: massa 3/4 con quattro quadrati": (
+        "Universe.BatchPoints.four_point",
+        "Universe.FourSquares.rational_iff",
+    ),
+    "2.0: scala del certificato a 79/500": (
+        "Universe.BatchPoints.scale_point",
+        "Universe.CertificateCut.irrational_bracket",
+    ),
+    "2.0: fedeltà certificata a 5/4": (
+        "Universe.BatchPoints.fidelity_point",
+        "Universe.CollectiveFidelity.fidelity_points",
+    ),
+    "2.0: voto di maggioranza su cinque copie": (
+        "Universe.BatchPoints.majority_point",
+        "Universe.CollectiveCommuting.majority_points",
+    ),
+    "2.0: probabilità di ++ nello stato correlato": (
+        "Universe.BatchPoints.overlap_point",
+        "Universe.CollectiveCorrelated.entangled_overlap",
+    ),
+    "2.0: trasposta parziale sul singoletto": (
+        "Universe.BatchPoints.bell_point",
+        "Universe.CompletePositivity.transpose_bell",
+    ),
+    "2.0: inversione comune di tre registri": (
+        "Universe.BatchPoints.flip_point",
+        "Universe.CorrelatedRecords.flip_sharp_point",
+    ),
+    "2.0: norma di Frobenius al quadrato dopo halved": (
+        "Universe.BatchPoints.channel_point",
+        "Universe.ChannelOptimum.halved_invariants",
+    ),
+    "2.0: rischio direzionale a scala 1/2": (
+        "Universe.BatchPoints.risk_point",
+        "Universe.DirectionRisk.direction_two_point",
+    ),
     "2.0: visibilità entangled ottima 576/625": (
         "Universe.ResearchPoints.visibility_point",
     ),

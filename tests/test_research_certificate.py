@@ -175,7 +175,7 @@ def test_another_table_or_gain_fails_the_decoder_line(monkeypatch):
 
 
 def test_the_research_section_is_the_tail_of_the_certificate():
-    assert prove()[-31:] == research_theorems()
+    assert prove()[-45:] == research_theorems()
 
 
 TWO = "2.0: due lettori diseguali, il taglio minimo è 16/81 misto e 16/125 speculare"
@@ -466,15 +466,15 @@ def test_fourth_batch_lines_and_points():
     assert len(expected) == 42
     for key, value in expected.items():
         assert table[key] == (value, F(0))
-    assert len([key for key in table if key.startswith("research.")]) == 82
-    assert len(table) == 177
+    assert len([key for key in table if key.startswith("research.")]) == 96
+    assert len(table) == 191
 
 
 def test_fourth_batch_keeps_the_earlier_points():
     # The 135 points of the release candidate keep their names and values.
     root = Path(__file__).resolve().parent.parent
     before = (root / "tests" / "data" / "points-rc2.txt").read_text().splitlines()
-    after = (root / "points.txt").read_text().splitlines()
+    after = (root / "tests" / "data" / "points-rc4.txt").read_text().splitlines()
     assert len(before) == 135 and len(after) == 177
     assert set(before) <= set(after)
     added = sorted(set(after) - set(before))
@@ -486,7 +486,7 @@ def test_fourth_batch_keeps_the_earlier_lines():
     before = (root / "tests" / "data" / "certificate-rc2.txt").read_text().splitlines()
     names = [f"{r.section}: {r.name}" for r in prove()]
     assert len(before) == 98 and names[:98] == before
-    assert [name.split(": ", 1)[1] for name in names[98:]] == list(FOURTH)
+    assert [name.split(": ", 1)[1] for name in names[98:113]] == list(FOURTH)
 
 
 def test_fourth_batch_evidence():

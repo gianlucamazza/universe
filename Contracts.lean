@@ -236,6 +236,35 @@ open Universe
 -- claim 2.0: la legge (1/4, 3/4) è realizzata con un bit ancillare e non senza
 -- refs Universe.ResearchPoints.realization_point Universe.StateRealization.realizable_iff
 
+-- claim 2.0: minore negativo con minori iniziali non negativi
+-- refs Universe.BatchPoints.minor_point Universe.PrincipalMinors.leading_not_enough
+-- claim 2.0: riduzione PSD respinge diag(0,−1)
+-- refs Universe.BatchPoints.shrink_point Universe.PsdShrink.shrink_iff
+-- claim 2.0: informazione di parità con cinque lettori
+-- refs Universe.BatchPoints.parity_point Universe.ParityReaders.five_readers_point
+-- claim 2.0: tre blocchi alla soglia 1/3
+-- refs Universe.BatchPoints.redundancy_point Universe.RedundancySquares.irrational_count_point
+-- claim 2.0: distanza di due miscele diagonali normalizzate
+-- refs Universe.BatchPoints.mixed_point Universe.MixedCut.mixed_point
+-- claim 2.0: massa 3/4 con quattro quadrati
+-- refs Universe.BatchPoints.four_point Universe.FourSquares.rational_iff
+-- claim 2.0: scala del certificato a 79/500
+-- refs Universe.BatchPoints.scale_point Universe.CertificateCut.irrational_bracket
+-- claim 2.0: fedeltà certificata a 5/4
+-- refs Universe.BatchPoints.fidelity_point Universe.CollectiveFidelity.fidelity_points
+-- claim 2.0: voto di maggioranza su cinque copie
+-- refs Universe.BatchPoints.majority_point Universe.CollectiveCommuting.majority_points
+-- claim 2.0: probabilità di ++ nello stato correlato
+-- refs Universe.BatchPoints.overlap_point Universe.CollectiveCorrelated.entangled_overlap
+-- claim 2.0: trasposta parziale sul singoletto
+-- refs Universe.BatchPoints.bell_point Universe.CompletePositivity.transpose_bell
+-- claim 2.0: inversione comune di tre registri
+-- refs Universe.BatchPoints.flip_point Universe.CorrelatedRecords.flip_sharp_point
+-- claim 2.0: norma di Frobenius al quadrato dopo halved
+-- refs Universe.BatchPoints.channel_point Universe.ChannelOptimum.halved_invariants
+-- claim 2.0: rischio direzionale a scala 1/2
+-- refs Universe.BatchPoints.risk_point Universe.DirectionRisk.direction_two_point
+
 open Lean Elab Command
 
 /-- Richiede un teorema con il tipo atteso e controlla le dipendenze transitive. -/
@@ -2191,3 +2220,156 @@ contract Universe.VisibilityPolar.certified_optimum :
                 RationalRecovery.Unitary (VisibilityBounds.act W) ∧ VisibilityBounds.pair W G = c) ∧
               ∀ (W : VisibilityBounds.Matrix n),
                 RationalRecovery.Unitary (VisibilityBounds.act W) → (VisibilityBounds.pair W G).normSq ≤ c.normSq
+
+contract Universe.PrincipalMinors.leading_not_enough :
+  EffectsDimension.Herm PrincipalMinors.lead ∧
+    PrincipalMinors.minor PrincipalMinors.lead [] = 1 ∧
+      PrincipalMinors.minor PrincipalMinors.lead [0] = 0 ∧
+        PrincipalMinors.minor PrincipalMinors.lead [0, 1] = 0 ∧
+          PrincipalMinors.minor PrincipalMinors.lead [1] = -1 ∧ ¬EffectsState.PSD PrincipalMinors.lead
+
+contract Universe.PsdShrink.shrink_iff :
+  ∀ {n : Nat} (A : VisibilityBounds.Matrix n), PsdShrink.shrink n A = true ↔ EffectsState.PSD A
+
+contract Universe.ParityReaders.five_readers_point :
+  ∃ a : Rat,
+    (1 - 2 * (1 / 100)) * a = 9 / 25 - 1 / 100 ∧
+      have P := fun w => DecoderRobustness.mix (1 / 100) (ParityReaders.base 5 a false w) (ParityReaders.base 5 a true w);
+      have Q := fun w => DecoderRobustness.mix (1 / 100) (ParityReaders.base 5 a true w) (ParityReaders.base 5 a false w);
+      (∀ (i : Nat), i < 5 → DecoderRobustness.wrongMass (BlockEffects.words 5) P Q (ParityReaders.bit i) = 2 * (9 / 25)) ∧
+        DecoderRobustness.wrongMass (BlockEffects.words 5) P Q BlockStates.parity = 2 * (1 / 100) ∧
+          ObserverInformation.information (BlockEffects.words 5) P Q = 49 / 50 * (49 / 50)
+
+contract Universe.RedundancySquares.irrational_count_point :
+  (∀ (a : Rat), a * a ≠ 2) ∧
+    RedundancySquares.CountSq 2 1 [2, 2, 1] (33 / 100) 0 ∧
+      RedundancySquares.CountSq 2 1 [2, 2, 1] (1 / 3) 3 ∧ RedundancySquares.CountSq 2 1 [2, 2, 1] (1 / 2) 5
+
+contract Universe.MixedCut.mixed_point :
+  have p := EffectsDimension.vec3 1 1 0;
+  have q := EffectsDimension.vec3 0 1 1;
+  have hs : MixedCut.Slices 3 := [(Recoverability.basis 0, Recoverability.basis 2), (Recoverability.basis 1, Recoverability.basis 1)];
+  (∀ (E : VisibilityBounds.Matrix 3),
+      MixedCut.respU E hs = EffectsDimension.tr (MixedCut.diag p) E ∧
+        MixedCut.respV E hs = EffectsDimension.tr (MixedCut.diag q) E) ∧
+    3 / 4 * (3 / 4) * (MixedCut.normU hs * MixedCut.normV hs) ≤ MixedCut.gapF hs ∧
+      (¬∃ E, EffectsDimension.Valid E ∧ 3 / 4 * (MixedCut.normU hs * MixedCut.normV hs) ≤ MixedCut.gainF E hs) ∧
+        ∃ E,
+          EffectsDimension.Valid E ∧
+            MixedCut.gainF E hs = 1 / 2 * (MixedCut.normU hs * MixedCut.normV hs) ∧
+              ∀ (E' : VisibilityBounds.Matrix 3), EffectsDimension.Valid E' → MixedCut.gainF E' hs ≤ MixedCut.gainF E hs
+
+contract Universe.FourSquares.rational_iff :
+  ∀ (p : Rat), StateRealization.FourSquares p ↔ 0 ≤ p
+
+contract Universe.CertificateCut.irrational_bracket :
+  (∃ W,
+      RationalRecovery.Unitary (VisibilityBounds.act W) ∧
+        81 / 100 < VisibilityOptimum.visibilitySq W VisibilityOptimum.cutMatrix) ∧
+    ∃ ts,
+      VisibilityBounds.cross ts = VisibilityOptimum.cutMatrix ∧
+        VisibilityBounds.cost VisibilityBounds.Term.x ts * VisibilityBounds.cost VisibilityBounds.Term.y ts ≤ 102 / 125 ∧
+          ∀ (W : VisibilityBounds.Matrix 2),
+            RationalRecovery.Unitary (VisibilityBounds.act W) →
+              VisibilityOptimum.visibilitySq W VisibilityOptimum.cutMatrix ≤
+                VisibilityBounds.cost VisibilityBounds.Term.x ts * VisibilityBounds.cost VisibilityBounds.Term.y ts
+
+contract Universe.CollectiveFidelity.fidelity_points :
+  CollectiveTightness.slack { re := 3 / 5, im := 0 } 0 (5 / 4) = 0 ∧
+    1 - CollectiveTightness.infidelity { re := 3 / 5, im := 0 } 0 (5 / 4) = 9 / 10 ∧
+      CollectiveFidelity.certDet { re := 3 / 5, im := 0 } 0 (5 / 4) = 9 / 8 ∧
+        (CollectiveFidelity.pair2 (CollectiveCopies.copy { re := 3 / 5, im := 0 })
+                (CollectiveFidelity.herm (CollectiveFidelity.certDiag (5 / 4)) (CollectiveFidelity.certDiag (5 / 4))
+                  (CollectiveFidelity.certOff { re := 3 / 5, im := 0 } 0 (5 / 4)))).re =
+            9 / 10 ∧
+          (CollectiveFidelity.pair2 (CollectiveCopies.copy 0)
+                  (CollectiveFidelity.herm (CollectiveFidelity.certDiag (5 / 4)) (CollectiveFidelity.certDiag (5 / 4))
+                    (-CollectiveFidelity.certOff { re := 3 / 5, im := 0 } 0 (5 / 4)))).re =
+              9 / 8 ∧
+            1 - CollectiveTightness.infidelity { re := 1 / 2, im := 0 } { re := 1 / 3, im := 0 } 1 = 23 / 24
+
+contract Universe.CollectiveCommuting.majority_points :
+  CollectiveCommuting.gain (3 / 5) (-3 / 5) CollectiveCommuting.majority 1 = 3 / 5 ∧
+    CollectiveCommuting.gain (3 / 5) (-3 / 5) CollectiveCommuting.majority 2 = 3 / 5 ∧
+      CollectiveCommuting.gain (3 / 5) (-3 / 5) CollectiveCommuting.majority 3 = 99 / 125 ∧
+        CollectiveCommuting.gain (3 / 5) (-3 / 5) CollectiveCommuting.majority 4 = 99 / 125 ∧
+          CollectiveCommuting.gain (3 / 5) (-3 / 5) CollectiveCommuting.majority 5 = 2763 / 3125 ∧
+            2763 / 3125 * (2763 / 3125) < 1 - AdaptivePhase.survival (9 / 25) 5
+
+contract Universe.CollectiveCorrelated.entangled_overlap :
+  (∀ (E : CollectiveCopies.Op),
+      CollectiveCopies.Effect 2 E →
+        have P := (CollectiveCopies.form 2 E CollectiveCorrelated.twin CollectiveCorrelated.twin).re / 20;
+        have Q := (CollectiveCopies.form 2 E CollectiveCorrelated.flip CollectiveCorrelated.flip).re / 20;
+        (P - Q) * (P - Q) ≤ 9 / 25) ∧
+    have E := CollectiveTightness.flat (AdaptivePhase.survival (1 / 2) 2);
+    CollectiveCopies.Effect 2 E ∧
+      (CollectiveCopies.form 2 E CollectiveCorrelated.twin CollectiveCorrelated.twin).re / 20 = 4 / 5 ∧
+        (CollectiveCopies.form 2 E CollectiveCorrelated.flip CollectiveCorrelated.flip).re / 20 = 1 / 5
+
+contract Universe.CompletePositivity.transpose_bell :
+  (KrausChannels.form CompletePositivity.both CompletePositivity.singlet
+        (CompletePositivity.ampliate CompletePositivity.transpose CompletePositivity.bell)).re =
+    -1
+
+contract Universe.CorrelatedRecords.flip_sharp_point :
+  ∀ (n : Nat),
+    (∀ (w : List Bool),
+        w ∈ CorrelatedRecords.reg (n + 2) →
+          (CorrelatedRecords.ends (n + 2) (2 / 5) w).normSq ≤
+            NoiseRecords.diag (KrausChannels.jointFlip (1 / 5) (NoiseRecords.copies false (n + 2))) w *
+              NoiseRecords.diag (KrausChannels.jointFlip (1 / 5) (NoiseRecords.copies true (n + 2))) w) ∧
+      (Recoverability.total (CorrelatedRecords.reg (n + 2)) (CorrelatedRecords.ends (n + 2) (2 / 5))).normSq = 16 / 25 ∧
+        ((4 : Rat) * (1 / 5 * (1 - 1 / 5))) ^ (n + 2) < 16 / 25
+
+contract Universe.ChannelOptimum.halved_invariants :
+  ChannelOptimum.frob ChannelOptimum.halvedBlock = 1 / 2 ∧
+    ChannelOptimum.detSq ChannelOptimum.halvedBlock = 1 / 8 * (1 / 8)
+
+contract Universe.DirectionRisk.direction_two_point :
+  ∀ (r : Rat),
+    (JointReaders.sum (ReaderIndependence.pairs (PhaseEstimator.outcomes 2) (PhaseEstimator.outcomes 2)) fun o =>
+        PhaseEstimator.joint (3 / 5) 0 2 o * (DirectionRisk.direction r 1 o - 1).normSq) =
+      27 / 25 + (2 * (r * r) - 1) * (17 / 50) - 3 / 5 * r
+
+contract Universe.BatchPoints.minor_point :
+  BatchPoints.minorValue = -1
+
+contract Universe.BatchPoints.shrink_point :
+  BatchPoints.shrinkValue = 0
+
+contract Universe.BatchPoints.parity_point :
+  BatchPoints.parityValue = 2401 / 2500
+
+contract Universe.BatchPoints.redundancy_point :
+  BatchPoints.redundancyValue = 3 ∧ RedundancySquares.CountSq 2 1 [2, 2, 1] (1 / 3) 3
+
+contract Universe.BatchPoints.mixed_point :
+  BatchPoints.mixedValue = 1 / 2
+
+contract Universe.BatchPoints.four_point :
+  BatchPoints.fourValue = 3 / 4 ∧ StateRealization.FourSquares (3 / 4)
+
+contract Universe.BatchPoints.scale_point :
+  BatchPoints.scaleValue = 2605271 / 20250000
+
+contract Universe.BatchPoints.fidelity_point :
+  BatchPoints.fidelityValue = 9 / 10
+
+contract Universe.BatchPoints.majority_point :
+  BatchPoints.majorityValue = 2763 / 3125
+
+contract Universe.BatchPoints.overlap_point :
+  BatchPoints.overlapValue = 4 / 5
+
+contract Universe.BatchPoints.bell_point :
+  BatchPoints.bellValue = -1
+
+contract Universe.BatchPoints.flip_point :
+  BatchPoints.flipValue = 16 / 25
+
+contract Universe.BatchPoints.channel_point :
+  BatchPoints.channelValue = 1 / 2
+
+contract Universe.BatchPoints.risk_point :
+  BatchPoints.riskValue = 61 / 100

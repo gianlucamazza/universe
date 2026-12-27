@@ -42,8 +42,31 @@ What the instances do not cover:
 - `PsdDecision`: the Python elimination is not extracted from Lean; the line compares the two on three matrices and on the state and the effect of the rows above.
 - `RedundancyCount`, `BlockEffects`: one layout, `(2, 2, 1)` with amplitudes `(4/5, 3/5)`.
 - `JointScope`: added after this promotion; it holds exact counterexamples and has no certificate line or shared points. Python checks them independently in `tests/test_joint_scope.py`.
-- Fourteen modules added after `v2.0.0-rc.3` for issues #88–#92 have no certificate line, contract or shared point: `PrincipalMinors`, `PsdShrink`, `ParityReaders`, `RedundancySquares`, `MixedCut`, `FourSquares`, `CertificateCut`, `CollectiveFidelity`, `CollectiveCommuting`, `CollectiveCorrelated`, `CompletePositivity`, `CorrelatedRecords`, `ChannelOptimum`, `DirectionRisk`. They are built and audited with the rest of `Universe`, and each has its own Python tests. They are in the tagged `v2.0.0-rc.4`, whose certificate is that of `v2.0.0-rc.3`.
+- Fourteen modules added after `v2.0.0-rc.3` for issues #88–#92 had no certificate line, contract or shared point at the RC4 tag: `PrincipalMinors`, `PsdShrink`, `ParityReaders`, `RedundancySquares`, `MixedCut`, `FourSquares`, `CertificateCut`, `CollectiveFidelity`, `CollectiveCommuting`, `CollectiveCorrelated`, `CompletePositivity`, `CorrelatedRecords`, `ChannelOptimum`, `DirectionRisk`. They are built and audited with the rest of `Universe`, and each has its own Python tests. They are in the tagged `v2.0.0-rc.4`, whose certificate is that of `v2.0.0-rc.3`.
 - `AdaptiveGain`: the instance of `Universe.AdaptiveGain.adaptive_amplitude_samples` is stated in Lean for the pair `±3/5`; Python checks the closed risk of the scaled estimator and the value of the bound, not every strategy.
+
+## Unreleased coverage of the fourteen RC4 modules
+
+The tag remains unchanged. The working certificate now has 127 lines (82 stable, 45 research) and 191 shared points (95 stable, 96 research). The fixtures in `tests/data/*-rc4.txt` preserve every prior line and point. Each suffix below denotes a key under `research.batch.` and a proof `<suffix>_point` in `Universe/BatchPoints.lean`. The two explicit contracts per line are in `Contracts.lean`. The second contract records the surrounding module result. The point checks only the listed scalar. For example, the scale is an input to a bound and does not by itself prove the bracket. The PSD verdict uses zero for false.
+
+| Suffix       | Module result                              | Exact value        |
+| ------------ | ------------------------------------------ | ------------------ |
+| `minor`      | `PrincipalMinors.leading_not_enough`       | `-1`               |
+| `shrink`     | `PsdShrink.shrink_iff`                     | `0`                |
+| `parity`     | `ParityReaders.five_readers_point`         | `2401/2500`        |
+| `redundancy` | `RedundancySquares.irrational_count_point` | `3`                |
+| `mixed`      | `MixedCut.mixed_point`                     | `1/2`              |
+| `four`       | `FourSquares.rational_iff`                 | `3/4`              |
+| `scale`      | `CertificateCut.irrational_bracket`        | `2605271/20250000` |
+| `fidelity`   | `CollectiveFidelity.fidelity_points`       | `9/10`             |
+| `majority`   | `CollectiveCommuting.majority_points`      | `2763/3125`        |
+| `overlap`    | `CollectiveCorrelated.entangled_overlap`   | `4/5`              |
+| `bell`       | `CompletePositivity.transpose_bell`        | `-1`               |
+| `flip`       | `CorrelatedRecords.flip_sharp_point`       | `16/25`            |
+| `channel`    | `ChannelOptimum.halved_invariants`         | `1/2`              |
+| `risk`       | `DirectionRisk.direction_two_point`        | `61/100`           |
+
+`universe/batch_points.py` recomputes the outputs. `tests/test_batch_points.py` perturbs each output separately, and `tests/test_points.py` compares the entire table with Lean. These finite checks do not establish priority or replace independent review.
 
 ## 2. Reproducibility record
 
