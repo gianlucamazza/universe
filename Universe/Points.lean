@@ -11,6 +11,7 @@ import Universe.Epistemology
 import Universe.Interaction
 import Universe.Symmetry
 import Universe.ResearchPoints
+import Universe.BatchPoints
 
 namespace Universe.Points
 
@@ -1075,7 +1076,22 @@ example : researchRealizationOne = ⟨3/4, 0⟩ := by
 
 /- Ogni punto con la sua chiave, in ordine di chiave. -/
 def table : List (String × Gauss) :=
-  [("research.visibility", researchVisibility),
+  [
+    ("research.batch.minor", ⟨BatchPoints.minorValue, 0⟩),
+    ("research.batch.shrink", ⟨BatchPoints.shrinkValue, 0⟩),
+    ("research.batch.parity", ⟨BatchPoints.parityValue, 0⟩),
+    ("research.batch.redundancy", ⟨BatchPoints.redundancyValue, 0⟩),
+    ("research.batch.mixed", ⟨BatchPoints.mixedValue, 0⟩),
+    ("research.batch.four", ⟨BatchPoints.fourValue, 0⟩),
+    ("research.batch.scale", ⟨BatchPoints.scaleValue, 0⟩),
+    ("research.batch.fidelity", ⟨BatchPoints.fidelityValue, 0⟩),
+    ("research.batch.majority", ⟨BatchPoints.majorityValue, 0⟩),
+    ("research.batch.overlap", ⟨BatchPoints.overlapValue, 0⟩),
+    ("research.batch.bell", ⟨BatchPoints.bellValue, 0⟩),
+    ("research.batch.flip", ⟨BatchPoints.flipValue, 0⟩),
+    ("research.batch.channel", ⟨BatchPoints.channelValue, 0⟩),
+    ("research.batch.risk", ⟨BatchPoints.riskValue, 0⟩),
+    ("research.visibility", researchVisibility),
     ("research.copies.left", researchCopiesLeft),
     ("research.parity.left", researchParityLeft),
     ("research.parity.xor", researchParityXor),
