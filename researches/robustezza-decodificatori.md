@@ -151,11 +151,11 @@ Agli estremi: δ = 0 dà un decodificatore congiunto perfetto e I = 1;
 δ = e = 1/2 dà I = 0. `Universe.ParityReaders.five_readers_point` è la riga
 centrale della tabella, con cinque lettori: e = 9/25, δ = 1/100, I = (49/50)².
 
-Non è dimostrato quali errori individuali uguali siano compatibili, per n
-pari, con la parità di tutti gli n bit: c'è solo il limite sulla media. Per n
-pari la famiglia costruita non è simmetrica nei lettori, perché due bit sono
-sempre uguali. I decodificatori dei lettori sono il bit o la sua negazione;
-un lettore non ha altro. [I test](../tests/test_parity_readers.py) verificano
+Per n pari la famiglia costruita non è simmetrica nei lettori, perché due bit
+sono sempre uguali, e il decodificatore congiunto non è la parità di tutti i
+bit. Quali errori individuali uguali siano compatibili con la parità di tutti
+gli n bit è nella sezione seguente. I decodificatori dei lettori sono il bit o
+la sua negazione; un lettore non ha altro. [I test](../tests/test_parity_readers.py) verificano
 la famiglia per n da 3 a 8 su una griglia di (e, δ), con l'errore di Bayes
 calcolato parola per parola come controllo indipendente e, per tre lettori,
 con tutti i 256 decodificatori; l'ostruzione è verificata per enumerazione su
@@ -163,6 +163,72 @@ tutte le leggi di una griglia e tutte le polarità, per due e quattro lettori,
 dove il limite è raggiunto. [Il codice](../universe/parity_readers.py) è
 esatto. Leggere un bit con la parità di più registri è una costruzione
 classica; non si rivendica alcuna novità.
+
+## Numero pari di lettori e parità di tutti i bit
+
+[EvenReaders.lean](../Universe/EvenReaders.lean) caratterizza gli errori
+individuali uguali compatibili con la parità di tutti i bit quando i lettori
+sono n = 2k+2. W è la massa sbagliata della parità, cioè il doppio del suo
+errore δ; m è la massa sbagliata di un lettore, il doppio del suo errore e.
+
+L'ipotesi è che la parità di tutti i bit sia un decodificatore ottimo: nessun
+decodificatore ha massa sbagliata minore. Equivale a Q ≤ P sulle parole pari
+e P ≤ Q sulle dispari (`Universe.EvenReaders.optimal_pointwise`: si cambia la
+decisione su una sola parola).
+
+`Universe.EvenReaders.even_optimal_obstruction`: con la parità ottima, per
+ogni polarità dei lettori le loro masse sbagliate sommano almeno a
+1 + (n−1)W.
+
+La prova conta, parola per parola, i lettori che sbagliano
+(`Universe.EvenReaders.tally`, `Universe.EvenReaders.row_tally`). Una parola
+con c discordanze dalle polarità costa P·c + Q·(n−c). Se le polarità sono
+pari, su una parola pari il costo è almeno nQ, perché Q ≤ P; su una dispari è
+almeno Q + (n−1)P, perché P ≤ Q e una parola dispari di lunghezza pari ha un
+bit concorde. La somma dei due minoranti è 1 + (n−1)W. Con polarità dispari i
+ruoli di P e Q si scambiano. La normalizzazione serve, la non negatività no.
+Per W = 0 è `Universe.ParityReaders.even_parity_obstruction`.
+
+L'ottimalità non si può togliere. Senza di essa vale solo
+`Universe.EvenReaders.even_noisy_obstruction`: per due leggi qualunque le
+masse sbagliate dei lettori sommano almeno a 1 − W. Con due lettori, P sulla
+parola 00 e Q con massa W su 11 e (1−W)/2 su 01 e su 10, la parità sbaglia con
+massa W e i lettori sommano a 1 − W, sotto 1 + W; ma la parità non è ottima,
+perché decidere il primo ramo solo su 00 non sbaglia mai. Questo esempio è
+verificato dai test e non è in Lean.
+
+Il limite con la parità ottima è raggiunto con errori uguali. La prima legge
+mette massa 1−λ sulla parola 0…0 e λ su 1…1 (`Universe.EvenReaders.lawP`); la
+seconda è uniforme sulle n parole con un solo zero
+(`Universe.EvenReaders.lawQ`, `Universe.EvenReaders.hole`). La parità di tutti
+i bit non sbaglia (`Universe.EvenReaders.witness_parity`) e ogni lettore ha
+massa sbagliata λ + 1/n (`Universe.EvenReaders.witness_single`). La mistura di
+`Universe.ParityReaders.mixed_family` dà
+`Universe.EvenReaders.noisy_parity_even_all`: per 0 ≤ δ ≤ 1/2 ogni lettore ha
+massa sbagliata 2δ + (1−2δ)(λ + 1/n), la parità di tutti i bit ha massa 2δ ed
+è ottima, e I = (1−2δ)².
+
+`Universe.EvenReaders.even_parity_errors_iff`: per n = 2k+2 e 0 ≤ W ≤ 1
+esistono due leggi normalizzate sulle parole di n bit, con la parità di tutti
+i bit ottima di massa sbagliata W e ogni lettore, per qualche polarità, di
+massa sbagliata m, esattamente quando 1 + (n−1)W ≤ nm e
+1 + (n−1)W ≤ n(2−m).
+
+In errori: δ + (1−2δ)/(2n) ≤ e ≤ 1 − δ − (1−2δ)/(2n). Il secondo limite è il
+primo con tutte le polarità invertite. Per n dispari basta δ ≤ e
+(`Universe.ParityReaders.fixed_marginal_parity_odd`); per n pari lo scarto
+(1−2δ)/(2n) non si può eliminare e tende a zero con n.
+`Universe.EvenReaders.four_readers_point`: con quattro lettori ed errore
+congiunto 1/100, l'errore individuale 53/400 è raggiunto e 13/100 no.
+
+Non è trattato il caso in cui i lettori hanno errori diversi: è dimostrato
+solo il limite sulla somma. [I test](../tests/test_even_readers.py)
+verificano la famiglia per n da 2 a 8 con l'errore di Bayes calcolato parola
+per parola; l'ostruzione è verificata per enumerazione su tutte le coppie di
+leggi con masse multiple di 1/4 su due lettori e tutte le polarità, dove il
+limite è raggiunto per ogni W della griglia, e su leggi casuali con la parità
+ottima fino a sei lettori. [Il codice](../universe/even_readers.py) è esatto.
+Non si rivendica alcuna novità.
 
 ## Evidenze e anteriorità
 

@@ -341,3 +341,5 @@ import Universe.CertificateCut
 import Universe.RedundancySquares
 import Universe.ParityReaders
 import Universe.MixedCut
+import Universe.EvenReaders
+import Universe.SpectralCut

@@ -1,0 +1,213 @@
+"""An even number of readers and the parity of all the bits.
+
+Mirrors `Universe.EvenReaders`. The errors are recomputed with the generic
+decoder and Bayes errors, and the obstruction is checked by enumeration of
+every pair of laws on a grid and on random laws built to make the parity
+optimal.
+"""
+
+import random
+from fractions import Fraction as F
+from itertools import product
+
+import pytest
+
+from universe.decoder_robustness import bayes_error, decoder_error
+from universe.even_readers import (
+    base_table,
+    compatible,
+    even_table,
+    floor,
+    hole,
+    parity_optimal,
+    tally,
+)
+from universe.observer_information import information
+from universe.parity_readers import (
+    opposite_parities,
+    parity,
+    parity_table,
+    polarized_wrong_mass,
+    reader_errors,
+)
+
+TINY = F(1, 10**6)
+DELTAS = [F(0), F(1, 100), F(1, 5), F(2, 5), F(1, 2)]
+
+
+def parity_error(table):
+    return decoder_error(table, lambda w: bool(parity(w)))
+
+
+@pytest.mark.parametrize("n", [2, 4, 6, 8])
+def test_base_laws(n):
+    """`Universe.EvenReaders.witness_single`, `witness_parity`, `hole_parity`."""
+    for j in range(n):
+        assert len(hole(n, j)) == n and parity(hole(n, j)) == 1
+        assert [i for i in range(n) if hole(n, j)[i] == 0] == [j]
+    for lam in (F(0), F(1, 3), F(1)):
+        table = base_table(n, lam)
+        assert opposite_parities(table)
+        assert parity_error(table) == 0 == bayes_error(table)
+        assert reader_errors(table) == [(lam + F(1, n)) / 2] * n
+        assert information(table) == 1
+
+
+@pytest.mark.parametrize("n", [2, 4, 6, 8])
+def test_fixed_marginals_with_the_parity_of_all_bits(n):
+    """`Universe.EvenReaders.noisy_parity_even_all`."""
+    for delta in DELTAS:
+        least = floor(n, delta)
+        assert least == delta + (1 - 2 * delta) / (2 * n)
+        for e in {least, (least + F(1, 2)) / 2, F(1, 2)}:
+            table = even_table(n, e, delta)
+            assert reader_errors(table) == [e] * n
+            # The Bayes error, word by word, is the independent control.
+            assert parity_error(table) == delta == bayes_error(table)
+            assert parity_optimal(table)
+            assert information(table) == (1 - 2 * delta) ** 2
+            assert compatible(n, e, delta) and compatible(n, 1 - e, delta)
+            assert polarized_wrong_mass(table, (0,) * n) == 2 * n * e
+            # The opposite polarity gives the mirrored error.
+            assert polarized_wrong_mass(table, (1,) * n) == 2 * n * (1 - e)
+        if delta < F(1, 2):
+            assert not compatible(n, least - TINY, delta)
+            assert not compatible(n, 1 - least + TINY, delta)
+            with pytest.raises(ValueError):
+                even_table(n, least - TINY, delta)
+
+
+def tables_on_grid(n, steps):
+    """Every pair of laws on ``n`` bits with masses multiple of ``1/steps``."""
+    words = list(product((0, 1), repeat=n))
+
+    def compositions(total, parts):
+        if parts == 1:
+            yield (total,)
+            return
+        for first in range(total + 1):
+            for rest in compositions(total - first, parts - 1):
+                yield (first, *rest)
+
+    laws = [[F(k, steps) for k in ks] for ks in compositions(steps, len(words))]
+    for ps in laws:
+        for qs in laws:
+            yield dict(zip(words, zip(ps, qs, strict=True), strict=True))
+
+
+def test_obstruction_exhaustive_on_two_readers():
+    """`Universe.EvenReaders.even_optimal_obstruction` on every pair of laws
+    of a grid and every polarity; the bound is attained, and the equal errors
+    found are exactly those of `even_parity_errors_iff`."""
+    n, attained, equal = 2, set(), set()
+    for table in tables_on_grid(n, 4):
+        if not parity_optimal(table):
+            continue
+        w = 2 * parity_error(table)
+        assert parity_error(table) == bayes_error(table)
+        for polarity in product((0, 1), repeat=n):
+            total = polarized_wrong_mass(table, polarity)
+            assert total == tally(table, polarity)
+            assert total >= 1 + (n - 1) * w
+            if total == 1 + (n - 1) * w:
+                attained.add(w)
+            errors = [
+                decoder_error(table, lambda x, i=i, s=s: bool(x[i] ^ s))
+                for i, s in enumerate(polarity)
+            ]
+            if len(set(errors)) == 1:
+                assert compatible(n, errors[0], w / 2)
+                equal.add((errors[0], w / 2))
+    assert attained == {F(k, 4) for k in range(5)}
+    # Every compatible pair is found when the joint error is on the grid of
+    # the masses; the other witnesses need finer masses.
+    grid = [F(k, 8) for k in range(9)]
+    coarse = [F(0), F(1, 4), F(1, 2)]
+    assert {(e, d) for e, d in equal if d in coarse} == {
+        (e, d) for e in grid for d in coarse if compatible(n, e, d)
+    }
+
+
+def test_optimality_cannot_be_dropped():
+    """Without optimality only ``1 - W`` is left: the parity errs with mass
+    ``W`` and the readers' wrong masses sum to ``1 - W < 1 + (n - 1) W``."""
+    for table in tables_on_grid(2, 4):
+        w = 2 * parity_error(table)
+        for polarity in product((0, 1), repeat=2):
+            assert polarized_wrong_mass(table, polarity) >= 1 - w
+    w = F(1, 2)
+    table = {
+        (0, 0): (F(1), F(0)),
+        (1, 1): (F(0), w),
+        (0, 1): (F(0), (1 - w) / 2),
+        (1, 0): (F(0), (1 - w) / 2),
+    }
+    assert 2 * parity_error(table) == w
+    assert not parity_optimal(table) and bayes_error(table) == 0
+    assert polarized_wrong_mass(table, (0, 0)) == 1 - w < 1 + w
+
+
+def random_optimal_table(rng, n):
+    """Two random laws for which the parity of all the bits is optimal."""
+    words = list(product((0, 1), repeat=n))
+    high = {w: rng.randint(0, 5) for w in words}
+    low = {w: rng.randint(0, high[w]) for w in words}
+    p = {w: high[w] if parity(w) == 0 else low[w] for w in words}
+    q = {w: low[w] if parity(w) == 0 else high[w] for w in words}
+    total = max(sum(p.values()), sum(q.values()), 1)
+    # Top up each law on its own parity class: the dominance is kept.
+    p[(0,) * n] += total - sum(p.values())
+    q[hole(n, 0)] += total - sum(q.values())
+    return {w: (F(p[w], total), F(q[w], total)) for w in words}
+
+
+@pytest.mark.parametrize("n", [2, 4, 6])
+def test_obstruction_on_random_optimal_laws(n):
+    rng = random.Random(8900 + n)
+    for _ in range(40):
+        table = random_optimal_table(rng, n)
+        assert parity_optimal(table)
+        w = 2 * parity_error(table)
+        assert parity_error(table) == bayes_error(table)
+        for _ in range(8):
+            polarity = tuple(rng.randint(0, 1) for _ in range(n))
+            total = polarized_wrong_mass(table, polarity)
+            assert total == tally(table, polarity)
+            assert total >= 1 + (n - 1) * w
+
+
+def test_odd_readers_have_no_floor():
+    """With an odd number of readers every ``e >= delta`` is reached, below
+    the even floor (`Universe.ParityReaders.fixed_marginal_parity_odd`)."""
+    delta = F(1, 100)
+    table = parity_table(5, delta, delta)
+    assert reader_errors(table) == [delta] * 5
+    assert floor(4, delta) == F(53, 400) > delta
+    # `Universe.EvenReaders.four_readers_point`.
+    assert compatible(4, F(53, 400), delta)
+    assert not compatible(4, F(13, 100), delta)
+    four = even_table(4, F(53, 400), delta)
+    assert reader_errors(four) == [F(53, 400)] * 4 and parity_error(four) == delta
+
+
+def test_invalid_input():
+    with pytest.raises(ValueError):
+        base_table(3, F(1, 4))
+    with pytest.raises(ValueError):
+        base_table(0, F(1, 4))
+    with pytest.raises(ValueError):
+        base_table(4, F(5, 4))
+    with pytest.raises(TypeError):
+        base_table(4, 0.25)
+    with pytest.raises(TypeError):
+        base_table(True, F(1, 4))
+    with pytest.raises(ValueError):
+        floor(4, F(3, 5))
+    with pytest.raises(ValueError):
+        even_table(4, F(3, 5), F(1, 100))
+    with pytest.raises(TypeError):
+        compatible(4, 0.3, F(1, 100))
+    with pytest.raises(ValueError):
+        hole(4, 4)
+    with pytest.raises(ValueError):
+        tally(base_table(2, F(0)), (0, 0, 0))

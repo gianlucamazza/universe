@@ -367,28 +367,148 @@ stati diagonali confrontano il taglio con il massimo su tutti i proiettori
 diagonali e con effetti hermitiani casuali. [Il codice](../universe/mixed_cut.py)
 è esatto.
 
+## Stati misti che non commutano
+
+[SpectralCut.lean](../Universe/SpectralCut.lean) tratta due stati misti
+qualunque in dimensione qualunque. L'ottimo è la somma degli autovalori
+positivi di ρ − σ, radici di un polinomio caratteristico di grado n, e in
+generale non è razionale. Sono dimostrati il taglio esatto quando la
+differenza ha una decomposizione spettrale razionale, due limiti razionali
+certificati quando non ce l'ha, e un esempio in cui i due limiti si
+avvicinano senza incontrarsi. La dualità usata è quella debole della
+programmazione semidefinita per il limite di Helstrom; non c'è nulla di nuovo
+oltre alla forma senza radici e alla prova nel nucleo.
+
+Rappresentazione. Un operatore hermitiano è una lista di pesi reali e vettori
+di ℚ(i)ⁿ, Σ c|u⟩⟨u| con i vettori non normalizzati
+(`Universe.SpectralCut.Ens`, `Universe.SpectralCut.op`). La sua risposta a un
+effetto E è Σ c⟨u, E u⟩ (`Universe.SpectralCut.resp`), cioè Tr(E Σ c|u⟩⟨u|)
+(`Universe.SpectralCut.resp_tr`). Una lista rappresenta il guadagno g di due
+stati quando g(E) è la sua risposta per ogni E
+(`Universe.SpectralCut.Splits`). Vale per due matrici con ρ = σ + Σ c|u⟩⟨u|
+elemento per elemento (`Universe.SpectralCut.splits_matrix`), per due stati
+dati come liste (`Universe.SpectralCut.splits_pair`), per le fette di un
+frammento (`Universe.SpectralCut.slices_splits`) e per due stati diagonali
+(`Universe.SpectralCut.diag_splits`). Due liste con la stessa matrice
+rappresentano lo stesso guadagno (`Universe.SpectralCut.splits_of_op`).
+
+Limite superiore. `Universe.SpectralCut.certificate_upper`: ogni effetto
+guadagna al più Σ c⁺⟨u, u⟩ (`Universe.SpectralCut.bound`), per vettori
+qualunque.
+
+La lista è un certificato duale: A = Σ c⁺|u⟩⟨u| è positivo, domina la
+differenza, e la sua traccia è il limite. La prova usa solo
+0 ≤ ⟨u, E u⟩ ≤ ⟨u, u⟩ termine per termine. Ogni effetto dà un limite
+inferiore, e i due racchiudono il taglio
+(`Universe.SpectralCut.cut_bracket`).
+
+Taglio esatto. Se i vettori sono non nulli e ortogonali a due a due
+(`Universe.SpectralCut.Orth`), la lista è una decomposizione spettrale
+razionale con autovalori c⟨u, u⟩ e proiettori razionali |u⟩⟨u|/⟨u, u⟩.
+
+`Universe.SpectralCut.spectral_cut`: un razionale t è un guadagno
+raggiungibile esattamente quando t ≤ Σ λ⁺, la somma degli autovalori
+positivi.
+
+Il proiettore sugli autovettori di autovalore non negativo
+(`Universe.SpectralCut.accept`) è razionale. È un effetto per la
+disuguaglianza di Bessel, dimostrata nel nucleo togliendo a un vettore la sua
+componente lungo ciascun autovettore (`Universe.SpectralCut.bessel`,
+`Universe.SpectralCut.residual_norm`, `Universe.SpectralCut.accept_valid`), e
+raggiunge il certificato (`Universe.SpectralCut.accept_resp`). Il massimo è
+quindi razionale e raggiunto, e il limite inferiore di questo effetto coincide
+con il limite superiore del certificato
+(`Universe.SpectralCut.spectral_maximum`). Un proiettore razionale di rango
+maggiore di uno si scrive con una base ortogonale razionale della sua
+immagine; questo passaggio è in prosa. Il caso che commuta è un corollario:
+`Universe.SpectralCut.commuting_cut` ridimostra
+`Universe.MixedCut.diagonal_cut` con la lista dei livelli
+(`Universe.SpectralCut.levels`, `Universe.SpectralCut.levels_orth`,
+`Universe.SpectralCut.levels_bound`).
+
+Frammenti. Gli stati ridotti di un frammento sono le liste delle fette, con
+peso 1 e −1 (`Universe.SpectralCut.signed`).
+`Universe.SpectralCut.fragment_spectral_cut`: se una lista ortogonale ha la
+matrice della differenza dei due stati ridotti, il taglio del frammento è la
+somma dei suoi autovalori positivi. La lista delle fette da sola è un
+certificato, ma il suo limite è la massa del primo stato.
+
+`Universe.SpectralCut.rational_point`: in dimensione tre,
+ρ = |e₀+e₁⟩⟨e₀+e₁| + |e₀⟩⟨e₀| + |e₂⟩⟨e₂| e
+τ = |e₀−e₁⟩⟨e₀−e₁| + |e₀⟩⟨e₀| + |e₂⟩⟨e₂| hanno rango pieno e traccia 4 e non
+commutano. La differenza ha autovettori razionali e₀ ± e₁ con autovalori ±2:
+il taglio è t ≤ 2 e il massimo è raggiunto da un proiettore razionale. Rango,
+traccia e commutatore sono verificati dai test, non in Lean.
+
+Senza decomposizione razionale. Con σ = 2|e₁⟩⟨e₁| + |e₀⟩⟨e₀| + |e₂⟩⟨e₂|, anche
+di rango pieno e traccia 4, la differenza ρ − σ ha autovalori ±√2 e 0
+(`Universe.SpectralCut.rho`, `Universe.SpectralCut.sigma`).
+
+- `Universe.SpectralCut.root_two_cut`: un razionale t è un guadagno
+  raggiungibile esattamente quando t ≤ 0 oppure t² ≤ 2. Il guadagno è quello
+  dei due stati puri e₀+e₁ ed e₁, di norme 2 e 1
+  (`Universe.SpectralCut.gain_two_state`), e il taglio segue da
+  `Universe.RedundancyCount.two_state_cut`.
+- `Universe.SpectralCut.root_two_no_maximum`: nessun effetto razionale è
+  ottimo. Da un guadagno g si passa a (2g+2)/(g+2), che è maggiore e ha
+  ancora quadrato sotto 2, perché g² ≠ 2
+  (`Universe.VisibilityCut.irrational`).
+- `Universe.SpectralCut.root_two_no_spectral`: nessuna lista ortogonale
+  razionale rappresenta la differenza, altrimenti il massimo sarebbe
+  raggiunto.
+- `Universe.SpectralCut.root_two_certificates`: per ogni razionale t > 0 con
+  t² ≥ 2 c'è un certificato razionale di limite al più t, e per ogni t con
+  t² ≤ 2 un effetto razionale di guadagno almeno t.
+
+I certificati sono espliciti (`Universe.SpectralCut.cert`,
+`Universe.SpectralCut.cert_splits`, `Universe.SpectralCut.cert_bound`). Con D
+la differenza e c > 0 razionale, D = ((D+c)² − (D−c)²)/(4c): le colonne di
+D+c con peso 1/(4c) e quelle di D−c con peso −1/(4c) sono una lista che
+rappresenta D, e il suo limite è 1/c + c/2, che scende a √2 per c → √2. I due
+limiti certificati si chiudono su √2 e non si incontrano: con c = 577/408 e
+l'effetto di guadagno 1393/985 la distanza è sotto 10⁻⁵.
+
+Che i certificati razionali scendano fino all'estremo superiore per ogni
+coppia di stati razionali non è dimostrato: qui è dimostrato per questa
+coppia. In generale servirebbe approssimare con razionali la parte positiva
+di ρ − σ, cioè un argomento di densità sugli autovettori, che il nucleo non
+ha.
+
+[I test](../tests/test_spectral_cut.py) costruiscono famiglie ortogonali con
+Gram-Schmidt razionale senza normalizzare, controllano l'equazione agli
+autovalori, confrontano il limite con l'enumerazione di tutti i proiettori
+spettrali e con effetti casuali, e decidono la validità degli effetti con
+l'eliminazione di [effects_dimension.py](../universe/effects_dimension.py),
+che il modulo non usa. Per la coppia senza decomposizione verificano che
+D³ = 2D, il guadagno contro quello dei due stati puri, e i certificati per
+cinque valori di c. [Il codice](../universe/spectral_cut.py) è esatto.
+
 Resta in prosa o non dimostrato:
 
 - il conteggio con ampiezze irrazionali sui reali. Lean lo enuncia attraverso
   i quadrati razionali, con il prodotto ab come simbolo e pesi razionali; il
   passaggio ai reali è descritto sopra e non è formalizzato. Quadrati
-  irrazionali non sono trattati: servirebbe un campo ordinato astratto, che il
-  nucleo non ha;
-- il taglio per due stati misti che non commutano in dimensione maggiore di
-  due. L'ottimo è la somma degli autovalori positivi di ρ − σ, radici di un
-  polinomio caratteristico di grado n. Per n = 2 c'è un solo radicale
-  quadratico e il taglio è `Universe.BlockEffects.qubit_cut`; per stati
-  diagonali gli autovalori sono razionali. In generale non conosciamo una
-  condizione senza radici sugli elementi, e il proiettore ottimo non è
-  razionale. Servirebbe una decisione del segno delle radici del polinomio
-  caratteristico, oppure la dualità: t è raggiungibile solo se t ≤ tr A per
-  ogni A ≥ 0 con A ≥ ρ − σ. Il verso debole è elementare, ma l'assenza di
-  scarto sui razionali richiede un argomento di densità. Nessuna delle due
-  strade è nel nucleo;
+  irrazionali non sono trattati. L'ostruzione è concreta: con A o B
+  irrazionali gli elementi della matrice ridotta A·E + B·O + c·X e la soglia
+  B/(A+B) stanno in un campo ordinato più grande di ℚ, mentre somme,
+  disuguaglianze ed effetti del nucleo sono scritti su `Rat` e il nucleo non
+  ha un'interfaccia di campo ordinato su cui ridimostrarli. Un enunciato con
+  A e B racchiusi fra razionali direbbe solo che il conteggio razionale è lo
+  stesso ai due estremi; non riguarderebbe il modello irrazionale e non è
+  stato scritto;
+- il taglio per due stati misti che non commutano quando la differenza non ha
+  una decomposizione spettrale razionale. Per la coppia della sezione
+  precedente il taglio è dimostrato; in generale sono dimostrati solo i due
+  limiti certificati, e non che si chiudano. Per n = 2 c'è un solo radicale
+  quadratico e il taglio è `Universe.BlockEffects.qubit_cut`. Manca una
+  decisione del segno delle radici del polinomio caratteristico, oppure
+  l'assenza di scarto di dualità sui razionali;
 - il taglio locale esatto di un frammento proprio di due stati puri qualunque.
   È lo stesso problema, perché gli stati ridotti sono misti qualunque. Sono
-  dimostrati il limite necessario `Universe.MixedCut.fragment_upper` e il
-  fatto che non è sufficiente. Per la famiglia a blocchi il caso locale è
+  dimostrati il limite necessario `Universe.MixedCut.fragment_upper`, il
+  fatto che non è sufficiente, il taglio esatto con una decomposizione
+  spettrale razionale (`Universe.SpectralCut.fragment_spectral_cut`) e i due
+  limiti certificati senza di essa. Per la famiglia a blocchi il caso locale è
   chiuso da `Universe.RedundancyCount.reads_iff`;
 - il legame fra le fette e gli indici tensoriali: che Σ_h ⟨u_h, E u_h⟩ sia la
   risposta dell'effetto esteso con l'identità è la definizione di traccia
