@@ -58,7 +58,11 @@ def test_fixed_marginals_with_the_parity_of_all_bits(n):
     """`Universe.EvenReaders.noisy_parity_even_all`."""
     for delta in DELTAS:
         least = floor(n, delta)
-        assert least == delta + (1 - 2 * delta) / (2 * n)
+        # At the floor the witness meets the obstruction with equality; the
+        # wrong masses are summed over the table, reader by reader.
+        tight = even_table(n, least, delta)
+        assert parity_optimal(tight) and bayes_error(tight) == delta
+        assert polarized_wrong_mass(tight, (0,) * n) == 1 + (n - 1) * 2 * delta
         for e in {least, (least + F(1, 2)) / 2, F(1, 2)}:
             table = even_table(n, e, delta)
             assert reader_errors(table) == [e] * n
@@ -66,9 +70,12 @@ def test_fixed_marginals_with_the_parity_of_all_bits(n):
             assert parity_error(table) == delta == bayes_error(table)
             assert parity_optimal(table)
             assert information(table) == (1 - 2 * delta) ** 2
+            # The table is a witness for ``e``; with every bit flipped the
+            # same table is a witness for ``1 - e``.
+            flipped = [decoder_error(table, lambda w, i=i: not w[i]) for i in range(n)]
+            assert flipped == [1 - e] * n
             assert compatible(n, e, delta) and compatible(n, 1 - e, delta)
             assert polarized_wrong_mass(table, (0,) * n) == 2 * n * e
-            # The opposite polarity gives the mirrored error.
             assert polarized_wrong_mass(table, (1,) * n) == 2 * n * (1 - e)
         if delta < F(1, 2):
             assert not compatible(n, least - TINY, delta)
@@ -174,6 +181,17 @@ def test_obstruction_on_random_optimal_laws(n):
             total = polarized_wrong_mass(table, polarity)
             assert total == tally(table, polarity)
             assert total >= 1 + (n - 1) * w
+            # The floor against the errors of the single readers, computed
+            # with the generic decoder: no reader set stays below it, none
+            # above its mirror, and equal errors are compatible ones.
+            errors = [
+                decoder_error(table, lambda x, i=i, s=s: bool(x[i] ^ s))
+                for i, s in enumerate(polarity)
+            ]
+            assert max(errors) >= floor(n, w / 2)
+            assert min(errors) <= 1 - floor(n, w / 2)
+            if len(set(errors)) == 1:
+                assert compatible(n, errors[0], w / 2)
 
 
 def test_odd_readers_have_no_floor():
