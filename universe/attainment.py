@@ -60,6 +60,7 @@ class Verdict:
     root: Matrix | None
     witness: PolarWitness | None
     reason: str
+    irrationality: IrrationalityWitness | None = None
 
 
 def _subtract(a: Matrix, b: Matrix) -> Matrix:
@@ -187,12 +188,71 @@ def kernel_projector(a: Matrix) -> Matrix:
     return multiply(multiply(k_mat, inner), k_star)
 
 
-def enclose(gram: Matrix, bits: int) -> tuple[Fraction, Fraction, Matrix] | None:
-    """Rationals ``lo <= tr sqrt(gram) <= hi`` for a positive semidefinite
-    ``gram``, and the matrix ``X`` giving ``hi``. Two positive matrices are
-    found with ``Y^2 <= gram <= X^2``, both inequalities checked exactly;
-    then ``Y <= sqrt(gram) <= X`` and ``lo = tr Y``, ``hi = tr X``. Both
-    vanish on the kernel of ``gram``. ``None`` if the guess failed."""
+@dataclass(frozen=True)
+class RootEnclosure:
+    """Independently replayable exact inequality witness Y² <= A <= X²."""
+
+    lower_matrix: Matrix
+    upper_matrix: Matrix
+
+    def verify(self, gram: Matrix) -> tuple[Fraction, Fraction]:
+        n = len(gram)
+        _check(gram, n)
+        y, x = self.lower_matrix, self.upper_matrix
+        _check(y, n)
+        _check(x, n)
+        if not (
+            dim.is_psd(y)
+            and dim.is_psd(x)
+            and dim.is_psd(_subtract(gram, multiply(y, y)))
+            and dim.is_psd(_subtract(multiply(x, x), gram))
+        ):
+            raise ValueError("invalid root enclosure")
+        lo, hi = _trace(y), _trace(x)
+        if not 0 <= lo <= hi:
+            raise ValueError("invalid enclosure traces")
+        return lo * lo, hi * hi
+
+
+@dataclass(frozen=True)
+class IrrationalityWitness:
+    """A certificate excluding every rational value on the admissible grid.
+
+    Replay does not call the square-root approximator or classifier. The
+    mathematical contract is the operator monotonicity of the positive root
+    and algebraic integrality of N times a rational optimum.
+    """
+
+    denominator: int
+    enclosures: tuple[RootEnclosure, ...]
+
+    def verify(self, cross: Matrix) -> tuple[Fraction, Fraction]:
+        n = len(cross)
+        _check(cross, n)
+        c = transpose(cross)
+        gram = multiply(adjoint(c), c)
+        step = _denominator(gram)
+        if (
+            type(self.denominator) is not int
+            or self.denominator != step
+            or not self.enclosures
+        ):
+            raise ValueError("incorrect grid or empty enclosure certificate")
+        lower, upper = Fraction(0), _trace(gram) * n
+        for enclosure in self.enclosures:
+            lo, hi = enclosure.verify(gram)
+            lower, upper = max(lower, lo), min(upper, hi)
+        if lower > upper or ceil(lower * step) <= floor(upper * step):
+            raise ValueError("enclosure does not exclude every rational candidate")
+        return lower, upper
+
+
+def _enclosure(gram: Matrix, bits: int) -> RootEnclosure | None:
+    """Find exact positive matrices Y and X with Y² <= gram <= X².
+
+    Both vanish on the kernel of gram; None is an inconclusive search.
+    The witness stores both matrices rather than merely their traces.
+    """
     n = len(gram)
     kernel = kernel_projector(gram)
     support = _subtract(identity(n), kernel)
@@ -215,9 +275,17 @@ def enclose(gram: Matrix, bits: int) -> tuple[Fraction, Fraction, Matrix] | None
             and dim.is_psd(_subtract(multiply(above, above), gram))
             and dim.is_psd(_subtract(gram, multiply(below, below)))
         ):
-            return _trace(below), _trace(above), above
+            return RootEnclosure(below, above)
         eta *= 2
     return None
+
+
+def enclose(gram: Matrix, bits: int) -> tuple[Fraction, Fraction, Matrix] | None:
+    """Compatibility wrapper supplying the original trace bounds and X."""
+    found = _enclosure(gram, bits)
+    if found is None:
+        return None
+    return _trace(found.lower_matrix), _trace(found.upper_matrix), found.upper_matrix
 
 
 def _reconstruct(x: Matrix, bits: int) -> Matrix | None:
@@ -262,14 +330,20 @@ def classify(cross: Matrix, bits: tuple[int, ...] = DEFAULT_BITS) -> Verdict:
     step = _denominator(gram)
     lower, upper = Fraction(0), _trace(gram) * n
     reason = "the square root could not be approximated"
+    evidence: list[RootEnclosure] = []
     for precision in sorted(bits):
-        found = enclose(gram, precision)
+        found = _enclosure(gram, precision)
         if found is None:
             continue
-        lo, hi, x = found
-        lower, upper = max(lower, lo * lo), min(upper, hi * hi)
+        evidence.append(found)
+        lo, hi = found.verify(gram)
+        x = found.upper_matrix
+        lower, upper = max(lower, lo), min(upper, hi)
         first, last = ceil(lower * step), floor(upper * step)
         if first > last:
+            proof = IrrationalityWitness(step, tuple(evidence))
+            if proof.verify(cross) != (lower, upper):
+                raise ArithmeticError("irrationality witness does not replay")
             return Verdict(
                 Status.SUPREMUM_ONLY,
                 lower,
@@ -278,6 +352,7 @@ def classify(cross: Matrix, bits: tuple[int, ...] = DEFAULT_BITS) -> Verdict:
                 None,
                 None,
                 f"irrational optimum: no multiple of 1/{step} in the enclosure",
+                proof,
             )
         if first < last:
             reason = "several rational candidates in the enclosure"
