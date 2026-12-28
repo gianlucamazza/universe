@@ -22,3 +22,7 @@ auditDescent
 #print axioms Descent.zero_attained
 #print axioms Descent.obstruction_singular
 #print axioms Descent.strict_approximation
+#print axioms Descent.trace_square_enclosure
+#print axioms Descent.rational_optimum_grid
+#print axioms Descent.irrational_of_grid_exclusion
+#print axioms Descent.nonattainment_of_checked_enclosure

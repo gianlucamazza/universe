@@ -1,5 +1,6 @@
 import Descent.Criterion
 import Descent.OddDimension
+import Descent.AttainmentContracts
 
 namespace Descent
 open Universe.RationalRecovery Universe.VisibilityMaximum
