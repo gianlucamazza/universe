@@ -218,11 +218,12 @@ radici per elevamenti al quadrato ripetuti, con radici intere scritte nel file
 di test e con 10368 unitarie monomiali, e rifiutano le matrici non diagonali.
 
 Per il rango uno, in ogni dimensione, l'estremo è il razionale t = |x|²|y|²: il
-certificato di un solo termine costa esattamente t
-(è il certificato usato nella prova di `Universe.RankOne.upper`) e con almeno due parole ogni razionale sotto t è
-superato da una porta (`Universe.RankOne.cut`). Anche lì non c'è intervallo; per il
-rango uno questo segue dai due teoremi e da `Universe.VisibilityBounds.bound`, ma non
-è enunciato in Lean come taglio dei certificati.
+certificato di un solo termine costa esattamente t (`Universe.RankOne.certificate`) e
+con almeno due parole ogni razionale sotto t è superato da una porta
+(`Universe.RankOne.cut`). Anche lì non c'è intervallo: con almeno due parole un
+certificato di costo al più q esiste se e solo se t ≤ q
+(`Universe.RankOne.certificate_cut`, `Universe.RankOne.no_gap`). Il taglio è non
+stretto perché il costo t è raggiunto.
 
 ## Che cosa non è fatto
 

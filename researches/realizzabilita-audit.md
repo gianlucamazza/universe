@@ -180,7 +180,8 @@ manca.
 3. **Completezza dei certificati del limite superiore.** Chiusa per due parole
    accessibili (`Universe.CertificateCut.cut`), per le matrici diagonali con un numero
    qualsiasi di parole (`Universe.DiagonalWords.certificate_cut`,
-   `Universe.DiagonalWords.no_gap`) e, senza un enunciato proprio in Lean, per il rango uno. Si veda la
+   `Universe.DiagonalWords.no_gap`) e, con almeno due parole, per il rango uno
+   (`Universe.RankOne.certificate`, `Universe.RankOne.certificate_cut`). Si veda la
    [nota sulla completezza](completezza-certificati.md). Per una matrice qualunque con
    più di due parole resta aperta, e non è dimostrata in Lean l'esistenza dei fattori a
    partire da R positiva: in Python li produce una decomposizione LDL.

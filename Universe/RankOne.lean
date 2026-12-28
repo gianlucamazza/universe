@@ -6,7 +6,9 @@ Per `G i j = conj (x i) · y j`, cioè un solo termine `⟨x, y, 1⟩`, ogni por
 esattamente `t` (`value_eq`), quindi un massimo esiste se e solo se `t` è somma di
 due quadrati razionali (`maximum_iff`): nessuna ipotesi su una radice `R`,
 nessun numero reale. Con almeno due parole ogni razionale sotto `t` è superato
-da una porta su ℚ(i) (`beat`), quindi `t` è l'estremo superiore (`cut`).
+da una porta su ℚ(i) (`beat`), quindi `t` è l'estremo superiore (`cut`). Il
+certificato di un solo termine costa esattamente `t` (`certificate`), quindi
+`t` è anche il costo minimo dei certificati (`certificate_cut`, `no_gap`).
 -/
 import Universe.VisibilityMaximum
 import Universe.AccessCeiling
@@ -368,5 +370,80 @@ theorem supremum_attained_iff (hn : 2 ≤ n) (x y : Col n) :
   · intro h
     obtain ⟨W, hW⟩ := (maximum_iff x y).mpr h
     exact ⟨W, hW.1, value_eq x y hW⟩
+
+/-! Il taglio dei certificati: il certificato di un solo termine costa `t`. -/
+
+/-- **Certificato.** La fattorizzazione di un solo termine `⟨x, y, 1⟩` dà
+`outer x y` e costa esattamente `|x|² |y|²`. -/
+theorem certificate (x y : Col n) :
+    ∃ ts : List (Term n), cross ts = outer x y ∧
+      cost Term.x ts * cost Term.y ts = value x y := by
+  refine ⟨[⟨x, y, 1, by decide⟩], ?_, ?_⟩
+  · funext i j
+    change (⟨1, 0⟩ : Gauss) * ((x i).conj * y j) + 0 = (x i).conj * y j
+    ext <;> simp <;> grind
+  · simp only [cost]
+    unfold value
+    grind
+
+/-- **Completezza dei certificati.** Con almeno due parole una fattorizzazione
+razionale di `outer x y` costa al più `q` se e solo se `|x|² |y|² ≤ q`: il
+costo minimo è raggiunto e coincide con l'estremo superiore dei guadagni. -/
+theorem certificate_cut (hn : 2 ≤ n) (x y : Col n) (q : Rat) :
+    value x y ≤ q ↔ ∃ ts : List (Term n), cross ts = outer x y ∧
+      cost Term.x ts * cost Term.y ts ≤ q := by
+  constructor
+  · intro h
+    obtain ⟨ts, e, c⟩ := certificate x y
+    exact ⟨ts, e, by rw [c]; exact h⟩
+  · rintro ⟨ts, e, c⟩
+    apply Classical.byContradiction
+    intro hlt
+    obtain ⟨W, hW, lt⟩ := beat hn x y q (by grind)
+    have b := bound W hW ts
+    rw [← factor_signal, e] at b
+    grind
+
+/-- **Nessun intervallo.** Con almeno due parole, per `q₁ < q₂` una porta su
+ℚ(i) supera `q₁` oppure una fattorizzazione razionale costa meno di `q₂`. -/
+theorem no_gap (hn : 2 ≤ n) (x y : Col n) (q₁ q₂ : Rat) (lt : q₁ < q₂) :
+    (∃ W, Unitary (act W) ∧ q₁ < normSq (pair W (outer x y))) ∨
+      ∃ ts : List (Term n), cross ts = outer x y ∧
+        cost Term.x ts * cost Term.y ts < q₂ := by
+  by_cases h : q₁ < value x y
+  · exact Or.inl (beat hn x y q₁ h)
+  · obtain ⟨ts, e, c⟩ := certificate x y
+    exact Or.inr ⟨ts, e, by rw [c]; grind⟩
+
+/-! Al più una parola: l'identità raggiunge `t`, e il taglio vale lo stesso. -/
+
+/-- Con al più una parola l'identità ha guadagno esattamente `|x|² |y|²`. -/
+theorem attained_small (hn : n ≤ 1) (x y : Col n) :
+    ∃ W, Unitary (act W) ∧ normSq (pair W (outer x y)) = value x y := by
+  obtain ⟨W, hW⟩ := matrix_of_unitary (unitary_id (n := n))
+  have uW : Unitary (act W) := by rw [hW]; exact unitary_id
+  refine ⟨W, uW, ?_⟩
+  rw [pair_outer x y uW, hW]
+  unfold value
+  have h : n = 0 ∨ n = 1 := by omega
+  rcases h with rfl | rfl
+  · have e (u v : Col 0) : inner u v = 0 := rfl
+    rw [e, e, e]
+    decide +kernel
+  · have e (u v : Col 1) : inner u v = (u 0).conj * v 0 + 0 := rfl
+    rw [e, e, e]
+    simp [normSq, Gauss.conj]
+    grind
+
+/-- Il taglio dei guadagni con al più una parola. -/
+theorem cut_small (hn : n ≤ 1) (x y : Col n) (q : Rat) :
+    q < value x y ↔ ∃ W, Unitary (act W) ∧ q < normSq (pair W (outer x y)) := by
+  constructor
+  · intro h
+    obtain ⟨W, hW, e⟩ := attained_small hn x y
+    exact ⟨W, hW, by rw [e]; exact h⟩
+  · rintro ⟨W, hW, lt⟩
+    have := upper x y W hW
+    grind
 
 end Universe.RankOne
