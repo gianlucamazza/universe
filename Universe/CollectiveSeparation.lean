@@ -14,12 +14,15 @@ Le ipotesi sono `a = x + i y` e `b = x − i y`, con `y ≥ 0`. Una copia è
   `1 − W ≤ y (3 − y²) / 2` (`ppt_bound`). Il valore è raggiunto misurando Y
   su ogni copia e votando a maggioranza (`majority_value`). Quindi misure
   locali fissate, adattive e PPT hanno lo stesso ottimo (`local_optimum`).
+  Il voto è anche una misura prodotto di rango uno con lo stesso valore
+  (`majorityPovm_value`, `product_optimum`).
 * Sul punto `a = (1 + i)/2`, `b = (1 − i)/2` l'ottimo locale è `11/16` e un
   proiettore congiunto razionale dà `1 − W = 1217/1744 > 11/16`
   (`joint_beats`, `separation`).
 * Sullo stesso punto ogni effetto congiunto ha `1 − W ≤ 1/8 + Y` con
   `64 Y² ≤ 21` (`joint_spectrum`): sui reali l'ottimo è `(1 + √21)/8`.
-  Nessun effetto razionale lo raggiunge (`joint_cut`, `no_root21`), e il
+  Nessun effetto razionale lo raggiunge (`joint_cut`, `joint_strict`,
+  `no_root21`), e il
   proiettore razionale è vicino: `21 − 1/10000 < (8 (1 − W) − 1)² < 21`
   (`joint_near`).
 * Fuori dalla regione `y² + 2 x² ≤ 1` il voto a maggioranza su Y non è
@@ -984,6 +987,66 @@ theorem product_povm_bound (x y : Rat) (y0 : 0 ≤ y) (h : y * y + 2 * (x * x) �
   rw [povm_error _ _ 3 L hL]
   exact ppt_bound x y y0 h _ (product_povm_ppt 3 L hL hp)
 
+/-- Il fattore di un elemento prodotto: l'autovettore di Y per l'esito `o`. -/
+def yfac (o : Bool) : Bool → Gauss := qv Gauss.i o
+
+/-- Il voto a maggioranza su Y come misura prodotto a otto esiti: un elemento
+di rango uno `(1/8) |f₁ ⊗ f₂ ⊗ f₃⟩⟨…|` per ogni terna di esiti, con la regola
+"almeno due `+1`". -/
+def majorityPovm : List (Op × Bool) :=
+  [true, false].flatMap fun o1 => [true, false].flatMap fun o2 => [true, false].map fun o3 =>
+    (rank1 (1/8) (prodv [yfac o1, yfac o2, yfac o3]), (o1 && o2) || (o1 && o3) || (o2 && o3))
+
+theorem majorityPovm_product :
+    ∀ p ∈ majorityPovm, ∃ c fs, 0 ≤ c ∧ p.1 = rank1 c (prodv fs) := by
+  intro p hp
+  simp only [majorityPovm, List.mem_flatMap, List.mem_map] at hp
+  obtain ⟨o1, -, o2, -, o3, -, rfl⟩ := hp
+  exact ⟨1/8, _, by decide +kernel, rfl⟩
+
+theorem majorityPovm_full : ∀ s1 s2 s3 t1 t2 t3 : Bool,
+    merge majorityPovm true [s1, s2, s3] [t1, t2, t3] +
+      merge majorityPovm false [s1, s2, s3] [t1, t2, t3] = one [s1, s2, s3] [t1, t2, t3] := by
+  decide +kernel
+
+theorem majorityPovm_op : ∀ s1 s2 s3 t1 t2 t3 : Bool,
+    merge majorityPovm true [s1, s2, s3] [t1, t2, t3] = majority.op [s1, s2, s3] [t1, t2, t3] := by
+  decide +kernel
+
+theorem majorityPovm_valid : Povm 3 majorityPovm := by
+  refine ⟨fun p hp v => ?_, fun i j hi hj => ?_⟩
+  · obtain ⟨c, fs, c0, e⟩ := majorityPovm_product p hp
+    rw [e]
+    exact rank1_nonneg 3 c _ c0 v
+  · obtain ⟨s1, s2, s3, rfl⟩ := len3 i hi
+    obtain ⟨t1, t2, t3, rfl⟩ := len3 j hj
+    exact majorityPovm_full s1 s2 s3 t1 t2 t3
+
+/-- Il voto a maggioranza su Y è una misura prodotto di rango uno e ha lo
+stesso valore dell'albero: `1 − W = y (3 − y²) / 2`. -/
+theorem majorityPovm_value (x y : Rat) :
+    1 - povmError ⟨x, y⟩ ⟨x, -y⟩ 3 majorityPovm = y * (3 - y * y) / 2 := by
+  have e (c : Gauss) : trn (copy c) 3 (merge majorityPovm true) = trn (copy c) 3 majority.op :=
+    trn_ext _ 3 _ _ fun i j hi hj => by
+      obtain ⟨s1, s2, s3, rfl⟩ := len3 i hi
+      obtain ⟨t1, t2, t3, rfl⟩ := len3 j hj
+      exact majorityPovm_op s1 s2 s3 t1 t2 t3
+  rw [povm_error _ _ 3 _ majorityPovm_valid, ← majority_value x y]
+  simp only [errorSum, accept, e]
+
+/-- Nella regione il voto a maggioranza è ottimo fra le misure prodotto di
+rango uno con un numero qualunque di esiti e una regola qualunque: misure
+fissate, adattive, prodotto e PPT hanno lo stesso ottimo. -/
+theorem product_optimum (x y : Rat) (y0 : 0 ≤ y) (h : y * y + 2 * (x * x) ≤ 1) :
+    Povm 3 majorityPovm ∧
+      (∀ p ∈ majorityPovm, ∃ c fs, 0 ≤ c ∧ p.1 = rank1 c (prodv fs)) ∧
+      ∀ L, Povm 3 L → (∀ p ∈ L, ∃ c fs, 0 ≤ c ∧ p.1 = rank1 c (prodv fs)) →
+        povmError ⟨x, y⟩ ⟨x, -y⟩ 3 majorityPovm ≤ povmError ⟨x, y⟩ ⟨x, -y⟩ 3 L := by
+  refine ⟨majorityPovm_valid, majorityPovm_product, fun L hL hp => ?_⟩
+  have b := product_povm_bound x y y0 h L hL hp
+  have v := majorityPovm_value x y
+  grind
+
 /-! ## Un effetto congiunto che fa meglio -/
 
 /-- Vettore di tre qubit dato dalle otto componenti, in ordine binario. -/
@@ -1312,6 +1375,22 @@ theorem joint_cut (E : Op) (hE : Effect 3 E) (r : Rat) (r0 : 0 ≤ r) (hr : 21 �
   intro ge
   have eq : 8 * Y = r := by grind
   exact no_root21 r (by subst eq; grind)
+
+/-- La stessa cosa senza il taglio: per ogni effetto, con `G = 1 − W`, o
+`8 G − 1 ≤ 0` oppure `(8 G − 1)² < 21`, con disuguaglianza stretta. -/
+theorem joint_strict (E : Op) (hE : Effect 3 E) :
+    let G : Rat := 1 - errorSum ⟨1/2, 1/2⟩ ⟨1/2, -1/2⟩ 3 E
+    8 * G - 1 ≤ 0 ∨ (8 * G - 1) * (8 * G - 1) < 21 := by
+  intro G
+  obtain ⟨Y, hY, hq⟩ := joint_spectrum E hE
+  have hG : 8 * G - 1 ≤ 8 * Y := by grind
+  generalize 8 * G - 1 = t at hG ⊢
+  rcases (Rat.le_total : t ≤ 0 ∨ 0 ≤ t) with h | h
+  · exact Or.inl h
+  · refine Or.inr (Rat.not_le.mp fun ge => ?_)
+    have m1 := Rat.mul_nonneg h (show 0 ≤ 8 * Y - t by grind)
+    have m2 := Rat.mul_nonneg (show 0 ≤ 8 * Y by grind) (show 0 ≤ 8 * Y - t by grind)
+    exact no_root21 t (by grind)
 
 /-- Il proiettore `jointE` è vicino all'estremo: con `G = 1 − W = 1217/1744`
 si ha `21 − 1/10000 < (8 G − 1)² < 21`. -/
