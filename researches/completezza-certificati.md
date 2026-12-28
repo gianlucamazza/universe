@@ -223,7 +223,9 @@ con almeno due parole ogni razionale sotto t è superato da una porta
 (`Universe.RankOne.cut`). Anche lì non c'è intervallo: con almeno due parole un
 certificato di costo al più q esiste se e solo se t ≤ q
 (`Universe.RankOne.certificate_cut`, `Universe.RankOne.no_gap`). Il taglio è non
-stretto perché il costo t è raggiunto.
+stretto perché il costo t è raggiunto. Con al più una parola la porta identità raggiunge t
+(`Universe.RankOne.attained_small`, `Universe.RankOne.cut_small`); lì il taglio dei
+certificati non è enunciato.
 
 ## Che cosa non è fatto
 

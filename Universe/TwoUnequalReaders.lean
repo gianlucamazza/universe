@@ -276,8 +276,10 @@ theorem cut10 (a b v : Rat) :
 
 /-- The complete rational lower cut at fixed heterogeneous marginals.
 The unnecessary fourth corner is removed by a≤b≤1/2.
-This describes the exact minimum of the probability-law affinity,
-not a universally attainable quantum visibility. -/
+It characterizes the rationals `v ≥ 0` below the affinity of every law with
+these marginals. That their supremum is the minimum affinity is a statement
+over the reals and is not proved here. It is not a universally attainable
+quantum visibility. -/
 theorem least_cut (a b v : Rat) (ha : 0≤a) (hab : a≤b) (hb : 2*b≤1)
     (nv : 0≤v) :
     (∀ t u : Rat, 0≤t → t≤a → 0≤u → u≤a →

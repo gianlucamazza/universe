@@ -454,7 +454,7 @@ $xy^\dagger$ has cost exactly $s$, in every dimension. For $n\ge2$ the core
 proves both cuts: for rational $q$, a certificate of cost at most $q$ exists exactly when
 $s\le q$, and $q$ is exceeded by the gain of some
 $U\in\U_n(\Q(i))$ exactly when $q<s$; in particular no rational gap is
-left. For $n\le1$ the core proves that the identity gate attains $s$, and
+left. For $n\le1$ the core proves that $s$ is attained by a gate (the identity, in the proof), and
 the corresponding cut for the gains; it states no certificate cut in that
 case. The minimum cost is therefore attained even when no maximizing gate
 exists, as in Example~\ref{ex:singular}.
@@ -556,7 +556,8 @@ certification of this prose. No Python implementation is proved correct.
 
 The following are proved only in this paper. Over fields other than $\Q(i)$:
 Theorem~\ref{thm:general}, Lemmas~\ref{lem:reflection} and~\ref{lem:witt},
-Corollaries~\ref{cor:sup}, \ref{cor:root} and~\ref{cor:odd}, and Theorem~\ref{thm:maxima}. Over every field,
+Corollaries~\ref{cor:sup}, \ref{cor:root} and~\ref{cor:odd}; and Theorem~\ref{thm:maxima}, which over $\Q(i)$ is covered only in part
+(next paragraph). Over every field,
 $\Q(i)$ included: Lemma~\ref{lem:density} as a statement about convergence, of which Lean has only the
 consequence for one trace in Table~\ref{tab:lean}; Theorem~\ref{thm:disc}; the second part of
 Theorem~\ref{thm:odd}, of which Lean covers only the first matrix of Example~\ref{ex:two}, for $n=2$;
@@ -580,9 +581,12 @@ the assertion that $W$ is also a maximum over $\U(n)$.
   subrings of this ring, among them $\mathbb{Z}[\frac12,i]\subset\Q(i)$.
   \item When $t(C)$ is not a norm, how fast does the best value of $\abs{\tr(UC)}^2$ approach $t(C)$ as the
   denominators of $U$ grow? For $2\times2$ matrices the core contains two separate existence statements, one for
-  each positive integer $N$. By \lean{Universe.WitnessBound.small\_certificate} there is a certificate of cost
-  at most $t(C)+2/N$. By \lean{Universe.WitnessBound.small\_gate} there is a gate, and the gains of these gates
-  tend to $t(C)$ as $N\to\infty$. In both, all entries are ratios of integers bounded by explicit monomials in
+  each positive integer $N$, in the rational invariants $F=\norm{C}_F^2$ and $D=\abs{\det C}^2$, for which
+  $t(C)=F+2\sqrt D$. \lean{Universe.WitnessBound.small\_certificate} gives a rational $\sigma\ge0$ with
+  $\sigma^2\le D$ and a certificate of cost at most $F+2\sigma+2/N$; hence the cost is at most $t(C)+2/N$.
+  \lean{Universe.WitnessBound.small\_gate} gives rationals $\rho,r\ge0$ with $D<(\rho+1/N)^2$ and
+  $F+2\rho<(r+1/N)^2$ and a gate of gain at least $r^2$; hence the gains tend to $t(C)$ as $N\to\infty$.
+  The two consequences in terms of $t(C)$ are not Lean statements. In both, all entries are ratios of integers bounded by explicit monomials in
   $N$ and in the size of the entries of $C$. These are upper bounds on the size of such witnesses, not a rate
   theorem.
   A related question for circuits, the optimal approximation of single-qubit $z$-rotations by ancilla-free

@@ -54,7 +54,7 @@ reduced states coincide. The formal theorem
 over the rational model. They do not assert that a specified gate
 achieves either level.
 
-Over complex unitaries $V^2$ has a maximum, $\|C\|_1^2
+For a complex $C$, over complex unitaries $V^2$ has a maximum, $\|C\|_1^2
 =(\operatorname{tr}\sqrt{C^*C})^2$, by the polar decomposition and
 trace-norm duality; this is standard \cite{Watrous}. Related bounds
 for quantum erasure with limited access are studied in \cite{Miatto}.
@@ -227,9 +227,10 @@ These constructions are not new. As recorded in the repository note
 up to a Hadamard gate on every qubit, the Shor-code states that
 Riedel \cite{Riedel} gives as an example of an observable recorded
 once per block (that identification is a hand computation in the
-note, not a Lean statement), and the qualitative point that a parity
-encoding gives the same decoherence with a different redundancy is in
-Blume-Kohout and Zurek \cite{BlumeKohout}. The distinction between
+note, not a Lean statement), and the qualitative point that information
+encoded in a parity of the environment is not redundant is made by
+Blume-Kohout and Zurek \cite{BlumeKohout}, who give no explicit parity
+state. The distinction between
 collective information and objective records is also drawn in
 \cite{Le}; see the comment \cite{Feller} and the reply cited there.
 

@@ -31,8 +31,9 @@ e `G†` isometrica, allora `V² ≤ (tr P)²` per ogni porta isometrica; il
 certificato è la fattorizzazione razionale di `P`
 (`Universe.ChoiKraus.factor_positive`). Vale in ogni dimensione e per un
 canale qualunque, anche correlato. `product_polar` è il caso di due
-blocchi. Se anche `G` è isometrica il limite è raggiunto da `G`
-(`polar_attained`, `polar_maximum`).
+blocchi. `G` ha guadagno `tr P` (`polar_attained`); con l'ipotesi che anche
+`G` sia isometrica, ridondante in dimensione finita ma non derivata qui, il
+limite è un massimo (`polar_maximum`).
 
 Canali indipendenti. `independent_block`: fra parole prodotto, il blocco
 dopo il canale prodotto `kronKraus` è `C₁ ⊗ C₂`, in ogni dimensione;
@@ -947,6 +948,17 @@ theorem independent_qubits (ks1 ks2 : Kraus Bool) :
   rw [k, k]
   show apply (pairs bits bits) _ _ = _
   rw [independent_block, c]
+
+/-- Il limite superiore enunciato sui canali: per due canali indipendenti di
+un qubit, nessuna porta isometrica sulla coppia supera il prodotto di due
+razionali sopra i tagli dei due blocchi. -/
+theorem independent_upper (ks1 ks2 : Kraus Bool) (t1 t2 : Rat)
+    (a1 : Above (apply bits ks1 cross) t1) (a2 : Above (apply bits ks2 cross) t2)
+    (W : Mat (Bool × Bool)) (hW : Isometry both W) :
+    value2 W (apply both (kronKraus ks1 ks2)
+      (outer (ket2 (false, false)) (ket2 (true, true)))) ≤ t1 * t2 := by
+  rw [independent_qubits]
+  exact product_upper _ _ t1 t2 a1 a2 W hW
 
 /-- `1 ⊗ X`. -/
 def flipSecond : Mat (Bool × Bool) := kron one pauliX

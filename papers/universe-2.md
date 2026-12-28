@@ -5,8 +5,8 @@ Research release candidate 2.0.0-rc.4, 25 December 2026.
 For a standalone working manuscript with the scoped implication chain,
 counterexamples and an evidence map pinned to main on 28 December 2026,
 see [Recovery, Objectivity and Phase Identifiability: scoped inequalities
-and counterexamples, with pointers to machine-checked rational statements](verified-framework/main.pdf)
-([LaTeX source](verified-framework/main.tex), [reproduction](verified-framework/README.md)).
+and counterexamples, with pointers to machine-checked rational statements](recovery-objectivity/main.pdf)
+([LaTeX source](recovery-objectivity/main.tex), [reproduction](recovery-objectivity/README.md)).
 The historical RC4 certificate counts below are unchanged.
 
 This note describes the

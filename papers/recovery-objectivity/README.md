@@ -2,8 +2,8 @@
 
 Scoped inequalities and counterexamples, with pointers to machine-checked
 rational statements. Working manuscript for review, 28 December 2026.
-The directory name is older than the title: the manuscript is not formally
-verified, and Proposition 1 as printed is proved only on paper.
+The manuscript is not formally verified, and Proposition 1 as printed is
+proved only on paper.
 This supplements the historical [Universe 2.0 note](../universe-2.md) and
 does not replace its release certificate.
 
@@ -13,7 +13,8 @@ does not replace its release certificate.
   Universe/JointReaders.lean, Universe/DecoderRobustness.lean,
   Universe/AdaptivePhase.lean, Universe/CollectiveCopies.lean,
   Universe/RedundancyCount.lean, Universe/RecordSeparation.lean,
-  Universe/JointScope.lean and the Mathlib package descent/. See the
+  Universe/JointScope.lean, Universe/FiniteIdentifiability.lean,
+  Universe/RankOne.lean, Universe/DiagonalWords.lean and the Mathlib package descent/. See the
   [scope note](../joint-theorem-scope.md) and, for the sources of the
   block-parity examples, the [prior-art note](../prior-art-redundancy.md).
 

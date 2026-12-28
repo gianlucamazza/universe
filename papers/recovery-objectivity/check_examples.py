@@ -214,8 +214,9 @@ class ManuscriptChecks(unittest.TestCase):
         self.assertEqual(1 - information(*even), F(49, 625))
         self.assertEqual(affinity_sq(*uneven), (F(1, 25), True))
         self.assertEqual(1 - information(*uneven), F(1, 13))
-        self.assertLess(F(1, 25), F(1, 13))
-        self.assertLess(F(1, 13), 4 * F(1, 50) * F(49, 50))
+        self.assertLess(affinity_sq(*uneven)[0], 1 - information(*uneven))
+        ceiling = 4 * bayes(*uneven) * (1 - bayes(*uneven))
+        self.assertLess(1 - information(*uneven), ceiling)
 
     def test_phase_nuisance(self):
         # Outcome laws of quadrature measurements, single and adaptive.

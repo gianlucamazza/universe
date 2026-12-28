@@ -231,6 +231,7 @@ class Examples(TestCase):
         self.assertEqual(mul(c, y), x)
         disc_v, disc_im = trace(gram(y)).re, trace(gram(x)).re
         self.assertEqual(disc_v, 1)
+        self.assertEqual(disc_im, F(3, 4))
         self.assertTrue(is_two_squares(disc_im / 3))
         self.assertFalse(is_two_squares(disc_im / disc_v))
 
