@@ -48,20 +48,33 @@ def test_calibrated_gain_is_the_known_gain_risk():
     """`calibrated_risk`: a g = V è il rischio a guadagno noto."""
     for v in (F(1, 4), F(3, 5), F(1)):
         for m in (1, 2, 5):
-            assert second_risk(v, v, m) == (2 - v * v) / (m * v * v)
+            # La legge del secondo stadio, parola per parola, per ogni fase.
+            for z in PHASES:
+                assert enumerated_second(v, z, v, m) == (2 - v * v) / (m * v * v)
             assert second_risk(v, v, m) == calibrated_phase_risk(g(v), g(1), m)
 
 
 def test_wrong_gain_leaves_a_floor():
     """`wrong_gain_floor`, `wrong_gain_point`, `fixed_gain_risk`."""
-    for m in (1, 2, 10, 1000):
+    # Il rischio enumerato sulla legge del secondo stadio, non la formula.
+    for m in (1, 2, 3, 5):
+        for z in PHASES:
+            enumerated = enumerated_second(F(3, 5), z, 1, m)
+            assert m * enumerated == F(41, 25) + m * F(4, 25)
+            assert enumerated > F(4, 25)
+    # Oltre la portata dell'enumerazione resta il valore della formula.
+    for m in (10, 1000):
         assert m * second_risk(F(3, 5), 1, m) == F(41, 25) + m * F(4, 25)
-        assert second_risk(F(3, 5), 1, m) > F(4, 25)
     for v in GAINS:
         for gain in (F(1, 3), F(1), F(-1, 2)):
             for m in (1, 3):
-                assert (v - gain) ** 2 <= gain * gain * second_risk(v, gain, m)
-                assert risk(v, g(1), constant(gain), 2, m) == second_risk(v, gain, m)
+                for z in PHASES[:3]:
+                    enumerated = enumerated_second(v, z, gain, m)
+                    assert (v - gain) ** 2 <= gain * gain * enumerated
+                    # `fixed_gain_risk`: la doppia enumerazione con la regola
+                    # costante contro la formula del secondo stadio.
+                    total = enumerated_risk(v, z, constant(gain), 2, m)
+                    assert total == second_risk(v, gain, m)
 
 
 def test_zero_gain_learns_nothing():
@@ -70,10 +83,11 @@ def test_zero_gain_learns_nothing():
     for z in PHASES:
         for rule in rules:
             for n, m in ((1, 1), (2, 2), (3, 1)):
-                assert risk(0, z, rule, n, m) >= 1
+                # La doppia enumerazione, senza la formula.
+                assert enumerated_risk(0, z, rule, n, m) >= 1
                 assert enumerated_risk(0, z, rule, n, m) == risk(0, z, rule, n, m)
     # La legge non dipende dalla fase: lo stesso rischio per ogni z.
-    assert len({risk(0, z, largest(F(1, 2)), 2, 2) for z in PHASES}) == 1
+    assert len({enumerated_risk(0, z, largest(F(1, 2)), 2, 2) for z in PHASES}) == 1
 
 
 def test_bound_with_a_floor_on_the_gain_estimate():
@@ -83,7 +97,8 @@ def test_bound_with_a_floor_on_the_gain_estimate():
         for v in GAINS:
             for z in PHASES[:3]:
                 for n, m in ((1, 1), (2, 2), (2, 3)):
-                    total = risk(v, z, rule, n, m)
+                    # Il lato sinistro di Lean è l'enumerazione, non la formula.
+                    total = enumerated_risk(v, z, rule, n, m)
                     limit = (2 - v * v) + m * gain_error(v, z, rule, n)
                     assert r0 * r0 * m * total <= limit
                     for delta2 in (F(1, 4), F(1), F(4)):
@@ -97,10 +112,9 @@ def test_largest_point():
     """`largest_point`: a = 3/5, soglia 1/2, due prove nel primo stadio."""
     rule = largest(F(1, 2))
     for m in (1, 2, 3):
-        assert m * risk(F(3, 5), g(1), rule, 2, m) == F(1517, 625) + m * F(88, 625)
-    assert m * enumerated_risk(F(3, 5), g(1), rule, 2, 3) == F(1517, 625) + 3 * F(
-        88, 625
-    )
+        point = F(1517, 625) + m * F(88, 625)
+        assert m * enumerated_risk(F(3, 5), g(1), rule, 2, m) == point
+        assert m * risk(F(3, 5), g(1), rule, 2, m) == point
     assert gain_error(F(3, 5), g(1), rule, 2) == F(17, 125)
 
 
