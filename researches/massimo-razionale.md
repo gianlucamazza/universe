@@ -137,7 +137,7 @@ Che cosa manca per il criterio generale, e perché.
   gli automorfismi di una chiusura algebrica. Anche il caso diagonale non è nel
   nucleo: che un estremo (Σ |gᵢ|)² razionale implichi il massimo equivale
   all'indipendenza lineare delle radici quadrate su ℚ, che senza numeri reali non si
-  enuncia. `Universe.DiagonalWords.maximum_iff` decide il massimo dalle entrate, non
+  enuncia. `Universe.DiagonalWords.maximum_iff` caratterizza il massimo dalle entrate, non
   dal valore dell'estremo. Per questo l'esempio diagonale senza massimo ha un estremo
   irrazionale: un esempio diagonale con estremo razionale e senza massimo non esiste,
   ma il nucleo non lo dimostra.
@@ -152,8 +152,8 @@ Che cosa manca per il criterio generale, e perché.
 
 In Python [`universe/rank_one.py`](../universe/rank_one.py) costruisce le porte con
 riflessioni complesse; [i test](../tests/test_rank_one.py) le confrontano con la norma
-di Frobenius, con il criterio di Fermat e con una ricerca esaustiva sulle 7811
-unitarie 3×3 con prima riga in ℤ[i]/5, che si ferma a 73/100.
+di Frobenius, con il criterio di Fermat e con una ricerca su una unitaria per ciascuna delle 7811
+prime righe in ℤ[i]/5 (il guadagno dipende solo dalla prima riga), che si ferma a 73/100.
 [`universe/diagonal_words.py`](../universe/diagonal_words.py) decide il criterio
 diagonale; [i test](../tests/test_diagonal_words.py) lo confrontano con un criterio
 scritto con soli interi su 400 matrici casuali da una a quattro parole. Sono la

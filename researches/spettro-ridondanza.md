@@ -418,7 +418,8 @@ componente lungo ciascun autovettore (`Universe.SpectralCut.bessel`,
 raggiunge il certificato (`Universe.SpectralCut.accept_resp`). Il massimo è
 quindi razionale e raggiunto, e il limite inferiore di questo effetto coincide
 con il limite superiore del certificato
-(`Universe.SpectralCut.spectral_maximum`). Un proiettore razionale di rango
+(`Universe.SpectralCut.spectral_maximum`). Che `accept` sia idempotente è verificato
+solo dai test; Lean dimostra che è un effetto. Un proiettore razionale di rango
 maggiore di uno si scrive con una base ortogonale razionale della sua
 immagine; questo passaggio è in prosa. Il caso che commuta è un corollario:
 `Universe.SpectralCut.commuting_cut` ridimostra
@@ -430,7 +431,8 @@ Frammenti. Gli stati ridotti di un frammento sono le liste delle fette, con
 peso 1 e −1 (`Universe.SpectralCut.signed`).
 `Universe.SpectralCut.fragment_spectral_cut`: se una lista ortogonale ha la
 matrice della differenza dei due stati ridotti, il taglio del frammento è la
-somma dei suoi autovalori positivi. La lista delle fette da sola è un
+somma dei suoi autovalori positivi. Il guadagno è la differenza non normalizzata
+delle risposte, e non c'è un esempio in Lean. La lista delle fette da sola è un
 certificato, ma il suo limite è la massa del primo stato.
 
 `Universe.SpectralCut.rational_point`: in dimensione tre,
@@ -442,7 +444,8 @@ traccia e commutatore sono verificati dai test, non in Lean.
 
 Senza decomposizione razionale. Con σ = 2|e₁⟩⟨e₁| + |e₀⟩⟨e₀| + |e₂⟩⟨e₂|, anche
 di rango pieno e traccia 4, la differenza ρ − σ ha autovalori ±√2 e 0
-(`Universe.SpectralCut.rho`, `Universe.SpectralCut.sigma`).
+(`Universe.SpectralCut.rho`, `Universe.SpectralCut.sigma`); anche qui rango, traccia e
+autovalori sono verificati dai test, non in Lean.
 
 - `Universe.SpectralCut.root_two_cut`: un razionale t è un guadagno
   raggiungibile esattamente quando t ≤ 0 oppure t² ≤ 2. Il guadagno è quello
@@ -463,9 +466,11 @@ di rango pieno e traccia 4, la differenza ρ − σ ha autovalori ±√2 e 0
 I certificati sono espliciti (`Universe.SpectralCut.cert`,
 `Universe.SpectralCut.cert_splits`, `Universe.SpectralCut.cert_bound`). Con D
 la differenza e c > 0 razionale, D = ((D+c)² − (D−c)²)/(4c): le colonne di
-D+c con peso 1/(4c) e quelle di D−c con peso −1/(4c) sono una lista che
-rappresenta D, e il suo limite è 1/c + c/2, che scende a √2 per c → √2. I due
-limiti certificati si chiudono su √2 e non si incontrano: con c = 577/408 e
+D+c con peso 1/(4c) e quelle di D−c con peso −1/(4c), nel piano e₀, e₁, sono una lista che
+rappresenta D, e il suo limite è 1/c + c/2. Le terze colonne, ±c·e₂, si cancellano nella
+matrice e sono omesse: incluse, aggiungerebbero c/4 al limite. Il limite 1/c + c/2 che scende a √2 per c → √2. I due
+limiti certificati si chiudono su √2 e non si incontrano (il non incontrarsi segue da
+`root_two_no_maximum` e `certificate_upper` e non è un enunciato a sé): con c = 577/408 e
 l'effetto di guadagno 1393/985 la distanza è sotto 10⁻⁵.
 
 Che i certificati razionali scendano fino all'estremo superiore per ogni

@@ -120,6 +120,9 @@ def test_exhaustive_trees_never_beat_the_majority_inside():
     for x, y in INSIDE:
         a, b = cs.conjugate_pair(x, y)
         assert cs.best_tree(a, b, 3, grid) == cs.majority_value(y)
+    # Outside the region, at (3 + i)/4, the grid does not beat the majority.
+    a, b = cs.conjugate_pair(F(3, 4), F(1, 4))
+    assert cs.best_tree(a, b, 3, grid) == cs.majority_value(F(1, 4)) == F(47, 128)
     # Fewer copies: Y is optimal on one, and two stay below the joint bound.
     a, b = cs.conjugate_pair(F(1, 2), F(1, 2))
     assert cs.best_tree(a, b, 0, grid) == 0

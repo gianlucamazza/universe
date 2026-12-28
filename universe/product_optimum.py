@@ -147,8 +147,8 @@ def polar_certificate(block: Matrix, gate: Matrix) -> list[Piece]:
 
 
 def polar_maximum(block: Matrix, gate: Matrix) -> Fraction:
-    """(tr P)², il massimo di V² su tutte le porte isometriche quando
-    C = P G: `Universe.ProductOptimum.polar_upper`."""
+    """(tr P)², il limite superiore di V² su tutte le porte isometriche
+    quando C = P G: `Universe.ProductOptimum.polar_upper`."""
     polar_certificate(block, gate)
     t = trace(matmul(block, dagger(gate))).re
     return t * t

@@ -28,14 +28,14 @@ Alberi e prodotti danno effetti PPT. PPT è una condizione più larga: il limite
 
     1 − W ≤ y (3 − y²) / 2
 
-Il valore è raggiunto misurando Y su ogni copia e decidendo a maggioranza. Quindi nella regione misure fissate, adattive, prodotto con più esiti e PPT hanno lo stesso ottimo. L'adattività non aiuta e nemmeno gli esiti in più.
+Il valore è raggiunto misurando Y su ogni copia e decidendo a maggioranza. Quindi nella regione misure fissate, adattive e PPT hanno lo stesso ottimo, e il limite vale anche per le misure prodotto con più esiti; che la maggioranza sia una di esse è verificato in Python, non in Lean. L'adattività non aiuta e nemmeno gli esiti in più.
 
 **Separazione.** Sul punto a = (1 + i)/2, b = (1 − i)/2 l'ottimo locale è 11/16. Un proiettore razionale di rango quattro dà 1 − W = 1217/1744, cioè W = 527/1744 contro 5/16. La differenza è 9/872.
 
 **Ottimo congiunto sullo stesso punto.** Sono tre enunciati distinti.
 
 - _Maggiorante._ Per ogni effetto razionale esiste un razionale Y con 1 − W ≤ 1/8 + Y e 64 Y² ≤ 21. Sui reali questo è 1 − W ≤ (1 + √21)/8 ≈ 0,69782.
-- _Raggiungibilità razionale._ 21 non è un quadrato razionale. Per ogni razionale r ≥ 0 con r² ≥ 21 vale 1 − W < (1 + r)/8, con disuguaglianza stretta: nessun effetto razionale raggiunge l'estremo.
+- _Raggiungibilità razionale._ 21 non è un quadrato razionale. Per ogni razionale r ≥ 0 con r² ≥ 21 vale 1 − W < (1 + r)/8, con disuguaglianza stretta: nessun effetto razionale raggiunge l'estremo. Segue dal maggiorante e dal fatto che il guadagno di un effetto razionale è razionale; non dice altro sugli effetti.
 - _Approssimazione._ Il proiettore razionale ha G = 1217/1744 con 21 − 1/10000 < (8 G − 1)² < 21. È un solo punto: non c'è un teorema per ogni ε.
 
 Che l'estremo sia raggiunto sui complessi, dal proiettore sulla parte positiva di Δ = ρ(a)³ − ρ(b)³, è l'ottimo di Helstrom: gli autovalori di Δ sono ±(1/4 + √21/16), ±(√21/16 − 1/4) e ±1/16 due volte. In Lean c'è la decomposizione razionale che li determina, non la radice.
@@ -69,7 +69,7 @@ Confronto esatto con gli altri limiti.
 
 - Per |a| = |b| il secondo termine è zero: si ritrova il teorema di uguale modulo.
 - Il secondo termine non supera |A − B|: il limite lineare con λ = 1 ne segue.
-- Nessun moltiplicatore ammesso scende sotto |a − b|² / 4 + (A − B)² / (8 (2 − A − B)). Il termine del modulo è quindi al più il doppio di quello della fedeltà esatta.
+- Nessun moltiplicatore ammesso scende sotto |a − b|² / 4 + (A − B)² / (8 (2 − A − B)). Il termine del modulo è quindi al più il doppio di quello di ogni moltiplicatore razionale ammesso (`certificate_floor`); il confronto con la fedeltà esatta chiede un limite su moltiplicatori reali ed è solo su carta.
 - Se A, B ≤ T < 1 allora (1 − T) · 4 (1 − W)² ≤ n (1 + T) |a − b|². Lontano dagli stati puri il limite torna quadratico nella sola distanza, con una costante che diverge per T → 1.
 
 | a = 3/5, b = 0          | 1 − f |
@@ -83,6 +83,8 @@ Se entrambi gli stati sono puri il denominatore è zero. In Lean la divisione pe
 **Copie con coerenze diverse.** Le copie possono avere ciascuna la sua coppia (aᵢ, bᵢ) e il suo moltiplicatore λᵢ. Per ogni effetto congiunto
 
     (1 − W)² ≤ 1 − ∏ fᵢ ≤ Σ (1 − fᵢ)
+
+La seconda disuguaglianza è dimostrata con l'ipotesi che ogni infedeltà 1 − fᵢ sia non negativa (`independent_samples`): la non negatività non è un teorema del nucleo.
 
 Con il moltiplicatore armonico su ogni copia è il limite 1 − ∏ (1 − kᵢ) con kᵢ diversi. Su copie uguali si ritrova 1 − fⁿ.
 
@@ -135,12 +137,12 @@ dà H² ≤ 21/256. I quattro autovettori contribuiscono al più 1/8. I due pian
 
 Limiti:
 
-- **Regione.** Il limite PPT è dimostrato per y² + 2 x² ≤ 1. Fuori il certificato non vale. Sul punto (9 + 3 i)/10 la maggioranza su Y non è l'ottimo locale; l'ottimo locale fuori dalla regione non è noto. Sul punto (3 + i)/4 la ricerca sulla griglia non batte la maggioranza, e non c'è un maggiorante.
+- **Regione.** Il limite PPT è dimostrato per y² + 2 x² ≤ 1. Fuori il certificato non vale. Sul punto (9 + 3 i)/10 la maggioranza su Y non è l'ottimo locale; l'ottimo locale fuori dalla regione non è noto. Sul punto (3 + i)/4 la ricerca sulla griglia di otto direzioni dà 47/128, il valore della maggioranza, e non c'è un maggiorante.
 - **Un punto per la separazione.** La separazione è dimostrata sul punto (1 ± i)/2. Nella regione l'ottimo locale è noto per ogni x e y; l'ottimo congiunto no, perché gli autovalori di Δ dipendono da x e y con radici. Che la separazione valga su tutta la regione con x ≠ 0, y ≠ 0 e stati misti è indicato solo da un'esplorazione numerica fuori dal repository.
-- **Classe locale.** Gli alberi misurano le copie in ordine fissato con quadrature a due esiti. Le misure prodotto coprono un numero qualunque di esiti, ma con elementi di rango uno; un elemento prodotto di rango più alto è somma di elementi di rango uno, e questo passo non è un teorema qui. Non c'è una definizione di LOCC in Lean: gli enunciati riguardano alberi, misure prodotto ed effetti PPT.
+- **Classe locale.** Gli alberi misurano le copie in ordine fissato con quadrature a due esiti. Le misure prodotto coprono un numero qualunque di esiti, ma con elementi di rango uno; un elemento prodotto di rango più alto è somma di elementi di rango uno, e questo passo non è un teorema qui. Non c'è una definizione di LOCC in Lean: gli enunciati riguardano alberi, misure prodotto ed effetti PPT. Come il limite congiunto, anche quello locale è su effetti e direzioni razionali di Gauss.
 - **Ottimo congiunto.** In Lean il maggiorante è sugli effetti razionali di Gauss. Sui complessi vale lo stesso argomento, sulla carta. Che (1 + √21)/8 sia raggiunto sui complessi è l'ottimo di Helstrom, non formalizzato. L'approssimazione razionale è un punto, non una successione.
 - **Solo tre copie.** Per n ≥ 4 non c'è né un limite locale né un ottimo congiunto per stati che non commutano.
 - **Moduli diversi.** Il moltiplicatore armonico non dà la fedeltà esatta: il termine del modulo può essere fino al doppio. Il limite 1 − Fⁿ stesso non è stretto per stati misti. La costante (1 + T)/(1 − T) non è ottimale.
 - **Coerenze diverse.** Il limite è per copie indipendenti. Le ipotesi sono due e i prior uguali.
 
-Sono risultati standard. La rilassazione PPT per limitare le misure locali è una tecnica nota nella discriminazione con LOCC; l'attribuzione precisa è citata a memoria e non verificata. Che per stati misti di un qubit le misure collettive battano quelle locali su più copie è in [Higgins e altri](https://arxiv.org/abs/1012.3525), anche questo a memoria. Il limite con il prodotto delle fedeltà segue dalla moltiplicatività della fedeltà e da Fuchs e van de Graaf. Qui c'è la versione esatta su razionali di Gauss, con un certificato duale razionale e punti di controllo. Non rivendichiamo priorità.
+Sono risultati standard. La rilassazione PPT per limitare le misure locali è una tecnica nota nella discriminazione con LOCC; non diamo un'attribuzione precisa, che non abbiamo verificato. Il confronto fra misure collettive e locali, fisse e adattive, per stati misti di un qubit su più copie è in [Higgins e altri](https://arxiv.org/abs/1012.3525) (Phys. Rev. A 83, 052314, 2011); l'identificativo e il sommario sono stati controllati, il testo dell'articolo no. Il limite con il prodotto delle fedeltà segue dalla moltiplicatività della fedeltà e da Fuchs e van de Graaf. Qui c'è la versione esatta su razionali di Gauss, con un certificato duale razionale e punti di controllo. Non rivendichiamo priorità.

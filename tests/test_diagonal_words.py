@@ -286,11 +286,11 @@ def test_no_monomial_gate_exceeds_the_certificates(entries):
                 for i in range(3)
             )
             count += 1
+            assert _unitary(w)
             value = _gain_sq(w, entries)
             assert value <= ceiling
             top = max(top, value)
     assert count == 10368
-    assert _unitary(w)
     if best_value is not None:
         assert top <= best_value.value
     else:

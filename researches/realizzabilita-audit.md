@@ -54,18 +54,18 @@ frase «per il teorema dei quattro quadrati» delle note era un argomento in pro
 Qui lo stato è già dato: due rami su ℚ(i), con matrice incrociata G e C = Gᵀ.
 Che cosa è dimostrato:
 
-| Enunciato                                                               | Dove                                                                               | Dipendenze |
-| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------- |
-| due parole: taglio razionale e criterio del massimo                     | `Universe.RationalCut.cut`, `Universe.RationalCut.maximum_iff`                     | nucleo     |
-| ogni dimensione: una porta è massima se e solo se è allineata           | `Universe.VisibilityMaximum.aligned_iff`, `Universe.VisibilityMaximum.maximum_iff` | nucleo     |
-| ogni dimensione: massimo non nullo se e solo se C†C = \|c\|² R²         | `Universe.VisibilityMaximum.polar_iff`                                             | nucleo     |
-| data R, t è raggiunto se e solo se è somma di due quadrati              | `Universe.VisibilityMaximum.criterion`                                             | nucleo     |
-| certificato finito: bersaglio, fattori e ottimo esatto                  | `Universe.VisibilityPolar.certified_optimum`                                       | nucleo     |
-| rango uno, ogni dimensione: estremo \|x\|²\|y\|² e criterio del massimo | `Universe.RankOne.cut`, `Universe.RankOne.maximum_iff`                             | nucleo     |
-| diagonali, ogni dimensione: taglio a n radici e criterio del massimo    | `Universe.DiagonalWords.cut`, `Universe.DiagonalWords.maximum_iff`                 | nucleo     |
-| t = (tr √(C†C))² è il massimo complesso e l'estremo superiore razionale | `Descent.complex_maximum`, `Descent.rational_supremum`                             | Mathlib    |
-| t è raggiunto se e solo se è somma di due quadrati razionali            | `Descent.criterion`, `Descent.maximum_iff`                                         | Mathlib    |
-| n dispari e C invertibile: basta t razionale                            | `Descent.odd_two_squares`, `Descent.odd_maximum_iff`                               | Mathlib    |
+| Enunciato                                                                 | Dove                                                                               | Dipendenze |
+| ------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------- |
+| due parole: taglio razionale e criterio del massimo                       | `Universe.RationalCut.cut`, `Universe.RationalCut.maximum_iff`                     | nucleo     |
+| ogni dimensione: una porta è massima se e solo se è allineata             | `Universe.VisibilityMaximum.aligned_iff`, `Universe.VisibilityMaximum.maximum_iff` | nucleo     |
+| ogni dimensione: massimo non nullo se e solo se C†C = \|c\|² R²           | `Universe.VisibilityMaximum.polar_iff`                                             | nucleo     |
+| data R, t è raggiunto se e solo se è somma di due quadrati                | `Universe.VisibilityMaximum.criterion`                                             | nucleo     |
+| certificato finito: bersaglio, fattori e ottimo esatto                    | `Universe.VisibilityPolar.certified_optimum`                                       | nucleo     |
+| rango uno, almeno due parole: estremo \|x\|²\|y\|² e criterio del massimo | `Universe.RankOne.cut`, `Universe.RankOne.maximum_iff`                             | nucleo     |
+| diagonali, ogni dimensione: taglio a n radici e criterio del massimo      | `Universe.DiagonalWords.cut`, `Universe.DiagonalWords.maximum_iff`                 | nucleo     |
+| t = (tr √(C†C))² è il massimo complesso e l'estremo superiore razionale   | `Descent.complex_maximum`, `Descent.rational_supremum`                             | Mathlib    |
+| t è raggiunto se e solo se è somma di due quadrati razionali              | `Descent.criterion`, `Descent.maximum_iff`                                         | Mathlib    |
+| n dispari e C invertibile: basta t razionale                              | `Descent.odd_two_squares`, `Descent.odd_maximum_iff`                               | Mathlib    |
 
 Le due domande sono indipendenti. Nell'esempio di
 `Universe.AccessCeiling.normalized_no_maximum` e in
@@ -172,15 +172,15 @@ manca.
 1. **Lagrange nel nucleo.** Chiuso: `Universe.FourSquares.lagrange`, senza Mathlib.
    Si veda la [nota sui quattro quadrati](quattro-quadrati.md).
 2. **Criterio generale senza Mathlib.** Aperto per una matrice qualunque. Nel nucleo
-   sono chiusi, con estremo superiore e criterio, il caso a due parole, il rango uno in
-   ogni dimensione (`Universe.RankOne.supremum_attained_iff`) e le matrici diagonali
+   sono chiusi, con estremo superiore e criterio, il caso a due parole, il rango uno con
+   almeno due parole (`Universe.RankOne.supremum_attained_iff`) e le matrici diagonali
    in ogni dimensione (`Universe.DiagonalWords.maximum_iff`). Mancano la discesa, cioè
    che t razionale dia R su ℚ(i), la densità per una matrice qualunque e l'enunciato
    di t senza numeri reali; l'elenco è nella [nota sul massimo](massimo-razionale.md).
 3. **Completezza dei certificati del limite superiore.** Chiusa per due parole
    accessibili (`Universe.CertificateCut.cut`), per le matrici diagonali con un numero
    qualsiasi di parole (`Universe.DiagonalWords.certificate_cut`,
-   `Universe.DiagonalWords.no_gap`) e per il rango uno. Si veda la
+   `Universe.DiagonalWords.no_gap`) e, senza un enunciato proprio in Lean, per il rango uno. Si veda la
    [nota sulla completezza](completezza-certificati.md). Per una matrice qualunque con
    più di due parole resta aperta, e non è dimostrata in Lean l'esistenza dei fattori a
    partire da R positiva: in Python li produce una decomposizione LDL.

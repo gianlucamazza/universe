@@ -958,7 +958,8 @@ theorem rank1_pidx (k : Nat) (c : Rat) (fs : List (Bool → Gauss)) (i j : Index
 
 /-- Una misura i cui elementi sono multipli non negativi di proiettori su
 vettori prodotto, con un numero qualunque di esiti, si riduce a un effetto
-PPT. Sono così tutte le misure locali, anche adattive e a più esiti. -/
+PPT. Le misure locali con elementi di rango uno hanno questa forma; la
+riduzione del caso generale non è dimostrata qui. -/
 theorem product_povm_ppt (n : Nat) (L : List (Op × Bool)) (h : Povm n L)
     (hp : ∀ p ∈ L, ∃ c fs, 0 ≤ c ∧ p.1 = rank1 c (prodv fs)) : PPT n (merge L true) := by
   refine povm_ppt n L h fun k p hq v => ?_

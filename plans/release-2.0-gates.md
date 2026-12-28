@@ -46,6 +46,7 @@ What the instances do not cover:
 - Two modules added after `v2.0.0-rc.4` for issue #89, `EvenReaders` and `SpectralCut`, have no certificate line, contract or shared point either. They are built and audited with the rest of `Universe`, and each has its own Python tests.
 - Three modules added after `v2.0.0-rc.4` for issue #90 likewise have no certificate line, contract or shared point: `WitnessBound`, `DiagonalWords`, `RankOne`. They are built and audited with the rest of `Universe`, each with its own Python tests, and are in no tagged candidate.
 - Two modules added after `v2.0.0-rc.4` for issue #91, `CollectiveSeparation` and `CollectiveHarmonic`, have no certificate line, contract or shared point either. They are built and audited with the rest of `Universe` and have their own Python tests; they are in no tag.
+- Three modules added after `v2.0.0-rc.4` for issue #92, `ChoiKraus`, `ProductOptimum` and `TwoStageGain`, have no certificate line, contract or shared point either. They are built and audited with the rest of `Universe` and have their own Python tests; they are in no tag.
 - `AdaptiveGain`: the instance of `Universe.AdaptiveGain.adaptive_amplitude_samples` is stated in Lean for the pair `±3/5`; Python checks the closed risk of the scaled estimator and the value of the bound, not every strategy.
 
 ## Unreleased coverage of the fourteen RC4 modules

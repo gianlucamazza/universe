@@ -24,8 +24,8 @@ zero (`hole`). Ogni lettore sbaglia con massa `λ + 1/n`
 bit, `n` pari, con la parità di tutti i bit ottima di massa sbagliata `W` e
 ogni lettore di massa sbagliata `m`, per qualche polarità, esattamente quando
 `1 + (n − 1) W ≤ n m` e `1 + (n − 1) W ≤ n (2 − m)`. In errori, con
-`W = 2δ` e `m = 2e ≤ 1`: `e ≥ δ + (1 − 2δ)/(2n)`. Per `n` dispari basta
-`e ≥ δ` (`Universe.ParityReaders.fixed_marginal_parity_odd`).
+`W = 2δ` e `m = 2e ≤ 1`: `e ≥ δ + (1 − 2δ)/(2n)`. Per `n` dispari, `n ≥ 3`, basta
+`δ ≤ e ≤ 1/2` (`Universe.ParityReaders.fixed_marginal_parity_odd`).
 -/
 import Universe.ParityReaders
 import Universe.FiniteIdentifiability
@@ -677,8 +677,7 @@ theorem even_parity_errors_iff (k : Nat) (W m : Rat) (W0 : 0 ≤ W) (W1 : W ≤ 
       grind
 
 /-- Four readers and joint error `1/100` by the parity of all the bits: the
-individual error `53/400` is reached and `13/100` is not. With three or five
-readers every individual error from `1/100` on is reached. -/
+individual error `53/400` is reached and `13/100` is not. -/
 theorem four_readers_point :
     (∃ (P Q : List Bool → Rat) (s : List Bool), s.length = 4 ∧
       (∀ w, 0 ≤ P w ∧ 0 ≤ Q w) ∧ sum (words 4) P = 1 ∧ sum (words 4) Q = 1 ∧

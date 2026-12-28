@@ -172,9 +172,9 @@ sono n = 2k+2. W è la massa sbagliata della parità, cioè il doppio del suo
 errore δ; m è la massa sbagliata di un lettore, il doppio del suo errore e.
 
 L'ipotesi è che la parità di tutti i bit sia un decodificatore ottimo: nessun
-decodificatore ha massa sbagliata minore. Equivale a Q ≤ P sulle parole pari
+decodificatore ha massa sbagliata minore. Implica Q ≤ P sulle parole pari
 e P ≤ Q sulle dispari (`Universe.EvenReaders.optimal_pointwise`: si cambia la
-decisione su una sola parola).
+decisione su una sola parola); il viceversa è la regola di Bayes e non è in questo modulo.
 
 `Universe.EvenReaders.even_optimal_obstruction`: con la parità ottima, per
 ogni polarità dei lettori le loro masse sbagliate sommano almeno a
@@ -195,7 +195,7 @@ masse sbagliate dei lettori sommano almeno a 1 − W. Con due lettori, P sulla
 parola 00 e Q con massa W su 11 e (1−W)/2 su 01 e su 10, la parità sbaglia con
 massa W e i lettori sommano a 1 − W, sotto 1 + W; ma la parità non è ottima,
 perché decidere il primo ramo solo su 00 non sbaglia mai. Questo esempio è
-verificato dai test e non è in Lean.
+verificato dai test, per W = 1/2, e non è in Lean.
 
 Il limite con la parità ottima è raggiunto con errori uguali. La prima legge
 mette massa 1−λ sulla parola 0…0 e λ su 1…1 (`Universe.EvenReaders.lawP`); la
@@ -215,7 +215,7 @@ massa sbagliata m, esattamente quando 1 + (n−1)W ≤ nm e
 1 + (n−1)W ≤ n(2−m).
 
 In errori: δ + (1−2δ)/(2n) ≤ e ≤ 1 − δ − (1−2δ)/(2n). Il secondo limite è il
-primo con tutte le polarità invertite. Per n dispari basta δ ≤ e
+primo con tutte le polarità invertite. Per n dispari, n ≥ 3, basta δ ≤ e ≤ 1/2
 (`Universe.ParityReaders.fixed_marginal_parity_odd`); per n pari lo scarto
 (1−2δ)/(2n) non si può eliminare e tende a zero con n.
 `Universe.EvenReaders.four_readers_point`: con quattro lettori ed errore

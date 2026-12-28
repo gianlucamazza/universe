@@ -26,7 +26,7 @@ sopra, ogni porta isometrica sulla coppia ha `V² ≤ t₁ t₂`. Con
 due tagli. `product_maximum`: se i due massimi locali esistono, il
 prodotto è un massimo su tutte le porte.
 
-Massimo polare. `polar_upper`: se `C = P G` con `P` hermitiano e positivo
+Limite polare. `polar_upper`: se `C = P G` con `P` hermitiano e positivo
 e `G†` isometrica, allora `V² ≤ (tr P)²` per ogni porta isometrica; il
 certificato è la fattorizzazione razionale di `P`
 (`Universe.ChoiKraus.factor_positive`). Vale in ogni dimensione e per un
@@ -37,7 +37,7 @@ Esempi. `mixed_pair`: bit flip `1/5` su un registro e depolarizzante `1/4`
 sull'altro, massimo `9/16` su tutte le porte, raggiunto da `X ⊗ X`.
 `twin_phase`: flip di fase correlato `1/5` su due registri che differiscono
 in un bit, massimo `9/25`, raggiunto da `1 ⊗ X`. `kicked_pair`: due canali
-`kicked` indipendenti, dove il valore è solo un estremo superiore.
+`kicked` indipendenti, con i due limiti razionali attorno al valore.
 `halved_pair`: due canali `halved`. Su un registro `3/4` non è raggiunto da
 nessuna porta razionale; sulla coppia `9/16` è raggiunto da una porta
 razionale, che è il prodotto di due porte locali non razionali.
@@ -259,7 +259,7 @@ theorem polar_certificate [DecidableEq ι] (xs : List ι) (hn : xs.Nodup) (C P G
     unfold cost
     exact sum_congr _ _ _ fun p _ => by rw [hG]
 
-/-- **Massimo polare.** Se `C = P G` con `P` hermitiano e positivo e `G†`
+/-- **Limite polare.** Se `C = P G` con `P` hermitiano e positivo e `G†`
 isometrica, ogni porta isometrica ha `V² ≤ (tr P)²`. Vale per ogni
 dimensione e ogni blocco, anche dopo un canale correlato. -/
 theorem polar_upper [DecidableEq ι] (xs : List ι) (hn : xs.Nodup) (C P G : Mat ι)
@@ -776,7 +776,8 @@ theorem twin_phase :
   rw [t] at h
   exact h
 
-/-- **Solo un estremo superiore.** Due canali `kicked` indipendenti. Ogni
+/-- **I due limiti attorno al valore.** La non raggiungibilità non è
+enunciata. Due canali `kicked` indipendenti. Ogni
 prodotto `q₁ q₂` con `qᵢ` sotto `3/8 + √2/4` è superato da una porta
 prodotto razionale, e nessuna porta isometrica sulla coppia, anche non
 prodotto, supera `t₁ t₂` con `tᵢ` sopra `3/8 + √2/4`. L'estremo superiore

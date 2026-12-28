@@ -53,7 +53,7 @@ ogni porta isometrica ha V² ≤ (Σ w ‖a‖²)(Σ w ‖b‖²). Vale in ogni 
 
     (1, C e_j, e_j − δ L⁻¹ e_j)        (δ, e_j, L⁻¹ C† e_j)        j = 0, 1
 
-La somma ridà C per ogni matrice al posto di L⁻¹. I costi sono F + 2δ a sinistra e (2D + δF)/κ a destra, con κ = det L = D + δF + δ². Il secondo è al più 1 esattamente quando D ≤ δ². Tutto è razionale: l'unica divisione è per κ.
+La somma ridà C per ogni matrice al posto di L⁻¹. I costi sono F + 2δ a sinistra e (2D + δF)/κ a destra, con κ = det L = D + δF + δ². Il secondo è al più 1 quando D ≤ δ² (`cut_cost`; il viceversa non è enunciato). Tutto è razionale: l'unica divisione è per κ.
 
 **L'estremo superiore su tutte le porte.** Diciamo che t sta sul taglio o sopra se t ≥ F e (t − F)² ≥ 4D. Per due blocchi e due razionali t₁, t₂ sui due tagli o sopra, ogni porta isometrica sulla coppia ha
 
@@ -67,7 +67,7 @@ Con il punto precedente, l'estremo superiore su tutte le porte della coppia è i
 
 è razionale, e la porta (4/3) W ⊗ W è razionale, isometrica, e vale esattamente 9/16. È il prodotto di due porte locali W/√(3/4) che razionali non sono. Nessun prodotto di porte locali razionali raggiunge 9/16. L'ostruzione aritmetica di un registro sparisce su due: conta che il prodotto t₁ t₂ sia somma di due quadrati, non i singoli fattori.
 
-**Blocchi polari, anche correlati.** Se C = P G con P hermitiano e positivo e G† isometrica, allora V² ≤ (tr P)² per ogni porta isometrica. Il certificato è la fattorizzazione razionale di P della sezione precedente. Vale in ogni dimensione e non chiede che il canale sia un prodotto.
+**Blocchi polari, anche correlati.** Se C = P G con P hermitiano e positivo e G† isometrica, allora V² ≤ (tr P)² per ogni porta isometrica. Il certificato è la fattorizzazione razionale di P della sezione precedente. Vale in ogni dimensione e non chiede che il canale sia un prodotto. È un limite superiore: che sia raggiunto è dimostrato solo nei due esempi (`mixed_pair`, `twin_phase`).
 
 | Canale su due registri              | Estremo superiore | Massimo | Porta       |
 | ----------------------------------- | ----------------- | ------- | ----------- |
@@ -140,10 +140,12 @@ e per Markov r₀² m δ² P(|ẑ − z|² ≥ δ²) sta sotto lo stesso valore.
 
 Il verso diretto del criterio riusa `Universe.CompletePositivity.kraus_completely_positive` e `Universe.CompletePositivity.apply_dag`; l'esempio senza pesi riusa `Universe.AccessCeiling.no_three_quarters`; i tagli su un registro sono `Universe.ChannelOptimum.gate_cut`, `Universe.ChannelOptimum.gate_maximum` e `Universe.ChannelOptimum.halved_strict`; lo schema a due stadi riusa `Universe.UnknownGain.amplitude_unbiased` e `Universe.UnknownGain.amplitude_second`.
 
-Python è indipendente da Lean nei calcoli. [choi_kraus.py](../universe/choi_kraus.py) fattorizza e ricompone; [i suoi test](../tests/test_choi_kraus.py) confrontano la fattorizzazione con la decisione di positività, che non costruisce i termini, su trecento matrici hermitiane casuali, e ricostruiscono dieci canali di un qubit e due di due registri dalla sola matrice di Choi. [product_optimum.py](../universe/product_optimum.py) calcola V² da tr(C W†) sulla matrice intera e scrive il certificato del taglio dal lato di C C†, non di C†C come Lean; [i test](../tests/test_product_optimum.py) provano i limiti su settantasei porte della coppia, dodici delle quali non prodotto. [two_stage_gain.py](../universe/two_stage_gain.py) enumera le leggi dei due stadi; [i test](../tests/test_two_stage_gain.py) confrontano la formula con la doppia enumerazione per quattro guadagni, tre fasi, cinque regole e sei coppie (n, m).
+Python è indipendente da Lean nei calcoli. [choi_kraus.py](../universe/choi_kraus.py) fattorizza e ricompone; [i suoi test](../tests/test_choi_kraus.py) confrontano la fattorizzazione con la decisione di positività, che non costruisce i termini ma usa la stessa eliminazione: l'accettazione è confermata dalla ricomposizione, il rifiuto no, su trecento matrici hermitiane casuali, e ricostruiscono dieci canali di un qubit e due di due registri dalla sola matrice di Choi. [product_optimum.py](../universe/product_optimum.py) calcola V² da tr(C W†) sulla matrice intera e scrive il certificato del taglio dal lato di C C†, non di C†C come Lean; [i test](../tests/test_product_optimum.py) provano i limiti su settantasei porte della coppia, settantacinque distinte; dodici sono costruite con una porta non prodotto e undici non sono prodotto, perché una coincide con una porta prodotto. [two_stage_gain.py](../universe/two_stage_gain.py) enumera le leggi dei due stadi; [i test](../tests/test_two_stage_gain.py) confrontano la formula con la doppia enumerazione per quattro guadagni, tre fasi, cinque regole e sei coppie (n, m).
 
 Sono solo nei test, non in Lean:
 
+- che il blocco di due canali indipendenti su stati prodotto è C₁ ⊗ C₂, su un solo esempio: in Lean i teoremi sono enunciati per `kron C1 C2` con due blocchi qualunque;
+- che il flip di fase correlato non è un prodotto di canali. Sulla coppia di parole di `twin_phase` il suo blocco coincide con quello del canale prodotto, (3/5)|00⟩⟨01|, e il limite 9/25 lì non distingue i due casi;
 - che la lista letta dalla matrice di Choi ridà la mappa sui canali di due registri, e che la matrice di Choi di ρ ↦ ρ/2 + XρX è positiva senza conservare la traccia;
 - il valore esatto del costo di destra del certificato, (2D + δF)/κ, nella scrittura dal lato di C C†;
 - la matrice W = C + (det C / δ) adj(C)† per un blocco qualunque con D quadrato razionale, e la porta (W₁ ⊗ W₂)/c: in Lean c'è solo il caso `halved`;

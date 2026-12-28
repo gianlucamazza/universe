@@ -497,7 +497,8 @@ theorem root_two_no_spectral : ¬ ∃ l : Ens 3, Orth l ∧ Splits gainRS l := b
   exact root_two_no_maximum ⟨E, hE, mx⟩
 
 /-- The certificate of parameter `c`, with `k = 1/(4c)`: the columns of
-`D + c` with weight `k` and those of `D − c` with weight `−k`, where `D` is
+`D + c` with weight `k` and those of `D − c` with weight `−k`, in the plane
+`e₀, e₁` (the third columns cancel in the matrix and are left out), where `D` is
 the difference of the pair. It is `((D + c)² − (D − c)²)/(4c) = D`. -/
 def cert (k c : Rat) : Ens 3 :=
   [(k, comb2 (real (1 + c)) 1 (basis 0) (basis 1)),
@@ -544,7 +545,8 @@ theorem cert_bound (k c : Rat) (hk : k * (4 * c) = 1) (c0 : 0 < c) :
 
 /-- Rational certificates come down to every rational `t > 0` with
 `t² ≥ 2`, and rational effects go up to every rational `t` with `t² ≤ 2`:
-the two certified bounds close on `√2` and never meet. -/
+the two certified bounds close on `√2`. That they never meet follows from
+`root_two_no_maximum` and `certificate_upper` and is not stated here. -/
 theorem root_two_certificates (t : Rat) (t0 : 0 < t) :
     (2 ≤ t * t → ∃ l : Ens 3, Splits gainRS l ∧ bound l ≤ t) ∧
     (t * t ≤ 2 → ∃ E : Matrix 3, Valid E ∧ t ≤ gainRS E) := by
