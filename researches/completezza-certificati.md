@@ -266,3 +266,6 @@ Qui c'è la versione su ℚ(i) per due parole, per le matrici diagonali e per il
 rango uno, con testimoni razionali espliciti da entrambi i lati e senza radici.
 Il punto stereografico e la radice intera sono strumenti elementari. Nessuna
 rivendicazione di novità. I risultati restano fuori dal certificato di versione.
+
+Follow-up: [general certificate completeness](general-certificate-completeness.md)
+proves the strict upper-threshold construction in arbitrary rank.

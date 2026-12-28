@@ -26,3 +26,5 @@ auditDescent
 #print axioms Descent.rational_optimum_grid
 #print axioms Descent.irrational_of_grid_exclusion
 #print axioms Descent.nonattainment_of_checked_enclosure
+#print axioms Descent.balanced_factors
+#print axioms Descent.rational_factor_above
