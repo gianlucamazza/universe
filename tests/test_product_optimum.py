@@ -196,7 +196,8 @@ def test_non_unital_pair():
     terms = damp_terms(F(3, 5))
     assert not is_unital(terms)
     block = kron(BLOCKS["damp"], BLOCKS["damp"])
-    # Il blocco prodotto è il blocco del canale prodotto sulla coppia.
+    # Il blocco prodotto è il blocco del canale prodotto sulla coppia
+    # (`independent_block`, `independent_qubits`).
     pair = [(w1 * w2, kron(k1, k2)) for w1, k1 in terms for w2, k2 in terms]
     check_channel(pair)
     e00 = (g(1), g(0), g(0), g(0))
