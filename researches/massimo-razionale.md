@@ -86,7 +86,79 @@ Le due ipotesi servono:
 - **C invertibile.** La matrice 3×3 con la sola prima colonna non nulla, uguale a
   (1/2, 1/2, 1/2), ha rango uno e t = 3/4.
 
-Questi due controesempi generali sono calcolati a mano; in Lean c'è solo il 2×2.
+Il secondo controesempio è ora in Lean, `Universe.RankOne.three_quarters`: ogni
+porta resta sotto 3/4 e nessuna è massima. Il primo, la somma diretta, è calcolato a
+mano; in Lean c'è il 2×2.
+
+## Che cosa il nucleo dimostra senza Mathlib
+
+Il criterio generale è in `descent/`. Nel nucleo, senza numeri reali, sono dimostrati
+tre frammenti completi, cioè con estremo superiore e criterio del massimo, e uno
+condizionale.
+
+- **Due parole.** `Universe.RationalCut.cut` e `Universe.RationalCut.maximum_iff`: il
+  taglio F + 2√D e il massimo, per ogni matrice 2×2. Vedi
+  [l'ottimo in due dimensioni](ottimo-due-dimensioni.md) e il
+  [taglio razionale](taglio-razionale.md).
+- **Rango uno, in ogni dimensione.** Sia Gᵢⱼ = conj(xᵢ)·yⱼ e t = |x|²|y|². Ogni porta
+  ha guadagno al più t (`Universe.RankOne.upper`); una porta massima su ℚ(i) vale
+  esattamente t (`Universe.RankOne.value_eq`); quindi un massimo esiste se e solo se t
+  è somma di due quadrati razionali (`Universe.RankOne.maximum_iff`), e altrimenti ogni
+  porta è migliorata da un'altra (`Universe.RankOne.no_maximum`). Con almeno due parole
+  ogni razionale sotto t è superato da una porta su ℚ(i) (`Universe.RankOne.beat`,
+  `Universe.RankOne.cut`): t è l'estremo superiore anche quando non è raggiunto, e i
+  due enunciati restano separati in `Universe.RankOne.supremum_attained_iff`. La prova
+  del valore usa la forma hermitiana di `Universe.VisibilityMaximum.hermitian` sulla
+  matrice allineata: per M di colonne conj(xⱼ)·b dà c̄·|x|²|b|² = |c|²·c̄ con
+  c = ⟨x, b⟩. La densità porta x e y nelle prime due coordinate con i quattro quadrati
+  di `Universe.FourSquares.rational_iff` e con `Universe.RationalRecovery.full_iff`, e
+  lì usa `Universe.RationalCut.beat` con D = 0.
+- **Matrici diagonali, in ogni dimensione.** Per `diag g` l'estremo superiore
+  (Σ |gᵢ|)² è il taglio di `Universe.DiagonalWords.cut`, descritto nella
+  [nota sulla completezza](completezza-certificati.md). Una porta massima di valore
+  t ≠ 0 esiste se e solo se |gᵢ|² = t ρᵢ² con razionali ρᵢ ≥ 0 di somma uno
+  (`Universe.DiagonalWords.criterion`, `Universe.DiagonalWords.maximum_iff`). La
+  necessità è il caso di uguaglianza della disuguaglianza triangolare, scritto senza
+  radici: se una parte Re(c̄ Wᵢᵢ gᵢ) fosse più piccola del dovuto, una porta di fasi
+  supererebbe il massimo (`Universe.DiagonalWords.necessary`). Qui la condizione dei
+  due quadrati è automatica, perché t = |gⱼ/ρⱼ|²; l'unico ostacolo è un rapporto
+  |gᵢ|²/|gⱼ|² che non è un quadrato razionale. Per diag(1, 1+i, 2) nessuna porta è
+  massima (`Universe.DiagonalWords.Example.no_maximum`); per diag(1, i, 2) il massimo
+  16 è raggiunto (`Universe.DiagonalWords.Example.attained`).
+- **Ogni matrice, data la radice.** `Universe.VisibilityMaximum.polar_iff` e
+  `Universe.VisibilityMaximum.criterion`, come sopra: R è un dato dell'enunciato.
+
+Che cosa manca per il criterio generale, e perché.
+
+- **L'enunciato.** t = (tr √(C†C))² è una somma di n radici di un polinomio
+  caratteristico. Il nucleo lo sa scrivere come taglio razionale solo quando le radici
+  si separano: una per n = 2, una per parola nelle diagonali, nessuna nel rango uno.
+- **La discesa.** Che t razionale dia R su ℚ(i) è, in `descent/`, un argomento con
+  gli automorfismi di una chiusura algebrica. Anche il caso diagonale non è nel
+  nucleo: che un estremo (Σ |gᵢ|)² razionale implichi il massimo equivale
+  all'indipendenza lineare delle radici quadrate su ℚ, che senza numeri reali non si
+  enuncia. `Universe.DiagonalWords.maximum_iff` decide il massimo dalle entrate, non
+  dal valore dell'estremo. Per questo l'esempio diagonale senza massimo ha un estremo
+  irrazionale: un esempio diagonale con estremo razionale e senza massimo non esiste,
+  ma il nucleo non lo dimostra.
+- **La densità.** Per una matrice qualunque servirebbe una decomposizione polare
+  approssimata su ℚ(i) con errore controllato. Nel rango uno la sostituisce una
+  riflessione, nelle diagonali una fase per parola.
+- **La dimensione dispari.** `Descent.odd_maximum_iff` usa determinanti in dimensione
+  qualunque e la loro moltiplicatività. Nel nucleo c'è un determinante generale,
+  multilineare e alternante (`Universe.PrincipalMinors.det`), ma non il teorema
+  det(AB) = det A · det B; il caso dispari invertibile non è stato tentato.
+- **Singolari di rango maggiore di uno** in dimensione almeno tre: non coperte.
+
+In Python [`universe/rank_one.py`](../universe/rank_one.py) costruisce le porte con
+riflessioni complesse; [i test](../tests/test_rank_one.py) le confrontano con la norma
+di Frobenius, con il criterio di Fermat e con una ricerca esaustiva sulle 7811
+unitarie 3×3 con prima riga in ℤ[i]/5, che si ferma a 73/100.
+[`universe/diagonal_words.py`](../universe/diagonal_words.py) decide il criterio
+diagonale; [i test](../tests/test_diagonal_words.py) lo confrontano con un criterio
+scritto con soli interi su 400 matrici casuali da una a quattro parole. Sono la
+disuguaglianza di Cauchy–Schwarz e la disuguaglianza triangolare con i loro casi di
+uguaglianza, lette su ℚ(i); nessuna rivendicazione di novità.
 
 ## L'ostacolo dipende dal campo
 

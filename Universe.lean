@@ -354,3 +354,6 @@ import Universe.ParityReaders
 import Universe.MixedCut
 import Universe.EvenReaders
 import Universe.SpectralCut
+import Universe.WitnessBound
+import Universe.DiagonalWords
+import Universe.RankOne

@@ -3,8 +3,9 @@
 Per una soglia a distanza `10⁻ᵏ` dall'estremo `F + 2√D`, si contano i bit del
 più grande numeratore o denominatore della porta di
 `universe.visibility_rational_cut.threshold_gate` e del certificato di
-`universe.certificate_cut.threshold_certificate`. Nessun limite è dimostrato:
-i numeri dipendono dalle formule scelte, non dal problema.
+`universe.certificate_cut.threshold_certificate`. Per queste formule nessun
+limite è dimostrato: i numeri dipendono dalle formule scelte, non dal problema.
+Il limite dimostrato è per la costruzione di `universe.witness_bound`.
 """
 
 from fractions import Fraction
