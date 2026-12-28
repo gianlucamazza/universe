@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{The Minimum Joint Affinity of Two Binary Readers with
+Mirrored Errors\\
+\large A closed form at fixed individual error rates}
+\author{Gianluca Mazza\\Independent research, Universe project}
+\date{28 December 2026 --- working draft}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+\begin{abstract}
+Two binary readers of a binary hypothesis have mirrored individual
+error rates: the first errs with probability $a$ and the second with
+probability $b$ under either hypothesis, with $0\le a\le b\le 1/2$.
+No independence is assumed. We give a closed form for the least
+squared classical affinity between their two joint conditional laws:
+it is the smaller of $4ab$ and
+$a(1-2a)+2a\sqrt{(1-a-b)(b-a)}$.
+For equal errors $e$ it reduces
+to $\min(4e^2,e(1-2e))$, with a switch at $e=1/6$.
+The proof is elementary: the feasible set is a rectangle with two
+parameters, and the affinity is concave on it. This closed-form
+minimum is the only candidate contribution. For completeness we recall
+that the largest value is $4a(1-a)$, which is the standard
+data-processing bound, attained by a garbling of the better reader and
+known, and that every intermediate value occurs by continuity.
+We distinguish the real-valued result from a
+machine-checked rational witness formulation and from physical
+attainability of quantum visibility.
+\end{abstract}
+
+\section{Setup}
+Let $H\in\{0,1\}$ be a binary hypothesis. Its prior is immaterial:
+only the two conditional laws enter. Let $X,Y\in\{0,1\}$
+satisfy $\Pr(X\ne h\mid H=h)=a$ and
+$\Pr(Y\ne h\mid H=h)=b$ for both $h$.
+No restriction couples the two conditional distributions except these
+marginals. Write $P$ and $Q$ for the laws conditional on $H=0$ and $1$.
+In the ordered outcomes $00,01,10,11$, every such pair is uniquely
+\begin{align*}
+P_t&=(1-a-b+t,\ b-t,\ a-t,\ t),\\
+Q_u&=(u,\ a-u,\ b-u,\ 1-a-b+u),
+\end{align*}
+where $0\le t,u\le a$. This follows by choosing the conditional
+probability of two simultaneous errors and solving the marginal
+equations. Nonnegativity imposes precisely this interval because
+$a+b\le1$ and $a\le b$; these are the Fr\'echet--Hoeffding bounds
+$\max(0,a+b-1)\le t\le\min(a,b)$ for a joint probability with given
+marginals \cite{Nelsen}. The feasible set is therefore the rectangle
+$[0,a]^2$ in the coordinates $(t,u)$. Define
+\[
+B(P,Q)=\sum_{x,y}\sqrt{P(x,y)Q(x,y)}.
+\]
+We use the squared affinity $B^2$, not the unsquared affinity or the
+Bayes decision error.
+
+\section{The minimum and the range}
+\begin{theorem}\label{thm:range}
+Under the preceding assumptions, the range of $B(P_t,Q_u)^2$ is the
+closed interval
+\[
+\left[
+\min\left\{4ab,\ a(1-2a)+2a\sqrt{(1-a-b)(b-a)}\right\},
+\ 4a(1-a)
+\right].
+\]
+Both endpoints are achieved by conditional probability laws.
+\end{theorem}
+\begin{proof}
+The geometric mean on the nonnegative quadrant is jointly concave:
+for nonnegative $p,q,r,s$ and $0\le\lambda\le1$,
+\[
+\sqrt{(\lambda p+(1-\lambda)r)(\lambda q+(1-\lambda)s)}
+\ge \lambda\sqrt{pq}+(1-\lambda)\sqrt{rs}
+\]
+by Cauchy--Schwarz. Since $(t,u)\mapsto(P_t,Q_u)$ is affine and a
+sum of concave functions is concave, $(t,u)\mapsto B(P_t,Q_u)$ is
+concave on $[0,a]^2$; we write $B(t,u)$ for it.
+Every point is a convex combination of the four vertices (with the
+case $a=0$ immediate), so a minimum is attained at a vertex.
+Direct substitution yields
+\begin{align*}
+B(0,0)&=2\sqrt{ab},&
+B(a,a)&=2\sqrt{a(1-b)},\\
+B(0,a)=B(a,0)&=\sqrt{a(1-a-b)}+\sqrt{a(b-a)}.
+\end{align*}
+As $b\le1/2$ gives $1-b\ge b$, we have $B(a,a)\ge B(0,0)$, so the
+vertex $(a,a)$ cannot lower the minimum;
+squaring the remaining candidates gives the displayed minimum.
+
+For the maximum, Cauchy--Schwarz on the $Y$ coordinate gives
+\[B(P,Q)\le\sum_x\sqrt{P_X(x)Q_X(x)}=2\sqrt{a(1-a)}.\]
+Summing out $X$ instead gives the $Y$-marginal bound
+$2\sqrt{b(1-b)}$, which is no smaller because $x(1-x)$ increases on $[0,1/2]$ and $a\le b$;
+the $X$ marginal, that of the better reader, is thus the tighter one.
+If $a<1/2$, take $X$ to be a binary symmetric reader of error $a$ and
+obtain $Y$ from $X$ by an independent flip of probability
+$r=(b-a)/(1-2a)$, which lies in $[0,1/2]$. It has the required
+marginals since $a+(1-2a)r=b$. The conditional transition from $X$ to
+$Y$ is the same under both hypotheses, hence the affinity
+marginalization bound is an equality. When $a=b=1/2$, choose $Y=X$,
+independent of $H$. Finally, continuity of $B^2$ on the connected
+rectangle gives every intermediate value.
+\end{proof}
+
+Only the lower endpoint is offered as a candidate contribution. The
+upper endpoint $4a(1-a)$ is the standard data-processing
+(marginalization) bound for the affinity, with equality because the
+worse reader is a garbling of the better one; it is known, and it is
+also the binary-state case of the least informative joint experiment
+of de Oliveira, Ishii and Lin \cite{Robust}. That the intermediate
+values occur is continuity alone.
+
+\begin{corollary}
+For $a=b=e$, the minimum is $\min(4e^2,e(1-2e))$. Apart from the
+degenerate tie $e=0$, the candidates cross at $e=1/6$.
+\end{corollary}
+Indeed, for $a>0$ the first candidate is minimal exactly when
+$4b-(1-2a)\le 2\sqrt{(1-a-b)(b-a)}$; one can test this inequality
+using rational arithmetic by testing its left-hand sign before squaring.
+For example at $a=b=9/25$, the minimum is $63/625$, below the first
+candidate $4e^2=324/625$, while the maximum is $576/625$. At $a=b=1/2$ the minimum vanishes, despite both individual
+readers being uninformative.
+
+\section{Interpretation and scope}
+Marginal quality does not fix collective distinguishability:
+correlations can either duplicate evidence or reveal a branch through
+a joint pattern. The maximum construction is a garbling of the
+better reader, and the maximum is known; it fits Blackwell's
+comparison of experiments \cite{Blackwell,Robust}. The minimal
+affinity asks a different,
+scalar extremal question than minimizing decision value over ambiguous
+couplings; binary signal couplings also occur in \cite{Signals}.
+Extreme joint laws at fixed individual accuracy are also used to bound
+the accuracy of majority voting \cite{Kuncheva}, which concerns the
+error of one fixed rule, not an affinity.
+While the above two-candidate expression for the minimum is a
+candidate contribution, the method is elementary. A limited literature
+review has not
+established priority or excluded an equivalent earlier formula.
+A systematic review of sharp Hellinger bounds over couplings with
+fixed marginals remains necessary.
+
+In the Universe model, if complex coherence contributions $G(x,y)$
+satisfy $|G(x,y)|^2\le P(x,y)Q(x,y)$, then
+$|\sum G|^2\le B^2$ by the triangle inequality. The minimum over
+conditional laws therefore minimizes a \emph{ceiling} on recoverable
+visibility. This does not imply the ceiling is attainable by a
+normalized Gaussian-rational quantum state, a specified preparation,
+or an accessible local gate. Neither affinity nor marginal decoder
+error alone defines quantum objectivity \cite{Fuchs,Le}.
+
+\section{Formal evidence and reproducibility}
+The evidence is pinned to Universe commit
+\href{https://github.com/gianlucamazza/universe/tree/acc7d5b5a6d7116a116f0a5eb10b04c4e5e29756}{\texttt{acc7d5b5a6d7}}.
+
+The module
+\href{https://github.com/gianlucamazza/universe/blob/acc7d5b5a6d7116a116f0a5eb10b04c4e5e29756/Universe/TwoUnequalReaders.lean}{\texttt{TwoUnequalReaders.\allowbreak{}lean}}
+contains, in the namespace
+\texttt{Universe.\allowbreak{}TwoUnequalReaders}, the declarations
+\texttt{law\_\allowbreak{}complete}, \texttt{law\_\allowbreak{}coordinate},
+\texttt{corner\_\allowbreak{}iff}, the four vertex cuts
+\texttt{cut00}, \texttt{cut01}, \texttt{cut10}, \texttt{cut11}, and
+\texttt{least\_\allowbreak{}cut}.
+Its formulation is over rational probability laws and existential
+rational lower witnesses for the square roots. The mixed-vertex cuts
+\texttt{cut01} and \texttt{cut10} use such witnesses, not a real
+square-root expression. In particular,
+an exact real boundary need not admit rational summands attaining it.
+
+The theorem
+\texttt{Universe.\allowbreak{}TwoUnequalReaders.\allowbreak{}least\_\allowbreak{}cut}
+concerns the unsquared affinity $B$, not $B^2$. For rational $a,b,v$
+with $0\le a\le b$, $2b\le1$ and $v\ge0$, it states that $v$ is a
+rational lower witness of $B(t,u)$ at every rational $t,u\in[0,a]$ if
+and only if $v^2\le 4ab$ and there are rationals $x,y\ge0$ with
+$x^2\le a(1-a-b)$, $y^2\le a(b-a)$ and $v\le x+y$. It therefore
+describes a set of lower witnesses and has no upper endpoint. That the
+supremum of the admitted rationals $v$ equals the square root of the
+minimum of Theorem~\ref{thm:range} is an argument in prose (density
+of the rationals), not a Lean statement.
+The real theorem above, including the upper endpoint and full interval,
+is presented with a prose proof; it is not asserted to be the exact
+statement checked by Lean.
+
+The accompanying Python script uses exact rational arithmetic only.
+On the 325 marginal pairs $a\le b$ with denominator 48 it checks, by
+exact radical comparisons, that the closed form is the least of the
+four squared vertex affinities (1300 vertex laws). For the 300 pairs
+with $a>0$ it evaluates $B$ at the $13\times13$ interior points
+$t,u\in\{a/14,\dots,13a/14\}$ (50\,700 points) with rational
+square-root brackets of width at most $10^{-12}$ per root: every such
+point is certified strictly above the vertex minimum, and
+$B^2\le4a(1-a)$ is certified strictly except at 54 points where
+equality is exact (41 garbling laws, and 13 points with $P=Q$ at
+$a=b=1/2$). For each of the 325 pairs it builds the garbling law,
+checks that it is $P_t,Q_t$ with $t=a(1-r)$, and computes its $B^2$
+exactly, equal to $4a(1-a)$. It computes the equal-error vertex values
+from the laws at the 25 grid values of $e$, with the crossing at
+$e=1/6$, and the examples at $e=9/25$ and $e=1/2$.
+These are finite checks, not a general proof.
+For the pinned repository, the jobs \texttt{lean}, \texttt{descent},
+\texttt{markdown}, \texttt{python (3.11)} and \texttt{python (3.14)}
+of the historical
+\href{https://github.com/gianlucamazza/universe/actions/runs/52281961222}{CI run 52281961222}
+passed. This manuscript introduces no
+new Lean declarations; those jobs are not a formal verification of its
+text or its new Python script.
+
+\section*{Acknowledgements}
+AI assistance was used for drafting, searching literature and preparing
+regression checks. Mathematical ownership, review and submission
+decisions remain with the author. This is a working draft, not a
+peer-reviewed result.
+
+\begin{thebibliography}{9}
+\bibitem{Blackwell} D. Blackwell. Equivalent comparisons of experiments.
+\emph{Ann. Math. Statist.} 24 (1953), 265--272.
+\bibitem{Robust} H. de Oliveira, Y. Ishii and X. Lin.
+Robust Aggregation of Correlated Information.
+\href{https://arxiv.org/abs/2106.00088}{arXiv:2106.00088} (2021).
+\bibitem{Signals} T. B\"orgers, A. Hernando-Veciana and D. Kr\"ahmer.
+When are signals complements or substitutes?
+\emph{J. Econ. Theory} 148 (2013), 165--195.
+\href{https://doi.org/10.1016/j.jet.2012.12.012}{doi:10.1016/j.jet.2012.12.012}.
+\bibitem{Fuchs} C. A. Fuchs and J. van de Graaf.
+Cryptographic distinguishability measures for quantum-mechanical
+states. \emph{IEEE Trans. Inf. Theory} 45(4) (1999), 1216--1227.
+\href{https://doi.org/10.1109/18.761271}{doi:10.1109/18.761271};
+\href{https://arxiv.org/abs/quant-ph/9712042}{arXiv:quant-ph/9712042}.
+\bibitem{Le} T. P. Le and A. Olaya-Castro.
+Strong quantum Darwinism and strong independence are equivalent to
+spectrum broadcast structure. \emph{Phys. Rev. Lett.} 122 (2019), 010403.
+\href{https://arxiv.org/abs/1803.08936}{arXiv:1803.08936};
+see also their
+\href{https://arxiv.org/abs/2101.10756}{reply (2021)}.
+\bibitem{Nelsen} R. B. Nelsen. \emph{An Introduction to Copulas}.
+Lecture Notes in Statistics, Springer, New York (1999).
+\href{https://doi.org/10.1007/978-1-4757-3076-0}{doi:10.1007/978-1-4757-3076-0}.
+\bibitem{Kuncheva} L. I. Kuncheva, C. J. Whitaker, C. A. Shipp and
+R. P. W. Duin. Limits on the majority vote accuracy in classifier
+fusion. \emph{Pattern Anal. Appl.} 6(1) (2003), 22--31.
+\href{https://doi.org/10.1007/s10044-002-0173-7}{doi:10.1007/s10044-002-0173-7}.
+\end{thebibliography}
+\end{document}
