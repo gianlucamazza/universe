@@ -32,7 +32,7 @@
 
 \title[Arithmetic attainment of the trace-norm bound]{Arithmetic attainment of the trace-norm bound\\ over Gaussian rational unitaries}
 \author{Gianluca Mazza}
-\date{Draft, December 2026}
+\date{Review draft, 28 December 2026}
 
 \begin{document}
 
@@ -42,7 +42,9 @@ is $t=(\tr\sqrt{C^\dagger C})^2$. Suppose that $C$ has entries in $\Q(i)$ and th
 only unitaries with entries in $\Q(i)$ are allowed. The supremum is still $t$, but it
 need not be attained. We prove that it is attained if and only if $t$ is a sum of two
 rational squares, in every dimension and with no assumption on the rank of $C$; when
-the condition fails there is no maximum at all. The main step is a descent lemma: a
+the condition fails there is no maximum at all, although every strict lower
+threshold is exceeded. We also relate the criterion to exact certificates
+for diagonal and rank-one matrices. The main step is a descent lemma: a
 positive semidefinite matrix whose square and trace are defined over a subfield
 $F\subset\C$ is itself defined over $F$. We also show that for invertible $C$ of odd
 dimension a rational $t$ is always attained, while the obstruction occurs in every even
@@ -106,14 +108,14 @@ Theorem~\ref{thm:main} is attained if and only if $t(C)\in\Q$. For every even $n
 an invertible $C\in\M_n(\Q(i))$ with $t(C)\in\Q$ for which it is not attained.
 \end{theorem}
 
-The obstruction belongs to the field, not to the optimization problem. In
+The obstruction belongs to the field restriction, not to the complex optimization problem. In
 Section~\ref{sec:criterion} we prove the criterion for any subfield $F\not\subset\R$ of $\C$ with
 $\overline F=F$, where sums of two rational squares are replaced by norms $x\bar x$ with
 $x\in F$. The basic example with $t=3/4$ is not attained over $\Q(i)$ but is attained over
 $\Q(i,\sqrt2)$.
 
 \subsection*{Motivation}
-The question arose from an exact model of quantum recovery. Two branches of a pure state
+The question arose from an exact model of quantum recovery; the complex erasure optimization for restricted environmental access was studied in particular by Miatto et al.~\cite{Miatto}. Two branches of a pure state
 are recorded in an inaccessible system; a unitary $W$ acts on the accessible one, and the squared
 visibility that it recovers is $\abs{\sum_{ij}W_{ij}G_{ij}}^2=\abs{\tr(WG^{\mathsf T})}^2$, where $G$ is the cross
 matrix of the branches. Theorem~\ref{thm:main} with $C=G^{\mathsf T}$ decides when the best
@@ -178,7 +180,7 @@ $U_k=(1-K_k)(1+K_k)^{-1}\in\U_n(F)$ converges to $\omega U$.
 The Cayley transform is the classical way to produce rational orthogonal matrices \cite{LiebeckOsborne}, and the
 same argument gives the density of $\mathrm{SO}_n(\Q)$ in $\mathrm{SO}(n)$ \cite[Proposition~8]{Dokovic}. For
 $F=\Q(i)$, approximation of unitary matrices by elements of $\U_n(\Q(i))$ is treated by Schmutz~\cite{Schmutz}.
-% AUTHOR: the statement of Schmutz was checked against the abstract only; read the paper before submission.
+% The density claim is confirmed in Schmutz's published abstract; a full-text comparison is pending.
 A phase does not change
 $\abs{\tr(UC)}$, so Lemma~\ref{lem:density} and \eqref{eq:trace} give the following.
 
@@ -302,7 +304,7 @@ Let $C\in\M_n(F)$ have rank $r\ge1$, let $V=(\ker C)^\perp$, and suppose $t=t(C)
   t^{\,r}=\disc(V)\disc(\im C)\quad\text{in }\Fr^\times/\N(F^\times).
 \end{equation}
 Consequently, if $r$ is odd, the supremum over $\U_n(F)$ is attained if and only if
-$\disc(V)=\disc(\im C)$. If $r$ is even, then $\disc(V)=\disc(\im C)$ whatever $t$ is.
+$\disc(V)=\disc(\im C)$. If $r$ is even, then $\disc(V)=\disc(\im C)$ under the same hypothesis $t\in F$.
 \end{theorem}
 \begin{proof}
 Let $R$ be as in Corollary~\ref{cor:root}. It has the kernel of $C$ and maps $V=\im R$
@@ -316,7 +318,7 @@ $u^2=u\bar u\in\N(F^\times)$, so classes are their own inverses and
 $t^r$ is $t$ for odd $r$ and trivial for even $r$. Conclude with Theorem~\ref{thm:general}.
 \end{proof}
 
-For odd rank and $t\in F$, attainment is thus decided by two Gram determinants, without computing $t$ itself.
+Conditional on the separate hypothesis $t\in F$, the odd-rank norm obstruction can thus be decided by two Gram determinants without computing the value of $t$ itself.
 
 \begin{corollary}\label{cor:odd}
 Let $C\in\M_n(F)$ be invertible with $n$ odd. The supremum over $\U_n(F)$ is attained if and only if $t(C)\in F$.
@@ -370,6 +372,68 @@ condition for such a circuit to attain $t(C)$ exactly. We do not expect it to be
 and not only in the field. An integral version of the criterion is open.
 \end{remark}
 
+\section{Exact special cases and certificates}\label{sec:certificates}
+
+The criterion above does not by itself establish the existence of exact
+finite rational upper certificates in arbitrary rank. We distinguish that
+question from unitary attainment.
+
+\begin{corollary}[Diagonal criterion]\label{cor:diagonal}
+Let $C=\operatorname{diag}(c_1,\ldots,c_n)$ over $\Q(i)$ and choose an index
+$j$ with $c_j\ne0$. A Gaussian-rational maximizing unitary exists if and
+only if, for every $i$,
+\[
+  \abs{c_i}^2=\abs{c_j}^2 k_i^2\qquad\text{for some }k_i\in\Q_{\ge0}.
+\]
+If $C=0$, the identity is a maximizer.
+\end{corollary}
+\begin{proof}
+The complex optimum before squaring is $\sum_i\abs{c_i}$. Equality in
+$\abs{\sum_i U_{ii}c_i}\le\sum_i\abs{c_i}$ requires
+$\abs{U_{ii}}=1$ for each nonzero $c_i$, and all the nonzero products
+$U_{ii}c_i$ to have a common argument. Thus
+$(U_{ii}c_i)/(U_{jj}c_j)$ is a nonnegative real Gaussian rational and
+equals $\abs{c_i}/\abs{c_j}$. Conversely, if the indicated $k_i$ exist,
+choose a diagonal unitary with entry $k_ic_j/c_i$ at every nonzero
+$c_i$ and entry $1$ elsewhere. Its gain is $c_j\sum_i k_i$, of the
+required modulus.
+\end{proof}
+
+This is an entrywise, Mathlib-free test: no trace of a square root needs
+to be evaluated to decide attainment for a diagonal input. For example,
+$C=\operatorname{diag}(1,1+i)$ fails because $2$ is not a rational square;
+$C=\operatorname{diag}(1+i,2+2i)$ passes with $k_2=2$.
+
+\begin{corollary}[Rank one]\label{cor:rankone}
+Let $C=xy^\dagger$ for Gaussian-rational columns $x,y$. The supremum
+is $s=\norm{x}^2\norm{y}^2$ and it is attained precisely when $s$ is a sum
+of two rational squares.
+\end{corollary}
+\begin{proof}
+There is at most one nonzero singular value, equal to
+$\norm x\norm y$, so the assertion follows from
+Theorem~\ref{thm:main}. Equivalently, Cauchy--Schwarz gives
+$\abs{y^\dagger Ux}^2\le s$.
+\end{proof}
+
+For a rational decomposition $C=\sum_j w_jx_jy_j^\dagger$ with $w_j\ge0$,
+the cost
+\[
+  K=\Bigl(\sum_jw_j\norm{x_j}^2\Bigr)
+    \Bigl(\sum_jw_j\norm{y_j}^2\Bigr)
+\]
+upper-bounds $\abs{\tr(UC)}^2$ by two applications of Cauchy--Schwarz.
+In rank one the singleton decomposition has cost $s$. For $n\ge2$,
+the rational core proves a two-sided certificate cut: a rational
+certificate of cost at most $q$ exists exactly when $s\le q$; every
+strict lower $q<s$ is beaten by a rational unitary. For $n\le1$ the
+core instead explicitly proves attainment by an identity gate.
+The cost minimum can therefore be attained even when the maximizing
+gate cannot be. For diagonals the core also proves matching lower and
+upper cuts; if their value is irrational the cuts need not meet.
+Completeness of this certificate construction for arbitrary
+non-diagonal matrices with three or more accessible words remains open.
+
 \section{Formalization}\label{sec:lean}
 
 The main results over $\Q(i)$ are formalized in Lean~4~\cite{Lean} in the repository
@@ -378,30 +442,48 @@ rationals. The separate package \lean{descent} uses Mathlib~\cite{Mathlib} for r
 its theorems about the definitions of \lean{Universe}. Table~\ref{tab:lean} gives the correspondence. An audit command checks that every theorem depends
 only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
 \small
-\begin{tabular}{@{}lll@{}}
+\begin{tabular}{@{}p{0.29\linewidth}p{0.65\linewidth}@{}}
 \toprule
-Statement & Lean theorem & Scope checked \\
+Statement & Formal counterpart \\
 \midrule
-Theorem~\ref{thm:main}, supremum & \lean{Descent.rational\_supremum} & $\Q(i)$, all $n$ \\
-Theorem~\ref{thm:main}, criterion & \lean{Descent.criterion}, \lean{Descent.maximum\_iff} & $\Q(i)$, all $n$ \\
-Theorem~\ref{thm:descent} & \lean{Descent.root\_mem} & any subfield of $\C$ \\
-Formula \eqref{eq:trace} & \lean{Descent.complex\_maximum} & $C$ over $\Q(i)$ \\
-Lemma~\ref{lem:witt} & \lean{Universe.RationalRecovery.full\_iff} & $\Q(i)$ \\
-Lemma~\ref{lem:density}, for one $\abs{\tr(UM)}$ & \lean{Descent.exists\_near} & dense $\overline F=F$ \\
-Theorem~\ref{thm:maxima} & \lean{Universe.VisibilityMaximum.aligned\_iff}, & $\Q(i)$, maxima \\
- & \lean{Universe.VisibilityMaximum.polar\_iff} & over $\U_n(\Q(i))$ \\
-Theorem~\ref{thm:odd}, first part & \lean{Descent.odd\_maximum\_iff} & $\Q(i)$ \\
+Complex optimum & \lean{Descent.complex\_maximum} \\
+Theorem~\ref{thm:main} & \lean{Descent.rational\_supremum},
+\lean{Descent.criterion}, \lean{Descent.maximum\_iff} \\
+Descent & \lean{Descent.root\_mem} (any subfield of $\C$) \\
+Odd invertible case & \lean{Descent.odd\_maximum\_iff} \\
+Strict approximation & \lean{Descent.strict\_approximation} \\
+Odd-dimensional obstruction & \lean{Descent.obstruction\_singular} \\
+Maxima characterization & \lean{Universe.VisibilityMaximum.aligned\_iff},
+\lean{Universe.VisibilityMaximum.polar\_iff} \\
+Diagonal criterion & \lean{Universe.DiagonalWords.maximum\_iff\_squares} \\
+Rank-one criterion & \lean{Universe.RankOne.maximum\_iff} \\
+Rank-one certificates & \lean{Universe.RankOne.certificate\_cut},
+\lean{Universe.RankOne.no\_gap} ($n\ge2$),
+\lean{Universe.RankOne.cut\_small} ($n\le1$) \\
+Diagonal certificates & \lean{Universe.DiagonalWords.certificate\_cut},
+\lean{Universe.DiagonalWords.no\_gap} \\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{Statements and their formal counterparts.}\label{tab:lean}
+\caption{Formal counterparts at the pinned research snapshot.}
+\label{tab:lean}
 \end{table}
 
+The reproducibility snapshot is
+\href{https://github.com/gianlucamazza/universe/tree/acc7d5b5a6d7116a116f0a5eb10b04c4e5e29756}{\texttt{acc7d5b}}
+(28 December 2026), not the RC4 tag. The project's
+\href{https://github.com/gianlucamazza/universe/actions/runs/52281961222}{CI run 52281961222}
+reported successful builds and audits of both libraries, and 1,630 Python
+tests on each of Python 3.11 and 3.14. The new manuscript examples have
+a separate exact-arithmetic check; see the companion README.
+The CI numbers concern the pinned code, not an independent replication or
+certification of this prose. No Python implementation is proved correct.
+
 The following are proved only in this paper: Theorem~\ref{thm:general} for fields other than $\Q(i)$,
-Theorem~\ref{thm:disc}, the second part of Theorem~\ref{thm:odd}, and Section~\ref{sec:fields}. For the first matrix of Example~\ref{ex:two} the
+Theorem~\ref{thm:disc}, the second part of Theorem~\ref{thm:odd}, and Section~\ref{sec:fields}. The diagonal proof above is a conventional mathematical rendering of the checked criterion, not a proof extracted from Lean. For the first matrix of Example~\ref{ex:two} the
 failure of attainment is also checked in Lean.
 
 \section{Questions}
@@ -415,7 +497,7 @@ failure of attainment is also checked in Lean.
 \end{enumerate}
 
 \subsection*{Use of AI tools}
-AI assistants were used in the exploration of the problem, in writing the Lean proofs and in drafting this text. % AUTHOR: confirm wording before submission.
+AI assistants were used in problem exploration, proof development, drafting and manuscript revision. This disclosure and the author attribution require author confirmation before submission.
 
 \begin{thebibliography}{99}
 
@@ -442,6 +524,9 @@ H. Liebeck and A. Osborne, \emph{The generation of all rational orthogonal matri
 
 \bibitem{Mathlib}
 The mathlib Community, \emph{The Lean mathematical library}, Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
+
+\bibitem{Miatto}
+F. M. Miatto et al., The optimal bound of quantum erasure with limited means, \href{https://arxiv.org/abs/1410.2313}{arXiv:1410.2313} (2014).
 
 \bibitem{Mordell}
 L.~J. Mordell, \emph{On the linear independence of algebraic numbers}, Pacific J. Math. \textbf{3} (1953), 625--630.
