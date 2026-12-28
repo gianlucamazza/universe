@@ -1,0 +1,42 @@
+== 1. Paper examples ==
+C (3/4 example): RATIONAL_OBST 3/4
+C' (1/2 example): ATTAINED 1/2 U = [[(1/2+1/2i), (-1/2+-1/2i)], [(1/2+1/2i), (1/2+1/2i)]]
+paper's U for C' verified exactly
+singular 3x3 example: RATIONAL_OBST 3/4
+C_k k=1: RATIONAL_OBST 3/4
+C_k k=2: RATIONAL_OBST 3
+C_k k=3: RATIONAL_OBST 27/4
+C_k k=4: RATIONAL_OBST 12
+diag [(1+0i), (1+1i)] ('IRRATIONAL', None)
+diag [(1+1i), (2+2i)] ('ATTAINED', Fraction(18, 1))
+== 2. Brute force over small rational unitaries on the 3/4 example (experimental) ==
+  denominators | 1: best gain 0.500000  (sup 0.75, never reached)
+  denominators | 5: best gain 0.729000  (sup 0.75, never reached)
+  denominators | 13: best gain 0.746586  (sup 0.75, never reached)
+  denominators | 25: best gain 0.749088  (sup 0.75, never reached)
+  denominators | 65: best gain 0.749917  (sup 0.75, never reached)
+== 3. Exhaustive 2x2, entries in {0,±1,±i,±1±i} ==
+   {'ATTAINED': 1889, 'IRRATIONAL': 3392, 'RATIONAL_OBST': 1280}
+== 4. Random / structured, n = 2..5 ==
+  random: {(3, 'IRRATIONAL'): 1486, (3, 'ATTAINED'): 14, (4, 'IRRATIONAL'): 1500}
+  structured+metamorphic: {(5, 'IRRATIONAL'): 81, (3, 'IRRATIONAL'): 54, (4, 'RATIONAL_OBST'): 5, (4, 'IRRATIONAL'): 55, (2, 'RATIONAL_OBST'): 8, (2, 'ATTAINED'): 77, (3, 'ATTAINED'): 46, (5, 'ATTAINED'): 19, (4, 'ATTAINED'): 41, (3, 'RATIONAL_OBST'): 5, (2, 'IRRATIONAL'): 8, (5, 'RATIONAL_OBST'): 1}
+== 5. Odd dimension, invertible: t rational => attained (experimental check of Thm odd) ==
+   {'IRRATIONAL': 499, 'ATTAINED': 101}
+== 6. Rank one C = x y^dag ==
+   {'ATTAINED': 252, 'RATIONAL_OBST': 248}
+== 7. Diagonal: criterion vs entrywise ratio test ==
+   {'IRRATIONAL': 555, 'ATTAINED': 245}
+== 8. Irrational optimum: sup approached, exact gains below t (experimental) ==
+  diag(1,1+i): IRRATIONAL
+   den        10: t - gain = 0.00084092
+   den       100: t - gain = 7.3388e-5
+   den     10000: t - gain = 7.5807e-10
+   den 100000000: t - gain = 2.321e-17
+== 9. Certificate completeness in arbitrary n via density (audit's own argument) ==
+  random invertible 3x3: t=25.9758368297; cost - t for den 4,64,1e4,1e8 = ['2.706', '0.009565', '4.81e-7', '5.802e-15']
+  4x4 = C_2 (t=3, obstructed): t=3.0; cost - t for den 4,64,1e4,1e8 = ['-3.112e-61', '-3.112e-61', '-3.112e-61', '-3.112e-61']
+  singular 3x3 rank 2: t=59.416407865; cost - t for den 4,64,1e4,1e8 = ['1.507', '0.004072', '6.84e-7', '6.585e-15']
+
+ANOMALIES: 0
+
+ANOMALIES (sections 1–8): 0
