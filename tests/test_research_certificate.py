@@ -175,7 +175,7 @@ def test_another_table_or_gain_fails_the_decoder_line(monkeypatch):
 
 
 def test_the_research_section_is_the_tail_of_the_certificate():
-    assert prove()[-45:] == research_theorems()
+    assert prove()[-55:] == research_theorems()
 
 
 TWO = "2.0: due lettori diseguali, il taglio minimo è 16/81 misto e 16/125 speculare"
@@ -466,8 +466,8 @@ def test_fourth_batch_lines_and_points():
     assert len(expected) == 42
     for key, value in expected.items():
         assert table[key] == (value, F(0))
-    assert len([key for key in table if key.startswith("research.")]) == 96
-    assert len(table) == 191
+    assert len([key for key in table if key.startswith("research.")]) == 106
+    assert len(table) == 201
 
 
 def test_fourth_batch_keeps_the_earlier_points():

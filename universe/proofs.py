@@ -1,4 +1,4 @@
-"""Certificato eseguibile del primo universo. Stampa 127 righe.
+"""Certificato eseguibile del primo universo. Stampa 137 righe.
 
 Una riga algebrica è dimostrata quando il resto è zero e l'espansione
 libera dei cofattori ridà il polinomio. Le righe della sezione Tempo non

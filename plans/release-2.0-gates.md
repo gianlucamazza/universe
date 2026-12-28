@@ -43,15 +43,12 @@ What the instances do not cover:
 - `RedundancyCount`, `BlockEffects`: one layout, `(2, 2, 1)` with amplitudes `(4/5, 3/5)`.
 - `JointScope`: added after this promotion; it holds exact counterexamples and has no certificate line or shared points. Python checks them independently in `tests/test_joint_scope.py`.
 - Fourteen modules added after `v2.0.0-rc.3` for issues #88–#92 had no certificate line, contract or shared point at the RC4 tag: `PrincipalMinors`, `PsdShrink`, `ParityReaders`, `RedundancySquares`, `MixedCut`, `FourSquares`, `CertificateCut`, `CollectiveFidelity`, `CollectiveCommuting`, `CollectiveCorrelated`, `CompletePositivity`, `CorrelatedRecords`, `ChannelOptimum`, `DirectionRisk`. They are built and audited with the rest of `Universe`, and each has its own Python tests. They are in the tagged `v2.0.0-rc.4`, whose certificate is that of `v2.0.0-rc.3`.
-- Two modules added after `v2.0.0-rc.4` for issue #89, `EvenReaders` and `SpectralCut`, have no certificate line, contract or shared point either. They are built and audited with the rest of `Universe`, and each has its own Python tests.
-- Three modules added after `v2.0.0-rc.4` for issue #90 likewise have no certificate line, contract or shared point: `WitnessBound`, `DiagonalWords`, `RankOne`. They are built and audited with the rest of `Universe`, each with its own Python tests, and are in no tagged candidate.
-- Two modules added after `v2.0.0-rc.4` for issue #91, `CollectiveSeparation` and `CollectiveHarmonic`, have no certificate line, contract or shared point either. They are built and audited with the rest of `Universe` and have their own Python tests; they are in no tag.
-- Three modules added after `v2.0.0-rc.4` for issue #92, `ChoiKraus`, `ProductOptimum` and `TwoStageGain`, have no certificate line, contract or shared point either. They are built and audited with the rest of `Universe` and have their own Python tests; they are in no tag.
+- Ten modules added after `v2.0.0-rc.4` for issues #89–#92 (`EvenReaders`, `SpectralCut`, `WitnessBound`, `DiagonalWords`, `RankOne`, `CollectiveSeparation`, `CollectiveHarmonic`, `ChoiKraus`, `ProductOptimum`, `TwoStageGain`) are in no tagged candidate. Each now has one certificate line, two contracts and one shared point: see [Unreleased coverage of the ten modules added after RC4](#unreleased-coverage-of-the-ten-modules-added-after-rc4).
 - `AdaptiveGain`: the instance of `Universe.AdaptiveGain.adaptive_amplitude_samples` is stated in Lean for the pair `±3/5`; Python checks the closed risk of the scaled estimator and the value of the bound, not every strategy.
 
 ## Unreleased coverage of the fourteen RC4 modules
 
-The tag remains unchanged. The working certificate now has 127 lines (82 stable, 45 research) and 191 shared points (95 stable, 96 research). The fixtures in `tests/data/*-rc4.txt` preserve every prior line and point. Each suffix below denotes a key under `research.batch.` and a proof `<suffix>_point` in `Universe/BatchPoints.lean`. The two explicit contracts per line are in `Contracts.lean`. The second contract records the surrounding module result. The point checks only the listed scalar. For example, the scale is an input to a bound and does not by itself prove the bracket. The PSD verdict uses zero for false.
+The tag remains unchanged. With this coverage the working certificate had 127 lines (82 stable, 45 research) and 191 shared points (95 stable, 96 research); the section below adds ten more of each. The fixtures in `tests/data/*-rc4.txt` preserve every prior line and point. Each suffix below denotes a key under `research.batch.` and a proof `<suffix>_point` in `Universe/BatchPoints.lean`. The two explicit contracts per line are in `Contracts.lean`. The second contract records the surrounding module result. The point checks only the listed scalar. For example, the scale is an input to a bound and does not by itself prove the bracket. The PSD verdict uses zero for false.
 
 | Suffix       | Module result                              | Exact value        |
 | ------------ | ------------------------------------------ | ------------------ |
@@ -71,6 +68,38 @@ The tag remains unchanged. The working certificate now has 127 lines (82 stable,
 | `risk`       | `DirectionRisk.direction_two_point`        | `61/100`           |
 
 `universe/batch_points.py` recomputes the outputs. `tests/test_batch_points.py` perturbs each output separately, and `tests/test_points.py` compares the entire table with Lean. These finite checks do not establish priority or replace independent review.
+
+## Unreleased coverage of the ten modules added after RC4
+
+No tag contains these lines. The working certificate now has 137 lines (82 stable, 55 research) and 201 shared points (95 stable, 106 research). The fixtures `tests/data/certificate-rc4b.txt` and `tests/data/points-rc4b.txt` freeze the 127 lines and the 191 points of the tree before this coverage; `rc4b` names that untagged state, not a release. `test_rc4b_preserved` checks that they are still the first 127 lines and, with the same values, the points other than the ten new keys. The conventions are those of the section above: a key under `research.batch.`, a proof `<suffix>_point` in `Universe/BatchPoints.lean`, and two explicit contracts per line in `Contracts.lean`, the point and the module theorem it is proved from.
+
+| Suffix       | Module result                               | Exact value |
+| ------------ | ------------------------------------------- | ----------- |
+| `even`       | `EvenReaders.even_parity_errors_iff`        | `53/400`    |
+| `spectral`   | `SpectralCut.spectral_maximum`              | `2`         |
+| `witness`    | `WitnessBound.small_certificate`            | `45453312`  |
+| `diagonal`   | `DiagonalWords.sufficient`                  | `16`        |
+| `rank`       | `RankOne.maximum_iff`                       | `3/4`       |
+| `separation` | `CollectiveSeparation.separation`           | `9/872`     |
+| `harmonic`   | `CollectiveHarmonic.joint_harmonic_samples` | `9/82`      |
+| `choi`       | `ChoiKraus.choi_iff`                        | `1/3`       |
+| `product`    | `ProductOptimum.product_upper`              | `9/16`      |
+| `gain`       | `TwoStageGain.two_stage_risk`               | `321/125`   |
+
+Each line checks one closed rational instance and is not a new general proof. What each scalar is, and what the line leaves out:
+
+- `even`: the least equal individual error of four readers when the parity of all the bits is optimal with error `1/100`, `δ + (1 − 2δ)/(2n)`. The point theorem adds, from the general theorem, that two laws with this error exist. Python reads the error of a reader from the sixteen-word table it builds at that floor; it does not check that no smaller error is possible.
+- `spectral`: the gain of the rational projector `accept axes` on the pair `rho`, `tau` in dimension three. That `2` is the maximum over all effects is the second conjunct of the point theorem, from `spectral_maximum`; Python recomputes the gain from the matrices, not the maximality.
+- `witness`: the monomial `137 g⁴ H⁴ N²` at `g = 6`, `H = 4`, `N = 1`, the integer form of the two-word example matrix. This compares a single constant. The point theorem states that a certificate within this bound exists; neither side exhibits it or measures its size here.
+- `diagonal`: the squared gain of the gate `diag(1, −i, 1)` on `diag(1, i, 2)`. That `16` is the maximum is the second conjunct, from `sufficient`. Python gets the value from its own decision of `maximum_iff`.
+- `rank`: `|x|² |y|² = 3/4` for the rank-one matrix with one row `(1/2, 1/2, 1/2)`. That no gate over ℚ(i) is maximal is the second conjunct, from `maximum_iff`. Python recomputes the value from a factorization of the matrix.
+- `separation`: the difference `5/16 − 527/1744` between the wrong masses of the majority vote and of the rational joint effect on three copies. Python computes the joint side from the projector and the local side from the closed formula `y (3 − y²)/2`; the PPT bound `5/16` for every local strategy is in the Lean theorem only.
+- `harmonic`: the infidelity `1 − f` of the harmonic multiplier at `a = 3/5`, `b = 0`. The point theorem adds the linear sample bound at this pair for every joint effect; Python recomputes the scalar only.
+- `choi`: the entry `(00, 00)` of the Choi matrix of the channel `third`. The point theorem adds, from `choi_iff`, that this matrix is Hermitian and positive. That `1/3` is not a sum of two rational squares, so that one unweighted Kraus operator is not enough, is `Universe.ChoiKraus.third_no_single` and is not in the contracts.
+- `product`: `V²` of the rational non-product gate `halvedGate` on two independent `halved` blocks. That every isometric gate has `V² ≤ 9/16` is the second conjunct. It comes from `product_upper`, not from `product_maximum`, whose hypotheses fail here: `3/4` is not a sum of two rational squares. Python builds the gate itself and computes the trace on the full matrix.
+- `gain`: the risk of the two-stage scheme with the rule `largest`, threshold `1/2`, two trials per axis in the first stage and one in the second, at gain `3/5`. Lean derives it from `two_stage_risk`; Python enumerates both stages without the formula. One value of `m`, not the affine law in `m`.
+
+`universe/batch_points.py` recomputes the ten outputs with the Python modules of the rows. `tests/test_batch_points.py` perturbs each output separately, and `tests/test_points.py` compares the entire table with Lean. The ten lines have not been reviewed, and these finite checks do not establish priority or replace independent review.
 
 ## 2. Reproducibility record
 

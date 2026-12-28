@@ -1,21 +1,34 @@
-"""Exact RC4 examples. The certificate and the shared table use the same calls."""
+"""Exact examples of the RC4 modules and of the ten modules added after RC4.
+
+The certificate and the shared table use the same calls.
+"""
 
 from fractions import Fraction as F
 
 from universe import (
     certificate_cut,
     channel_optimum,
+    choi_kraus,
     correlated_records,
+    diagonal_words,
     direction_risk,
     effects_dimension,
+    even_readers,
     four_squares,
     mixed_cut,
     observer_information,
     parity_readers,
+    product_optimum,
+    rank_one,
     redundancy_squares,
+    spectral_cut,
+    two_stage_gain,
+    witness_bound,
 )
+from universe import collective_harmonic as ch
 from universe import collective_joint as cj
 from universe import collective_measurements as cm
+from universe import collective_separation as cs
 from universe import collective_tightness as ct
 from universe import complete_positivity as cp
 from universe import kraus_channels as kc
@@ -47,6 +60,39 @@ def batch_points() -> dict[str, F]:
             kc.apply(channel_optimum.HALVED, kc.outer(kc.KET0, kc.KET1))
         ),
         "risk": direction_risk.risk(g(F(3, 5)), g(1), g(1), F(1, 2)),
+        **_after_rc4(),
+    }
+
+
+def _after_rc4() -> dict[str, F]:
+    halved = kc.apply(channel_optimum.HALVED, kc.outer(kc.KET0, kc.KET1))
+    pair = product_optimum.pair_gate(halved, halved)
+    diagonal = diagonal_words.maximum((g(1), g(0, 1), g(2)))
+    if pair is None or diagonal is None:
+        raise ArithmeticError("expected a rational gate")
+    least = even_readers.floor(4, F(1, 100))
+    return {
+        "even": parity_readers.reader_errors(
+            even_readers.even_table(4, least, F(1, 100))
+        )[0],
+        "spectral": spectral_cut.gain(
+            spectral_cut.RHO,
+            spectral_cut.TAU,
+            spectral_cut.accept(spectral_cut.AXES, 3),
+        ),
+        "witness": F(
+            witness_bound.certificate_bound(*witness_bound.integer_form(CUT), 1)
+        ),
+        "diagonal": diagonal.value,
+        "rank": rank_one.value(rank_one.outer((g(1), g(), g()), (g(F(1, 2)),) * 3)),
+        "separation": cs.gain(cs.JOINT_A, cs.JOINT_B, cs.joint_effect())
+        - cs.majority_value(F(1, 2)),
+        "harmonic": ch.harmonic_infidelity(g(F(3, 5)), g()),
+        "choi": cp.choi(lambda m: kc.apply(choi_kraus.THIRD, m), 2)[0][0].re,
+        "product": product_optimum.value(pair, kc.kron(halved, halved)),
+        "gain": two_stage_gain.enumerated_risk(
+            F(3, 5), g(1), two_stage_gain.largest(F(1, 2)), 2, 1
+        ),
     }
 
 
@@ -65,4 +111,17 @@ CLAIMS = {
     "flip": ("2.0: inversione comune di tre registri", F("16/25")),
     "channel": ("2.0: norma di Frobenius al quadrato dopo halved", F("1/2")),
     "risk": ("2.0: rischio direzionale a scala 1/2", F("61/100")),
+    "even": ("2.0: errore individuale minimo di quattro lettori pari", F("53/400")),
+    "spectral": ("2.0: massimo razionale del taglio spettrale", F("2")),
+    "witness": ("2.0: limite dei numeri del certificato piccolo", F("45453312")),
+    "diagonal": ("2.0: massimo di diag(1, i, 2)", F("16")),
+    "rank": ("2.0: rango uno di valore 3/4 senza porta massima", F("3/4")),
+    "separation": ("2.0: scarto fra ottimo locale ed effetto congiunto", F("9/872")),
+    "harmonic": ("2.0: infedeltà armonica a 3/5", F("9/82")),
+    "choi": ("2.0: elemento di Choi del canale third", F("1/3")),
+    "product": ("2.0: porta non prodotto su due canali halved", F("9/16")),
+    "gain": ("2.0: rischio a due stadi con la regola largest", F("321/125")),
 }
+
+#: The keys added after RC4, in the order of the certificate.
+AFTER_RC4 = tuple(CLAIMS)[14:]

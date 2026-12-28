@@ -62,6 +62,46 @@ LEAN: dict[str, tuple[str, ...]] = {
         "Universe.BatchPoints.risk_point",
         "Universe.DirectionRisk.direction_two_point",
     ),
+    "2.0: errore individuale minimo di quattro lettori pari": (
+        "Universe.BatchPoints.even_point",
+        "Universe.EvenReaders.even_parity_errors_iff",
+    ),
+    "2.0: massimo razionale del taglio spettrale": (
+        "Universe.BatchPoints.spectral_point",
+        "Universe.SpectralCut.spectral_maximum",
+    ),
+    "2.0: limite dei numeri del certificato piccolo": (
+        "Universe.BatchPoints.witness_point",
+        "Universe.WitnessBound.small_certificate",
+    ),
+    "2.0: massimo di diag(1, i, 2)": (
+        "Universe.BatchPoints.diagonal_point",
+        "Universe.DiagonalWords.sufficient",
+    ),
+    "2.0: rango uno di valore 3/4 senza porta massima": (
+        "Universe.BatchPoints.rank_point",
+        "Universe.RankOne.maximum_iff",
+    ),
+    "2.0: scarto fra ottimo locale ed effetto congiunto": (
+        "Universe.BatchPoints.separation_point",
+        "Universe.CollectiveSeparation.separation",
+    ),
+    "2.0: infedeltà armonica a 3/5": (
+        "Universe.BatchPoints.harmonic_point",
+        "Universe.CollectiveHarmonic.joint_harmonic_samples",
+    ),
+    "2.0: elemento di Choi del canale third": (
+        "Universe.BatchPoints.choi_point",
+        "Universe.ChoiKraus.choi_iff",
+    ),
+    "2.0: porta non prodotto su due canali halved": (
+        "Universe.BatchPoints.product_point",
+        "Universe.ProductOptimum.product_upper",
+    ),
+    "2.0: rischio a due stadi con la regola largest": (
+        "Universe.BatchPoints.gain_point",
+        "Universe.TwoStageGain.two_stage_risk",
+    ),
     "2.0: visibilità entangled ottima 576/625": (
         "Universe.ResearchPoints.visibility_point",
     ),

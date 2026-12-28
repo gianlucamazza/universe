@@ -264,6 +264,26 @@ open Universe
 -- refs Universe.BatchPoints.channel_point Universe.ChannelOptimum.halved_invariants
 -- claim 2.0: rischio direzionale a scala 1/2
 -- refs Universe.BatchPoints.risk_point Universe.DirectionRisk.direction_two_point
+-- claim 2.0: errore individuale minimo di quattro lettori pari
+-- refs Universe.BatchPoints.even_point Universe.EvenReaders.even_parity_errors_iff
+-- claim 2.0: massimo razionale del taglio spettrale
+-- refs Universe.BatchPoints.spectral_point Universe.SpectralCut.spectral_maximum
+-- claim 2.0: limite dei numeri del certificato piccolo
+-- refs Universe.BatchPoints.witness_point Universe.WitnessBound.small_certificate
+-- claim 2.0: massimo di diag(1, i, 2)
+-- refs Universe.BatchPoints.diagonal_point Universe.DiagonalWords.sufficient
+-- claim 2.0: rango uno di valore 3/4 senza porta massima
+-- refs Universe.BatchPoints.rank_point Universe.RankOne.maximum_iff
+-- claim 2.0: scarto fra ottimo locale ed effetto congiunto
+-- refs Universe.BatchPoints.separation_point Universe.CollectiveSeparation.separation
+-- claim 2.0: infedeltà armonica a 3/5
+-- refs Universe.BatchPoints.harmonic_point Universe.CollectiveHarmonic.joint_harmonic_samples
+-- claim 2.0: elemento di Choi del canale third
+-- refs Universe.BatchPoints.choi_point Universe.ChoiKraus.choi_iff
+-- claim 2.0: porta non prodotto su due canali halved
+-- refs Universe.BatchPoints.product_point Universe.ProductOptimum.product_upper
+-- claim 2.0: rischio a due stadi con la regola largest
+-- refs Universe.BatchPoints.gain_point Universe.TwoStageGain.two_stage_risk
 
 open Lean Elab Command
 
@@ -2373,3 +2393,206 @@ contract Universe.BatchPoints.channel_point :
 
 contract Universe.BatchPoints.risk_point :
   BatchPoints.riskValue = 61 / 100
+
+contract Universe.EvenReaders.even_parity_errors_iff :
+  ∀ (k : Nat) (W m : Rat),
+    0 ≤ W →
+      W ≤ 1 →
+        ((∃ (P Q : List Bool → Rat) (s : List Bool),
+            s.length = 2 * k + 2 ∧
+              (∀ (w : List Bool), 0 ≤ P w ∧ 0 ≤ Q w) ∧
+                JointReaders.sum (BlockEffects.words (2 * k + 2)) P = 1 ∧
+                  JointReaders.sum (BlockEffects.words (2 * k + 2)) Q = 1 ∧
+                    DecoderRobustness.wrongMass (BlockEffects.words (2 * k + 2)) P Q BlockStates.parity = W ∧
+                      (∀ (d : List Bool → Bool),
+                          W ≤ DecoderRobustness.wrongMass (BlockEffects.words (2 * k + 2)) P Q d) ∧
+                        ∀ (i : Nat),
+                          i < 2 * k + 2 →
+                            (DecoderRobustness.wrongMass (BlockEffects.words (2 * k + 2)) P Q fun w =>
+                                ParityReaders.bit i w ^^ ParityReaders.bit i s) =
+                              m) ↔
+          1 + ((2 * k + 1 : Nat) : Rat) * W ≤ ((2 * k + 2 : Nat) : Rat) * m ∧ 1 + ((2 * k + 1 : Nat) : Rat) * W ≤ ((2 * k + 2 : Nat) : Rat) * (2 - m))
+
+contract Universe.SpectralCut.spectral_maximum :
+  ∀ {n : Nat} (g : VisibilityBounds.Matrix n → Rat) (l : SpectralCut.Ens n),
+    SpectralCut.Splits g l →
+      SpectralCut.Orth l →
+        ∃ E,
+          EffectsDimension.Valid E ∧
+            g E = SpectralCut.bound l ∧
+              ∀ (E' : VisibilityBounds.Matrix n), EffectsDimension.Valid E' → g E' ≤ g E
+
+contract Universe.WitnessBound.small_certificate :
+  ∀ (G : VisibilityBounds.Matrix 2) (g H N : Int),
+    0 < g →
+      0 < H →
+        0 < N →
+          (∀ (i j : Fin 2), WitnessBound.Lattice g H (G i j)) →
+            ∃ σ ts,
+              0 ≤ σ ∧
+                σ * σ ≤ VisibilityOptimum.detNorm G ∧
+                  VisibilityBounds.cross ts = G ∧
+                    VisibilityBounds.cost VisibilityBounds.Term.x ts *
+                          VisibilityBounds.cost VisibilityBounds.Term.y ts ≤
+                        VisibilityOptimum.frobenius G + 2 * σ + 2 / (N : Rat) ∧
+                      ∀ (t : VisibilityBounds.Term 2),
+                        t ∈ ts →
+                          WitnessBound.Height (WitnessBound.certificateBound g H N) t.d ∧
+                            ∀ (i : Fin 2),
+                              (WitnessBound.Height (WitnessBound.certificateBound g H N) (t.x i).re ∧
+                                  WitnessBound.Height (WitnessBound.certificateBound g H N) (t.x i).im) ∧
+                                WitnessBound.Height (WitnessBound.certificateBound g H N) (t.y i).re ∧
+                                  WitnessBound.Height (WitnessBound.certificateBound g H N) (t.y i).im
+
+contract Universe.DiagonalWords.sufficient :
+  ∀ {n : Nat} (g : Fin n → Ring.Gauss) (t : Rat),
+    t ≠ 0 →
+      ∀ (ρ : Fin n → Rat),
+        (∀ (i : Fin n), 0 ≤ ρ i ∧ (g i).normSq = t * (ρ i * ρ i)) →
+          DiagonalWords.sum (List.finRange n) ρ = 1 →
+            ∃ W,
+              VisibilityMaximum.Maximum W (DiagonalWords.diag g) ∧
+                (VisibilityBounds.pair W (DiagonalWords.diag g)).normSq = t
+
+contract Universe.RankOne.maximum_iff :
+  ∀ {n : Nat} (x y : RationalRecovery.Col n),
+    (∃ W, VisibilityMaximum.Maximum W (RankOne.outer x y)) ↔ ∃ a b : Rat, a * a + b * b = RankOne.value x y
+
+contract Universe.CollectiveSeparation.separation :
+  (∀ (E : CollectiveCopies.Op),
+      CollectiveSeparation.PPT 3 E →
+        5 / 16 ≤ CollectiveCopies.errorSum { re := 1 / 2, im := 1 / 2 } { re := 1 / 2, im := -1 / 2 } 3 E) ∧
+    (∀ (t : CollectiveSeparation.Tree),
+        t.Valid 3 →
+          5 / 16 ≤
+            CollectiveCopies.errorSum { re := 1 / 2, im := 1 / 2 } { re := 1 / 2, im := -1 / 2 } 3 t.op) ∧
+      (CollectiveSeparation.majority.Valid 3 ∧
+          CollectiveCopies.errorSum { re := 1 / 2, im := 1 / 2 } { re := 1 / 2, im := -1 / 2 } 3
+              CollectiveSeparation.majority.op =
+            5 / 16) ∧
+        CollectiveCopies.Effect 3 CollectiveSeparation.jointE ∧
+          CollectiveCopies.errorSum { re := 1 / 2, im := 1 / 2 } { re := 1 / 2, im := -1 / 2 } 3
+                CollectiveSeparation.jointE =
+              527 / 1744 ∧
+            (527 : Rat) / 1744 < 5 / 16
+
+contract Universe.CollectiveHarmonic.joint_harmonic_samples :
+  ∀ (a b : Ring.Gauss),
+    a.normSq ≤ 1 →
+      b.normSq ≤ 1 →
+        ∀ (n : Nat) (E : CollectiveCopies.Op),
+          CollectiveCopies.Effect n E →
+            have W := CollectiveCopies.errorSum a b n E;
+            4 * ((1 - W) * (1 - W)) ≤ (n : Rat) * ((a - b).normSq + CollectiveHarmonic.modulusTerm a b)
+
+contract Universe.ChoiKraus.choi_iff :
+  ∀ {ι : Type} [DecidableEq ι] (xs : List ι),
+    xs.Nodup →
+      ∀ (E : KrausChannels.Mat ι → KrausChannels.Mat ι),
+        ChoiKraus.Linear xs E →
+          ((∃ ks,
+              KrausChannels.Weights ks ∧
+                ∀ (M : KrausChannels.Mat ι) (r : ι),
+                  r ∈ xs → ∀ (c : ι), c ∈ xs → E M r c = KrausChannels.apply xs ks M r c) ↔
+            ChoiKraus.HermitianOn (ReaderIndependence.pairs xs xs) (ChoiKraus.choi E) ∧
+              KrausChannels.Positive (ReaderIndependence.pairs xs xs) (ChoiKraus.choi E))
+
+contract Universe.ProductOptimum.product_upper :
+  ∀ (C1 C2 : NoiseChannels.Op) (t1 t2 : Rat),
+    ProductOptimum.Above C1 t1 →
+      ProductOptimum.Above C2 t2 →
+        ∀ (W : KrausChannels.Mat (Bool × Bool)),
+          KrausChannels.Isometry CompletePositivity.both W →
+            ProductOptimum.value2 W (ProductOptimum.kron C1 C2) ≤ t1 * t2
+
+contract Universe.TwoStageGain.two_stage_risk :
+  ∀ (V : Rat) (z : Ring.Gauss),
+    z.normSq = 1 →
+      ∀ (rule : List Bool × List Bool → Rat) (n m : Nat),
+        (m : Rat) ≠ 0 →
+          (∀ (o : List Bool × List Bool), o ∈ TwoStageGain.words n → rule o ≠ 0) →
+            (m : Rat) * TwoStageGain.risk V z rule n m =
+              JointReaders.sum (TwoStageGain.words n) fun o =>
+                PhaseEstimator.joint (TwoStageGain.coherence V z).re (TwoStageGain.coherence V z).im n o *
+                  ((rule o)⁻¹ * (rule o)⁻¹ * (2 - V * V + (m : Rat) * ((V - rule o) * (V - rule o))))
+
+contract Universe.BatchPoints.even_point :
+  BatchPoints.evenValue = 53 / 400 ∧
+    ∃ (P Q : List Bool → Rat) (s : List Bool),
+      s.length = 4 ∧
+        (∀ (w : List Bool), 0 ≤ P w ∧ 0 ≤ Q w) ∧
+          JointReaders.sum (BlockEffects.words 4) P = 1 ∧
+            JointReaders.sum (BlockEffects.words 4) Q = 1 ∧
+              DecoderRobustness.wrongMass (BlockEffects.words 4) P Q BlockStates.parity = 2 * (1 / 100) ∧
+                (∀ (d : List Bool → Bool),
+                    2 * (1 / 100) ≤ DecoderRobustness.wrongMass (BlockEffects.words 4) P Q d) ∧
+                  ∀ (i : Nat),
+                    i < 4 →
+                      (DecoderRobustness.wrongMass (BlockEffects.words 4) P Q fun w =>
+                          ParityReaders.bit i w ^^ ParityReaders.bit i s) =
+                        2 * (53 / 400)
+
+contract Universe.BatchPoints.spectral_point :
+  BatchPoints.spectralValue = 2 ∧
+    ∃ E,
+      EffectsDimension.Valid E ∧
+        SpectralCut.resp SpectralCut.rho E - SpectralCut.resp SpectralCut.tau E = 2 ∧
+          ∀ (E' : VisibilityBounds.Matrix 3),
+            EffectsDimension.Valid E' →
+              SpectralCut.resp SpectralCut.rho E' - SpectralCut.resp SpectralCut.tau E' ≤ 2
+
+contract Universe.BatchPoints.witness_point :
+  BatchPoints.witnessValue = 45453312 ∧
+    ∃ σ ts,
+      0 ≤ σ ∧
+        σ * σ ≤ VisibilityOptimum.detNorm VisibilityOptimum.cutMatrix ∧
+          VisibilityBounds.cross ts = VisibilityOptimum.cutMatrix ∧
+            VisibilityBounds.cost VisibilityBounds.Term.x ts *
+                  VisibilityBounds.cost VisibilityBounds.Term.y ts ≤
+                VisibilityOptimum.frobenius VisibilityOptimum.cutMatrix + 2 * σ + 2 / ((1 : Int) : Rat) ∧
+              ∀ (t : VisibilityBounds.Term 2),
+                t ∈ ts →
+                  WitnessBound.Height (WitnessBound.certificateBound 6 4 1) t.d ∧
+                    ∀ (i : Fin 2),
+                      (WitnessBound.Height (WitnessBound.certificateBound 6 4 1) (t.x i).re ∧
+                          WitnessBound.Height (WitnessBound.certificateBound 6 4 1) (t.x i).im) ∧
+                        WitnessBound.Height (WitnessBound.certificateBound 6 4 1) (t.y i).re ∧
+                          WitnessBound.Height (WitnessBound.certificateBound 6 4 1) (t.y i).im
+
+contract Universe.BatchPoints.diagonal_point :
+  BatchPoints.diagonalValue = 16 ∧
+    ∃ W,
+      VisibilityMaximum.Maximum W (DiagonalWords.diag DiagonalWords.Example.units) ∧
+        (VisibilityBounds.pair W (DiagonalWords.diag DiagonalWords.Example.units)).normSq = 16
+
+contract Universe.BatchPoints.rank_point :
+  BatchPoints.rankValue = 3 / 4 ∧ ¬∃ W, VisibilityMaximum.Maximum W (RankOne.outer RankOne.first RankOne.halves)
+
+contract Universe.BatchPoints.separation_point :
+  BatchPoints.separationValue = 9 / 872
+
+contract Universe.BatchPoints.harmonic_point :
+  BatchPoints.harmonicValue = 9 / 82 ∧
+    ∀ (n : Nat) (E : CollectiveCopies.Op),
+      CollectiveCopies.Effect n E →
+        4 *
+            ((1 - CollectiveCopies.errorSum { re := 3 / 5, im := 0 } 0 n E) *
+              (1 - CollectiveCopies.errorSum { re := 3 / 5, im := 0 } 0 n E)) ≤
+          (n : Rat) * (4 * (9 / 82))
+
+contract Universe.BatchPoints.choi_point :
+  BatchPoints.choiValue = 1 / 3 ∧
+    ChoiKraus.HermitianOn (ReaderIndependence.pairs KrausChannels.bits KrausChannels.bits)
+        (ChoiKraus.choi (KrausChannels.apply KrausChannels.bits ChoiKraus.third)) ∧
+      KrausChannels.Positive (ReaderIndependence.pairs KrausChannels.bits KrausChannels.bits)
+        (ChoiKraus.choi (KrausChannels.apply KrausChannels.bits ChoiKraus.third))
+
+contract Universe.BatchPoints.product_point :
+  BatchPoints.productValue = 9 / 16 ∧
+    ∀ (W : KrausChannels.Mat (Bool × Bool)),
+      KrausChannels.Isometry CompletePositivity.both W →
+        ProductOptimum.value2 W (ProductOptimum.kron ChannelOptimum.halvedBlock ChannelOptimum.halvedBlock) ≤
+          9 / 16
+
+contract Universe.BatchPoints.gain_point :
+  BatchPoints.gainValue = 321 / 125
