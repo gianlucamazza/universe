@@ -217,6 +217,10 @@ coerenza quando il guadagno non è noto; una sola direzione non basta, due sì.
 copie; `povm_copies` copre le misure con più esiti.
 `Universe.CollectiveTightness.joint_unequal_samples` dà il limite lineare in n per moduli
 diversi; `linear_fails` mostra che il termine dei moduli serve.
+`Universe.CollectiveSeparation.separation` separa misure locali e congiunte su tre copie
+di stati misti che non commutano; `ppt_bound` dà l'ottimo locale.
+`Universe.CollectiveHarmonic.joint_harmonic_samples` stringe il limite per moduli diversi;
+`joint_independent` copre copie con coerenze diverse.
 `Universe.EffectsDimension.unique` porta il teorema delle calibrazioni a ogni dimensione:
 n² bastano e ciascuna serve. `Universe.EffectsState.normalized_state_iff` dà il criterio
 di stato: matrice positiva e traccia uno. `Universe.StateMinimality.minimal_count` mostra
@@ -333,6 +337,8 @@ import Universe.CollectiveTightness
 import Universe.CollectiveFidelity
 import Universe.CollectiveCommuting
 import Universe.CollectiveCorrelated
+import Universe.CollectiveSeparation
+import Universe.CollectiveHarmonic
 import Universe.PsdDecision
 import Universe.StateMinimality
 import Universe.KrausChannels
