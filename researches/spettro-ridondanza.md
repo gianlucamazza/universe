@@ -462,6 +462,9 @@ autovalori sono verificati dai test, non in Lean.
 - `Universe.SpectralCut.root_two_certificates`: per ogni razionale t > 0 con
   t² ≥ 2 c'è un certificato razionale di limite al più t, e per ogni t con
   t² ≤ 2 un effetto razionale di guadagno almeno t.
+- `Universe.SpectralCut.root_two_never_meet`: nessun certificato razionale ha
+  un limite raggiunto da un effetto razionale, altrimenti quell'effetto
+  sarebbe un massimo (`Universe.SpectralCut.certificate_upper`).
 
 I certificati sono espliciti (`Universe.SpectralCut.cert`,
 `Universe.SpectralCut.cert_splits`, `Universe.SpectralCut.cert_bound`). Con D
@@ -469,8 +472,8 @@ la differenza e c > 0 razionale, D = ((D+c)² − (D−c)²)/(4c): le colonne di
 D+c con peso 1/(4c) e quelle di D−c con peso −1/(4c), nel piano e₀, e₁, sono una lista che
 rappresenta D, e il suo limite è 1/c + c/2. Le terze colonne, ±c·e₂, si cancellano nella
 matrice e sono omesse: incluse, aggiungerebbero c/4 al limite. Il limite 1/c + c/2 che scende a √2 per c → √2. I due
-limiti certificati si chiudono su √2 e non si incontrano (il non incontrarsi segue da
-`root_two_no_maximum` e `certificate_upper` e non è un enunciato a sé): con c = 577/408 e
+limiti certificati si chiudono su √2 e non si incontrano
+(`Universe.SpectralCut.root_two_never_meet`): con c = 577/408 e
 l'effetto di guadagno 1393/985 la distanza è sotto 10⁻⁵.
 
 Che i certificati razionali scendano fino all'estremo superiore per ogni
