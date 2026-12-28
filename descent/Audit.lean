@@ -22,3 +22,5 @@ auditDescent
 #print axioms Descent.zero_attained
 #print axioms Descent.obstruction_singular
 #print axioms Descent.strict_approximation
+#print axioms Descent.balanced_factors
+#print axioms Descent.rational_factor_above

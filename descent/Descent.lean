@@ -1,4 +1,5 @@
 import Descent.Criterion
+import Descent.CertificateCompleteness
 import Descent.OddDimension
 
 namespace Descent
