@@ -6,7 +6,8 @@ individuali uguali sono compatibili.
 errori quando la parità legge il ramo senza errore. Qui la parità di tutti i
 bit sbaglia con massa `W` (errore `W/2`) ed è un decodificatore ottimo: su
 ogni parola pari `Q ≤ P`, su ogni parola dispari `P ≤ Q`
-(`optimal_pointwise` lo ricava dall'ottimalità contro ogni decodificatore).
+(`optimal_pointwise` lo ricava dall'ottimalità contro ogni decodificatore,
+`pointwise_optimal` è il viceversa).
 Allora, per `n = 2k + 2` lettori e polarità qualunque, le masse sbagliate dei
 lettori sommano almeno a `1 + (n − 1) W` (`even_optimal_obstruction`). Senza
 l'ottimalità resta solo `1 − W` (`even_noisy_obstruction`). La
@@ -313,6 +314,28 @@ theorem optimal_pointwise (n : Nat) (P Q : List Bool → Rat)
     · simp [c] <;> grind
   rw [e] at h
   constructor <;> intro p <;> rw [p] at h <;> simp at h <;> grind
+
+/-- The converse, the Bayes rule: if `Q ≤ P` on the even words and `P ≤ Q` on
+the odd ones, no decoder beats the parity of all the bits. On each word the
+parity pays the smaller of the two masses. -/
+theorem pointwise_optimal (n : Nat) (P Q : List Bool → Rat)
+    (opt : ∀ w ∈ words n,
+      (parity w = false → Q w ≤ P w) ∧ (parity w = true → P w ≤ Q w))
+    (d : List Bool → Bool) :
+    wrongMass (words n) P Q parity ≤ wrongMass (words n) P Q d := by
+  apply sum_le
+  intro w hw
+  obtain ⟨a, b⟩ := opt w hw
+  cases hp : parity w <;> cases hd : d w <;> simp <;> grind
+
+/-- The parity of all the bits is an optimal decoder exactly when `Q ≤ P` on
+the even words and `P ≤ Q` on the odd ones. -/
+theorem optimal_iff_pointwise (n : Nat) (P Q : List Bool → Rat) :
+    (∀ d : List Bool → Bool,
+      wrongMass (words n) P Q parity ≤ wrongMass (words n) P Q d) ↔
+    ∀ w ∈ words n,
+      (parity w = false → Q w ≤ P w) ∧ (parity w = true → P w ≤ Q w) :=
+  ⟨fun best w hw => optimal_pointwise n P Q best w hw, pointwise_optimal n P Q⟩
 
 /-! Le leggi che raggiungono il limite. -/
 

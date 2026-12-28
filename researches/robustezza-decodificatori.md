@@ -172,9 +172,12 @@ sono n = 2k+2. W è la massa sbagliata della parità, cioè il doppio del suo
 errore δ; m è la massa sbagliata di un lettore, il doppio del suo errore e.
 
 L'ipotesi è che la parità di tutti i bit sia un decodificatore ottimo: nessun
-decodificatore ha massa sbagliata minore. Implica Q ≤ P sulle parole pari
-e P ≤ Q sulle dispari (`Universe.EvenReaders.optimal_pointwise`: si cambia la
-decisione su una sola parola); il viceversa è la regola di Bayes e non è in questo modulo.
+decodificatore ha massa sbagliata minore. Equivale a Q ≤ P sulle parole pari
+e P ≤ Q sulle dispari (`Universe.EvenReaders.optimal_iff_pointwise`). Un verso
+è `Universe.EvenReaders.optimal_pointwise`: si cambia la decisione su una sola
+parola. Il viceversa è la regola di Bayes,
+`Universe.EvenReaders.pointwise_optimal`: su ogni parola la parità paga la
+minore delle due masse.
 
 `Universe.EvenReaders.even_optimal_obstruction`: con la parità ottima, per
 ogni polarità dei lettori le loro masse sbagliate sommano almeno a

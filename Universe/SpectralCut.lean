@@ -31,7 +31,8 @@ pieno, traccia 4 e non commutano. La differenza ha autovalori `±√2` e `0`.
 Il taglio è `t ≤ 0` oppure `t² ≤ 2` (`root_two_cut`), non ha massimo
 (`root_two_no_maximum`), nessuna lista ortogonale razionale rappresenta la
 differenza (`root_two_no_spectral`), e i certificati razionali `cert`
-scendono a ogni razionale `t > 0` con `t² ≥ 2` (`root_two_certificates`).
+scendono a ogni razionale `t > 0` con `t² ≥ 2` (`root_two_certificates`)
+senza incontrare gli effetti (`root_two_never_meet`).
 -/
 import Universe.MixedCut
 import Universe.ShapleyReaders
@@ -545,8 +546,8 @@ theorem cert_bound (k c : Rat) (hk : k * (4 * c) = 1) (c0 : 0 < c) :
 
 /-- Rational certificates come down to every rational `t > 0` with
 `t² ≥ 2`, and rational effects go up to every rational `t` with `t² ≤ 2`:
-the two certified bounds close on `√2`. That they never meet follows from
-`root_two_no_maximum` and `certificate_upper` and is not stated here. -/
+the two certified bounds close on `√2`. They never meet
+(`root_two_never_meet`). -/
 theorem root_two_certificates (t : Rat) (t0 : 0 < t) :
     (2 ≤ t * t → ∃ l : Ens 3, Splits gainRS l ∧ bound l ≤ t) ∧
     (t * t ≤ 2 → ∃ E : Matrix 3, Valid E ∧ t ≤ gainRS E) := by
@@ -561,6 +562,15 @@ theorem root_two_certificates (t : Rat) (t0 : 0 < t) :
     grind
   · intro h
     exact (root_two_cut t).mpr (.inr h)
+
+/-- The two certified bounds never meet: no rational certificate has a bound
+reached by a rational effect, since that effect would be a maximum. -/
+theorem root_two_never_meet :
+    ¬ ∃ (l : Ens 3) (E : Matrix 3), Splits gainRS l ∧ Valid E ∧ bound l ≤ gainRS E := by
+  rintro ⟨l, E, h, hE, le⟩
+  refine root_two_no_maximum ⟨E, hE, fun E' hE' => ?_⟩
+  rw [h E']
+  exact Rat.le_trans (certificate_upper l E' hE') le
 
 /-! Una coppia che non commuta con decomposizione spettrale razionale. -/
 
