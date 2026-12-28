@@ -4,8 +4,9 @@ from fractions import Fraction as F
 
 import pytest
 
+from universe.phase_estimator import estimate as calibrated_estimate
 from universe.phase_estimator import risk as calibrated_phase_risk
-from universe.ring import g
+from universe.ring import g, norm_sq
 from universe.two_stage_gain import (
     coherence,
     constant,
@@ -17,7 +18,7 @@ from universe.two_stage_gain import (
     second_risk,
     tail,
 )
-from universe.unknown_gain import amplitude
+from universe.unknown_gain import amplitude, joint_law
 
 PHASES = [g(1), g(0, 1), g(F(3, 5), F(4, 5)), g(F(-5, 13), F(12, 13))]
 GAINS = [F(0), F(1, 4), F(3, 5), F(1)]
@@ -45,13 +46,26 @@ def test_two_stage_risk_matches_enumeration(n, m):
 
 
 def test_calibrated_gain_is_the_known_gain_risk():
-    """`calibrated_risk`: a g = V è il rischio a guadagno noto."""
+    """`calibrated_risk`: a g = V è il rischio a guadagno noto. L'oracolo è
+    lo stimatore calibrato di `universe.phase_estimator`, sommato sulla legge
+    degli esiti: né la formula a due stadi né quella a guadagno noto."""
     for v in (F(1, 4), F(3, 5), F(1)):
         for m in (1, 2, 5):
             # La legge del secondo stadio, parola per parola, per ogni fase.
             for z in PHASES:
                 assert enumerated_second(v, z, v, m) == (2 - v * v) / (m * v * v)
             assert second_risk(v, v, m) == calibrated_phase_risk(g(v), g(1), m)
+        for z in PHASES:
+            for m in (1, 2, 4):
+                known = sum(
+                    (
+                        p * norm_sq(calibrated_estimate(g(v), x, y) - z)
+                        for (x, y), p in joint_law(g(v) * z, m).items()
+                    ),
+                    F(0),
+                )
+                assert second_risk(v, v, m) == known
+                assert calibrated_phase_risk(g(v), z, m) == known
 
 
 def test_wrong_gain_leaves_a_floor():

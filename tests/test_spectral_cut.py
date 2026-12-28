@@ -169,6 +169,14 @@ def test_spectral_cut(n):
         assert reachable(terms, max(gains))
         assert not reachable(terms, max(gains) + TINY)
         assert reachable(terms, F(-7))
+        # `reachable` against the gains found: a threshold is reachable
+        # exactly when a spectral projector reaches it, and no sampled
+        # effect goes beyond a threshold declared unreachable.
+        sampled = [resp(terms, random_effect(rng, n)) for _ in range(6)]
+        for t in (best, best + TINY, best - TINY, F(0), F(-7), *gains):
+            assert reachable(terms, t) == any(gain >= t for gain in gains)
+            if not reachable(terms, t):
+                assert all(gain < t for gain in sampled)
 
 
 def test_bessel_needs_orthogonality():
@@ -295,7 +303,10 @@ def test_root_two_pair():
         e = count.cut_effect(PLUS, E1, t / 2)
         assert e is not None and dim.is_effect(e)
         assert gain(RHO, SIGMA, e) == t
-    assert not root_two_reachable(F(3, 2)) and root_two_reachable(F(-5))
+    assert not root_two_reachable(F(3, 2))
+    # A threshold at most zero is reached by the zero effect.
+    assert root_two_reachable(F(-5)) and root_two_reachable(F(0))
+    assert dim.is_effect(dim.zero(3)) and gain(RHO, SIGMA, dim.zero(3)) == 0
     assert count.cut_effect(PLUS, E1, F(3, 4)) is None
     # Certificates from above: bound 1/c + c/2, never below the effects.
     for c in (F(1), F(7, 5), F(3, 2), F(99, 70), F(5)):

@@ -161,6 +161,18 @@ scritto con soli interi su 400 matrici casuali da una a quattro parole. Sono la
 disuguaglianza di Cauchy–Schwarz e la disuguaglianza triangolare con i loro casi di
 uguaglianza, lette su ℚ(i); nessuna rivendicazione di novità.
 
+Per una matrice qualunque, in ogni dimensione, [`universe/attainment.py`](../universe/attainment.py)
+cerca la radice e l'ottimo che [`visibility_polar.py`](../universe/visibility_polar.py) si limita a
+controllare, e risponde in tre modi: ottimo razionale raggiunto, con la porta; solo estremo
+superiore, perché l'ottimo è razionale ma non somma di due quadrati oppure è irrazionale; non
+deciso alla precisione data. La radice approssimata è solo un tentativo. Il verdetto poggia su due
+passi esatti: un recinto razionale dell'ottimo, da due matrici positive con Y² ≤ C\*C ≤ X² e
+dalla monotonia della radice, e il fatto che un ottimo razionale è multiplo di 1/N quando N C\*C ha
+entrate intere di Gauss. Questi due passi sono aritmetica controllata in Python e argomenti su
+carta, non teoremi Lean; il criterio che usano è `Descent.criterion`.
+[I test](../tests/test_attainment.py) lo confrontano con il criterio a due parole su 256 matrici,
+con radici e ostruzioni costruite fino a dimensione otto e con matrici diagonali.
+
 ## L'ostacolo dipende dal campo
 
 La stessa prova, con un campo F ⊂ ℂ chiuso per coniugio al posto di ℚ(i),
