@@ -1,6 +1,6 @@
 # Universe 2.0: recovery, records and phase identification
 
-Research release candidate 2.0.0-rc.4, 25 December 2026.
+Research release candidate 2.0.0-rc.5, 28 December 2026.
 
 For a standalone working manuscript with the scoped implication chain,
 counterexamples and an evidence map pinned to main on 28 December 2026,
@@ -186,7 +186,11 @@ them cover two and three unequal readers, Shapley contributions, the
 unknown gain, noise channels and qutrit effects.
 All previously printed keys are retained. The fourth candidate, `v2.0.0-rc.4`,
 has the same certificate and the same points as the third: the fourteen Lean
-modules it adds have no certificate line, contract or shared point.
+modules it adds have no certificate line, contract or shared point. The fifth
+candidate, `v2.0.0-rc.5`, has 137 lines and 201 points: one checked instance
+for each of those fourteen modules and for each of the ten modules added after
+the fourth, listed in [the release gates](../plans/release-2.0-gates.md). All
+previously printed lines and keys are retained.
 
 Run `./check-pythons.sh` (Python 3.11 and 3.14), the pinned Lean
 toolchain, `lake env lean Audit.lean`, and `lake exe points | diff - points.txt`. The audit checks the transitive axioms of every theorem declaration rooted at the Universe namespace. Lean's standard
