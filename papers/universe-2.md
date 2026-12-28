@@ -8,7 +8,7 @@ see [Recovery, Objectivity and Phase Identifiability](verified-framework/main.pd
 ([LaTeX source](verified-framework/main.tex), [reproduction](verified-framework/README.md)).
 The historical RC4 certificate counts below are unchanged.
 
- This note describes the
+This note describes the
 mathematical model implemented in the repository, not a cosmology or a
 claim of new physical laws. Arithmetic in the kernel is exact over
 Gaussian rationals. A general Lean theorem is not a proof of Python
