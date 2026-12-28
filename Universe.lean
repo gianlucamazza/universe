@@ -233,6 +233,14 @@ e identificabilità.
 `Universe.KrausChannels.apply_state` tratta i canali di Kraus in ogni dimensione finita;
 `records_best_gain` dà il massimo su tutte le porte. `Universe.AdaptiveGain.no_uniform_samples`
 mostra che con guadagno ignoto serve una soglia.
+`Universe.ChoiKraus.choi_iff` è il criterio di Choi sui razionali di Gauss: una mappa
+lineare ha una lista di Kraus a pesi razionali non negativi se e solo se la sua matrice
+di Choi è hermitiana e positiva; `unweighted` toglie i pesi con i quattro quadrati.
+`Universe.ProductOptimum.product_upper` limita il recupero su tutte le porte di due
+registri, anche non prodotto, con il prodotto dei due tagli; `product_lower` lo
+raggiunge con porte prodotto, e `halved_pair` è un massimo che su un registro non c'è.
+`Universe.TwoStageGain.two_stage_risk` dà il rischio razionale esatto di uno schema a
+due stadi a guadagno ignoto.
 `Universe.NoiseRecords.independent_flips` deriva la legge prodotto dai flip indipendenti
 su n registri; `damp_ceiling` tratta lo smorzamento d'ampiezza, non unitale.
 `Universe.CollectiveMeasurements.collective_samples` mostra che su due copie una misura
@@ -333,6 +341,9 @@ import Universe.CompletePositivity
 import Universe.CorrelatedRecords
 import Universe.ChannelOptimum
 import Universe.DirectionRisk
+import Universe.ChoiKraus
+import Universe.ProductOptimum
+import Universe.TwoStageGain
 import Universe.JointScope
 import Universe.PrincipalMinors
 import Universe.PsdShrink

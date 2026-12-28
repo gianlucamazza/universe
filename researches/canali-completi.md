@@ -100,11 +100,11 @@ Con tre prove per asse i moduli quadri della stima sono 2/9, 10/9 e 2: la direzi
 
 ## Che cosa resta aperto
 
-- **Il verso inverso della completa positività.** Che ogni mappa completamente positiva abbia una lista di Kraus è il teorema di Choi. Sui razionali la via è la fattorizzazione LDL† della matrice di Choi, che dà pesi razionali e non chiede radici. Non è formalizzata: serve l'eliminazione in dimensione qualunque, che il nucleo ha solo in dimensione fissata (`Universe.PsdDecision.psd_iff`). Il criterio di Choi è usato solo nei test.
+- **Il verso inverso della completa positività.** Dimostrato nella [nota successiva](choi-due-registri.md): una mappa lineare ha una lista di Kraus a pesi razionali non negativi se e solo se la sua matrice di Choi è hermitiana e positiva (`Universe.ChoiKraus.choi_iff`). L'eliminazione è in dimensione qualunque e raccoglie i termini (`Universe.ChoiKraus.factor_positive`). Le liste senza pesi esistono sempre, con il doppio degli operatori (`Universe.ChoiKraus.unweighted`).
 - **Rumore correlato generale.** Sono trattati due canali, per ogni n: tutti i registri insieme. Le correlazioni parziali, per esempio a blocchi o con un parametro fra indipendente e congiunto, non sono trattate. Il tetto correlato è raggiunto da un guadagno compatibile, non da una porta: che un ambiente lo realizzi è mostrato solo nei casi delle note precedenti.
-- **Massimo oltre un registro.** Per due o più registri la norma di traccia non ha una forma chiusa con una sola radice: gli autovalori di C†C sono radici di un polinomio di grado 2ⁿ. Il taglio F + 2√D è specifico delle matrici due per due. Su n registri restano il tetto 1 e i valori esatti per i canali indipendenti della prima nota.
+- **Massimo oltre un registro.** Per due canali indipendenti su due registri l'estremo superiore su tutte le porte, anche non prodotto, è il prodotto dei due tagli (`Universe.ProductOptimum.product_lower`, `Universe.ProductOptimum.product_upper`), nella [nota successiva](choi-due-registri.md). Per un blocco non prodotto la norma di traccia non ha una forma chiusa con una sola radice: gli autovalori di C†C sono radici di un polinomio di grado 2ⁿ. Lì c'è solo il caso polare (`Universe.ProductOptimum.polar_upper`).
 - **Rischio per n ≥ 3.** Il rischio è una combinazione razionale di 1/√m per i moduli quadri m della stima. Per n = 2 basta √2. Per n = 3 compaiono √2 e √5, e il numero di radici indipendenti cresce con n: il valore sta in un campo multiquadratico e non in un taglio a una radice. In Lean ci sono solo i moduli per n = 3. Che √5 sia irrazionale non è nel nucleo, che ha solo √2 (`Universe.VisibilityCut.irrational`).
-- **Schema adattivo a due stadi.** Non costruito. La direzione scelta dal primo stadio deve essere una quadratura razionale di modulo uno, e la stima normalizzata non lo è (`Universe.AdaptiveGain.direction_irrational`). Con una direzione razionale sostitutiva serve una disuguaglianza di concentrazione per il secondo stadio condizionata agli esiti del primo; il nucleo ha i momenti solo per direzioni fissate (`Universe.FiniteIdentifiability.moments`). Resta il limite necessario per ogni strategia adattiva e la regola a disegno fisso della prima nota.
+- **Schema adattivo a due stadi.** Costruito in parte nella [nota successiva](choi-due-registri.md): il primo stadio stima il guadagno con una regola razionale, il secondo la fase, e il rischio è un razionale esatto (`Universe.TwoStageGain.two_stage_risk`). Le direzioni di misura non sono adattate: la direzione scelta dal primo stadio dovrebbe essere una quadratura razionale di modulo uno, e la stima normalizzata non lo è (`Universe.AdaptiveGain.direction_irrational`).
 
 ## Evidenza e limiti
 
@@ -134,7 +134,7 @@ Python è indipendente da Lean nei calcoli. [complete_positivity.py](../universe
 
 Sono solo nei test, non in Lean:
 
-- il criterio di Choi, e che la trasposta lo viola anche in dimensione tre;
+- che la trasposta viola il criterio di Choi anche in dimensione tre: il criterio è ora `Universe.ChoiKraus.choi_iff`;
 - che la lista a peso negativo ½(ρ + XρX + ZρZ − YρY) è la trasposta;
 - che l'affinità delle due leggi, calcolata sulle tabelle, vale 4p(1 − p) e 1 − s² con rumore congiunto e (4p(1 − p))ⁿ, (1 − s²)ⁿ con rumore indipendente, nei punti della famiglia razionale;
 - la probabilità totale di disaccordo con flip indipendenti, 1 − (1 − p)ⁿ − pⁿ: in Lean c'è una sola parola;
