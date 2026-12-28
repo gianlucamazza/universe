@@ -229,19 +229,18 @@ certificati non è enunciato.
 
 ## Che cosa non è fatto
 
-- **Più di due parole, matrici qualunque.** Oltre le diagonali e il rango uno
-  la completezza resta aperta nel nucleo. La costruzione a due parole usa che
-  in dimensione due √H è un polinomio di primo grado in H con coefficienti in
-  ℚ(√D). In dimensione n servono n − 1 quantità irrazionali, o
-  un'approssimazione razionale di √H con un controllo esplicito dell'errore. Il
-  nucleo non ha né l'una né l'altra, e non ha nemmeno l'enunciato dell'estremo
-  senza numeri reali: per n = 2 è il taglio F + 2√D, per le diagonali è il
-  taglio a n radici, per n generale è la somma dei valori singolari. Non è stato
-  cercato un controesempio, perché sui reali non può esistere: per P razionale,
-  definita positiva e vicina a √(G G†), la fattorizzazione costruita da P costa
-  tr(P)·tr(G† P⁻¹ G), che tende al quadrato della norma traccia. È un argomento
-  in prosa, non formalizzato; manca la sua versione razionale con testimoni
-  espliciti.
+- **Più di due parole, matrici qualunque: solo fuori dal nucleo.** Nel
+  pacchetto con Mathlib `Descent.rational_factor_above` dimostra che, per ogni
+  matrice su ℚ(i) e ogni soglia q sopra il quadrato della norma traccia, esistono
+  quattro matrici su ℚ(i) con X Y† + R S† = C e costo (‖X‖² + ‖R‖²)(‖Y‖² + ‖S‖²) < q,
+  anche per matrici singolari; la [nota](general-certificate-completeness.md)
+  dà la costruzione. È un enunciato di esistenza su matrici complesse con
+  entrate in ℚ(i): il passaggio dalle colonne a una lista di
+  `Universe.VisibilityBounds.Term` è in prosa, e non c'è un limite di
+  grandezza. Nel nucleo senza Mathlib la completezza oltre le diagonali e il
+  rango uno resta non dimostrata: la costruzione a due parole usa che in
+  dimensione due √H è un polinomio di primo grado in H con coefficienti in
+  ℚ(√D), e il nucleo non ha numeri reali né autovalori per l'analogo generale.
 - **Limiti di grandezza per il separatore di quadrati.** Per le formule di
   `Universe.RationalCut.cut` e `Universe.CertificateCut.cut` la grandezza è solo
   misurata. Il limite dimostrato vale per la costruzione con radici intere. Non

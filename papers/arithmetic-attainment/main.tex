@@ -502,9 +502,13 @@ $\tr R=1$, respectively. This proves exact equality without a rational
 unitary. For $t=0$ use the zero decomposition.
 \end{proof}
 
-The general-rank proof above is a mathematical argument; the formalization
-tables below concern the pinned historical snapshot, not any later proof
-or implementation.
+The formalization tables below concern the pinned historical snapshot. After
+it, the infimum statement was formalized in the Mathlib package as
+\texttt{Descent.rational\_factor\_above}: for every strict threshold above
+$t(C)$ there are Gaussian-rational factors $X,Y,R,S$ with
+$XY^\dagger+RS^\dagger=C$ and cost below the threshold. That proof uses a
+residual correction instead of the projector argument above. The exact-cost
+statement for rational $t(C)$ is an argument on paper only.
 
 \section{Formalization}\label{sec:lean}
 
@@ -635,7 +639,7 @@ the assertion that $W$ is also a maximum over $\U(n)$.
 an arbitrary global phase through $|\tr(UC)|$. For the different objective
 $\operatorname{Re}\tr(UC)$, the optimal value is $\tr H$ itself, and exact
 attainment over $\Q(i)$ is equivalent to $\tr H\in\Q$ by the descent lemma
-and Gram alignment. The modulus can enable additional exact optima; neither
+and Gram alignment; this remark is an argument on paper and is not formalized. The modulus can enable additional exact optima; neither
 criterion transfers directly to finite-precision arithmetic, bounded
 codebooks, real embedding alignment, or compiler transforms. No industrial
 benefit has been demonstrated. The exact-synthesis application to an
