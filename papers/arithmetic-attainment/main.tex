@@ -1,7 +1,7 @@
 \documentclass[11pt]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,enumitem}
+\usepackage{lmodern,microtype,amssymb,mathtools,booktabs,enumitem,array}
 \usepackage[margin=1.1in]{geometry}
 \usepackage[hidelinks]{hyperref}
 
@@ -29,10 +29,12 @@
 \newcommand{\abs}[1]{\lvert#1\rvert}
 \newcommand{\norm}[1]{\lVert#1\rVert}
 \newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\tlean}[1]{\texttt{#1}}
+\emergencystretch=1.5em
 
 \title[Arithmetic attainment of the trace-norm bound]{Arithmetic attainment of the trace-norm bound\\ over Gaussian rational unitaries}
 \author{Gianluca Mazza}
-\date{Draft, December 2026}
+\date{Review draft, 28 December 2026}
 
 \begin{document}
 
@@ -42,7 +44,9 @@ is $t=(\tr\sqrt{C^\dagger C})^2$. Suppose that $C$ has entries in $\Q(i)$ and th
 only unitaries with entries in $\Q(i)$ are allowed. The supremum is still $t$, but it
 need not be attained. We prove that it is attained if and only if $t$ is a sum of two
 rational squares, in every dimension and with no assumption on the rank of $C$; when
-the condition fails there is no maximum at all. The main step is a descent lemma: a
+the condition fails there is no maximum at all, although every strict lower
+threshold is exceeded. We also relate the criterion to exact certificates
+for diagonal and rank-one matrices. The main step is a descent lemma: a
 positive semidefinite matrix whose square and trace are defined over a subfield
 $F\subset\C$ is itself defined over $F$. We also show that for invertible $C$ of odd
 dimension a rational $t$ is always attained, while the obstruction occurs in every even
@@ -106,18 +110,18 @@ Theorem~\ref{thm:main} is attained if and only if $t(C)\in\Q$. For every even $n
 an invertible $C\in\M_n(\Q(i))$ with $t(C)\in\Q$ for which it is not attained.
 \end{theorem}
 
-The obstruction belongs to the field, not to the optimization problem. In
+The obstruction belongs to the field restriction, not to the complex optimization problem. In
 Section~\ref{sec:criterion} we prove the criterion for any subfield $F\not\subset\R$ of $\C$ with
 $\overline F=F$, where sums of two rational squares are replaced by norms $x\bar x$ with
 $x\in F$. The basic example with $t=3/4$ is not attained over $\Q(i)$ but is attained over
 $\Q(i,\sqrt2)$.
 
 \subsection*{Motivation}
-The question arose from an exact model of quantum recovery. Two branches of a pure state
+The question arose from an exact model of quantum recovery; the complex erasure optimization for restricted environmental access was studied in particular by Miatto et al.~\cite{Miatto}. Two branches of a pure state
 are recorded in an inaccessible system; a unitary $W$ acts on the accessible one, and the squared
 visibility that it recovers is $\abs{\sum_{ij}W_{ij}G_{ij}}^2=\abs{\tr(WG^{\mathsf T})}^2$, where $G$ is the cross
-matrix of the branches. Theorem~\ref{thm:main} with $C=G^{\mathsf T}$ decides when the best
-visibility is reached by a gate with entries in $\Q(i)$. This is a statement about exact arithmetic. Since
+matrix of the branches. By Theorem~\ref{thm:main} with $C=G^{\mathsf T}$, whether the best
+visibility is reached by a gate with entries in $\Q(i)$ is determined by the arithmetic of $t(C)$. This is a statement about exact arithmetic. Since
 the supremum is always approached, it sets no limit on what can be recovered physically.
 
 \subsection*{Status of the claims}
@@ -178,7 +182,6 @@ $U_k=(1-K_k)(1+K_k)^{-1}\in\U_n(F)$ converges to $\omega U$.
 The Cayley transform is the classical way to produce rational orthogonal matrices \cite{LiebeckOsborne}, and the
 same argument gives the density of $\mathrm{SO}_n(\Q)$ in $\mathrm{SO}(n)$ \cite[Proposition~8]{Dokovic}. For
 $F=\Q(i)$, approximation of unitary matrices by elements of $\U_n(\Q(i))$ is treated by Schmutz~\cite{Schmutz}.
-% AUTHOR: the statement of Schmutz was checked against the abstract only; read the paper before submission.
 A phase does not change
 $\abs{\tr(UC)}$, so Lemma~\ref{lem:density} and \eqref{eq:trace} give the following.
 
@@ -302,7 +305,7 @@ Let $C\in\M_n(F)$ have rank $r\ge1$, let $V=(\ker C)^\perp$, and suppose $t=t(C)
   t^{\,r}=\disc(V)\disc(\im C)\quad\text{in }\Fr^\times/\N(F^\times).
 \end{equation}
 Consequently, if $r$ is odd, the supremum over $\U_n(F)$ is attained if and only if
-$\disc(V)=\disc(\im C)$. If $r$ is even, then $\disc(V)=\disc(\im C)$ whatever $t$ is.
+$\disc(V)=\disc(\im C)$. If $r$ is even, then $\disc(V)=\disc(\im C)$ under the same hypothesis $t\in F$.
 \end{theorem}
 \begin{proof}
 Let $R$ be as in Corollary~\ref{cor:root}. It has the kernel of $C$ and maps $V=\im R$
@@ -316,7 +319,7 @@ $u^2=u\bar u\in\N(F^\times)$, so classes are their own inverses and
 $t^r$ is $t$ for odd $r$ and trivial for even $r$. Conclude with Theorem~\ref{thm:general}.
 \end{proof}
 
-For odd rank and $t\in F$, attainment is thus decided by two Gram determinants, without computing $t$ itself.
+Conditional on the separate hypothesis $t\in F$, the odd-rank norm obstruction is thus determined by two Gram determinants, without computing the value of $t$ itself.
 
 \begin{corollary}\label{cor:odd}
 Let $C\in\M_n(F)$ be invertible with $n$ odd. The supremum over $\U_n(F)$ is attained if and only if $t(C)\in F$.
@@ -365,59 +368,238 @@ Hence $3$ stops being an obstruction once $\sqrt2$ is available, but $7$ does no
 
 \begin{remark}
 Clifford+$T$ circuits have entries in the ring $\mathbb{Z}[\frac1{\sqrt2},i]$, and exact synthesis characterizes the
-unitaries over that ring~\cite{GilesSelinger}. For a matrix $C$ over $\Q(i,\sqrt2)$, Theorem~\ref{thm:general} gives a necessary
+unitaries over that ring~\cite{GilesSelinger}; the single-qubit case is due to Kliuchnikov, Maslov and
+Mosca~\cite{KliuchnikovMaslovMosca}. For a matrix $C$ over $\Q(i,\sqrt2)$, Theorem~\ref{thm:general} gives a necessary
 condition for such a circuit to attain $t(C)$ exactly. We do not expect it to be sufficient, because $U$ must have entries in the ring
 and not only in the field. An integral version of the criterion is open.
 \end{remark}
+
+\section{Exact special cases and certificates}\label{sec:certificates}
+
+The criterion above does not by itself establish the existence of exact
+finite rational upper certificates in arbitrary rank. We distinguish that
+question from unitary attainment.
+
+\begin{corollary}[Diagonal criterion]\label{cor:diagonal}
+Let $C=\operatorname{diag}(c_1,\ldots,c_n)$ over $\Q(i)$ and choose an index
+$j$ with $c_j\ne0$. A Gaussian-rational maximizing unitary exists if and
+only if, for every $i$,
+\[
+  \abs{c_i}^2=\abs{c_j}^2 k_i^2\qquad\text{for some }k_i\in\Q_{\ge0}.
+\]
+If $C=0$, the identity is a maximizer.
+\end{corollary}
+\begin{proof}
+The singular values of $C$ are the $\abs{c_i}$, so
+$t(C)=(\sum_i\abs{c_i})^2$. By Corollary~\ref{cor:sup}, a maximum over
+$\U_n(\Q(i))$ has the value $t(C)$, so a maximizer $U$ satisfies
+$\abs{\tr(UC)}=\sum_i\abs{c_i}$. Here $\tr(UC)=\sum_iU_{ii}c_i$, and each diagonal entry of a unitary matrix
+satisfies $\abs{U_{ii}}\le1$. Hence
+\[
+  \Bigl\lvert\sum_i U_{ii}c_i\Bigr\rvert\le\sum_i\abs{U_{ii}}\abs{c_i}\le\sum_i\abs{c_i}.
+\]
+Equality requires $\abs{U_{ii}}=1$ for each nonzero $c_i$, and all the
+nonzero products $U_{ii}c_i$ to have a common argument. Thus, for
+$c_i\ne0$, the quotient $(U_{ii}c_i)/(U_{jj}c_j)$ is a positive real
+number in $\Q(i)$, hence a positive rational $k_i$, and it equals
+$\abs{c_i}/\abs{c_j}$; for $c_i=0$ take $k_i=0$. Conversely, if the
+indicated $k_i$ exist, then $\abs{c_i}=k_i\abs{c_j}$. Choose the diagonal
+unitary with entry $k_ic_j/c_i$, of modulus one, at every nonzero $c_i$
+and entry $1$ elsewhere. Then $\tr(UC)=c_j\sum_i k_i$, of modulus
+$\sum_i\abs{c_i}$, which is the complex maximum.
+\end{proof}
+
+This is an entrywise characterization: attainment for a diagonal input
+is determined by the ratios $\abs{c_i}^2/\abs{c_j}^2$, and no trace of a
+square root needs to be evaluated. Its Lean proof is in the
+dependency-free core (Section~\ref{sec:lean}). For example,
+$C=\operatorname{diag}(1,1+i)$ fails because $2$ is not a rational square;
+$C=\operatorname{diag}(1+i,2+2i)$ passes with $k_2=2$.
+
+\begin{corollary}[Rank one]\label{cor:rankone}
+Let $C=xy^\dagger$ for Gaussian-rational columns $x,y$. The supremum
+is $s=\norm{x}^2\norm{y}^2$ and it is attained precisely when $s$ is a sum
+of two rational squares.
+\end{corollary}
+\begin{proof}
+There is at most one nonzero singular value, equal to
+$\norm x\norm y$, so the assertion follows from
+Theorem~\ref{thm:main}. The upper bound also follows directly from
+Cauchy--Schwarz: $\abs{\tr(UC)}^2=\abs{y^\dagger Ux}^2\le s$.
+\end{proof}
+
+Call a \emph{certificate} for $C$ a decomposition
+$C=\sum_j w_jx_jy_j^\dagger$ with rational weights $w_j>0$ and columns
+$x_j,y_j$ over $\Q(i)$. Its cost
+\[
+  K=\Bigl(\sum_jw_j\norm{x_j}^2\Bigr)
+    \Bigl(\sum_jw_j\norm{y_j}^2\Bigr)
+\]
+is rational and upper-bounds $\abs{\tr(UC)}^2$ for every unitary $U$, by
+two applications of Cauchy--Schwarz. Every gain over $\U_n(\Q(i))$ is
+therefore at most every cost. We say that the certificates are
+\emph{complete} for $C$ when no rational gap is left: for all rationals
+$q_1<q_2$, some $U\in\U_n(\Q(i))$ has gain above $q_1$ or some certificate
+has cost below $q_2$. Then the infimum of the costs equals the supremum
+$t(C)$ of the gains. In the Lean core the size $n$ of the matrix is the
+number of accessible words.
+
+In rank one\footnote{The Lean core works with the cross matrix $G$ and the
+pairing $\sum_{ij}W_{ij}G_{ij}=\tr(WG^{\mathsf T})$. Its
+\lean{Universe.RankOne.outer}~$x\,y$ has entries $\bar x_iy_j$, so the matrix
+$C=xy^\dagger$ of Corollary~\ref{cor:rankone} is the transpose of
+\lean{outer}~$y\,x$, in accordance with $C=G^{\mathsf T}$. The value $s$ is
+symmetric in $x$ and $y$.} the decomposition with the single term
+$xy^\dagger$ has cost exactly $s$, in every dimension. For $n\ge2$ the core
+proves both cuts: for rational $q$, a certificate of cost at most $q$ exists exactly when
+$s\le q$, and $q$ is exceeded by the gain of some
+$U\in\U_n(\Q(i))$ exactly when $q<s$; in particular no rational gap is
+left. For $n\le1$ the core proves that the identity gate attains $s$, and
+the corresponding cut for the gains; it states no certificate cut in that
+case. The minimum cost is therefore attained even when no maximizing gate
+exists, as in Example~\ref{ex:singular}.
+
+For diagonal matrices the core proves that the two cuts leave no rational
+gap, for every value of $t(C)$, rational or not. When the common value is
+irrational, neither a maximizing gate nor a certificate of minimum cost
+exists. The first assertion is Theorem~\ref{thm:main}. The second is not a
+named Lean theorem: it follows because every cost is a rational number that
+bounds every gain, so a minimum cost would equal the irrational common
+value.
+
+Completeness is also proved in the core for all $2\times2$ matrices. It
+remains open for matrices with three or more accessible words that are
+neither diagonal nor of rank one.
 
 \section{Formalization}\label{sec:lean}
 
 The main results over $\Q(i)$ are formalized in Lean~4~\cite{Lean} in the repository
 \url{https://github.com/gianlucamazza/universe}. The library \lean{Universe} has no dependencies and works with exact Gaussian
 rationals. The separate package \lean{descent} uses Mathlib~\cite{Mathlib} for real numbers, spectral theory and Galois theory, and proves
-its theorems about the definitions of \lean{Universe}. Table~\ref{tab:lean} gives the correspondence. An audit command checks that every theorem depends
+its theorems about the definitions of \lean{Universe}. Tables~\ref{tab:lean} and~\ref{tab:lean-special} give the correspondence. An audit command checks that every theorem depends
 only on the axioms \lean{propext}, \lean{Classical.choice} and \lean{Quot.sound}.
 
-\begin{table}[ht]
+\begin{table}[htbp]
 \centering
-\small
-\begin{tabular}{@{}lll@{}}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
 \toprule
 Statement & Lean theorem & Scope checked \\
 \midrule
-Theorem~\ref{thm:main}, supremum & \lean{Descent.rational\_supremum} & $\Q(i)$, all $n$ \\
-Theorem~\ref{thm:main}, criterion & \lean{Descent.criterion}, \lean{Descent.maximum\_iff} & $\Q(i)$, all $n$ \\
-Theorem~\ref{thm:descent} & \lean{Descent.root\_mem} & any subfield of $\C$ \\
-Formula \eqref{eq:trace} & \lean{Descent.complex\_maximum} & $C$ over $\Q(i)$ \\
-Lemma~\ref{lem:witt} & \lean{Universe.RationalRecovery.full\_iff} & $\Q(i)$ \\
-Lemma~\ref{lem:density}, for one $\abs{\tr(UM)}$ & \lean{Descent.exists\_near} & dense $\overline F=F$ \\
-Theorem~\ref{thm:maxima} & \lean{Universe.VisibilityMaximum.aligned\_iff}, & $\Q(i)$, maxima \\
- & \lean{Universe.VisibilityMaximum.polar\_iff} & over $\U_n(\Q(i))$ \\
-Theorem~\ref{thm:odd}, first part & \lean{Descent.odd\_maximum\_iff} & $\Q(i)$ \\
+Formula \eqref{eq:trace} & \tlean{Descent.complex\_maximum} & $C$ over $\Q(i)$; maximum over $\U(n)$ \\
+Theorem~\ref{thm:main}, supremum; Corollary~\ref{cor:sup} & \tlean{Descent.rational\_supremum} & $\Q(i)$, all $n$ \\
+Theorem~\ref{thm:main}, criterion & \tlean{Descent.criterion}, \tlean{Descent.maximum\_iff} & $\Q(i)$, all $n$ \\
+Theorem~\ref{thm:descent} & \tlean{Descent.root\_mem} & any subfield of $\C$ \\
+Lemma~\ref{lem:reflection} & \tlean{Universe.RationalRecovery.step\_unitary} & $\Q(i)$ \\
+Lemma~\ref{lem:witt} & \tlean{Universe.RationalRecovery.full\_iff} & $\Q(i)$ \\
+Lemma~\ref{lem:density}, for one $\abs{\tr(UM)}$ & \tlean{Descent.exists\_near} & dense $\overline F=F$; every $q<\abs{\tr(UM)}$ is exceeded over $F$ \\
+Corollary~\ref{cor:root}, as $B=tR$ & \tlean{Descent.scaled\_root} & $\Q(i)$, $t\in\Q$ \\
+Theorem~\ref{thm:maxima} & \tlean{Universe.VisibilityMaximum.aligned\_iff} & $\Q(i)$; optimal over $\U_n(\Q(i))$ if and only if a two-clause dominance condition holds \\
+ & \tlean{Universe.VisibilityMaximum.polar\_iff} & $\Q(i)$; a maximum of nonzero value exists if and only if $C^\dagger C=\abs c^2R^2$ with $c\ne0$ and $R$ positive semidefinite of trace one over $\Q(i)$ \\
+Theorem~\ref{thm:odd}, first part; Corollary~\ref{cor:odd} & \tlean{Descent.odd\_maximum\_iff} & $\Q(i)$, $n$ odd, $\det C\ne0$ \\
+Extra: odd dimension, an obstruction forces singularity & \tlean{Descent.obstruction\_singular} & $\Q(i)$, $n$ odd: if $t\in\Q$ is not a sum of two squares then $\det C=0$ \\
+Extra: strict approximation & \tlean{Descent.strict\_approximation} & $\Q(i)$: if $t$ is not a sum of two squares, every $b<t$ is exceeded by a gain that is itself below $t$ \\
 \bottomrule
 \end{tabular}
 \medskip
-\caption{Statements and their formal counterparts.}\label{tab:lean}
+\caption{The general statements and their formal counterparts at the pinned
+snapshot. Rows marked ``Extra'' are Lean facts that are not numbered statements of this paper.}
+\label{tab:lean}
 \end{table}
 
-The following are proved only in this paper: Theorem~\ref{thm:general} for fields other than $\Q(i)$,
-Theorem~\ref{thm:disc}, the second part of Theorem~\ref{thm:odd}, and Section~\ref{sec:fields}. For the first matrix of Example~\ref{ex:two} the
-failure of attainment is also checked in Lean.
+\begin{table}[htbp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.46\linewidth}>{\raggedright\arraybackslash}p{0.30\linewidth}@{}}
+\toprule
+Statement & Lean theorem & Scope checked \\
+\midrule
+Example~\ref{ex:two}, first matrix & \tlean{Universe.VisibilityOptimum.obstructed\_strict} & every gain over $\U_2(\Q(i))$ is below $\frac34$; stated for $G=C^{\mathsf T}$ \\
+Example~\ref{ex:singular} & \tlean{Universe.RankOne.three\_quarters} & gains at most $\frac34$, no maximum; stated for $G=C^{\mathsf T}$ \\
+Corollary~\ref{cor:diagonal} & \tlean{Universe.DiagonalWords.maximum\_iff\_squares} & $\Q(i)$, all $n$ \\
+Corollary~\ref{cor:rankone}, supremum and attainment & \tlean{Universe.RankOne.supremum\_attained\_iff} & $\Q(i)$, $n\ge2$ \\
+Corollary~\ref{cor:rankone}, existence of a maximum & \tlean{Universe.RankOne.maximum\_iff} & $\Q(i)$, all $n$ \\
+Rank one, certificates & \tlean{Universe.RankOne.certificate} & all $n$ \\
+ & \tlean{Universe.RankOne.certificate\_cut}, \tlean{Universe.RankOne.no\_gap} & $n\ge2$ \\
+Rank one, gains & \tlean{Universe.RankOne.cut}, \tlean{Universe.RankOne.beat} & $n\ge2$ \\
+ & \tlean{Universe.RankOne.attained\_small}, \tlean{Universe.RankOne.cut\_small} & $n\le1$ \\
+Diagonal, cuts & \tlean{Universe.DiagonalWords.cut}, \tlean{Universe.DiagonalWords.certificate\_cut}, \tlean{Universe.DiagonalWords.cuts\_meet}, \tlean{Universe.DiagonalWords.no\_gap} & all $n$, every value \\
+$2\times2$, certificates & \tlean{Universe.CertificateCut.cut}, \tlean{Universe.CertificateCut.no\_gap} & $n=2$ \\
+\bottomrule
+\end{tabular}
+\medskip
+\caption{The examples and the statements of Section~\ref{sec:certificates}, with their formal counterparts at
+the pinned snapshot.}
+\label{tab:lean-special}
+\end{table}
+
+The reproducibility snapshot is
+\href{https://github.com/gianlucamazza/universe/tree/acc7d5b5a6d7116a116f0a5eb10b04c4e5e29756}{\texttt{acc7d5b}}
+(28 December 2026), a commit of the development branch made after the prerelease
+\texttt{v2.0.0-rc.4}; it is not a tagged release. The project's
+\href{https://github.com/gianlucamazza/universe/actions/runs/52281961222}{CI run 52281961222}
+reported successful builds and audits of both libraries, and 1,630 Python
+tests on each of Python 3.11 and 3.14. A separate script,
+\texttt{check\_examples.py} in the directory of this manuscript, builds the
+matrices of Examples~\ref{ex:two} and~\ref{ex:singular}, of the family $C_k$
+in the proof of Theorem~\ref{thm:odd} for $k\le8$, and of the two diagonal
+examples of Section~\ref{sec:certificates}, and recomputes from them, in exact
+Gaussian-rational arithmetic, the Gram matrices, the values of $t$, the
+two-square conditions, and the unitarity and the trace of the unitary of
+Example~\ref{ex:two} and of the diagonal unitary of
+Corollary~\ref{cor:diagonal}. It does not check the example over
+$\Q(i,\sqrt2)$ of Section~\ref{sec:fields}.
+The CI numbers concern the pinned code, not an independent replication or
+certification of this prose. No Python implementation is proved correct.
+
+The following are proved only in this paper. Over fields other than $\Q(i)$:
+Theorem~\ref{thm:general}, Lemmas~\ref{lem:reflection} and~\ref{lem:witt},
+Corollaries~\ref{cor:sup}, \ref{cor:root} and~\ref{cor:odd}, and Theorem~\ref{thm:maxima}. Over every field,
+$\Q(i)$ included: Lemma~\ref{lem:density} as a statement about convergence, of which Lean has only the
+consequence for one trace in Table~\ref{tab:lean}; Theorem~\ref{thm:disc}; the second part of
+Theorem~\ref{thm:odd}, of which Lean covers only the first matrix of Example~\ref{ex:two}, for $n=2$;
+Proposition~\ref{prop:eight} and the rest of Section~\ref{sec:fields}; and the proofs of
+Corollaries~\ref{cor:diagonal} and~\ref{cor:rankone} given above, which are conventional renderings of the
+checked statements and are not extracted from Lean.
+
+Theorem~\ref{thm:maxima} is covered only in part. The core states the characterization of maxima over
+$\U_n(\Q(i))$ as the equivalence of optimality with the condition that, for every $w\in\Q(i)^n$ and
+$q=w^\dagger Mw$, the number $\bar cq$ is real and $\abs q^2\le\norm w^2\,\bar cq$; this is the inequality
+obtained from~\eqref{eq:linear}, and it covers $c=0$ as well. That positive semidefiniteness of $\bar cM$
+suffices when $c\ne0$ is \lean{Universe.VisibilityMaximum.optimal\_of\_positive}. The core does not state the
+equivalence of the dominance condition with positive semidefiniteness as a theorem, and it has no counterpart of
+the assertion that $W$ is also a maximum over $\U(n)$.
 
 \section{Questions}
 
 \begin{enumerate}[label=\arabic*.]
   \item Is there an integral version of Theorem~\ref{thm:general}, for example over $\mathbb{Z}[\frac1{\sqrt2},i]$?
+  Amy, Glaudell and Ross~\cite{AmyGlaudellRoss} characterize by gate sets the unitary matrices over several
+  subrings of this ring, among them $\mathbb{Z}[\frac12,i]\subset\Q(i)$.
   \item When $t(C)$ is not a norm, how fast does the best value of $\abs{\tr(UC)}^2$ approach $t(C)$ as the
-  denominators of $U$ grow?
+  denominators of $U$ grow? For $2\times2$ matrices the core contains two separate existence statements, one for
+  each positive integer $N$. By \lean{Universe.WitnessBound.small\_certificate} there is a certificate of cost
+  at most $t(C)+2/N$. By \lean{Universe.WitnessBound.small\_gate} there is a gate, and the gains of these gates
+  tend to $t(C)$ as $N\to\infty$. In both, all entries are ratios of integers bounded by explicit monomials in
+  $N$ and in the size of the entries of $C$. These are upper bounds on the size of such witnesses, not a rate
+  theorem.
+  A related question for circuits, the optimal approximation of single-qubit $z$-rotations by ancilla-free
+  Clifford+$T$ circuits, is treated by Ross and Selinger~\cite{RossSelinger}.
+  \item Are the certificates of Section~\ref{sec:certificates} complete for matrices with three or more
+  accessible words that are neither diagonal nor of rank one?
   \item What replaces the criterion when $U$ is restricted to a subgroup, such as tensor products of
   smaller unitaries?
 \end{enumerate}
 
 \subsection*{Use of AI tools}
-AI assistants were used in the exploration of the problem, in writing the Lean proofs and in drafting this text. % AUTHOR: confirm wording before submission.
+AI assistants were used in problem exploration, proof development, drafting and manuscript revision.
 
 \begin{thebibliography}{99}
+
+\bibitem{AmyGlaudellRoss}
+M. Amy, A.~N. Glaudell and N.~J. Ross, \emph{Number-theoretic characterizations of some restricted Clifford+$T$ circuits}, Quantum \textbf{4} (2020), 252. \href{https://arxiv.org/abs/1908.06076}{arXiv:1908.06076}.
 
 \bibitem{Besicovitch}
 A.~S. Besicovitch, \emph{On the linear independence of fractional powers of integers}, J. London Math. Soc. \textbf{15} (1940), 3--6.
@@ -434,6 +616,9 @@ B. Giles and P. Selinger, \emph{Exact synthesis of multiqubit Clifford+$T$ circu
 \bibitem{Higham}
 N.~J. Higham, \emph{Functions of Matrices: Theory and Computation}, SIAM, Philadelphia, 2008.
 
+\bibitem{KliuchnikovMaslovMosca}
+V. Kliuchnikov, D. Maslov and M. Mosca, \emph{Fast and efficient exact synthesis of single qubit unitaries generated by Clifford and $T$ gates}, Quantum Inf. Comput. \textbf{13} (2013), no.~7--8, 607--630. \href{https://arxiv.org/abs/1206.5236}{arXiv:1206.5236}.
+
 \bibitem{Landherr}
 W. Landherr, \emph{\"Aquivalenz Hermitescher Formen \"uber einem beliebigen algebraischen Zahlk\"orper}, Abh. Math. Sem. Univ. Hamburg \textbf{11} (1935), 245--248. \href{https://doi.org/10.1007/BF02940728}{doi:10.1007/BF02940728}.
 
@@ -443,11 +628,17 @@ H. Liebeck and A. Osborne, \emph{The generation of all rational orthogonal matri
 \bibitem{Mathlib}
 The mathlib Community, \emph{The Lean mathematical library}, Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs (CPP 2020), 367--381. \href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 
+\bibitem{Miatto}
+F.~M. Miatto, K. Pich\'e, T. Brougham and R.~W. Boyd, \emph{The optimal bound of quantum erasure with limited means}, preprint (2014). \href{https://arxiv.org/abs/1410.2313}{arXiv:1410.2313}.
+
 \bibitem{Mordell}
 L.~J. Mordell, \emph{On the linear independence of algebraic numbers}, Pacific J. Math. \textbf{3} (1953), 625--630.
 
 \bibitem{Lean}
 L. de Moura and S. Ullrich, \emph{The Lean 4 theorem prover and programming language}, Automated Deduction -- CADE 28, LNCS 12699 (2021), 625--635. \href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{RossSelinger}
+N.~J. Ross and P. Selinger, \emph{Optimal ancilla-free Clifford+$T$ approximation of $z$-rotations}, Quantum Inf. Comput. \textbf{16} (2016), no.~11--12, 901--953. \href{https://arxiv.org/abs/1403.2975}{arXiv:1403.2975}.
 
 \bibitem{Scharlau}
 W. Scharlau, \emph{Quadratic and Hermitian Forms}, Grundlehren der mathematischen Wissenschaften 270, Springer, Berlin, 1985.
