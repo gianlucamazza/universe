@@ -17,7 +17,7 @@ They check at different levels: Python checks finite samples of some statements 
 
 ![Map of the project: states, law and observation, each law checked by Python and by Lean](papers/figures/mappa.svg)
 
-**Nothing here is new physics.** The physics is textbook quantum mechanics. A few exact statements over the Gauss rationals, such as when the best recovery is attained, were not found in the literature; the [prior-art review](papers/prior-art-review.md) says which. What is new is the object: a small model with explicit assumptions. Squared amplitudes define the weights. The model derives the apparatus readings and does not select a single outcome.
+**Nothing here is new physics.** The physics is textbook quantum mechanics. A few exact statements over the Gauss rationals, such as when the best recovery is attained, were not found in AI-assisted literature searches, without specialist human review; no claim of priority follows. The [prior-art review](papers/prior-art-review.md) says which. What is new is the object: a small model with explicit assumptions. Squared amplitudes define the weights. The model derives the apparatus readings and does not select a single outcome.
 
 ### Universe 2.0 release candidate
 
