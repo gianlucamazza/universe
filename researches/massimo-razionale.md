@@ -137,8 +137,9 @@ Che cosa manca per il criterio generale, e perché.
   gli automorfismi di una chiusura algebrica. Anche il caso diagonale non è nel
   nucleo: che un estremo (Σ |gᵢ|)² razionale implichi il massimo equivale
   all'indipendenza lineare delle radici quadrate su ℚ, che senza numeri reali non si
-  enuncia. `Universe.DiagonalWords.maximum_iff` caratterizza il massimo dalle entrate, non
-  dal valore dell'estremo. Per questo l'esempio diagonale senza massimo ha un estremo
+  enuncia. `Universe.DiagonalWords.maximum_iff_squares` caratterizza il massimo dalle
+  entrate, non dal valore dell'estremo: fissata un'entrata non nulla gⱼ, il massimo
+  esiste se e solo se ogni rapporto |gᵢ|²/|gⱼ|² è un quadrato razionale. Per questo l'esempio diagonale senza massimo ha un estremo
   irrazionale: un esempio diagonale con estremo razionale e senza massimo non esiste,
   ma il nucleo non lo dimostra.
 - **La densità.** Per una matrice qualunque servirebbe una decomposizione polare

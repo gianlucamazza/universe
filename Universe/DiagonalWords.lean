@@ -852,6 +852,57 @@ theorem maximum_iff (g : Fin n → Gauss) :
     · obtain ⟨W, h, _⟩ := sufficient g t ht ρ hρ one
       exact ⟨W, h⟩
 
+/-- **Esistenza, senza pesi.** Se `g j ≠ 0`, `diag g` ha una porta massima su
+ℚ(i) se e solo se ogni rapporto `|gᵢ|² / |gⱼ|²` è un quadrato razionale. -/
+theorem maximum_iff_squares (g : Fin n → Gauss) (j : Fin n) (hj : g j ≠ 0) :
+    (∃ W, Maximum W (diag g)) ↔
+      ∀ i, ∃ k : Rat, 0 ≤ k ∧ normSq (g i) = normSq (g j) * (k * k) := by
+  have nj : normSq (g j) ≠ 0 := fun e => hj (normSq_eq_zero e)
+  rw [maximum_iff]
+  constructor
+  · rintro (z | ⟨t, ρ, ht, hρ, _⟩)
+    · exact absurd (z j) hj
+    · have rj : ρ j ≠ 0 := fun e => nj (by rw [(hρ j).2, e]; grind)
+      have c := Rat.mul_inv_cancel (ρ j) rj
+      have pj : 0 ≤ (ρ j)⁻¹ := Rat.le_of_lt (Rat.inv_pos.mpr (by have := (hρ j).1; grind))
+      intro i
+      refine ⟨ρ i * (ρ j)⁻¹, Rat.mul_nonneg (hρ i).1 pj, ?_⟩
+      rw [(hρ i).2, (hρ j).2]
+      calc t * (ρ i * ρ i) = t * (ρ i * ρ i) * ((ρ j * (ρ j)⁻¹) * (ρ j * (ρ j)⁻¹)) := by
+            rw [c]; grind
+        _ = _ := by grind
+  · intro h
+    let k : Fin n → Rat := fun i => Classical.choose (h i)
+    have hk : ∀ i, 0 ≤ k i ∧ normSq (g i) = normSq (g j) * (k i * k i) :=
+      fun i => Classical.choose_spec (h i)
+    have kj : k j = 1 := by
+      have e := (hk j).2
+      have p := (hk j).1
+      have q : normSq (g j) * (k j * k j - 1) = 0 := by grind
+      have := (Rat.mul_eq_zero.mp q).resolve_left nj
+      have f : (k j - 1) * (k j + 1) = 0 := by grind
+      rcases Rat.mul_eq_zero.mp f with a | a <;> grind
+    let S := sum (List.finRange n) k
+    have Sp : 0 < S := by
+      have m := sum_mem (List.finRange n) k (fun i _ => (hk i).1) j (List.mem_finRange j)
+      rw [kj] at m
+      grind
+    have S0 : S ≠ 0 := by grind
+    have c := Rat.inv_mul_cancel S S0
+    have ip : 0 ≤ S⁻¹ := Rat.le_of_lt (Rat.inv_pos.mpr Sp)
+    refine Or.inr ⟨normSq (g j) * (S * S), fun i => S⁻¹ * k i, ?_, fun i => ⟨?_, ?_⟩, ?_⟩
+    · intro e
+      rcases Rat.mul_eq_zero.mp e with a | a
+      · exact nj a
+      · rcases Rat.mul_eq_zero.mp a with b | b <;> exact S0 b
+    · exact Rat.mul_nonneg ip (hk i).1
+    · rw [(hk i).2]
+      calc normSq (g j) * (k i * k i) =
+            normSq (g j) * (k i * k i) * ((S⁻¹ * S) * (S⁻¹ * S)) := by rw [c]; grind
+        _ = _ := by grind
+    · rw [sum_mul]
+      exact c
+
 /-! Tre parole. -/
 namespace Example
 
