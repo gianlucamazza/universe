@@ -20,7 +20,7 @@ ogni dimensione. I certificati si moltiplicano sul prodotto tensore
 
 Il taglio. Un blocco due per due ha un certificato razionale di costo al
 più `F + 2δ` per ogni `δ > 0` con `D ≤ δ²` (`cut_bil`, `cut_cost_left`,
-`cut_cost`). Quindi `product_upper`: per `t₁`, `t₂` sui due tagli o
+`cut_cost`; il costo di destra è al più `1` solo allora, `cut_cost_iff`). Quindi `product_upper`: per `t₁`, `t₂` sui due tagli o
 sopra, ogni porta isometrica sulla coppia ha `V² ≤ t₁ t₂`. Con
 `product_lower`, l'estremo superiore su tutte le porte è il prodotto dei
 due tagli. `product_maximum`: se i due massimi locali esistono, il
@@ -31,7 +31,13 @@ e `G†` isometrica, allora `V² ≤ (tr P)²` per ogni porta isometrica; il
 certificato è la fattorizzazione razionale di `P`
 (`Universe.ChoiKraus.factor_positive`). Vale in ogni dimensione e per un
 canale qualunque, anche correlato. `product_polar` è il caso di due
-blocchi.
+blocchi. Se anche `G` è isometrica il limite è raggiunto da `G`
+(`polar_attained`, `polar_maximum`).
+
+Canali indipendenti. `independent_block`: fra parole prodotto, il blocco
+dopo il canale prodotto `kronKraus` è `C₁ ⊗ C₂`, in ogni dimensione;
+`independent_qubits` è il caso di due registri di un qubit. Il canale
+prodotto di due canali completi è completo (`kron_complete`).
 
 Esempi. `mixed_pair`: bit flip `1/5` su un registro e depolarizzante `1/4`
 sull'altro, massimo `9/16` su tutte le porte, raggiunto da `X ⊗ X`.
@@ -112,6 +118,124 @@ theorem kron_isometry (xs : List ι) (ys : List κ) (U1 : Mat ι) (U2 : Mat κ)
       (fun y _ => h1 fun k => act ys U2 (fun l => v (k, l)) y),
     sum_swap]
   exact sum_congr _ _ _ fun k _ => h2 fun l => v (k, l)
+
+/-! Canali indipendenti: il blocco è un prodotto tensore. -/
+
+theorem mul_kron (xs : List ι) (ys : List κ) (A1 B1 : Mat ι) (A2 B2 : Mat κ) :
+    mul (pairs xs ys) (kron A1 A2) (kron B1 B2) = kron (mul xs A1 B1) (mul ys A2 B2) := by
+  funext r c
+  unfold mul kron
+  rw [total_pairs, total_prod]
+  exact total_congr _ _ _ fun k _ => total_congr _ _ _ fun l _ => by gring
+
+theorem dag_kron (A : Mat ι) (B : Mat κ) : dag (kron A B) = kron (dag A) (dag B) := by
+  funext r c
+  unfold dag kron
+  gring
+
+theorem conj_kron (xs : List ι) (ys : List κ) (K1 M1 : Mat ι) (K2 M2 : Mat κ) :
+    conj (pairs xs ys) (kron K1 K2) (kron M1 M2) = kron (conj xs K1 M1) (conj ys K2 M2) := by
+  unfold conj
+  rw [mul_kron, dag_kron, mul_kron]
+
+/-- `|u₁⟩⟨v₁| ⊗ |u₂⟩⟨v₂|` è l'operatore fra le due parole prodotto. -/
+theorem outer_kron (u1 v1 : Vec ι) (u2 v2 : Vec κ) :
+    outer (fun x : ι × κ => u1 x.1 * u2 x.2) (fun x => v1 x.1 * v2 x.2) =
+      kron (outer u1 v1) (outer u2 v2) := by
+  funext r c
+  unfold outer kron
+  gring
+
+/-- Due canali indipendenti sui due registri: operatori `K₁ ⊗ K₂`, pesi
+`w₁ w₂`. -/
+def kronKraus (ks1 : Kraus ι) (ks2 : Kraus κ) : Kraus (ι × κ) :=
+  (pairs ks1 ks2).map fun p => (p.1.1 * p.2.1, kron p.1.2 p.2.2)
+
+theorem apply_total (xs : List ι) (ks : Kraus ι) (M : Mat ι) (r c : ι) :
+    apply xs ks M r c = total ks fun k => real k.1 * conj xs k.2 M r c := by
+  induction ks with
+  | nil => rfl
+  | cons k ks ih => exact congrArg (real k.1 * conj xs k.2 M r c + ·) ih
+
+private theorem apply_map (xs : List ι) (l : List α) (g : α → Rat × Mat ι) (M : Mat ι)
+    (r c : ι) :
+    apply xs (l.map g) M r c = total l fun p => real (g p).1 * conj xs (g p).2 M r c := by
+  induction l with
+  | nil => rfl
+  | cons p l ih => exact congrArg (real (g p).1 * conj xs (g p).2 M r c + ·) ih
+
+/-- Il canale prodotto su un operatore prodotto è il prodotto dei due
+canali. -/
+theorem apply_kron (xs : List ι) (ys : List κ) (ks1 : Kraus ι) (ks2 : Kraus κ) (M1 : Mat ι)
+    (M2 : Mat κ) :
+    apply (pairs xs ys) (kronKraus ks1 ks2) (kron M1 M2) =
+      kron (apply xs ks1 M1) (apply ys ks2 M2) := by
+  funext r c
+  unfold kronKraus
+  rw [apply_map, total_pairs]
+  show _ = apply xs ks1 M1 r.1 c.1 * apply ys ks2 M2 r.2 c.2
+  rw [apply_total, apply_total, total_prod]
+  exact total_congr _ _ _ fun k _ => total_congr _ _ _ fun l _ => by
+    show real (k.1 * l.1) * conj (pairs xs ys) (kron k.2 l.2) (kron M1 M2) r c = _
+    rw [conj_kron]
+    simp only [kron, real]
+    gring
+
+/-- **Il blocco di due canali indipendenti.** Fra le parole prodotto
+`u₁ ⊗ u₂` e `v₁ ⊗ v₂`, il blocco dopo il canale prodotto è `C₁ ⊗ C₂`, con
+`Cᵢ` il blocco del canale `i` fra `uᵢ` e `vᵢ`. Vale in ogni dimensione e
+per ogni lista di Kraus. -/
+theorem independent_block (xs : List ι) (ys : List κ) (ks1 : Kraus ι) (ks2 : Kraus κ)
+    (u1 v1 : Vec ι) (u2 v2 : Vec κ) :
+    apply (pairs xs ys) (kronKraus ks1 ks2)
+        (outer (fun x => u1 x.1 * u2 x.2) (fun x => v1 x.1 * v2 x.2)) =
+      kron (apply xs ks1 (outer u1 v1)) (apply ys ks2 (outer u2 v2)) := by
+  rw [outer_kron, apply_kron]
+
+/-- Il canale prodotto ha pesi non negativi. -/
+theorem kron_weights (ks1 : Kraus ι) (ks2 : Kraus κ) (h1 : Weights ks1) (h2 : Weights ks2) :
+    Weights (kronKraus ks1 ks2) := by
+  intro k hk
+  obtain ⟨p, hp, rfl⟩ := List.mem_map.mp hk
+  exact Rat.mul_nonneg (h1 _ (mem_pairs.mp hp).1) (h2 _ (mem_pairs.mp hp).2)
+
+theorem gram_total (xs : List ι) (ks : Kraus ι) (r c : ι) :
+    gram xs ks r c = total ks fun k => real k.1 * mul xs (dag k.2) k.2 r c := by
+  induction ks with
+  | nil => rfl
+  | cons k ks ih => exact congrArg (real k.1 * mul xs (dag k.2) k.2 r c + ·) ih
+
+private theorem gram_map (xs : List ι) (l : List α) (g : α → Rat × Mat ι) (r c : ι) :
+    gram xs (l.map g) r c = total l fun p => real (g p).1 * mul xs (dag (g p).2) (g p).2 r c := by
+  induction l with
+  | nil => rfl
+  | cons p l ih => exact congrArg (real (g p).1 * mul xs (dag (g p).2) (g p).2 r c + ·) ih
+
+theorem gram_kron (xs : List ι) (ys : List κ) (ks1 : Kraus ι) (ks2 : Kraus κ) :
+    gram (pairs xs ys) (kronKraus ks1 ks2) = kron (gram xs ks1) (gram ys ks2) := by
+  funext r c
+  unfold kronKraus
+  rw [gram_map, total_pairs]
+  show _ = gram xs ks1 r.1 c.1 * gram ys ks2 r.2 c.2
+  rw [gram_total, gram_total, total_prod]
+  exact total_congr _ _ _ fun k _ => total_congr _ _ _ fun l _ => by
+    show real (k.1 * l.1) * mul (pairs xs ys) (dag (kron k.2 l.2)) (kron k.2 l.2) r c = _
+    rw [dag_kron, mul_kron]
+    simp only [kron, real]
+    gring
+
+/-- Il canale prodotto di due canali completi è completo. -/
+theorem kron_complete [DecidableEq ι] [DecidableEq κ] (xs : List ι) (ys : List κ)
+    (ks1 : Kraus ι) (ks2 : Kraus κ) (h1 : Complete xs ks1) (h2 : Complete ys ks2) :
+    Complete (pairs xs ys) (kronKraus ks1 ks2) := by
+  intro r hr c hc
+  rw [gram_kron]
+  unfold kron
+  rw [h1 _ (mem_pairs.mp hr).1 _ (mem_pairs.mp hc).1, h2 _ (mem_pairs.mp hr).2 _ (mem_pairs.mp hc).2]
+  obtain ⟨r1, r2⟩ := r
+  obtain ⟨c1, c2⟩ := c
+  unfold one
+  by_cases a : r1 = c1 <;> by_cases b : r2 = c2 <;> simp [a, b] <;> decide +kernel
 
 /-! Certificati: un limite per tutte le porte. -/
 
@@ -288,6 +412,52 @@ theorem product_polar [DecidableEq ι] [DecidableEq κ] (xs : List ι) (hx : xs.
   have h := tensor_certificate xs ys W hW C1 C2 (factor xs P1) (factor ys P2) Prod.fst Prod.fst
     Prod.snd (fun p => act xs (dag G1) p.2) Prod.snd (fun p => act ys (dag G2) p.2) w1 w2 e1 e2
   rwa [s1, s2, t1, t2] at h
+
+/-! Il limite polare è raggiunto. -/
+
+theorem dag_dag (A : Mat ι) : dag (dag A) = A := by
+  funext r c
+  unfold dag
+  gring
+
+/-- `⟨u, u⟩` è `‖u‖²`, come numero di Gauss. -/
+theorem dot_self_real (xs : List ι) (u : Vec ι) : dot xs u u = real (norm xs u) := by
+  unfold dot norm real
+  rw [← Universe.JointReaders.total_real]
+  exact total_congr _ _ _ fun x _ => by
+    ext <;> simp [normSq, Gauss.conj] <;> grind
+
+/-- **Il guadagno della porta polare.** Se `C = P G` con `P` hermitiano e
+positivo e `G†` isometrica, la porta `G` ha guadagno `tr P`. -/
+theorem polar_attained [DecidableEq ι] (xs : List ι) (hn : xs.Nodup) (C P G : Mat ι)
+    (hh : HermitianOn xs P) (hp : Positive xs P) (hG : Isometry xs (dag G))
+    (hC : ∀ r ∈ xs, ∀ c ∈ xs, C r c = mul xs P G r c) :
+    gain xs G C = real (tr xs P).re := by
+  obtain ⟨_, e, t, _⟩ := polar_certificate xs hn C P G hh hp hG hC
+  rw [gain_congr xs G C _ e, gain_bil, ← t]
+  unfold cost real
+  rw [← Universe.JointReaders.total_real]
+  refine total_congr _ _ _ fun p _ => ?_
+  have d : dot xs (act xs G (act xs (dag G) p.2)) p.2 = real (norm xs p.2) := by
+    have a := dot_adjoint xs (dag G) (act xs (dag G) p.2) p.2
+    rw [dag_dag] at a
+    rw [← a, dot_self_real, hG]
+  rw [d]
+  simp only [real]
+  gring
+
+/-- **Il massimo polare.** Se `C = P G` con `P` hermitiano e positivo e
+`G`, `G†` isometriche, `(tr P)²` è il massimo di `V²` sulle porte
+isometriche, e `G` lo raggiunge. -/
+theorem polar_maximum [DecidableEq ι] (xs : List ι) (hn : xs.Nodup) (C P G : Mat ι)
+    (hh : HermitianOn xs P) (hp : Positive xs P) (hU : Isometry xs G)
+    (hG : Isometry xs (dag G)) (hC : ∀ r ∈ xs, ∀ c ∈ xs, C r c = mul xs P G r c) :
+    (∀ W : Mat ι, Isometry xs W → normSq (gain xs W C) ≤ (tr xs P).re * (tr xs P).re) ∧
+      Isometry xs G ∧ normSq (gain xs G C) = (tr xs P).re * (tr xs P).re := by
+  refine ⟨polar_upper xs hn C P G hh hp hG hC, hU, ?_⟩
+  rw [polar_attained xs hn C P G hh hp hG hC]
+  simp [normSq, real]
+  grind
 
 /-! Due registri di un qubit. -/
 
@@ -544,6 +714,41 @@ theorem cut_cost (C : Op) (δ : Rat) (hδ : 0 < δ) (hD : ChannelOptimum.detSq C
   generalize (kappa C δ)⁻¹ = u at hu m ⊢
   grind
 
+/-- **Il certificato del taglio, nei due versi.** Per `δ > 0` il costo di
+destra è al più `1` esattamente quando `D ≤ δ²`. -/
+theorem cut_cost_iff (C : Op) (δ : Rat) (hδ : 0 < δ) :
+    cost bits both (cutW δ) (cutB C (inverse C δ (kappa C δ)⁻¹) δ) ≤ 1 ↔
+      ChannelOptimum.detSq C ≤ δ * δ := by
+  refine ⟨fun h => ?_, cut_cost C δ hδ⟩
+  have ke := kappa_eq C δ
+  have D0 : 0 ≤ ChannelOptimum.detSq C := normSq_nonneg _
+  have F0 : 0 ≤ ChannelOptimum.frob C := by
+    unfold ChannelOptimum.frob
+    have a := normSq_nonneg (C false false)
+    have b := normSq_nonneg (C false true)
+    have c := normSq_nonneg (C true false)
+    have d := normSq_nonneg (C true true)
+    grind
+  have dd : 0 < δ * δ := Rat.mul_pos hδ hδ
+  have kpos : 0 < kappa C δ := by
+    have := Rat.mul_nonneg (Rat.le_of_lt hδ) F0
+    grind
+  have hu : (kappa C δ)⁻¹ * kappa C δ = 1 := Rat.inv_mul_cancel _ (by grind)
+  rw [cut_cost_right C δ _ hu] at h
+  have pq : gramP C δ + gramQ C δ = ChannelOptimum.frob C + 2 * δ := by
+    unfold gramP gramQ ChannelOptimum.frob
+    grind
+  rw [pq] at h
+  -- 1 ≤ u δ (F + 2δ), quindi κ ≤ δ (F + 2δ).
+  generalize (kappa C δ)⁻¹ = u at hu h
+  have m := Rat.mul_le_mul_of_nonneg_left
+    (show 1 ≤ u * (δ * (ChannelOptimum.frob C + 2 * δ)) by grind) (Rat.le_of_lt kpos)
+  have e : kappa C δ * (u * (δ * (ChannelOptimum.frob C + 2 * δ))) =
+      δ * (ChannelOptimum.frob C + 2 * δ) := by grind
+  rw [e, Rat.mul_one] at m
+  clear hu h pq e
+  grind
+
 /-- Taglio superiore largo di `F + 2√D`, senza radici: `t` sta sul taglio
 o sopra. -/
 def Above (C : Op) (t : Rat) : Prop :=
@@ -723,6 +928,25 @@ def ket2 (b : Bool × Bool) : Vec (Bool × Bool) := fun x => if x = b then 1 els
 /-- Il blocco fra `|00⟩` e `|01⟩` dopo il flip di fase correlato `1/5`. -/
 def twinBlock : Mat (Bool × Bool) :=
   apply both (twinKraus (1/5)) (outer (ket2 (false, false)) (ket2 (false, true)))
+
+/-- **Due registri di un qubit.** Dopo due canali indipendenti, il blocco
+fra `|00⟩` e `|11⟩` è `C₁ ⊗ C₂`, con `Cᵢ` il blocco del canale `i` fra
+`|0⟩` e `|1⟩`: quello a cui si applicano `product_lower`, `product_upper`
+e `product_maximum`. -/
+theorem independent_qubits (ks1 ks2 : Kraus Bool) :
+    apply both (kronKraus ks1 ks2) (outer (ket2 (false, false)) (ket2 (true, true))) =
+      kron (apply bits ks1 cross) (apply bits ks2 cross) := by
+  have k : ∀ a b : Bool, ket2 (a, b) = fun x => ket a x.1 * ket b x.2 := by
+    intro a b
+    funext x
+    obtain ⟨x1, x2⟩ := x
+    cases a <;> cases b <;> cases x1 <;> cases x2 <;> decide +kernel
+  have c : outer (ket false) (ket true) = cross := by
+    funext r c
+    cases r <;> cases c <;> decide +kernel
+  rw [k, k]
+  show apply (pairs bits bits) _ _ = _
+  rw [independent_block, c]
 
 /-- `1 ⊗ X`. -/
 def flipSecond : Mat (Bool × Bool) := kron one pauliX

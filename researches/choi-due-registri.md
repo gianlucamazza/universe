@@ -41,7 +41,7 @@ Il canale ρ ↦ V ρ V† / 3 è unitario: ha un solo termine pesato, completo 
 
 Il registro ha stati u, v nei due rami; dopo il canale il blocco fuori diagonale è C = E(|u⟩⟨v|) e la porta U vale V² = |tr(C U†)|². Su un registro l'estremo superiore sulle porte razionali è il taglio F + 2√D (`Universe.ChannelOptimum.gate_cut`). Qui i registri sono due e la porta è una qualunque isometria sulla coppia, anche non prodotto.
 
-**Porte prodotto.** Per due canali indipendenti il blocco è C₁ ⊗ C₂, e la porta U₁ ⊗ U₂ vale il prodotto dei due valori. Quindi ogni prodotto q₁ q₂ di razionali non negativi sotto i due tagli è superato da una porta prodotto razionale. Sulle porte prodotto il taglio è esatto: un razionale q ≥ 0 è superato se e solo se q ≤ q₁ q₂ con q₁, q₂ sotto i due tagli.
+**Porte prodotto.** Per due canali indipendenti il blocco fra due parole prodotto è C₁ ⊗ C₂: il canale prodotto, con operatori K₁ ⊗ K₂ e pesi w₁ w₂, manda |u₁u₂⟩⟨v₁v₂| nel prodotto tensore dei due blocchi, in ogni dimensione e per ogni lista di Kraus (`Universe.ProductOptimum.independent_block`; `Universe.ProductOptimum.independent_qubits` è il caso di due registri di un qubit fra |00⟩ e |11⟩), e il canale prodotto di due canali completi è completo (`Universe.ProductOptimum.kron_complete`). La porta U₁ ⊗ U₂ vale il prodotto dei due valori. Quindi ogni prodotto q₁ q₂ di razionali non negativi sotto i due tagli è superato da una porta prodotto razionale. Sulle porte prodotto il taglio è esatto: un razionale q ≥ 0 è superato se e solo se q ≤ q₁ q₂ con q₁, q₂ sotto i due tagli.
 
 **Certificati.** Se il blocco è
 
@@ -53,7 +53,7 @@ ogni porta isometrica ha V² ≤ (Σ w ‖a‖²)(Σ w ‖b‖²). Vale in ogni 
 
     (1, C e_j, e_j − δ L⁻¹ e_j)        (δ, e_j, L⁻¹ C† e_j)        j = 0, 1
 
-La somma ridà C per ogni matrice al posto di L⁻¹. I costi sono F + 2δ a sinistra e (2D + δF)/κ a destra, con κ = det L = D + δF + δ². Il secondo è al più 1 quando D ≤ δ² (`cut_cost`; il viceversa non è enunciato). Tutto è razionale: l'unica divisione è per κ.
+La somma ridà C per ogni matrice al posto di L⁻¹. I costi sono F + 2δ a sinistra e (2D + δF)/κ a destra, con κ = det L = D + δF + δ². Il secondo è al più 1 esattamente quando D ≤ δ² (`Universe.ProductOptimum.cut_cost_iff`). Tutto è razionale: l'unica divisione è per κ.
 
 **L'estremo superiore su tutte le porte.** Diciamo che t sta sul taglio o sopra se t ≥ F e (t − F)² ≥ 4D. Per due blocchi e due razionali t₁, t₂ sui due tagli o sopra, ogni porta isometrica sulla coppia ha
 
@@ -67,7 +67,7 @@ Con il punto precedente, l'estremo superiore su tutte le porte della coppia è i
 
 è razionale, e la porta (4/3) W ⊗ W è razionale, isometrica, e vale esattamente 9/16. È il prodotto di due porte locali W/√(3/4) che razionali non sono. Nessun prodotto di porte locali razionali raggiunge 9/16. L'ostruzione aritmetica di un registro sparisce su due: conta che il prodotto t₁ t₂ sia somma di due quadrati, non i singoli fattori.
 
-**Blocchi polari, anche correlati.** Se C = P G con P hermitiano e positivo e G† isometrica, allora V² ≤ (tr P)² per ogni porta isometrica. Il certificato è la fattorizzazione razionale di P della sezione precedente. Vale in ogni dimensione e non chiede che il canale sia un prodotto. È un limite superiore: che sia raggiunto è dimostrato solo nei due esempi (`mixed_pair`, `twin_phase`).
+**Blocchi polari, anche correlati.** Se C = P G con P hermitiano e positivo e G† isometrica, allora V² ≤ (tr P)² per ogni porta isometrica. Il certificato è la fattorizzazione razionale di P della sezione precedente. Vale in ogni dimensione e non chiede che il canale sia un prodotto. La porta G ha guadagno tr P (`Universe.ProductOptimum.polar_attained`). Quindi, se anche G è isometrica, il limite è raggiunto da G ed è un massimo (`Universe.ProductOptimum.polar_maximum`); è il caso dei due esempi `mixed_pair` e `twin_phase`. Se G non è una porta isometrica resta un limite superiore.
 
 | Canale su due registri              | Estremo superiore | Massimo | Porta       |
 | ----------------------------------- | ----------------- | ------- | ----------- |
@@ -131,9 +131,10 @@ e per Markov r₀² m δ² P(|ẑ − z|² ≥ δ²) sta sotto lo stesso valore.
 [ProductOptimum.lean](../Universe/ProductOptimum.lean) dimostra:
 
 - le porte prodotto: `Universe.ProductOptimum.gain_kron`, `Universe.ProductOptimum.kron_isometry`, `Universe.ProductOptimum.product_value`, `Universe.ProductOptimum.product_lower`, `Universe.ProductOptimum.product_gates_cut`;
+- i canali indipendenti: `Universe.ProductOptimum.conj_kron`, `Universe.ProductOptimum.apply_kron`, `Universe.ProductOptimum.independent_block`, `Universe.ProductOptimum.independent_qubits`, `Universe.ProductOptimum.kron_weights`, `Universe.ProductOptimum.gram_kron`, `Universe.ProductOptimum.kron_complete`;
 - i certificati: `Universe.ProductOptimum.gain_bil`, `Universe.ProductOptimum.certificate`, `Universe.ProductOptimum.bil_kron`, `Universe.ProductOptimum.cost_kron`, `Universe.ProductOptimum.tensor_certificate`;
-- il taglio: `Universe.ProductOptimum.cut_bil`, `Universe.ProductOptimum.cut_cost_left`, `Universe.ProductOptimum.kappa_eq`, `Universe.ProductOptimum.cut_cost_right`, `Universe.ProductOptimum.cut_cost`, `Universe.ProductOptimum.product_above`, `Universe.ProductOptimum.product_upper`, `Universe.ProductOptimum.product_maximum`;
-- il caso polare: `Universe.ProductOptimum.spread_trace`, `Universe.ProductOptimum.polar_certificate`, `Universe.ProductOptimum.polar_upper`, `Universe.ProductOptimum.product_polar`;
+- il taglio: `Universe.ProductOptimum.cut_bil`, `Universe.ProductOptimum.cut_cost_left`, `Universe.ProductOptimum.kappa_eq`, `Universe.ProductOptimum.cut_cost_right`, `Universe.ProductOptimum.cut_cost`, `Universe.ProductOptimum.cut_cost_iff`, `Universe.ProductOptimum.product_above`, `Universe.ProductOptimum.product_upper`, `Universe.ProductOptimum.product_maximum`;
+- il caso polare: `Universe.ProductOptimum.spread_trace`, `Universe.ProductOptimum.polar_certificate`, `Universe.ProductOptimum.polar_upper`, `Universe.ProductOptimum.product_polar`, `Universe.ProductOptimum.polar_attained`, `Universe.ProductOptimum.polar_maximum`;
 - gli esempi: `Universe.ProductOptimum.mixed_pair`, `Universe.ProductOptimum.twin_complete`, `Universe.ProductOptimum.twin_phase`, `Universe.ProductOptimum.kicked_pair`, `Universe.ProductOptimum.halved_gate_isometry`, `Universe.ProductOptimum.halved_pair`.
 
 [TwoStageGain.lean](../Universe/TwoStageGain.lean) dimostra: `Universe.TwoStageGain.shifted_risk`, `Universe.TwoStageGain.second_risk`, `Universe.TwoStageGain.calibrated_risk`, `Universe.TwoStageGain.wrong_gain_floor`, `Universe.TwoStageGain.two_stage_risk`, `Universe.TwoStageGain.two_stage_bound`, `Universe.TwoStageGain.tail_risk`, `Universe.TwoStageGain.two_stage_tail`, `Universe.TwoStageGain.zero_gain_floor`, `Universe.TwoStageGain.fixed_gain_risk`, `Universe.TwoStageGain.wrong_gain_point`, `Universe.TwoStageGain.largest_floor`, `Universe.TwoStageGain.largest_point`.
@@ -144,7 +145,6 @@ Python è indipendente da Lean nei calcoli. [choi_kraus.py](../universe/choi_kra
 
 Sono solo nei test, non in Lean:
 
-- che il blocco di due canali indipendenti su stati prodotto è C₁ ⊗ C₂, su un solo esempio: in Lean i teoremi sono enunciati per `kron C1 C2` con due blocchi qualunque;
 - che il flip di fase correlato non è un prodotto di canali. Sulla coppia di parole di `twin_phase` il suo blocco coincide con quello del canale prodotto, (3/5)|00⟩⟨01|, e il limite 9/25 lì non distingue i due casi;
 - che la lista letta dalla matrice di Choi ridà la mappa sui canali di due registri, e che la matrice di Choi di ρ ↦ ρ/2 + XρX è positiva senza conservare la traccia;
 - il valore esatto del costo di destra del certificato, (2D + δF)/κ, nella scrittura dal lato di C C†;
