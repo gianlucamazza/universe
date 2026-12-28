@@ -43,6 +43,7 @@ What the instances do not cover:
 - `RedundancyCount`, `BlockEffects`: one layout, `(2, 2, 1)` with amplitudes `(4/5, 3/5)`.
 - `JointScope`: added after this promotion; it holds exact counterexamples and has no certificate line or shared points. Python checks them independently in `tests/test_joint_scope.py`.
 - Fourteen modules added after `v2.0.0-rc.3` for issues #88–#92 have no certificate line, contract or shared point: `PrincipalMinors`, `PsdShrink`, `ParityReaders`, `RedundancySquares`, `MixedCut`, `FourSquares`, `CertificateCut`, `CollectiveFidelity`, `CollectiveCommuting`, `CollectiveCorrelated`, `CompletePositivity`, `CorrelatedRecords`, `ChannelOptimum`, `DirectionRisk`. They are built and audited with the rest of `Universe`, and each has its own Python tests. They are in the tagged `v2.0.0-rc.4`, whose certificate is that of `v2.0.0-rc.3`.
+- Three modules added after `v2.0.0-rc.4` for issue #90 likewise have no certificate line, contract or shared point: `WitnessBound`, `DiagonalWords`, `RankOne`. They are built and audited with the rest of `Universe`, each with its own Python tests, and are in no tagged candidate.
 - `AdaptiveGain`: the instance of `Universe.AdaptiveGain.adaptive_amplitude_samples` is stated in Lean for the pair `±3/5`; Python checks the closed risk of the scaled estimator and the value of the bound, not every strategy.
 
 ## 2. Reproducibility record

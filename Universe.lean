@@ -341,3 +341,6 @@ import Universe.CertificateCut
 import Universe.RedundancySquares
 import Universe.ParityReaders
 import Universe.MixedCut
+import Universe.WitnessBound
+import Universe.DiagonalWords
+import Universe.RankOne

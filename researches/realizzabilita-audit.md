@@ -61,6 +61,8 @@ Che cosa è dimostrato:
 | ogni dimensione: massimo non nullo se e solo se C†C = \|c\|² R²         | `Universe.VisibilityMaximum.polar_iff`                                             | nucleo     |
 | data R, t è raggiunto se e solo se è somma di due quadrati              | `Universe.VisibilityMaximum.criterion`                                             | nucleo     |
 | certificato finito: bersaglio, fattori e ottimo esatto                  | `Universe.VisibilityPolar.certified_optimum`                                       | nucleo     |
+| rango uno, ogni dimensione: estremo \|x\|²\|y\|² e criterio del massimo | `Universe.RankOne.cut`, `Universe.RankOne.maximum_iff`                             | nucleo     |
+| diagonali, ogni dimensione: taglio a n radici e criterio del massimo    | `Universe.DiagonalWords.cut`, `Universe.DiagonalWords.maximum_iff`                 | nucleo     |
 | t = (tr √(C†C))² è il massimo complesso e l'estremo superiore razionale | `Descent.complex_maximum`, `Descent.rational_supremum`                             | Mathlib    |
 | t è raggiunto se e solo se è somma di due quadrati razionali            | `Descent.criterion`, `Descent.maximum_iff`                                         | Mathlib    |
 | n dispari e C invertibile: basta t razionale                            | `Descent.odd_two_squares`, `Descent.odd_maximum_iff`                               | Mathlib    |
@@ -130,9 +132,9 @@ Nessuno scarto rende falso un enunciato. Le differenze di forma sono queste.
 4. `Universe.VisibilityMaximum.criterion` ha a sinistra «esiste una porta massima di
    valore t», più forte di «t è raggiunto» del punto 3 della stessa nota. L'ipotesi
    è t ≠ 0, non t > 0.
-5. I due controesempi generali della nota sul massimo, la somma diretta in dimensione
-   pari e la matrice 3×3 di rango uno, non sono in Lean, come la nota dice. Ora sono
-   controllati in Python. In Lean c'è l'esempio 2×2 invertibile
+5. Dei due controesempi generali della nota sul massimo, la matrice 3×3 di rango uno
+   è ora in Lean, `Universe.RankOne.three_quarters`; la somma diretta in dimensione
+   pari no, ed è controllata in Python. In Lean c'è anche l'esempio 2×2 invertibile
    `Universe.VisibilityOptimum.obstructed`.
 6. La [mappa dei risultati](recupero-sintesi.md) elenca ancora fra le domande aperte
    un criterio esatto dell'ottimo oltre le matrici diagonali. Il criterio esiste, in
@@ -169,21 +171,27 @@ manca.
 
 1. **Lagrange nel nucleo.** Chiuso: `Universe.FourSquares.lagrange`, senza Mathlib.
    Si veda la [nota sui quattro quadrati](quattro-quadrati.md).
-2. **Criterio generale senza Mathlib.** Nel nucleo mancano due passi: la discesa, cioè
-   che t razionale dia R su ℚ(i), e la densità in dimensione qualunque, che esiste
-   solo per due parole in `Universe.RationalCut.cut`. Il primo richiede anche di
-   enunciare t senza numeri reali.
+2. **Criterio generale senza Mathlib.** Aperto per una matrice qualunque. Nel nucleo
+   sono chiusi, con estremo superiore e criterio, il caso a due parole, il rango uno in
+   ogni dimensione (`Universe.RankOne.supremum_attained_iff`) e le matrici diagonali
+   in ogni dimensione (`Universe.DiagonalWords.maximum_iff`). Mancano la discesa, cioè
+   che t razionale dia R su ℚ(i), la densità per una matrice qualunque e l'enunciato
+   di t senza numeri reali; l'elenco è nella [nota sul massimo](massimo-razionale.md).
 3. **Completezza dei certificati del limite superiore.** Chiusa per due parole
-   accessibili: `Universe.CertificateCut.cut` dà fattorizzazioni razionali esplicite
-   di costo vicino a F + 2√D quanto si vuole, senza decomposizione LDL. Si veda la
-   [nota sulla completezza](completezza-certificati.md). Con più di due parole resta
-   aperta, e non è dimostrata in Lean l'esistenza dei fattori a partire da R positiva:
-   in Python li produce una decomposizione LDL.
-4. **Grandezza dei denominatori.** Non c'è nessun limite dimostrato sui denominatori
-   della porta, dei fattori o dei quattro quadrati. Per la porta e il certificato a
-   due parole la crescita è misurata, lineare nel numero di cifre richieste, nella
-   [stessa nota](completezza-certificati.md). Le ricerche di due quadrati sono
-   esaustive, con costo che cresce con numeratore per denominatore.
+   accessibili (`Universe.CertificateCut.cut`), per le matrici diagonali con un numero
+   qualsiasi di parole (`Universe.DiagonalWords.certificate_cut`,
+   `Universe.DiagonalWords.no_gap`) e per il rango uno. Si veda la
+   [nota sulla completezza](completezza-certificati.md). Per una matrice qualunque con
+   più di due parole resta aperta, e non è dimostrata in Lean l'esistenza dei fattori a
+   partire da R positiva: in Python li produce una decomposizione LDL.
+4. **Grandezza dei denominatori.** Per due parole c'è un limite dimostrato: un
+   certificato a distanza 2/N dall'estremo con interi sotto 137 g⁴ H⁴ N²
+   (`Universe.WitnessBound.small_certificate`) e una porta con interi sotto
+   504 · 252³ · H¹⁴ N⁸ (`Universe.WitnessBound.small_gate`), nella
+   [stessa nota](completezza-certificati.md). Sono limiti superiori per una
+   costruzione; non c'è nessun limite inferiore, nessun limite per i fattori di R né
+   per i quattro quadrati. Le ricerche di due quadrati sono esaustive, con costo che
+   cresce con numeratore per denominatore.
 5. **Estrazione automatica di R e t** da una matrice qualunque: non implementata.
 6. **Altri campi di coefficienti.** Solo dopo i punti precedenti; in Lean la discesa
    è già per un sottocampo qualunque, il criterio no.
