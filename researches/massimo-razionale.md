@@ -207,3 +207,6 @@ Besicovitch (1940) e Mordell (1953) sui radicali, citati nella
 Il lemma matriciale ne è una generalizzazione naturale e potrebbe essere noto. Una breve
 ricerca non ha trovato il criterio aritmetico, ma non è una revisione della
 letteratura e non stabilisce originalità.
+
+Follow-up: [formal classifier contracts](formal-attainment-contracts.md)
+connect the PSD enclosure and denominator lattice to nonattainment.
