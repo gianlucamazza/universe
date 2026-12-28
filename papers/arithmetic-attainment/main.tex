@@ -376,9 +376,9 @@ and not only in the field. An integral version of the criterion is open.
 
 \section{Exact special cases and certificates}\label{sec:certificates}
 
-The criterion above does not by itself establish the existence of exact
-finite rational upper certificates in arbitrary rank. We distinguish that
-question from unitary attainment.
+The criterion above concerns unitary attainment, which is distinct from
+the existence of rational upper certificates. General certificate completeness
+follows by a separate density argument given below.
 
 \begin{corollary}[Diagonal criterion]\label{cor:diagonal}
 Let $C=\operatorname{diag}(c_1,\ldots,c_n)$ over $\Q(i)$ and choose an index
@@ -467,9 +467,44 @@ named Lean theorem: it follows because every cost is a rational number that
 bounds every gain, so a minimum cost would equal the irrational common
 value.
 
-Completeness is also proved in the core for all $2\times2$ matrices. It
-remains open for matrices with three or more accessible words that are
-neither diagonal nor of rank one.
+Completeness is also proved in the core for all $2\times2$ matrices.
+For arbitrary rank, the following argument was prompted by the independent
+AI audit of 28 December 2026. The complex factorization formula for the
+nuclear norm is classical (see, e.g., \cite{RechtRe}): the point here is
+its restriction to rational factors and weights.
+
+\begin{proposition}[Rational upper certificates]
+For every $C\in M_n(\Q(i))$, the infimum of rational certificate costs equals
+$t(C)$. If $t(C)\in\Q$, a certificate of cost exactly $t(C)$ exists, whether
+or not a maximizing rational unitary exists.
+\end{proposition}
+\begin{proof}
+The case $C=0$ is immediate. Write a compact SVD $C=U\Sigma V^\dagger$ of
+rank $r$, and choose a Gaussian-rational basis matrix $P$ of $\operatorname{im} C^\dagger$.
+The optimal complex right factor $Y_0=V\Sigma^{1/2}$ satisfies $Y_0=PM_0$
+for an invertible complex $r\times r$ matrix $M_0$. Approximate $M_0$ by
+invertible Gaussian-rational matrices $M$. Set $Y=PM$ and
+$X=CY(Y^\dagger Y)^{-1}$. These factors are rational and $XY^\dagger=C$,
+because $Y(Y^\dagger Y)^{-1}Y^\dagger$ projects onto $(\ker C)^\perp$.
+By continuity, their unit-weight costs tend to
+$\|U\Sigma^{1/2}\|_F^2\|V\Sigma^{1/2}\|_F^2=t(C)$.
+Every cost is an upper bound, proving the infimum statement.
+
+For exact rational $t>0$, Corollary~\ref{cor:root} gives the rational positive
+trace-one matrix $R=\sqrt{C^\dagger C}/\sqrt{t}$. The rational LDL decomposition
+writes $R=\sum_j w_jv_jv_j^\dagger$ with positive rational weights and
+$v_j$ in its image. Let $P_0$ be the rational orthogonal projector onto $\ker R$
+(obtained from a rational basis of that kernel), and put $K=C(R+P_0)^{-1}$.
+Since $\ker R=\ker C$, we have $KR=C$, and on $\operatorname{im}R$ the map $K$
+satisfies $\|Kv\|^2=t\|v\|^2$, by $C^\dagger C=tR^2$. The terms
+$x_j=Kv_j$, $y_j=v_j$ have costs whose two factors are $t\tr R=t$ and
+$\tr R=1$, respectively. This proves exact equality without a rational
+unitary. For $t=0$ use the zero decomposition.
+\end{proof}
+
+The general-rank proof above is a mathematical argument; the formalization
+tables below concern the pinned historical snapshot, not any later proof
+or implementation.
 
 \section{Formalization}\label{sec:lean}
 
@@ -591,16 +626,36 @@ the assertion that $W$ is also a maximum over $\U(n)$.
   theorem.
   A related question for circuits, the optimal approximation of single-qubit $z$-rotations by ancilla-free
   Clifford+$T$ circuits, is treated by Ross and Selinger~\cite{RossSelinger}.
-  \item Are the certificates of Section~\ref{sec:certificates} complete for matrices with three or more
-  accessible words that are neither diagonal nor of rank one?
+  \item What effective bit-size and running-time bounds hold for rational certificates in arbitrary rank?
   \item What replaces the criterion when $U$ is restricted to a subgroup, such as tensor products of
   smaller unitaries?
 \end{enumerate}
+
+\paragraph{Phase and scope.} The two-square condition arises from allowing
+an arbitrary global phase through $|\tr(UC)|$. For the different objective
+$\operatorname{Re}\tr(UC)$, the optimal value is $\tr H$ itself, and exact
+attainment over $\Q(i)$ is equivalent to $\tr H\in\Q$ by the descent lemma
+and Gram alignment. The modulus can enable additional exact optima; neither
+criterion transfers directly to finite-precision arithmetic, bounded
+codebooks, real embedding alignment, or compiler transforms. No industrial
+benefit has been demonstrated. The exact-synthesis application to an
+appropriate coefficient field is a necessary-condition question, not a
+sufficiency statement about a gate-set ring.
+
+\paragraph{Review status.} Both the prior-art search and the independent
+adversarial audit were performed by AI systems. The absence of a located
+precedent does not establish priority, and proof length alone does not establish
+whether a result is known or significant. Specialist human review is pending.
 
 \subsection*{Use of AI tools}
 AI assistants were used in problem exploration, proof development, drafting and manuscript revision.
 
 \begin{thebibliography}{99}
+
+\bibitem{RechtRe}
+B. Recht and C. R\'e, \emph{Parallel Stochastic Gradient Algorithms for
+Large-Scale Matrix Completion}, revised March 2013, equation (2),
+\url{https://people.eecs.berkeley.edu/~brecht/papers/11.Rec.Re.IPGM.pdf}.
 
 \bibitem{AmyGlaudellRoss}
 M. Amy, A.~N. Glaudell and N.~J. Ross, \emph{Number-theoretic characterizations of some restricted Clifford+$T$ circuits}, Quantum \textbf{4} (2020), 252. \href{https://arxiv.org/abs/1908.06076}{arXiv:1908.06076}.

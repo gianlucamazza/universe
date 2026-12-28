@@ -1,6 +1,6 @@
 # Arithmetic attainment of the trace-norm bound over Gaussian rational unitaries
 
-Working manuscript for review, 28 December 2026.
+Working manuscript for review, 28 December 2026. Revised after the independent AI audit; the formalization tables retain the historical evidence snapshot. The [human review packet](reviewer-packet.md) is not yet a completed review.
 
 - [LaTeX source](main.tex); [compiled PDF](main.pdf).
 - [Existing literature review](prior-art.md). The additional Miatto citation
