@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{proposition}{Proposition}
+\title{Recovery, Objectivity and Phase Identifiability\\
+\large A verified finite rational framework for branch records}
+\author{Gianluca Mazza\\Independent research, Universe project}
+\date{28 December 2026 --- working draft}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\maketitle
+\begin{abstract}
+We organize the Universe 2.0 finite model around three distinct
+operational questions: recovery of coherence through accessible gates,
+the presence of locally readable records, and discrimination of
+unknown phases. For equal branch priors a compatible inaccessible
+record bounds squared visibility by one minus its triangular
+information. A specified decoder of error $e$ consequently bounds
+visibility by $4e(1-e)$. In the fixed-gain fresh-copy adaptive
+quadrature model this gives a necessary sample inequality. Exact
+examples of copied and parity-encoded records rule out an
+unconditional identification of joint information with redundancy;
+zero or unknown gain rules out unconditional phase identifiability.
+We map the restricted statements to Lean declarations, distinguish
+rational gate attainment from complex suprema, and record the
+boundary of computational and certificate evidence.
+\end{abstract}
+
+\section{Operational model}
+Use two normalized pure apparatus branches $u,v$ over finite
+accessible and inaccessible spaces $A,B$. The controlled unitary $U$
+acts only on $A$; the fixed gain is
+\[
+g=\langle u,(U\otimes 1_B)v\rangle,\qquad V^2=|g|^2.
+\]
+The two branches have equal prior probability. For the coherent
+superposition with unit phase $z$, its reduced control-qubit coherence
+is $zg/2$ (with the corresponding choice of off-diagonal entry).
+The exact rational kernel uses Gaussian rationals for amplitudes,
+gates and phases. Complex optimization is a separate mathematical
+comparison, not the domain of every executable gate.
+
+Define the cross matrix $C=\operatorname{Tr}_B(|v\rangle\langle u|)$.
+Then $g=\operatorname{tr}(UC)$. Nonzero recovery is possible precisely
+when $C\ne0$. Perfect branch alignment, meaning an accessible unitary
+maps $v$ to $u$ exactly, is possible precisely when the two hidden
+reduced states coincide. The formal theorem
+\texttt{Universe.\allowbreak{}Recoverability.\allowbreak{}levels} expresses these two statements
+over the rational model. They do not assert that a specified gate
+achieves either level. The complex maximum of $V^2$ is
+$\|C\|_1^2$ by the polar decomposition and trace-norm duality
+\cite{Watrous,Miatto}. Over Gaussian-rational gates the same value is
+the supremum; its attainment requires it to be a sum of two rational
+squares. The latter is a separate arithmetic statement formalized by
+\texttt{Descent.\allowbreak{}criterion}. Neither density nor a rational value alone
+gives a maximizing rational gate.
+
+\section{A conditional chain of inequalities}
+Let $P,Q$ be normalized, nonnegative laws on a common finite list of
+inaccessible record outcomes. In the following real-valued
+presentation the outcomes form a finite set. Put
+\[
+B=\sum_x\sqrt{P_xQ_x},\qquad
+I=\frac12\sum_x\frac{(P_x-Q_x)^2}{P_x+Q_x},
+\]
+with a zero contribution when the denominator vanishes. Let
+$G_x$ be compatible contributions, satisfying
+$|G_x|^2\le P_xQ_x$, and assume $g=\sum_xG_x$.
+For any deterministic branch decoder $d(x)\in\{0,1\}$, write
+$e=(P[d=1]+Q[d=0])/2$.
+
+\begin{proposition}
+Under these assumptions,
+\[
+(1-2e)^2\le I,\qquad
+V^2\le B^2\le 1-I\le4e(1-e).
+\]
+If $e\le\delta\le1/2$, then $V^2\le4\delta(1-\delta)$.
+\end{proposition}
+\begin{proof}
+With $s_x=1-2d(x)$, $\sum_xs_x(P_x-Q_x)=2(1-2e)$.
+Weighted Cauchy--Schwarz and $\sum_x(P_x+Q_x)=2$ give
+the first inequality. Also
+$1-I=2\sum_x P_xQ_x/(P_x+Q_x)$.
+Applying weighted Cauchy--Schwarz to the affinity gives
+$B^2\le2\sum_x P_xQ_x/(P_x+Q_x)$. The triangle inequality and
+compatibility imply $|g|\le B$. Combining and using the monotonicity
+of $4t(1-t)$ on $[0,1/2]$ proves the assertion.
+\end{proof}
+The first inequality and the combined visibility ceiling have
+rational formal counterparts \texttt{DecoderRobustness.\allowbreak{}decoder\_\allowbreak{}information},
+\texttt{decoder\_\allowbreak{}visibility} and \texttt{error\_\allowbreak{}ceiling}.
+The affinity formulation and its rational upper witnesses are
+treated in the repository's \texttt{JointReaders} and
+\texttt{ObserverInformation} modules. These are familiar types of
+distinguishability comparison \cite{Englert,Fuchs}; the chain does not
+constitute a new physical duality law.
+
+\subsection*{Consequence for phase discrimination}
+Fix two known Gaussian-rational unit phases $z,w$, a fixed compatible
+gain $g$, and $n$ fresh independent copies. A common adaptive strategy
+chooses one of the two quadratures (real or imaginary) based on prior
+outcomes and then guesses the phase. Let $\epsilon$ denote its
+equal-prior phase decision error. The repository theorem gives
+\[
+4(1-2\epsilon)^2
+ \le n\,V^2 |z-w|^2
+ \le n\,4\delta(1-\delta)|z-w|^2.
+\]
+The first inequality is the adaptive sampling bound; the second uses
+the decoder certificate. The formal end-to-end statements are
+\texttt{Universe.\allowbreak{}DecoderRobustness.\allowbreak{}decoder\_\allowbreak{}samples} and
+\texttt{decoder\_\allowbreak{}mixed\_\allowbreak{}samples}; in Lean their risk variable is
+$W=2\epsilon$. The latter covers finite mixtures of policies with
+hypothesis-independent weights. This is a necessary bound, not a
+protocol achieving it, and does not assert an upper bound on the
+number of required copies. It is not a collective-measurement theorem
+or a bound for arbitrarily correlated copies; the repository treats
+independent collective measurements separately in
+\texttt{Universe.\allowbreak{}CollectiveCopies.\allowbreak{}joint\_\allowbreak{}sharp}.
+
+\section{Why objectivity is a separate question}
+Let redundancy at error $\delta$ count disjoint fragments each
+permitting a branch decoder with error at most $\delta$.
+Consider three classical record bits. In a copied record the three
+bits all equal a latent label; in a parity record the bit pattern is
+uniform over the four strings having that label as parity. Under the
+first hypothesis the label probabilities are $(16/25,9/25)$ and under
+the second $(9/25,16/25)$. These joint laws have identical affinity
+$24/25$ and identical $I=49/625$ because each expands the same
+two-element law by hypothesis-independent disjoint supports.
+At threshold $\delta=9/25$ the first has three disjoint readable
+fragments, while any proper subset of the second is uniform under both
+hypotheses and has error $1/2$. Only the entire parity block can read:
+its redundancy is one. The formal model implements these examples
+with normalized branch amplitudes and proves them in
+\texttt{Universe.\allowbreak{}JointScope.\allowbreak{}copies\_\allowbreak{}parity\_\allowbreak{}redundancy}.
+A perfect single parity block (deterministic distinct labels) instead
+has zero gain and perfect joint decoding but no proper readable
+fragment, as proved in \texttt{perfect\_\allowbreak{}record\_\allowbreak{}inaccessible}.
+Thus nonrecoverability does not imply local objectivity, and equal
+joint information does not imply equal redundancy. These examples
+are consistent with prior distinctions between collective information
+and objective records \cite{Le,Riedel}.
+
+Phase identification has its own obstructions. If $g=0$, all phase
+hypotheses are identical in the control statistics. If $g$ is unknown
+and jointly varies with $z$, the same coherence product $gz$ can be
+generated by distinct phases; no measurement of that product can
+resolve them. The \texttt{JointScope} declarations
+\texttt{zero\_\allowbreak{}gain\_\allowbreak{}blind}, \texttt{vanishing\_\allowbreak{}gain},
+\texttt{same\_\allowbreak{}coherence\_\allowbreak{}blind} and \texttt{unknown\_\allowbreak{}gain\_\allowbreak{}blind}
+express restricted versions of these statements. Consequently a
+nonzero signal alone does not ensure uniform or nuisance-robust
+identifiability.
+
+\section{Evidence map and release boundary}
+The following are distinct kinds of evidence at the pinned
+\href{https://github.com/gianlucamazza/universe/tree/acc7d5b5a6d7116a116f0a5eb10b04c4e5e29756}{snapshot \texttt{acc7d5b5a6d7}}:
+\begin{itemize}
+\item General mathematical statements in the Lean source, including
+the \href{https://github.com/gianlucamazza/universe/blob/acc7d5b5a6d7116a116f0a5eb10b04c4e5e29756/Universe/Recoverability.lean}{recovery levels},
+\href{https://github.com/gianlucamazza/universe/blob/acc7d5b5a6d7116a116f0a5eb10b04c4e5e29756/Universe/DecoderRobustness.lean}{decoder chain},
+and \href{https://github.com/gianlucamazza/universe/blob/acc7d5b5a6d7116a116f0a5eb10b04c4e5e29756/Universe/JointScope.lean}{scope counterexamples}.
+\item Separate arithmetic results on exact recovery optima and
+special-case certificates, including \texttt{RankOne.\allowbreak{}certificate\_\allowbreak{}cut}
+and \texttt{DiagonalWords.\allowbreak{}maximum\_\allowbreak{}iff\_\allowbreak{}squares}. These do not solve the
+general noncommuting fragment certificate problem.
+\item Finite numerical regressions: the historical
+\href{https://github.com/gianlucamazza/universe/actions/runs/52281961222}{CI run 52281961222}
+passed five jobs, including 1,630 Python tests on each of Python
+3.11 and 3.14 and Lean theorem axiom audits for both packages.
+The independent checks accompanying this draft cover small rational
+laws and the exact copied/parity example. No proof of the Python
+implementation or formal verification of this manuscript is claimed.
+\item The maintained \texttt{papers/universe-2.\allowbreak{}md} documents the
+release-candidate 2.0 certificate boundary: RC4 reports 31 point
+claims, 82 research keys, 113 lines and 177 shared points, unchanged
+from RC3, with fourteen additional RC4 modules outside those points.
+This is historical release documentation, not a claim that main's
+later theorems have been added to the release certificate.
+\end{itemize}
+
+\section{Research agenda}
+The contribution is the precise rational model, witness-based
+optimization, scoped formal statements and comparable counterexamples.
+The established background includes visibility duality, trace norms,
+fidelity comparisons and quantum Darwinism. Originality of the
+arithmetic attainment criterion and the fixed-marginal affinity
+minimum deserves independent literature and mathematical review.
+The next steps are general certificate coverage, independently
+reproduced arithmetic verification, sharper statements for
+noncommuting fragments, and identifiability under stated nuisance
+constraints. The model neither proposes cosmological dynamics nor
+derives a universal law of objectivity, measurement or phase
+identification.
+
+\section*{Acknowledgements}
+AI assistance was used for drafting, searching literature and preparing
+regression checks. Mathematical ownership, review and submission
+decisions remain with the author. This is a working draft.
+
+\begin{thebibliography}{9}
+\bibitem{Englert} B.-G. Englert. Fringe visibility and which-way
+information: an inequality. \emph{Phys. Rev. Lett.} 77 (1996), 2154.
+\href{https://doi.org/10.1103/PhysRevLett.77.2154}{doi:10.1103/PhysRevLett.77.2154}.
+\bibitem{Fuchs} C. A. Fuchs and J. van de Graaf.
+Cryptographic distinguishability measures.
+\emph{IEEE Trans. Inf. Theory} 45 (1999), 1216--1227.
+\href{https://arxiv.org/abs/quant-ph/9712042}{arXiv:quant-ph/9712042}.
+\bibitem{Watrous} J. Watrous. \emph{The Theory of Quantum Information}.
+Cambridge University Press (2018).
+\href{https://johnwatrous.com/wp-content/uploads/TQI.pdf}{Online text}.
+\bibitem{Miatto} F. M. Miatto et al.
+The optimal bound of quantum erasure with limited means.
+\href{https://arxiv.org/abs/1410.2313}{arXiv:1410.2313} (2014).
+\bibitem{Le} T. P. Le and A. Olaya-Castro.
+Strong quantum Darwinism and strong independence are equivalent to
+spectrum broadcast structure.
+\href{https://arxiv.org/abs/1803.08936}{arXiv:1803.08936} (2018);
+see also \href{https://arxiv.org/abs/2101.10756}{reply (2021)}.
+\bibitem{Riedel} C. J. Riedel. Classical branch structure from spatial
+redundancy in a many-body wavefunction.
+\href{https://arxiv.org/abs/1608.05377}{arXiv:1608.05377} (2016).
+\end{thebibliography}
+\end{document}

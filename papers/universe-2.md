@@ -1,6 +1,14 @@
 # Universe 2.0: recovery, records and phase identification
 
-Research release candidate 2.0.0-rc.4, 25 December 2026. This note describes the
+Research release candidate 2.0.0-rc.4, 25 December 2026.
+
+For a standalone working manuscript with the scoped implication chain,
+counterexamples and an evidence map pinned to main on 28 December 2026,
+see [Recovery, Objectivity and Phase Identifiability](verified-framework/main.pdf)
+([LaTeX source](verified-framework/main.tex), [reproduction](verified-framework/README.md)).
+The historical RC4 certificate counts below are unchanged.
+
+ This note describes the
 mathematical model implemented in the repository, not a cosmology or a
 claim of new physical laws. Arithmetic in the kernel is exact over
 Gaussian rationals. A general Lean theorem is not a proof of Python
