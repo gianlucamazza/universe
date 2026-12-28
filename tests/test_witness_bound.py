@@ -147,12 +147,23 @@ def test_height_and_integer_form():
     )
 
 
-def test_reduced_fraction_is_no_larger():
-    # Mirror of Universe.WitnessBound.height_reduced.
+def test_height_against_an_independent_gcd():
+    # Mirror of Universe.WitnessBound.height_reduced: the height is that of
+    # the reduced fraction, with the gcd computed here by Euclid on plain
+    # integers.
+    def euclid(a, b):
+        while b:
+            a, b = b, a % b
+        return a
+
     rng = Random(3)
+    reducible = 0
     for _ in range(300):
         p, q = rng.randint(-500, 500), rng.randint(1, 500)
-        assert height(F(p, q)) <= max(abs(p), q)
+        d = euclid(abs(p), q)
+        reducible += d > 1
+        assert height(F(p, q)) == max(abs(p) // d, q // d) <= max(abs(p), q)
+    assert reducible > 50
 
 
 @pytest.mark.parametrize("m", ALL)

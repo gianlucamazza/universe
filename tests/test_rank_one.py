@@ -306,12 +306,51 @@ def test_exchange():
         exchange(a, (g(1), g()))
 
 
+def oracle_inner(x, w, y) -> Q:
+    """⟨x, W y⟩ = Σᵢ conj(xᵢ) (W y)ᵢ, on pairs of fractions."""
+    total = ZERO
+    for xi, row in zip(x, plain(w), strict=True):
+        image = ZERO
+        for entry, yj in zip(row, y, strict=True):
+            image = qadd(image, qmul(entry, q(yj)))
+        total = qadd(total, qmul(qconj(q(xi)), image))
+    return total
+
+
 def test_gain_is_the_inner_product():
+    """`gain(W, outer(x, y)) = ⟨x, W y⟩`, for the vectors that built the
+    matrix and for those returned by `factor`."""
     rng = Random(5)
+
+    def entry():
+        return g(
+            F(rng.randint(-4, 4), rng.randint(1, 3)),
+            F(rng.randint(-4, 4), rng.randint(1, 3)),
+        )
+
+    e1 = (g(1), g(), g())
+    gates = [
+        identity(3),
+        exchange(e1, (g(F(3, 5)), g(0, F(4, 5)), g())),
+        exchange(e1, (g(), g(F(5, 13)), g(0, F(-12, 13)))),
+        exchange((g(1, 1), g(0, 2), g(3)), (g(3), g(1, -1), g(2))),
+        # Not unitary: the identity is bilinear and needs no gate.
+        tuple(tuple(g(i + 1, j - i) for j in range(3)) for i in range(3)),
+    ]
+    distinct = set()
     for _ in range(20):
-        m = _random_rank_one(rng, 3)
-        w = exchange((g(1), g(), g()), (g(F(3, 5)), g(0, F(4, 5)), g()))
-        assert qnorm(q(gain(w, m))) == oracle_gain(w, m)
+        x = tuple(entry() for _ in range(3))
+        y = tuple(entry() for _ in range(3))
+        m = outer(x, y)
+        fx, fy = factor(m)
+        maximal = maximum_gate(m)
+        for w in gates + ([maximal] if maximal is not None else []):
+            value_ = q(gain(w, m))
+            assert value_ == oracle_inner(x, w, y)
+            assert value_ == oracle_inner(fx, w, fy)
+            assert qnorm(value_) == oracle_gain(w, m)
+            distinct.add(value_)
+    assert len(distinct) > 60
 
 
 def test_malformed_inputs():

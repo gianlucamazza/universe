@@ -489,7 +489,10 @@ spettrali e con effetti casuali, e decidono la validità degli effetti con
 l'eliminazione di [effects_dimension.py](../universe/effects_dimension.py),
 che il modulo non usa. Per la coppia senza decomposizione verificano che
 D³ = 2D, il guadagno contro quello dei due stati puri, e i certificati per
-cinque valori di c. [Il codice](../universe/spectral_cut.py) è esatto.
+cinque valori di c; il guadagno, calcolato dal prodotto delle matrici, ha
+quadrato minore di 2 su 568 proiettori razionali su rette e piani di vettori a
+entrate intere piccole e su quattrocento effetti casuali, il che non dimostra
+nulla sugli altri. [Il codice](../universe/spectral_cut.py) è esatto.
 
 Resta in prosa o non dimostrato:
 

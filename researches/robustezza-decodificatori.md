@@ -198,7 +198,9 @@ masse sbagliate dei lettori sommano almeno a 1 − W. Con due lettori, P sulla
 parola 00 e Q con massa W su 11 e (1−W)/2 su 01 e su 10, la parità sbaglia con
 massa W e i lettori sommano a 1 − W, sotto 1 + W; ma la parità non è ottima,
 perché decidere il primo ramo solo su 00 non sbaglia mai. Questo esempio è
-verificato dai test, per W = 1/2, e non è in Lean.
+verificato dai test parola per parola, per cinque valori di W; con Q di massa
+W su 1…1 e (1−W)/n su ciascuna parola con un solo zero lo è anche per quattro e
+sei lettori. Non è in Lean.
 
 Il limite con la parità ottima è raggiunto con errori uguali. La prima legge
 mette massa 1−λ sulla parola 0…0 e λ su 1…1 (`Universe.EvenReaders.lawP`); la
@@ -230,7 +232,11 @@ verificano la famiglia per n da 2 a 8 con l'errore di Bayes calcolato parola
 per parola; l'ostruzione è verificata per enumerazione su tutte le coppie di
 leggi con masse multiple di 1/4 su due lettori e tutte le polarità, dove il
 limite è raggiunto per ogni W della griglia, e su leggi casuali con la parità
-ottima fino a sei lettori. [Il codice](../universe/even_readers.py) è esatto.
+ottima fino a sei lettori. Che il minimo errore uguale sia quello della
+formula è verificato per enumerazione delle coppie di leggi invarianti per
+permutazione dei bit con la parità ottima, con masse delle classi multiple di
+1/12 su due lettori e di 1/6 su quattro: una ricerca finita, non una
+dimostrazione. [Il codice](../universe/even_readers.py) è esatto.
 Non si rivendica alcuna novità.
 
 ## Evidenze e anteriorità

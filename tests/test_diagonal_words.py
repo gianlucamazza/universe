@@ -195,10 +195,33 @@ def test_package_bracket_agrees_with_integer_oracle():
             lo, hi = dw.bracket(entries, 10**digits)
             olo, ohi = _oracle_bracket(norms, digits)
             assert lo == olo and hi <= ohi
-            assert dw.below(entries, lo - 1, 10**digits)
-            assert not dw.below(entries, lo, 10**digits)
-            assert dw.above(entries, hi + 1, 10**digits)
-            assert not dw.above(entries, hi, 10**digits)
+            n = 10**digits
+            step = F(1, 7 * n * n)
+            # `below` against the integer oracle, on both sides of its edge.
+            for q in (olo - 1, olo - step, olo, olo + step, ohi, ohi + 1):
+                assert dw.below(entries, q, n) == (q < olo)
+            # `above` is sound against the oracle: never at or under its
+            # lower edge, always beyond its upper edge.
+            assert not dw.above(entries, olo, n)
+            assert dw.above(entries, ohi + step, n) and dw.above(entries, ohi + 1, n)
+            if len(entries) != 3:
+                continue
+            # With three words the exact cut by squaring decides the truth:
+            # a witness below or above is never wrong.
+            a, b, c = norms
+            rng = Random(91 + digits)
+            width = ohi - olo
+            around = [olo + width * F(rng.randint(-40, 80), 40) for _ in range(40)]
+            fired = [0, 0]
+            for q in around:
+                truth = _oracle_below_three(a, b, c, q)
+                if dw.below(entries, q, n):
+                    assert truth
+                    fired[0] += 1
+                if dw.above(entries, q, n):
+                    assert not truth
+                    fired[1] += 1
+            assert min(fired) > 0
 
 
 def test_phase_cases():

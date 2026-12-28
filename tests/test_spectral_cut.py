@@ -20,7 +20,6 @@ from universe.spectral_cut import (
     AXES,
     E0,
     E1,
-    E2,
     MINUS,
     PLUS,
     RHO,
@@ -165,7 +164,10 @@ def test_spectral_cut(n):
         assert max(gains) == best
         for _ in range(6):
             assert resp(terms, random_effect(rng, n)) <= best
-        assert reachable(terms, best) and not reachable(terms, best + TINY)
+        # The cut against the largest gain of the enumeration above, not
+        # against `bound`: reached up to it and not beyond.
+        assert reachable(terms, max(gains))
+        assert not reachable(terms, max(gains) + TINY)
         assert reachable(terms, F(-7))
 
 
@@ -197,7 +199,9 @@ def test_commuting_corollary(n):
         assert is_orthogonal(terms)
         assert splits(mixed_cut.diag(p), mixed_cut.diag(q), terms)
         assert bound(terms) == mixed_cut.tv(p, q)
-        assert accept(terms, n) == mixed_cut.accept(p, q)
+        e = accept(terms, n)
+        assert e == mixed_cut.accept(p, q)
+        assert dim.is_effect(e) and matmul(e, e) == e
         for _ in range(4):
             e = random_effect(rng, n)
             assert resp(terms, e) == mixed_cut.gain_d(p, q, e)
@@ -234,7 +238,7 @@ def test_fragment_spectral_cut():
     assert is_orthogonal(terms) and splits(rho, sigma, terms)
     assert bound(terms) == 1
     e = accept(terms, 2)
-    assert dim.is_effect(e)
+    assert dim.is_effect(e) and matmul(e, e) == e
     assert mixed_cut.resp_u(e, hs) - mixed_cut.resp_v(e, hs) == 1
     rng = random.Random(8971)
     for _ in range(30):
@@ -255,7 +259,8 @@ def test_rational_point():
     for lam, u in ((F(2), PLUS), (F(-2), MINUS)):
         assert apply(subtract(rho, tau), u) == tuple(Gauss(lam) * z for z in u)
     e = accept(AXES, 3)
-    assert dim.is_effect(e) and gain(RHO, TAU, e) == 2
+    assert dim.is_effect(e) and matmul(e, e) == e
+    assert gain(RHO, TAU, e) == 2
     rng = random.Random(8981)
     for _ in range(40):
         assert gain(RHO, TAU, random_effect(rng, 3)) <= 2
@@ -310,7 +315,64 @@ def test_root_two_pair():
     # The trivial certificate is far: the mass of the first state.
     trivial = ens(RHO + [(-c, u) for c, u in SIGMA])
     assert splits(rho, sigma, trivial) and bound(trivial) == 4
-    assert E0 != E2
+
+
+def small_projectors():
+    """The rational projectors of dimension three onto the lines spanned by
+    the vectors with small integer or Gaussian integer entries, and onto
+    their orthogonal planes, with the two trivial ones."""
+    small = [Gauss(F(a), F(b)) for a in (-1, 0, 1) for b in (-1, 0, 1)]
+    vectors = set(product(small, repeat=3))
+    vectors |= {tuple(Gauss(F(a)) for a in v) for v in product(range(-3, 4), repeat=3)}
+    seen = {dim.zero(3), dim.identity(3)}
+    for v in sorted(vectors, key=lambda v: [(z.re, z.im) for z in v]):
+        if dim.norm(v) == 0:
+            continue
+        line = dim.scale(1 / dim.norm(v), dim.projector(v))
+        seen.add(line)
+        seen.add(dim.complement(line))
+    return seen
+
+
+def random_gram_effect(rng):
+    """``A† A`` over its trace: positive and at most the identity."""
+    a = tuple(random_vector(rng, 3) for _ in range(rng.randint(1, 3)))
+    gram = dim.zero(3)
+    for row in a:
+        gram = dim.add(gram, dim.projector(tuple(z.conj() for z in row)))
+    total = sum(gram[k][k].re for k in range(3))
+    return dim.scale(F(rng.randint(1, 8), 8) / total, gram)
+
+
+def test_root_two_is_not_reached():
+    """`Universe.SpectralCut.root_two_no_maximum` on a large exact family:
+    no rational effect gains the square root of two, and none gains more.
+    The gain is read off the product of the matrices."""
+    difference = subtract(op(RHO, 3), op(SIGMA, 3))
+
+    def matrix_gain(e):
+        product_ = matmul(difference, e)
+        total = product_[0][0] + product_[1][1] + product_[2][2]
+        assert total.im == 0
+        return total.re
+
+    projectors = small_projectors()
+    assert len(projectors) == 568
+    largest = F(0)
+    for e in projectors:
+        assert matmul(e, e) == e and dim.is_hermitian(e)
+        g = matrix_gain(e)
+        assert g * g < 2
+        largest = max(largest, g)
+    # The family comes close: the projector onto (2, 1, 0) gains 7/5.
+    assert largest == F(7, 5)
+    rng = random.Random(8995)
+    for k in range(400):
+        e = random_gram_effect(rng) if k % 2 else random_effect(rng, 3)
+        assert dim.is_effect(e)
+        g = matrix_gain(e)
+        assert g == gain(RHO, SIGMA, e)
+        assert g * g < 2
 
 
 def test_invalid_input():

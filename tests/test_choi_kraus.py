@@ -2,6 +2,7 @@
 
 import random
 from fractions import Fraction as F
+from itertools import product
 
 import pytest
 
@@ -114,10 +115,83 @@ def test_factor_handles_zero_pivots():
     assert len(factor(ones)) == 1 and spread(factor(ones), 3) == ones
 
 
+def _form(m, v):
+    """re⟨v, M v⟩, entrata per entrata su coppie di razionali."""
+    total = F(0)
+    for r, row in enumerate(m):
+        for c, z in enumerate(row):
+            # re(conj(v_r) · z · v_c)
+            a, b = v[r]
+            x = z.re * v[c][0] - z.im * v[c][1]
+            y = z.re * v[c][1] + z.im * v[c][0]
+            total += a * x + b * y
+    return total
+
+
+_UNITS = [(F(0), F(0)), (F(1), F(0)), (F(-1), F(0)), (F(0), F(1)), (F(0), F(-1))]
+
+
+def _negative_by_search(m):
+    """Un vettore con entrate in {0, ±1, ±i} e forma negativa, se c'è. La
+    prima entrata non nulla è 1: la forma non vede una fase comune."""
+    for v in product(_UNITS, repeat=len(m)):
+        first = next((z for z in v if z != _UNITS[0]), None)
+        if first == _UNITS[1] and _form(m, v) < 0:
+            return v
+    return None
+
+
+def _negative_by_congruence(m):
+    """Un vettore con forma negativa per una hermitiana non positiva, o
+    `None` se è positiva. Tiene una base b con R = b† M b e la rende
+    diagonale un passo alla volta; il vettore viene dalla base, e la sua
+    forma è poi ricalcolata su M da `_form`."""
+    n = len(m)
+    zero, one = (F(0), F(0)), (F(1), F(0))
+
+    def mul(s, t):
+        return (s[0] * t[0] - s[1] * t[1], s[0] * t[1] + s[1] * t[0])
+
+    def axpy(k, u, w):  # w + k u
+        return tuple(
+            (b[0] + mul(k, a)[0], b[1] + mul(k, a)[1])
+            for a, b in zip(u, w, strict=True)
+        )
+
+    def entry(u, w):  # ⟨u, M w⟩
+        total = zero
+        for r in range(n):
+            for c in range(n):
+                z = mul((u[r][0], -u[r][1]), mul((m[r][c].re, m[r][c].im), w[c]))
+                total = (total[0] + z[0], total[1] + z[1])
+        return total
+
+    base = [tuple(one if i == k else zero for i in range(n)) for k in range(n)]
+    for k in range(n):
+        pivot = entry(base[k], base[k])[0]
+        if pivot < 0:
+            return base[k]
+        for r in range(k + 1, n):
+            a = entry(base[r], base[k])  # ⟨b_r, M b_k⟩
+            if a == zero:
+                continue
+            if pivot == 0:
+                # ⟨b_r + λ b_k, M (b_r + λ b_k)⟩ = d + 2 re(λ a), λ = −(|d|+1)/a.
+                d = entry(base[r], base[r])[0]
+                size = a[0] * a[0] + a[1] * a[1]
+                lam = (-(abs(d) + 1) * a[0] / size, (abs(d) + 1) * a[1] / size)
+                return axpy(lam, base[k], base[r])
+            # b_r ← b_r − (⟨b_k, M b_r⟩ / pivot) b_k
+            base[r] = axpy((-a[0] / pivot, a[1] / pivot), base[k], base[r])
+    return None
+
+
 def test_factor_agrees_with_the_psd_decision():
-    """Oracolo indipendente: `is_psd` non costruisce i termini."""
+    """`is_psd` non costruisce i termini ma usa la stessa eliminazione:
+    l'accettazione è confermata dalla ricomposizione, il rifiuto da un
+    vettore razionale esplicito con forma quadratica negativa."""
     rng = random.Random(7)
-    accepted = rejected = 0
+    accepted = rejected = searched = 0
     for _ in range(300):
         n = rng.randint(1, 4)
         raw = _matrix(rng, n)
@@ -134,11 +208,23 @@ def test_factor_agrees_with_the_psd_decision():
             terms = factor(m)
         except ValueError:
             assert not is_psd(m)
+            # Due vie al vettore; la forma è ricalcolata su M in entrambe.
+            v = _negative_by_search(m)
+            searched += v is not None
+            assert v is None or _form(m, v) < 0
+            u = _negative_by_congruence(m)
+            assert u is not None and _form(m, u) < 0
             rejected += 1
         else:
             assert is_psd(m) and spread(terms, n) == m
+            # Nessun vettore negativo, né piccolo né dalla congruenza.
+            assert _negative_by_congruence(m) is None
+            if n <= 3:
+                assert _negative_by_search(m) is None
             accepted += 1
     assert accepted > 20 and rejected > 20
+    # I vettori piccoli non bastano sempre: alcuni rifiuti chiedono la congruenza.
+    assert 20 < searched < rejected
 
 
 def test_factor_rejects_what_is_not_positive():
@@ -148,6 +234,17 @@ def test_factor_rejects_what_is_not_positive():
         factor(((g(-1), g(0)), (g(0), g(1))))
     with pytest.raises(ValueError):  # pivot nullo, colonna non nulla
         factor(((g(0), g(1)), (g(1), g(0))))
+    # I due rifiuti per positività, ciascuno con il suo vettore negativo.
+    negative = ((g(-1), g(0)), (g(0), g(1)))
+    assert _form(negative, ((F(1), F(0)), (F(0), F(0)))) == -1
+    swap = ((g(0), g(1)), (g(1), g(0)))
+    assert _form(swap, ((F(1), F(0)), (F(-1), F(0)))) == -2
+    # Il pivot nullo non si vede sulla diagonale: serve la congruenza.
+    hidden = ((g(0), g(0, 1), g(0)), (g(0, -1), g(5), g(0)), (g(0), g(0), g(1)))
+    with pytest.raises(ValueError):
+        factor(hidden)
+    v = _negative_by_congruence(hidden)
+    assert v is not None and _form(hidden, v) < 0
     with pytest.raises(ValueError):  # determinante negativo
         factor(((g(1), g(2)), (g(2), g(1))))
     with pytest.raises(ValueError):  # non quadrata
