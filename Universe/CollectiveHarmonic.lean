@@ -20,14 +20,15 @@ la media armonica di `1 − A` e `1 − B`, che sta sotto la media geometrica.
   `(1 − T) · 4 (1 − W)² ≤ n (1 + T) |a − b|²` (`mixed_samples`).
 * Copie indipendenti con coerenze diverse `(a_i, b_i)` e moltiplicatori
   `λ_i`: `(1 − W)² ≤ 1 − ∏ f_i ≤ Σ (1 − f_i)` (`joint_independent`,
-  `independent_samples`).
+  `independent_samples_admissible`). L'infedeltà di una copia ammissibile
+  non è negativa (`infidelity_nonneg`).
 -/
 import Universe.CollectiveTightness
 
 namespace Universe.CollectiveHarmonic
 
 open Universe.Ring Universe.FiniteIdentifiability
-open Universe.JointReaders (sq_nonneg)
+open Universe.JointReaders (sq_nonneg le_of_sq)
 open Universe.LocalRecovery (normSq normSq_nonneg)
 open Universe.CollectiveMeasurements (psd2)
 open Universe.AdaptivePhase (survival)
@@ -530,6 +531,39 @@ theorem independent_samples (L : List Copy) (hL : ∀ p ∈ L, Admissible p)
   have a := joint_independent L hL E hE
   have b := fidL_linear L hL k0
   grind
+
+private theorem nonneg_algebra (p q c D l : Rat) (p0 : 0 ≤ p) (q0 : 0 ≤ q) (D0 : 0 ≤ D)
+    (hl : l * l * p ≤ q) (e : 2 * c = D + p + q) : l * p ≤ c := by
+  refine le_of_sq (by grind) ?_
+  have h1 := Rat.mul_nonneg (show 0 ≤ q - l * l * p by grind) p0
+  have h2 := sq_nonneg (p - q)
+  have h3 := Rat.mul_nonneg (show 0 ≤ 2 * c - (p + q) by grind)
+    (show 0 ≤ 2 * c + (p + q) by grind)
+  grind
+
+/-- L'infedeltà certificata non è negativa: con `p = 1 − |a|²`, `q = 1 − |b|²`
+e `c = 1 − Re(conj a · b)` si ha `2 c = |a − b|² + p + q`, quindi
+`c² ≥ p q ≥ (λ p)²`. Il segno di `λ` non serve. -/
+theorem infidelity_nonneg (a b : Gauss) (l : Rat) (ha : normSq a ≤ 1) (hb : normSq b ≤ 1)
+    (hl : l * l * (1 - normSq a) ≤ 1 - normSq b) : 0 ≤ infidelity a b l := by
+  have key := nonneg_algebra (1 - normSq a) (1 - normSq b) (1 - (a.conj * b).re)
+    (normSq (a - b)) l (by grind) (by grind) (normSq_nonneg _) hl
+    (by simp [normSq, Gauss.conj]; grind)
+  simp only [infidelity, Rat.div_def]
+  exact Rat.mul_nonneg (by grind) (by decide +kernel)
+
+theorem admissible_nonneg (p : Copy) (h : Admissible p) : 0 ≤ infidelity p.1 p.2.1 p.2.2 :=
+  infidelity_nonneg p.1 p.2.1 p.2.2 h.1 h.2.1 h.2.2.2
+
+/-- `1 − ∏ (1 − k_i) ≤ Σ k_i` per copie ammissibili, senza altre ipotesi. -/
+theorem fidL_linear_admissible (L : List Copy) (h : ∀ p ∈ L, Admissible p) :
+    1 - infL L ≤ fidL L :=
+  fidL_linear L h fun p hp => admissible_nonneg p (h p hp)
+
+/-- Forma lineare `(1 − W)² ≤ Σ k_i` per copie ammissibili, senza altre ipotesi. -/
+theorem independent_samples_admissible (L : List Copy) (hL : ∀ p ∈ L, Admissible p) (E : Op)
+    (hE : Effect L.length E) : (1 - errorL L E) * (1 - errorL L E) ≤ infL L :=
+  independent_samples L hL (fun p hp => admissible_nonneg p (hL p hp)) E hE
 
 /-- La copia `(a, b)` con il moltiplicatore armonico. -/
 def harmonicCopy (a b : Gauss) : Copy := (a, b, harmonic a b)
