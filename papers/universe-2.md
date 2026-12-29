@@ -1,5 +1,7 @@
 # Universe 2.0: recovery, records and phase identification
 
+[Guida in italiano con esempi e prove brevi](guida.md)
+
 Research release candidate 2.0.0-rc.5, 28 December 2026.
 
 For a standalone working manuscript with the scoped implication chain,
@@ -37,6 +39,15 @@ nonzero recovered signal and the existence of perfect recovery in the
 same representation. A nonzero cross matrix is the first condition;
 equality of the hidden reduced states gives the second. These are
 distinct levels.
+
+**All finite dimensions.** An accessible word is a basis configuration.
+For k unrestricted accessible qubits there are 2ᵏ such words. Put C = Gᵀ
+to write the gain as tr(UC). The complex optimum t = (tr √(C†C))²
+is also the supremum for gates over ℚ(i). A maximum exists over ℚ(i)
+exactly when t = x² + y² for rational x and y, even at deficient rank.
+See [Descent.maximum_iff](../descent/Descent/Criterion.lean).
+A nonzero signal, perfect recovery and attainment of the best available
+gain answer three separate questions.
 
 For two accessible words, let G be the 2×2 cross matrix, F the sum of
 the squared moduli of its entries, and D = |det G|². The real supremum
@@ -143,6 +154,13 @@ calibrations from dynamics or select a unique experimental outcome.
 The third candidate has the theorem in any dimension, with n²
 calibrations (`Universe.EffectsDimension.unique`). The necessity of all n² values concerns arbitrary additive responses, not normalized positive states: the latter have trace one and therefore one fewer independent linear parameter. The general rational positivity converse, the normalized state criterion, and sufficiency of n² − 1 grid calibrations given normalization are formalized in `Universe.EffectsState`. It also proves that n² − 1 is exact for normalized states (`Universe.StateMinimality.minimal_count`) and that the elimination decides positivity (`Universe.PsdDecision.psd_iff`); the Python function is tested against it, not formally linked.
 
+**Mixed states.** For a difference of states with a rational spectral
+decomposition into nonzero pairwise orthogonal vectors, the projector
+onto the nonnegative part attains the sum of positive eigenvalues.
+This also covers noncommuting states satisfying that hypothesis.
+Without such a decomposition the module supplies bounds from witnesses.
+See [Universe.SpectralCut.spectral_maximum](../Universe/SpectralCut.lean).
+
 ## 6. Prior art and scope of contribution
 
 - Englert (1996), [Fringe Visibility and Which-Way Information](https://doi.org/10.1103/PhysRevLett.77.2154): visibility versus path distinguishability precedes this project.
@@ -172,25 +190,19 @@ note. No experimental validation or new law of physics is claimed.
 
 ## 7. Executable evidence and release boundary
 
-At the second candidate, `v2.0.0-rc.2`, the research certificate had sixteen point claims,
-40 research keys, and 98 total lines, and the exact Python–Lean point table
-had 135 entries. The third candidate, `v2.0.0-rc.3`, adds fifteen
-point claims and 42 keys, one claim for each post-candidate module: 31 point
-claims, 82 research keys, 113 lines and 177 points. Each added claim is a
-checked instance, not a new general proof; the general theorem behind it has
-an explicit type contract. The table of claims, theorems, contracts, keys and
-tests is in [the release gates](../plans/release-2.0-gates.md).
-Six of the point claims, with type contracts and perturbation tests, are in
-[PR #58](https://github.com/gianlucamazza/universe/pull/58). The six after
-them cover two and three unequal readers, Shapley contributions, the
-unknown gain, noise channels and qutrit effects.
-All previously printed keys are retained. The fourth candidate, `v2.0.0-rc.4`,
-has the same certificate and the same points as the third: the fourteen Lean
-modules it adds have no certificate line, contract or shared point. The fifth
-candidate, `v2.0.0-rc.5`, has 137 lines and 201 points: one checked instance
-for each of those fourteen modules and for each of the ten modules added after
-the fourth, listed in [the release gates](../plans/release-2.0-gates.md). All
-previously printed lines and keys are retained.
+| Snapshot    | Certificate lines | Shared points | Change in coverage                                        |
+| ----------- | ----------------: | ------------: | --------------------------------------------------------- |
+| v2.0.0-rc.2 |                98 |           135 | 16 research instances, 40 research keys                   |
+| v2.0.0-rc.3 |               113 |           177 | 15 more instances, 42 more keys                           |
+| v2.0.0-rc.4 |               113 |           177 | 14 new modules outside the certificate                    |
+| v2.0.0-rc.5 |               137 |           201 | One instance per RC4 module and per 10 additional modules |
+
+A line records a checked instance. A key identifies a value compared
+across implementations. Neither counts general proofs. For the mapping
+to type contracts and tests see [release gates](../plans/release-2.0-gates.md)
+and [PR #58](https://github.com/gianlucamazza/universe/pull/58).
+Keep historical rows fixed. At each candidate add a row and compare the
+certificate and point counts with that tag before updating the release note.
 
 Run `./check-pythons.sh` (Python 3.11 and 3.14), the pinned Lean
 toolchain, `lake env lean Audit.lean`, and `lake exe points | diff - points.txt`. The audit checks the transitive axioms of every theorem declaration rooted at the Universe namespace. Lean's standard
@@ -218,6 +230,6 @@ The fourth candidate adds the principal-minor criterion in any dimension
 (`Universe.PrincipalMinors.psd_iff_minors`), the threshold cut for commuting
 mixed states (`Universe.MixedCut.diagonal_cut`) and the modules listed in
 [the release gates](../plans/release-2.0-gates.md). The threshold cut for
-noncommuting mixed states above dimension two, the review of the
+general noncommuting mixed states above dimension two without the rational spectral hypothesis, the review of the
 latest certificate promotion and an independent external review of novelty
 remain open.
