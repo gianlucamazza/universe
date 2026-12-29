@@ -210,3 +210,5 @@ letteratura e non stabilisce originalità.
 
 Follow-up: [formal classifier contracts](formal-attainment-contracts.md)
 connect the PSD enclosure and denominator lattice to nonattainment.
+
+Il [criterio di discesa spettrale](spectral-descent.md) spiega quando la somma degli autovalori superiori determina il campo del proiettore.
