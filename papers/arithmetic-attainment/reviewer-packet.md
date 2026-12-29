@@ -4,6 +4,8 @@
 prior-art and adversarial reviews so far were AI-assisted. The repository and
 manuscript are working research, not a claim of discovery or priority.
 
+Use the [review cover sheet](../../plans/release-2.0-review.md) for the candidate SHA and report. Check the [manuscript](main.pdf), [formalization boundaries](README.md) and [strict-threshold proof](../../descent/Descent/CertificateCompleteness.lean). Run `python3 check_examples.py` from this directory. Return conflicts, verdicts per claim, references, counterexamples, required changes and any unexamined items.
+
 ## Two-page review target
 
 Let `F` be a subfield of the complex numbers, and let `B` be a positive

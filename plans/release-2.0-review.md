@@ -1,0 +1,66 @@
+# Review and reproduction of the next Universe 2.0 candidate
+
+**No frozen RC6, no external reports, no release approval.** The [scope proposal](release-2.0-scope.md) identifies which claims to check. [Issue #94](https://github.com/gianlucamazza/universe/issues/94) remains open. Use this record alongside the [release gates](release-2.0-gates.md).
+
+## Evidence register
+
+| Gate                                                                          | State           | Evidence still needed                                                     |
+| ----------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------- |
+| Internal promotion                                                            | Pending         | Review of instance, type, keys and perturbation for each promoted row     |
+| Scope #89–#93                                                                 | Proposed        | Maintainer decision for each retained, withdrawn or deferred item         |
+| [Arithmetic attainment](../papers/arithmetic-attainment/reviewer-packet.md)   | Draft, not sent | Algebra specialist's report and disposition                               |
+| [Minimum joint affinity](../papers/minimum-joint-affinity/reviewer-packet.md) | Draft, not sent | Probability specialist's report and disposition                           |
+| [Recovery and objectivity](../papers/recovery-objectivity/reviewer-packet.md) | Draft, not sent | Quantum information specialist's report and disposition                   |
+| Independent reproduction                                                      | Missing         | Outside operator's clean checkout, logs and signed or attributable report |
+| Hosted checks                                                                 | Pending         | Workflow URL and result on the final revision                             |
+| Stable promotion                                                              | Blocked         | Approved dedicated release PR and final verification                      |
+
+## Freeze and dispatch
+
+1. Reconcile the [milestones](universe-2.md) with the accepted scope. Review the [certificate index](release-2.0-scope.md) and each post-RC5 addition. Resolve any incorrect claim or remove it from the candidate. Keep the 137 labels, CLI output and 201 exact values covered by the RC5 fixtures.
+2. Select the reviewed commit. Record its full SHA, tree, toolchain and Mathlib revision. Ensure the commit is accessible to the reviewer. Do not silently substitute the tip of a branch, a manuscript's historical snapshot or the RC5 tag.
+3. Attach this cover sheet to each request. Fill in candidate SHA, tree, manuscript path, review date, reviewer expertise and conflicts, applicable issue items and the exact comparison material. Include the TSV, manuscript, source, examples, cited statements and scope limitations. Select recipients and obtain authorization before sending.
+4. Record sent and accepted dates separately. For each returned report record author, date, revision, report reference, affected claim and severity, requested correction, response, fix SHA, recheck and closure. Obtain permission before publishing personal details or correspondence. An unanswered request, internal audit or automated pass leaves the gate open.
+5. For each included claim require a competent human assessment and disposition of substantive objections. Reopen affected reviews after a material change. Preserve failed attempts and withdrawn claims in the register.
+
+## Instructions to the independent reproducer
+
+Use a machine and clone under your control. Install Git, Python 3.11 or later, uv, the pinned Lean toolchain through elan, and Node with npm. The verifier uses Python 3.11 and 3.14 and Prettier 3.8.1. Allow network access for dependencies. Run from a fresh directory, replacing the placeholder with the full SHA supplied in the cover sheet.
+
+```bash
+set -euo pipefail
+sha='<full candidate SHA>'
+git clone https://github.com/gianlucamazza/universe.git
+cd universe
+git checkout --detach "$sha"
+test "$(git rev-parse HEAD)" = "$sha"
+test -z "$(git status --porcelain)"
+git rev-parse HEAD 'HEAD^{tree}'
+uname -sm
+git --version
+uv --version
+node --version
+npm --version
+lake --version
+lean --version
+python3 - <<'PY'
+import json
+from pathlib import Path
+packages = json.loads(Path("descent/lake-manifest.json").read_text())["packages"]
+print(next(p["rev"] for p in packages if p["name"] == "mathlib"))
+PY
+./verify.sh "$sha"
+cat ".verify/$sha.md"
+python3 -m universe.certificate.evidence > ".verify/$sha.tsv"
+for paper in papers/*/check_examples.py; do
+  (cd "$(dirname "$paper")" && python3 check_examples.py)
+done
+```
+
+Record the host OS and versions above. Return the report, TSV and the three stage logs under `.verify/<sha>.logs/` after checking them for private information. Include the example results, any cache reuse, network retries, local deviations and first failing command. If verification stops, return the partial evidence and error. The report covers clean committed sources only.
+
+Both Python stages must pass lint, formatting, types, the complete tests, CLI, Lean build with warnings fatal, axiom audit, exact points and PSD comparisons. Require the separate Mathlib build and axiom audit. A skipped stage or unexplained mismatch blocks reproduction. Compare the tree with the cover sheet. Report hosted CI separately.
+
+## Release decision
+
+A maintainer records the approved scope and links the promotion review, scientific reports, independent reproduction and all dispositions. Only then prepare a dedicated release change for version metadata, citation, research note, changelog and artifact. Repeat local verification and hosted checks on the final combined commit. Record the diff from the reviewed candidate and repeat external checks for affected changes. Require explicit approval before merge or tagging.
