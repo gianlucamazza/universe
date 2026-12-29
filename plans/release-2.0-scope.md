@@ -11,6 +11,13 @@ Run `python -m universe.certificate.evidence > evidence.tsv` from the checkout. 
 - Core claims use exact arithmetic, mainly ℚ(i). The time results concern finite partial sums and explicit tail estimates. See [the counterexample in Recovery](../Universe/Recovery.lean) for why bounds at consecutive truncation orders need not halve.
 - [Descent](../descent/Descent.lean) uses Mathlib for the general arithmetic arguments. Neither its theorems nor the core contracts certify the Python implementation, the interpretation of a measurement, or an experiment in nature.
 
+## Exploratory work outside the candidate
+
+- For #89 and #91, [rational joint-effect bounds](../researches/effect-bracket.md) give finite witnesses and a convergence argument on paper. Formal convergence and general endpoint attainment remain open.
+- For #92, [joint channel recovery](../researches/canali-kraus.md#recupero-con-accesso-congiunto-alle-uscite) reduces the output-only problem to the matrix classifier. Its precision budget can leave the result undecided. No change to the phase identification assumptions is proposed.
+
+These experiments leave the candidate tables and the pending review decisions unchanged.
+
 ## Decisions awaiting review
 
 Numbers below follow the GitHub checklist order on 29 December 2026. **Keep** proposes a bounded claim for review. **Hold** requires evidence before promotion. **Defer** proposes a separate research task. Keep the issue open until its actual checklist is satisfied. A reviewer must record any scope exclusion explicitly. Withdraw a claim if its hypotheses or proof fail and a narrower statement cannot be defended.

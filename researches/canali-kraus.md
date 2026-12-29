@@ -212,3 +212,33 @@ Limiti:
 ## Che cosa è noto
 
 La forma di Kraus, la condizione di completezza, la differenza fra canali unitali e non unitali, i canali che rompono l'entanglement come misura e ripreparazione sono materiale da manuale: Nielsen e Chuang, _Quantum Computation and Quantum Information_, capitolo 8. Il limite sul recupero attraverso ciò che l'ambiente sa è la relazione standard fra informazione e disturbo, qui in una forma elementare con Cauchy–Schwarz. Che il rumore correlato tolga valore alla ridondanza è l'osservazione di base sui codici a ripetizione. I limiti sui campioni sono Hellinger e Markov. L'irrazionalità di √2 è classica. Il contributo è la versione esatta sui razionali di Gauss, in dimensione finita qualunque, e il collegamento formale con i tetti delle note precedenti. Non rivendichiamo priorità.
+
+## Recupero con accesso congiunto alle uscite
+
+Per #92 il [calcolo del recupero](../universe/channel_recovery.py) accetta
+operatori di Kraus quadrati su ℚ(i) con pesi razionali non negativi e verifica
+Σ wⱼ Kⱼ†Kⱼ = I. Le correlazioni tra registri sono ammesse. Fissiamo due
+vettori unitari u, v e rendiamo accessibili tutte le uscite del canale,
+escludendo l'ambiente che porta l'indice j. La porta U agisce su quelle
+uscite. Poniamo C = Σ wⱼ Kⱼ u v† Kⱼ†.
+
+Per ogni U unitaria razionale, tr(C U†) = Σ Cᵢⱼ conj(Uᵢⱼ).
+La coniugazione entrata per entrata è una biiezione delle unitarie razionali
+in sé. Quindi il problema del massimo di |tr(C U†)|² è esattamente il
+problema bilineare del [classificatore](../universe/attainment.py) applicato
+a C. Da un testimone W si ricava U = conj(W). Il codice verifica il
+certificato, l'isometria e il guadagno complesso nella convenzione del canale.
+
+In Lean, `Universe.ProductOptimum.polar_maximum` copre anche blocchi
+correlati se si esibiscono C = PG, P hermitiana positiva e le isometrie
+di G e G†. Il classificatore usa la convenzione bilineare e può produrre
+anche un certificato di mancato raggiungimento.
+
+Nei [test](../tests/test_channel_recovery.py) il flip comune con probabilità
+1/5 su due registri permette visibilità quadrata 1, mentre lo smorzamento
+comune con parametro 3/5 dà 9/25 sui medesimi rami. Il valore ottimo riguarda
+il recupero congiunto. Un vincolo di località o l'accesso a una purificazione
+cambierebbero il problema. Un esito indeciso a precisione limitata lascia
+aperta l'esistenza della porta, anche se il valore è raggiungibile. Questa
+riduzione non costituisce una verifica Lean dell'intera procedura e non
+identifica la fase quando il guadagno è sconosciuto.
