@@ -13,6 +13,8 @@ Working manuscript for review, 28 December 2026.
   interval have prose proofs; the upper endpoint is the known data-processing
   bound, and only the closed-form minimum is a candidate contribution.
 
+[Draft request for specialist review](reviewer-packet.md). No review has been received.
+
 ## Reproduce
 
 From this directory:

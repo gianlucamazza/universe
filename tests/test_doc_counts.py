@@ -20,6 +20,7 @@ def _docs() -> list[Path]:
         *ROOT.glob("papers/*.md"),
         *ROOT.glob("researches/*.md"),
         ROOT / "universe/proofs.py",
+        *(ROOT / "universe/certificate").glob("*.py"),
     ]
 
 

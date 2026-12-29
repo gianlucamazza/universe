@@ -86,10 +86,11 @@ Notes in Italian, like the others in `researches/`, each with sources:
 ### M6: 1.0
 
 Released when criteria 1–5 held: `n`-qubit theorems in `Universe/Qubits.lean`, partial sums
-with a proved remainder in `Universe/Angle.lean`, 95 rational points printed by both kernels
-(`points.txt`), the limits in `researches/misura.md`, `born.md`, `distanza.md`, and every gate
-green. `papers/qubit.md` was rewritten as one note: the six levels of equality, the law, time,
-observation, composition, the observer, and the two kernels.
+with a proved remainder in `Universe/Angle.lean`, 95 stable 1.0 rational points printed by both
+kernels (the current `points.txt` also contains research keys; see `README.md`), the limits in
+`researches/misura.md`, `born.md`, `distanza.md`, and every gate green. `papers/qubit.md` was
+rewritten as one note: the six levels of equality, the law, time, observation, composition, the
+observer, and the two kernels.
 
 ## 3. Order and cadence
 

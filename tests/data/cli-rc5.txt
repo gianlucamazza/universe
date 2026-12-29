@@ -1,0 +1,291 @@
+Universo — primo mondo, il qubit
+X = ℂ²    Φ = cos φ · I − i sin φ · (n·σ)    φ = ωt/2
+Vincoli del quoziente:  c² + s² = 1,   nx² + ny² + nz² = 1
+Φ|0⟩ = (c - i s nz, s ny - i s nx)
+
+Calcolo
+  [dimostrato] (1+i)(1−i) = 2
+  [dimostrato] c² + s² − 1 ≡ 0
+             cofattori: (c²+s²−1)² nell'ideale, c·s fuori
+  [dimostrato] nx² + ny² + nz² − 1 ≡ 0
+Legge
+  [dimostrato] H† = H
+  [dimostrato] H² = I
+  [dimostrato] H³ = H
+  [dimostrato] H⁴ = I
+  [dimostrato] (n·σ)(m·σ) = (n·m) I + i (n×m)·σ nell'anello libero
+             anello (nx, ny, nz, mx, my, mz), senza regole
+             Universe.Qubit.pauli_product
+  [dimostrato] U†U = I
+  [dimostrato] UU† = I
+  [dimostrato] det U = 1
+  [dimostrato] ‖Uψ‖² = ‖ψ‖² per ogni ampiezza
+  [dimostrato] UH = HU nell'anello libero
+             Universe.Symmetry.evolution_commutes_hamiltonian
+  [dimostrato] ⟨Uψ|H|Uψ⟩ = ⟨ψ|H|ψ⟩
+             stato generico
+             Universe.Symmetry.energy_conserved
+Osservazione
+  [dimostrato] P(0) + P(1) = 1 sullo stato fondamentale evoluto
+  [dimostrato] sulla sfera unitaria, P(0) + P(1) = 1
+             gA = ar² + ai² + br² + bi² − 1; senza gA il resto non è zero
+  [dimostrato] P(0) e P(1) sono reali
+  [dimostrato] |z|² è la somma dei quadrati delle parti reale e immaginaria
+  [dimostrato] ⟨ψ|Π₀|ψ⟩ = |α|²
+  [dimostrato] asse x: P(0) = 1 − s², P(1) = s²
+  [dimostrato] asse z: |0⟩ è autostato, P(0) = 1
+Composizione
+  [dimostrato] (A⊗B)⊗C e A⊗(B⊗C) sono lo stesso stato
+             tensor_index su (i, j, k, nb, nc)
+             ampiezze e (U⊗I⊗I) su (u00, u01, u10, u11, a0, a1, b0, b1, c0, c1)
+             Universe.Composition.tensor_assoc, tensor_assoc_ui, tensor_assoc_obs
+  [dimostrato] |0⟩ ⊗ |0⟩ = |00⟩
+  [dimostrato] (U ⊗ I)(|ψ⟩ ⊗ |0⟩) riproduce le probabilità del primo fattore
+             |00⟩ è il caso α = 1, β = 0
+  [dimostrato] (I ⊗ U)(|0⟩ ⊗ |ψ⟩) riproduce le probabilità del secondo fattore
+             |00⟩ è il caso α = 1, β = 0
+  [dimostrato] U su un qubit qualsiasi di n conserva la norma, n ≤ 4
+             stato generico di n qubit; Lean per ogni n
+             Universe.Qubits.norm_applyAt
+  [dimostrato] porte su qubit diversi commutano, n ≤ 4
+             matrici generiche, stato generico; Lean per ogni n
+             Universe.Qubits.applyAt_comm
+Osservatore
+  [dimostrato] CNOT² = I
+             Universe.Observer.cnot_involutive
+  [dimostrato] ‖CNOT v‖² = ‖v‖² su uno stato generico
+             anello (a0r, a0i, a1r, a1i, a2r, a2i, a3r, a3i)
+             Universe.Observer.cnot_norm
+  [dimostrato] |ψ⟩ ⊗ |φ⟩ ha determinante zero
+             Universe.Observer.product_det, Universe.Observer.entangled_det
+  [dimostrato] nel punto razionale, det CNOT(Φ|0⟩ ⊗ |0⟩) = −12/25 i
+             non è un prodotto
+             Universe.Observer.point_entangled, Universe.Observer.point_not_product
+  [dimostrato] dopo CNOT il sistema ridotto è diagonale, con i pesi di Born
+             prima, l'antidiagonale è α β̄
+             Universe.Observer.decoherence, Universe.Observer.coherence_before
+  [dimostrato] l'apparato legge P(Φ|ψ⟩) su |0⟩ e sullo stato generico
+             Obs è la diagonale
+             Universe.Observer.pointer_born
+  [dimostrato] nel punto, la purezza del sistema ridotto è 337/625
+             337/625 < 1, stato ridotto misto
+             Universe.Observer.point_purity
+  [dimostrato] due osservatori non sono mai in disaccordo
+             α|000⟩ + β|111⟩, celle 1–6 nulle
+             Universe.Observer.two_pointers, Universe.Observer.observers_agree,
+             Universe.Observer.order_irrelevant, Universe.Observer.two_pointers_right,
+             Universe.Observer.observers_agree_right, Universe.Observer.order_irrelevant_right
+  [dimostrato] Wigner, leggendo l'amico, legge il sistema
+             α|000⟩ + β|111⟩, come cnot02 ∘ cnot01
+             Universe.Observer.chain_pointers, Universe.Observer.chain_is_fanout,
+             Universe.Observer.cnot12_involutive
+  [dimostrato] Wigner e l'amico non sono mai in disaccordo
+             celle 1–6 con peso zero
+             Universe.Observer.chain_agree
+  [dimostrato] disfare l'amico restituisce la coerenza α β̄
+             cnot01 due volte, su |ψ⟩ ⊗ |0⟩ ⊗ |0⟩
+             Universe.Observer.friend_undone, Universe.Observer.reduceSystem_product
+  [dimostrato] dopo la copia, disfare l'amico lascia il sistema diagonale
+             α|000⟩ + β|101⟩, antidiagonale zero
+             Universe.Observer.copy_irreversible
+  [dimostrato] Wigner conserva il peso di Born
+             marginale del bit basso
+             Universe.Observer.wigner_keeps_record
+  [dimostrato] nel punto, disfare l'amico dà coerenza 12/25 i e purezza 1
+             ψ = Φ|0⟩, c = 3/5, s = 4/5, n = e_x
+             Universe.Observer.point_undone
+  [dimostrato] nel punto, dopo la copia: coerenza 0, purezza 337/625, pesi 9/25 e 16/25
+             Wigner legge ancora il sistema
+             Universe.Observer.point_copied
+  [dimostrato] un unitario locale sull'apparato non cambia i pesi del sistema
+             stato generico, anello (c, s, nx, ny, nz, a0r, …, a3i)
+             Universe.Observer.no_signalling_gen_0, Universe.Observer.no_signalling_gen_1
+  [dimostrato] un unitario sul qubit di Wigner non cambia i pesi del sistema
+             stato generico di tre qubit, anello (c, s, nx, ny, nz, a0r, …, a7i)
+             Universe.Observer.no_signalling_wigner
+  [dimostrato] un unitario sul qubit dell'amico non cambia i pesi del sistema
+             stato generico di tre qubit, anello (c, s, nx, ny, nz, a0r, …, a7i)
+             Universe.Observer.no_signalling_friend
+  [dimostrato] un unitario su un altro qubit non cambia il marginale, n ≤ 4
+             stato generico, n = 2, 3, 4; Lean per ogni n
+             Universe.Qubits.no_signalling_at
+  [dimostrato] la diagonale dello stato ridotto è il marginale, n ≤ 4
+             stato generico, n ≤ 4; Lean per ogni n
+             Universe.Qubits.reduceAt_diag
+  [dimostrato] su un prodotto lo stato ridotto è ‖resto‖² |ψ⟩⟨ψ|, n ≤ 4
+             ψ e resto generici, n ≤ 4; Lean per ogni n
+             Universe.Qubits.reduceAt_product
+  [dimostrato] il fan-out su |ψ⟩ ⊗ |0…0⟩ è α|0…0⟩ + β|1…1⟩, n ≤ 5
+             ψ generico; Lean per ogni n
+             Universe.Qubits.fanout_ghz
+  [dimostrato] nel fan-out ogni coppia di osservatori concorda, n ≤ 5
+             ψ generico, ogni coppia di qubit; Lean per ogni n
+             Universe.Qubits.fanout_agree
+  [dimostrato] dopo il fan-out il sistema è diagonale con i pesi di Born, n ≤ 5
+             ψ generico, n ≥ 2; Lean per ogni n
+             Universe.Qubits.fanout_decoherence
+Corollario
+  [dimostrato] c = 3/5, s = 4/5, n = e_x: U†U = I nei razionali di Gauss
+             [3/5   -4/5 i]
+             [-4/5 i   3/5]
+  [dimostrato] nello stesso punto, P(0) = 9/25 e P(1) = 16/25
+             0:729/15625 1:1296/15625 2:1296/15625 3:2304/15625 4:1296/15625 5:2304/15625 6:2304/15625 7:4096/15625
+  [dimostrato] n = e_x: ⟨H⟩ = 0; n = e_z: ⟨H⟩ = 1, prima e dopo Φ
+             c = 3/5, s = 4/5, ψ = |0⟩
+             Universe.Symmetry.point_energy_x, Universe.Symmetry.point_energy_z
+Interazione
+  [dimostrato] G³ = G e G² = |1⟩⟨1| ⊗ I
+             Universe.Interaction.generator_cube, Universe.Series.expCoeff_idem
+  [dimostrato] (1 − G²) + c G² − i s G = |0⟩⟨0| ⊗ I + |1⟩⟨1| ⊗ U
+             Universe.Interaction.controlled_from_hamiltonian
+  [dimostrato] nel punto c = 0, s = 1, n = e_x: α|00⟩ − i β|11⟩
+             α = 3/5, β = −4/5 i → 3/5|00⟩ − 4/5|11⟩, pesi 9/25 e 16/25
+             Universe.Interaction.cnot_point, Universe.Interaction.cnot_point_born
+  [dimostrato] la coerenza parziale è α β̄ · conj(⟨0|U|0⟩)
+             ⟨0|U|0⟩ = c − i s nz, anello libero
+             Universe.Interaction.partial_coherence
+  [dimostrato] la diagonale parziale è il peso di Born
+             modulo (gC, gN), norma di colonna di U
+             Universe.Interaction.partial_diagonal
+  [dimostrato] tre punti della misura parziale, lungo e_x
+             α = 3/5, β = −4/5 i
+             (1, 0): 12/25 i, purezza 1
+             (3/5, 4/5): 36/125 i, purezza 11017/15625
+             (0, 1): 0, purezza 337/625
+             Universe.Interaction.point_partial_idle, Universe.Interaction.point_partial_mid,
+             Universe.Interaction.point_partial_flip
+  [dimostrato] dopo CNOT, la lettura 0 è (α, 0) e la lettura 1 è (0, β)
+             le norme sono i pesi di Born, anello libero
+             Universe.Composition.condition, Universe.Interaction.luders
+  [dimostrato] una seconda lettura ripete l'esito e azzera l'altro
+             il peso è la norma dello stato condizionato
+             Universe.Interaction.repeatable
+  [dimostrato] nel punto, lo stato condizionato è 3/5|0⟩ e −4/5 i|1⟩
+             norme 9/25 e 16/25
+             Universe.Interaction.point_luders
+  [dimostrato] nel punto, la seconda lettura ripete 9/25 e 16/25
+             l'altro esito pesa 0
+             Universe.Interaction.point_repeatable
+Simmetria
+  [dimostrato] V(Uψ) = (V U V†)(Vψ) nell'anello libero
+             V†V = I e VV† = I, V = U(3/5, 4/5, e_x)
+             Universe.Symmetry.conj_evolution, Universe.Symmetry.conj_inverse
+  [dimostrato] i pesi di Born di Vψ nella base V|k⟩ sono quelli di ψ
+             anello libero, stato generico
+             Universe.Symmetry.conj_born
+  [dimostrato] nel punto, V(U|0⟩) = −7/25 |0⟩ − 24/25 i |1⟩, pesi 1 e 0
+             c = 3/5, s = 4/5, n = e_x, ψ = |0⟩
+             Universe.Symmetry.point_conj_evolution, Universe.Symmetry.point_conj_born
+  [dimostrato] V(Uψ) − (V U V†)(Vψ) sta in (gC, gN), con V = U
+             resto zero sulle ampiezze, stato generico
+             Universe.Symmetry.conj_evolution_rel, Universe.Symmetry.conj_evolution_law
+  [dimostrato] i pesi di Born di Vψ nella base V|k⟩ e quelli di ψ stanno in (gC, gN)
+             V = U, stato generico
+             Universe.Symmetry.conj_born_rel, Universe.Symmetry.conj_born_law
+  [dimostrato] U(c₁, s₁) U(c₂, s₂) − U(c, s) sta nell'ideale di gN
+             solo nx² = 1 − ny² − nz²; senza quadrati il resto non è zero
+             Universe.Symmetry.evolution_compose
+  [dimostrato] U(c₁, s₁, n) U(c₂, s₂, m) = a I − i (b·σ) nell'anello libero
+             anello (c1, s1, c2, s2, nx, ny, nz, mx, my, mz), senza regole
+             Universe.Symmetry.evolution_compose_axes
+  [dimostrato] a² + |b|² − 1 sta in (gC, gN, gC2, gM)
+             senza gM il resto non è zero; gM fuori da reduce, come gA e gC2
+             Universe.Symmetry.axes_norm_free, Universe.Symmetry.compose_axes_norm
+  [dimostrato] nel punto, a = 9/25, b = (12/25, −16/25, 12/25) e UₙUₘ|0⟩ = (9/25 − 12/25 i)|0⟩ + (−16/25 − 12/25 i)|1⟩
+             c₁ = c₂ = 3/5, s₁ = s₂ = 4/5, n = e_x, m = e_z; evalAt3 legge anche mx my mz
+             Universe.Symmetry.point_axes
+  [dimostrato] UₙUₘ|0⟩ e UₘUₙ|0⟩ differiscono su |1⟩, con pesi 9/25 e 16/25
+             lo stesso punto: |1⟩ vale −16/25 − 12/25 i e 16/25 − 12/25 i
+             Universe.Symmetry.rotations_noncommute
+  [dimostrato] se le due coppie stanno sul cerchio, ci sta (c, s)
+             gC2 fuori da reduce, come gA: regola extra c2² = 1 − s2²
+             Universe.Symmetry.compose_circle
+  [dimostrato] nel punto, U|0⟩ = −7/25 |0⟩ − 24/25 i |1⟩ con c = −7/25, s = 24/25
+             c₁ = c₂ = 3/5, s₁ = s₂ = 4/5, n = e_x; evalAt2 legge anche c2 e s2
+             Universe.Symmetry.evolution_compose, Universe.Symmetry.compose_circle, Universe.Symmetry.point_compose
+Tempo
+  [dimostrato] la legge di addizione di coseno e seno, a ogni grado
+             per ogni m ≤ 12 e per x, y in {0, 1, −1, 1/2, 3/5, −4/5}
+             testimone x = 1/2, y = 3/5: grado 2, cos −121/200; grado 3, sin −1331/6000
+             Universe.Angle.angle_add_cos, Universe.Angle.angle_add_sin
+  [dimostrato] per N ≤ 12, C_N² + S_N² − 1 è la coda e |scarto| ≤ resto
+             per ogni N ≤ 12 e per x in {0, 1, −1, 1/2, 3/5, −4/5}
+             Universe.Angle.circle_tail, Universe.Angle.circle_bound, Universe.Angle.exp_add
+  [dimostrato] a φ = 1, N = 8: C = 4357/8064, S = 4241/5040, scarto = −6991/1625702400, resto = 373426/212837625
+             Universe.Angle.circle_eight
+  [dimostrato] per N ≤ 12, lo scarto della legge di gruppo sta sotto la coda di exp(|x| + |y|)
+             per ogni N ≤ 12 e per x, y in {0, 1, −1, 1/2, 3/5, −4/5}
+             testimone N = 4, x = y = 1/2: scarto cos 53/49152, scarto sin −71/9216, resto 401/40320
+             Universe.Angle.group_cos_tail, Universe.Angle.group_sin_tail, Universe.Angle.group_bound_cos, Universe.Angle.group_bound_sin, Universe.Angle.group_half
+  [dimostrato] se 2|x| ≤ (N + 2) / 2, il resto sta sotto il doppio del primo termine
+             per ogni N ≤ 12 e per x in {0, 1, −1, 1/2, 3/5, −4/5}, x = 3 e il confine x = (N + 2) / 4, con 2|x| ≤ (N + 2) / 2
+             testimone N = 4, x = 1/2: 2|x| = 1 ≤ 3, resto 401/40320 ≤ 1/60
+             fuori dall'ipotesi, N = 2, x = 3: resto 90 > 72
+             Universe.Angle.remainder_small, Universe.Angle.remainder_half
+  [dimostrato] lungo e_x, i pesi di U|0⟩ in (C_N(φ), S_N(φ)) sono C_N² e S_N², entro il resto da 1
+             per ogni N ≤ 12 e per φ in {0, 1, −1, 1/2, 3/5, −4/5}, anello libero
+             testimone φ = 1/2, N = 4: C = 337/384, S = 23/48, pesi 113569/147456 e 529/2304, scarto −31/147456, resto 401/40320
+             Universe.Angle.angle_born, Universe.Angle.angle_half, Universe.Evaluation.born_axis_x, Universe.Evaluation.eval_bracket_axis_x, Universe.Evaluation.eval_columnBorn, Universe.Angle.circle_bound
+Ricerca 2.0
+  [dimostrato] 2.0: visibilità entangled ottima 576/625
+  [dimostrato] 2.0: copie e parità, errori dei lettori
+  [dimostrato] 2.0: le fasi +i e −i sono distinguibili con XX e XY
+  [dimostrato] 2.0: errore esatto di una quadratura e limite sui campioni
+  [dimostrato] 2.0: due lettori a errore 9/25, limite congiunto minimo 63/625 mai raggiunto
+  [dimostrato] 2.0: quattro calibrazioni fissano la risposta su un effetto non diagonale
+  [dimostrato] 2.0: ottimo con due parole accessibili, massimo 576/625 raggiunto
+  [dimostrato] 2.0: matrice ostruita, estremo 3/4 mai raggiunto e porta a 121/162
+  [dimostrato] 2.0: tre lettori a errore 9/25, limite congiunto zero e informazione uno
+  [dimostrato] 2.0: decodificatore a errore 1/5, il tetto 4e(1−e) = 16/25 è raggiunto
+  [dimostrato] 2.0: due lettori diseguali, il taglio minimo è 16/81 misto e 16/125 speculare
+  [dimostrato] 2.0: tre lettori diseguali, affinità zero e 9/25 a errore congiunto 1/10
+  [dimostrato] 2.0: copie e parità, stessa quota di Shapley 49/1250 e dividendi ∓49/625
+  [dimostrato] 2.0: guadagno ignoto, rischi 41/25 e 41/50 e visibilità stimata 9/25
+  [dimostrato] 2.0: canali di rumore, fattori 9/25 e 16/25 e tetto 576/625 raggiunto
+  [dimostrato] 2.0: nove calibrazioni fissano la risposta 13/81 su un effetto del qutrit
+  [dimostrato] 2.0: porta massima allineata sull'esempio, traccia 24/25 e valore 576/625
+  [dimostrato] 2.0: certificato polare, tetto 576/625 raggiunto e 3/4 non è una norma
+  [dimostrato] 2.0: due copie, effetto collettivo a errore 11/16 e limite 25/256 raggiunto
+  [dimostrato] 2.0: tre copie a maggioranza, errore 26/125 sotto il limite 11529/15625
+  [dimostrato] 2.0: moduli diversi, infedeltà certificata 1/10 e guadagno 9/16 sotto 3/4
+  [dimostrato] 2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25
+  [dimostrato] 2.0: canali di Kraus, flip correlato a 16/25 e rotazione 49/50 contro 1/2
+  [dimostrato] 2.0: guadagno ignoto, il rischio della direzione scalata va da 9/5 a 41/50
+  [dimostrato] 2.0: blocchi contro ogni effetto, errore minimo 72/25 e frammento cieco a 4
+  [dimostrato] 2.0: ridondanza dei blocchi (2, 2, 1), zero sotto 9/25, tre da lì e 5 da 1/2
+  [dimostrato] 2.0: sedici calibrazioni fissano la risposta 1/2 su un effetto di due qubit
+  [dimostrato] 2.0: stato normalizzato, la traccia rende la calibrazione diagonale 2/5
+  [dimostrato] 2.0: due stati di un qubit diversi su una sola calibrazione, 11/20 contro 1/2
+  [dimostrato] 2.0: decisione di positività, pivot −3 rifiutato e pivot singolare 0 ammesso
+  [dimostrato] 2.0: la legge (1/4, 3/4) è realizzata con un bit ancillare e non senza
+  [dimostrato] 2.0: minore negativo con minori iniziali non negativi
+  [dimostrato] 2.0: riduzione PSD respinge diag(0,−1)
+  [dimostrato] 2.0: informazione di parità con cinque lettori
+  [dimostrato] 2.0: tre blocchi alla soglia 1/3
+  [dimostrato] 2.0: distanza di due miscele diagonali normalizzate
+  [dimostrato] 2.0: massa 3/4 con quattro quadrati
+  [dimostrato] 2.0: scala del certificato a 79/500
+  [dimostrato] 2.0: fedeltà certificata a 5/4
+  [dimostrato] 2.0: voto di maggioranza su cinque copie
+  [dimostrato] 2.0: probabilità di ++ nello stato correlato
+  [dimostrato] 2.0: trasposta parziale sul singoletto
+  [dimostrato] 2.0: inversione comune di tre registri
+  [dimostrato] 2.0: norma di Frobenius al quadrato dopo halved
+  [dimostrato] 2.0: rischio direzionale a scala 1/2
+  [dimostrato] 2.0: errore individuale minimo di quattro lettori pari
+  [dimostrato] 2.0: massimo razionale del taglio spettrale
+  [dimostrato] 2.0: limite dei numeri del certificato piccolo
+  [dimostrato] 2.0: massimo di diag(1, i, 2)
+  [dimostrato] 2.0: rango uno di valore 3/4 senza porta massima
+  [dimostrato] 2.0: scarto fra ottimo locale ed effetto congiunto
+  [dimostrato] 2.0: infedeltà armonica a 3/5
+  [dimostrato] 2.0: elemento di Choi del canale third
+  [dimostrato] 2.0: porta non prodotto su due canali halved
+  [dimostrato] 2.0: rischio a due stadi con la regola largest
+
+137/137 righe dimostrate.
+
+Collasso della serie, teorema Universe.Qubit.expCoeff_hamiltonian
+  Universe.Qubit.expCoeff_hamiltonian: H² = I nel quoziente, quindi il coefficiente di φⁿ/n! in exp(−iφ H) è quello di cos φ · I + (−i sin φ) · H. U = c I − i s H è la forma chiusa di quel collasso.
+Se a³ = a, i coefficienti sono quelli di (1 − a²) + cos φ · a² − i sin φ · a
+  (Universe.Series.expCoeff_idem).
