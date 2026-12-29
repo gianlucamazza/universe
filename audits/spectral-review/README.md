@@ -17,10 +17,10 @@ Try a reconstruction before reading the proof. In particular test a repeated eig
 
 | Key     | Commit and source                                                                                                                                                    | Commands after checkout                              |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| S       | [95f0af1b4e4ff19bf20b4748b013e889609f89f1](https://github.com/gianlucamazza/universe/blob/95f0af1b4e4ff19bf20b4748b013e889609f89f1/descent/Descent/Spectral.lean)    | python -m pytest -q tests/test_spectral_descent.py   |
-| R       | [926b4255c8da2a458e3d466d106cb82020975c62](https://github.com/gianlucamazza/universe/blob/926b4255c8da2a458e3d466d106cb82020975c62/descent/Descent/RootFromCut.lean) | python -m pytest -q tests/test_root_from_cut.py      |
-| F       | [3c05edb7996bb783884ff66adb7eebfd41a714bb](https://github.com/gianlucamazza/universe/blob/3c05edb7996bb783884ff66adb7eebfd41a714bb/descent/Descent/Fields.lean)      | python -m pytest -q tests/test_trace_fields.py       |
-| Sources | [ac95144c199d301e360a284891716a9ee926fc64](https://github.com/gianlucamazza/universe/blob/ac95144c199d301e360a284891716a9ee926fc64/researches/spectral-prior-art.md) | python -m pytest -q tests/test_spectral_prior_art.py |
+| S       | [4ffd5a290c364b8f0e47d54493b3c2644d6cb207](https://github.com/gianlucamazza/universe/blob/4ffd5a290c364b8f0e47d54493b3c2644d6cb207/descent/Descent/Spectral.lean)    | python -m pytest -q tests/test_spectral_descent.py   |
+| R       | [4fda61b2811a14a4a48197dce3de21cdf223f7cd](https://github.com/gianlucamazza/universe/blob/4fda61b2811a14a4a48197dce3de21cdf223f7cd/descent/Descent/RootFromCut.lean) | python -m pytest -q tests/test_root_from_cut.py      |
+| F       | [932e61fb6d0977498f2488c11535dab9b00bce58](https://github.com/gianlucamazza/universe/blob/932e61fb6d0977498f2488c11535dab9b00bce58/descent/Descent/Fields.lean)      | python -m pytest -q tests/test_trace_fields.py       |
+| Sources | [48d520695915c50c8aed77413b71eb96f37edeb5](https://github.com/gianlucamazza/universe/blob/48d520695915c50c8aed77413b71eb96f37edeb5/researches/spectral-prior-art.md) | python -m pytest -q tests/test_spectral_prior_art.py |
 
 Use separate fresh checkouts for each SHA. R and F independently include S. For each of S, R and F, enter descent/ and run the following with the pinned toolchain and dependencies.
 
