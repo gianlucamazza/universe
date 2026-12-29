@@ -1,0 +1,26 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,hyperref}
+\input{../universe.sty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\raggedright
+\seriesline{03 / Guida in italiano}
+{\LARGE\sffamily\bfseries\color{ink} Quando due lettori sbagliano insieme\par}
+\medskip Gianluca Mazza \quad 29 dicembre 2026\par\bigskip
+Due persone hanno lo stesso tasso di errore. Potrebbero sbagliare sempre sugli stessi casi oppure su casi diversi. Quanto cambia ciò che impariamo confrontando le risposte?
+\panel{Come leggere il grafico}{Ogni lettore sbaglia con probabilità $e$ sotto entrambe le ipotesi. La coordinata verticale misura la sovrapposizione delle due distribuzioni congiunte. Zero significa che gli esiti possibili sono disgiunti, uno che le due leggi sono identiche.}
+\vfill\begin{center}\input{figure-it.tex}\end{center}\vfill
+\panel{Una lettura verticale}{Con $e=9/25$ ogni lettore sbaglia nel 36 per cento dei casi. La sovrapposizione al quadrato può andare da $63/625$ a $576/625$. I punti evidenziati segnano questi estremi. Cambiano le correlazioni fra errori.}
+\vfill
+\newpage\seriesline{03 / Guida in italiano}{\LARGE\sffamily\bfseries\color{ink} Perché il minimo cambia a un sesto?\par}
+\panel{Due numeri liberi}{Chiamiamo $t$ la probabilità che entrambi sbaglino quando la risposta vera è zero, e $u$ la stessa probabilità quando è uno. Entrambe variano da zero a $e$. Le restanti probabilità sono fissate dai margini.}
+\vfill
+\panel{Quattro vertici}{L'affinità somma le radici dei prodotti delle probabilità corrispondenti. È concava. Ogni punto del quadrato è una media pesata dei vertici, dunque la sua affinità è almeno quella del vertice peggiore. L'affinità è non negativa, quindi possiamo confrontarne i quadrati.}
+\vfill
+\panel{Il cambio di formula}{I valori candidati sono $4e^2$, $e(1-2e)$ e $4e(1-e)$. L'ultimo è il maggiore. I primi due coincidono quando $e=0$ oppure $e=1/6$. Prima della soglia positiva prevale il primo come minimo, dopo la soglia il secondo.}
+\vfill
+\panel{Quale ipotesi conta?}{Con errori indipendenti avremmo $t=u=e^2$. Il grafico ammette tutte le correlazioni compatibili con le probabilità individuali.}
+\vfill\evidence{Universe/TwoUnequalReaders.lean}{Consulta il modulo Lean su GitHub}\hfill Universe / Serie di ricerca\end{document}
