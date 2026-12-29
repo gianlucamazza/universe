@@ -4,16 +4,16 @@
 
 ## Evidence register
 
-| Gate                                                                          | State           | Evidence still needed                                                     |
-| ----------------------------------------------------------------------------- | --------------- | ------------------------------------------------------------------------- |
-| Internal promotion                                                            | Pending         | Review of instance, type, keys and perturbation for each promoted row     |
-| Scope #89–#93                                                                 | Proposed        | Maintainer decision for each retained, withdrawn or deferred item         |
-| [Arithmetic attainment](../papers/arithmetic-attainment/reviewer-packet.md)   | Draft, not sent | Algebra specialist's report and disposition                               |
-| [Minimum joint affinity](../papers/minimum-joint-affinity/reviewer-packet.md) | Draft, not sent | Probability specialist's report and disposition                           |
-| [Recovery and objectivity](../papers/recovery-objectivity/reviewer-packet.md) | Draft, not sent | Quantum information specialist's report and disposition                   |
-| Independent reproduction                                                      | Missing         | Outside operator's clean checkout, logs and signed or attributable report |
-| Hosted checks                                                                 | Pending         | Workflow URL and result on the final revision                             |
-| Stable promotion                                                              | Blocked         | Approved dedicated release PR and final verification                      |
+| Gate                                                                          | State                        | Evidence still needed                                                                                  |
+| ----------------------------------------------------------------------------- | ---------------------------- | ------------------------------------------------------------------------------------------------------ |
+| Internal promotion                                                            | Internal comparison complete | Human sign-off on the [39-row review](release-2.0-gates.md#internal-promotion-review-30-december-2026) |
+| Scope #89–#93                                                                 | Proposed                     | Maintainer decision for each retained, withdrawn or deferred item                                      |
+| [Arithmetic attainment](../papers/arithmetic-attainment/reviewer-packet.md)   | Draft, not sent              | Algebra specialist's report and disposition                                                            |
+| [Minimum joint affinity](../papers/minimum-joint-affinity/reviewer-packet.md) | Draft, not sent              | Probability specialist's report and disposition                                                        |
+| [Recovery and objectivity](../papers/recovery-objectivity/reviewer-packet.md) | Draft, not sent              | Quantum information specialist's report and disposition                                                |
+| Independent reproduction                                                      | Missing                      | Outside operator's clean checkout, logs and signed or attributable report                              |
+| Hosted checks                                                                 | Pending                      | Workflow URL and result on the final revision                                                          |
+| Stable promotion                                                              | Blocked                      | Approved dedicated release PR and final verification                                                   |
 
 ## Freeze and dispatch
 

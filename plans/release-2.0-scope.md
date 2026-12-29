@@ -58,7 +58,7 @@ Use the TSV in certificate order. Check the first 16 research rows against the R
 
 ## Internal reading of the promoted instances
 
-This source comparison is preliminary. It records interpretation risks for the reviewer. The tests of [RC3](../tests/test_research_certificate.py) perturb inputs and functions. The [later tests](../tests/test_batch_points.py) perturb individual outputs. Neither establishes that the statement of a contract is the intended scientific claim.
+This source comparison accompanies the [internal promotion review](release-2.0-gates.md#internal-promotion-review-30-december-2026). It records interpretation risks for the reviewer. The tests of [RC3](../tests/test_research_certificate.py) perturb inputs and functions. The [later tests](../tests/test_batch_points.py) perturb individual outputs. Neither establishes that the statement of a contract is the intended scientific claim.
 
 ### Units and normalization
 
