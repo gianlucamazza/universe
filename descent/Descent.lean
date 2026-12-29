@@ -1,5 +1,6 @@
 import Descent.Criterion
 import Descent.CertificateCompleteness
+import Descent.Fields
 import Descent.OddDimension
 import Descent.AttainmentContracts
 import Descent.Spectral
