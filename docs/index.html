@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universe · Matematica del limite</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1160px;padding:2.5rem 5%;font:1.04rem/1.6 system-ui;color:#123442;background:#f7f6ef}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:1em;flex-wrap:wrap}
+header,footer{font:bold .9rem monospace;letter-spacing:.08em;border-top:2px solid;padding:1.2rem 0}
+a{color:inherit;text-underline-offset:.25em}a:hover{color:#057664}
+h1,h2,h3{font:normal clamp(2.8rem,5.5vw,5.1rem)/1.04 Georgia;letter-spacing:-.04em;margin:.4em 0}
+h2{font-size:clamp(2rem,4vw,3rem)}h3{font-size:1.7rem}p{max-width:62ch}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:4%;align-items:center;margin:2.8rem 0}
+svg{width:100%;height:auto}.paths{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.paths a{background:#123744;color:#fff;text-decoration:none;padding:1.5rem;border-radius:12px}
+.paths a+a{background:#146256}.paths a:hover{box-shadow:0 0 0 3px #d69542}
+small{font: bold .85rem monospace;letter-spacing:.08em}section{margin:3.5rem 0}
+.lab{background:white;border-radius:14px;padding:1.7rem}label{cursor:pointer;display:block;margin:.5rem 0}
+input{accent-color:#146256;width:1.1rem;height:1.1rem;vertical-align:middle}
+output{flex:1;min-width:min(100%,290px);background:#f7f6ef;border-left:3px solid #bd722b;padding:1rem}
+.row a{font-weight:bold}.ref{display:block;border-top:1px solid #b5c5c6;padding:1rem 0}
+@media(max-width:700px){.hero,.paths{grid-template-columns:1fr}.hero{gap:0;margin:1.5rem 0}.hero svg{max-width:300px;justify-self:center}.lab{padding:1rem}}
+</style>
+<header><span>UNIVERSE / RICERCA</span><a href="https://github.com/gianlucamazza/universe">GitHub ↗</a></header>
+<main>
+<div class="hero"><div><h1>Un limite si può sempre raggiungere?</h1>
+<p>Con i numeri complessi puoi scegliere una mossa ottima. Se ammetti solo frazioni per la parte reale e quella immaginaria, potresti migliorare per sempre senza mai arrivarci.</p></div>
+<svg viewBox="0 0 340 248" role="img" aria-label="Le tre mosse 1, 25 noni e 361 centoventunesimi tendono verso 3. Il cerchio vuoto indica il limite escluso.">
+<g fill="none" stroke="#146256" stroke-width="2">
+<path d="M38 211H308M38 211V21" stroke="#b6c4be"/>
+<path d="M38 31H308" stroke="#b45a16" stroke-dasharray="5 5"/>
+<path d="M62 151L148 44.33L234 31.99"/>
+<g fill="#146256"><circle cx="62" cy="151" r="5"/><circle cx="148" cy="44.33" r="5"/><circle cx="234" cy="31.99" r="5"/></g>
+<circle cx="306" cy="31" r="7" stroke="#b45a16"/></g>
+<g fill="#123744" font-family="monospace" font-size="14"><text x="12" y="36">3</text><text x="58" y="178">1</text><text x="140" y="72">25/9</text><text x="214" y="60">361/121</text><text x="40" y="232">MOSSE →</text></g></svg></div>
+<div class="paths"><a href="inizia.html"><small>01 / LEGGI · 2 MIN</small><h3>Quanto manca a tre? ↗</h3>Tre mosse e una domanda sulle frazioni.</a>
+<a href="explorer/index.html"><small>02 / PROVA · 10 MIN</small><h3>Universe Explorer ↗</h3>Cambia una matrice e cerca una mossa ottima.</a></div>
+<section class="lab"><small>03 / METTI ALLA PROVA LE IPOTESI</small>
+<h2>Come riconoscere una radice razionale?</h2>
+<p>Parti da una matrice reale 2×2. Se è simmetrica semidefinita positiva e conosci il suo quadrato e la sua traccia su ℚ, anche le sue entrate sono razionali. Togli una o più condizioni per cercare un controesempio.</p>
+<div class="row"><div><label><input type="checkbox" checked> Semidefinita positiva</label><label><input type="checkbox" checked> Quadrato razionale</label><label><input type="checkbox" checked> Traccia razionale</label></div>
+<output aria-live="polite"></output></div><p>Il teorema vale anche in dimensione maggiore e su ogni sottocampo di ℂ. Qui diag(a,b) indica una matrice con a e b sulla diagonale e zeri altrove.</p>
+<a href="https://github.com/gianlucamazza/universe/blob/ede38e16f83c0ed2669adc73af7f76b3ad19f281/papers/positive-descent/main.md">Leggi la dimostrazione in inglese ↗</a></section>
+<section><small>04 / VERIFICA · 30–60 MIN</small><h2>Segui le prove</h2>
+<p>La verifica formale controlla le proposizioni matematiche. L’originalità è ancora in esame. Le dimostrazioni non certificano l’interfaccia del laboratorio.</p>
+<a class="ref" href="https://github.com/gianlucamazza/universe/tree/main/papers/arithmetic-attainment">Il criterio di raggiungibilità · manoscritto e precedenti ↗</a>
+<a class="ref" href="https://github.com/gianlucamazza/universe/blob/main/descent/Descent/Root.lean">La discesa in Lean · prova di Galois ↗</a>
+<a class="ref" href="https://github.com/gianlucamazza/universe/blob/261762d780b67767e406b7173291a15757d51ac1/descent/Descent/Line.lean">La seconda prova in Lean · determinante ↗</a>
+<a class="ref" href="https://github.com/gianlucamazza/universe/tree/main/papers">Altre ricerche · recupero, osservatori e misure ↗</a>
+</section></main>
+<footer><span>GIANLUCA MAZZA</span><a href="https://github.com/gianlucamazza/universe/blob/main/plans/release-2.0-review.md">Stato delle verifiche ↗</a></footer>
+<script>
+const boxes=document.querySelectorAll('input');
+function show(){
+  const [positive,square,trace]=Array.from(boxes,b=>b.checked);
+  document.querySelector('output').textContent=!positive?
+  'Controesempio · diag(√2, −√2). Il quadrato è 2I e la traccia è zero. I segni opposti nascondono due irrazionali.':
+  !square?'Controesempio · diag(√2, 2−√2). La traccia è 2, ma il secondo elemento al quadrato è 6−4√2.':
+  !trace?'Controesempio · diag(√2, √2). Il quadrato è 2I, ma la traccia è 2√2.':
+  'Conclusione garantita · Per esempio, la matrice con righe (2,1) e (1,1) ha traccia 3 e quadrato con righe (5,3) e (3,2).';
+}
+document.addEventListener('change',show);show();
+</script></html>
