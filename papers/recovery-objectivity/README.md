@@ -18,6 +18,8 @@ does not replace its release certificate.
   [scope note](../joint-theorem-scope.md) and, for the sources of the
   block-parity examples, the [prior-art note](../prior-art-redundancy.md).
 
+[Draft request for specialist review](reviewer-packet.md). No review has been received.
+
 ## Reproduce
 
 From this directory:

@@ -2,6 +2,8 @@
 
 This plan orders the open research. The milestones and release criteria stay in [`universe-2.md`](universe-2.md); the results and their examples are mapped in [`recupero-sintesi.md`](../researches/recupero-sintesi.md).
 
+The [candidate scope register](release-2.0-scope.md) separates proposed release claims from extensions and pending reviews across issues #89–#93.
+
 ## Where the research stands
 
 The 2.0 results form one chain, proved in Lean over exact Gaussian rationals.
