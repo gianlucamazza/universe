@@ -83,11 +83,44 @@ and the following are equivalent:
 \end{enumerate}
 \end{theorem}
 
+Two matrices illustrate why the square of the norm matters.
+In the recovery convention the cross matrix is $G$ and $C=G^{\mathsf T}$,
+so the entrywise pairing becomes $\tr(UC)$.
+
+\begin{example}\label{ex:two}
+Let
+\[
+  C=\frac14\begin{pmatrix}1+i&1\\-1&1-i\end{pmatrix},\qquad
+  C'=\frac14\begin{pmatrix}1&1\\-1&1\end{pmatrix}.
+\]
+Then $C^\dagger C=\frac3{16}I$ and $t(C)=(2\cdot\frac{\sqrt3}4)^2=\frac34$. Since $3$ is not a sum of two rational squares,
+the value $\frac34$ is approached but never attained over $\Q(i)$. For the second matrix
+$C'^\dagger C'=\frac18I$ and $t(C')=\frac12=(\frac12)^2+(\frac12)^2$, although $\tr\sqrt{C'^\dagger C'}=1/\sqrt2$ is
+irrational. With $c=\frac{1+i}2$ the matrix
+$U=4c\,C'^\dagger=\frac{1+i}2\bigl(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\bigr)$ is unitary and
+$\tr(UC')=c$.
+\end{example}
+
+To check the obstruction by hand, clear denominators in a hypothetical
+representation of $3/4$ after multiplying by four. This gives
+$a^2+b^2=3d^2$ in coprime integers with $d>0$. Squares modulo three
+are zero or one, so three divides both $a$ and $b$, and then $d$ as well.
+By contrast, the second gate above works even though the unsquared
+trace norm is irrational.
+
 Condition (b) says that $t$ is either zero or a positive rational number that every prime
 $p\equiv 3 \pmod 4$ divides to an even power. One implication is immediate: if $U$ attains the supremum then
 $t=\abs{\tr(UC)}^2$ is the norm of an element of $\Q(i)$. The converse has to produce an
 exact maximizer from one number. It rests on the following lemma, which holds
 over every subfield of $\C$.
+
+Here is why trace enters the argument. For $t>0$ satisfying (b),
+normalize the positive root to $R=\sqrt{C^\dagger C}/\sqrt t$.
+Then $R^2=C^\dagger C/t$ has entries in $\Q(i)$ and $\tr R=1$.
+The lemma below puts $R$ itself in that field. If $|c|^2=t$ with
+$c\in\Q(i)$, then $cR$ and $C$ have identical column Gram matrices.
+Section~\ref{sec:criterion} turns this equality into the required gate,
+including when $C$ is singular.
 
 \begin{theorem}[Descent]\label{thm:descent}
 Let $F$ be a subfield of $\C$ and let $B\in\M_n(\C)$ be positive semidefinite. If
@@ -242,19 +275,7 @@ $UC=cR$. Therefore $\tr(UC)=c\tr R=c$ and $\abs{\tr(UC)}^2=t$.
 Theorem~\ref{thm:main} is the case $F=\Q(i)$. The proof is constructive once $R$ and $c$ are known: the unitary is a
 product of at most $n$ of the reflections in Lemma~\ref{lem:reflection}.
 
-\begin{example}\label{ex:two}
-Let
-\[
-  C=\frac14\begin{pmatrix}1+i&1\\-1&1-i\end{pmatrix},\qquad
-  C'=\frac14\begin{pmatrix}1&1\\-1&1\end{pmatrix}.
-\]
-Then $C^\dagger C=\frac3{16}I$ and $t(C)=(2\cdot\frac{\sqrt3}4)^2=\frac34$. Since $3$ is not a sum of two rational squares,
-the value $\frac34$ is approached but never attained over $\Q(i)$. For the second matrix
-$C'^\dagger C'=\frac18I$ and $t(C')=\frac12=(\frac12)^2+(\frac12)^2$, although $\tr\sqrt{C'^\dagger C'}=1/\sqrt2$ is
-irrational. With $c=\frac{1+i}2$ the matrix
-$U=4c\,C'^\dagger=\frac{1+i}2\bigl(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\bigr)$ is unitary and
-$\tr(UC')=c$.
-\end{example}
+
 
 \section{Maxima without Galois theory}\label{sec:maxima}
 

@@ -58,6 +58,26 @@ B(P,Q)=\sum_{x,y}\sqrt{P(x,y)Q(x,y)}.
 We use the squared affinity $B^2$, not the unsquared affinity or the
 Bayes decision error.
 
+\subsection*{First compute the equal-error case}
+Set $a=b=e$. Each coordinate of the square $[0,e]^2$ specifies the
+probability of two simultaneous errors under one hypothesis.
+The concavity argument below applies to $B$ before squaring.
+Since $B$ is nonnegative, the same vertex minimizes $B^2$.
+Direct substitution gives
+\[
+\begin{array}{c|ccc}
+(t,u)&(0,0)&(0,e)\text{ or }(e,0)&(e,e)\\ \hline
+B^2&4e^2&e(1-2e)&4e(1-e).
+\end{array}
+\]
+The last entry dominates the first for $0\le e\le 1/2$.
+For positive $e$ the minimum changes from the first to the middle
+entry at $e=1/6$. At $e=9/25$ the smallest and largest squared
+affinities are $63/625$ and $576/625$ despite identical marginal
+errors. Independence would instead fix $t=u=e^2$.
+These extrema concern the laws of the readings. They do not by
+themselves construct quantum gates attaining either visibility.
+
 \section{The minimum and the range}
 \begin{theorem}\label{thm:range}
 Under the preceding assumptions, the range of $B(P_t,Q_u)^2$ is the

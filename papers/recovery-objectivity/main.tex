@@ -1,5 +1,6 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=27mm]{geometry}
+\usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[hidelinks]{hyperref}
 \def\UrlBreaks{\do\.\do\_\do\/}
@@ -30,6 +31,22 @@ only on paper, distinguish the maximum over complex gates from the
 supremum over Gaussian-rational gates, which need not be attained,
 and record the boundary of computational and certificate evidence.
 \end{abstract}
+
+\subsection*{Who can read the branch?}
+For a fair bit $H$, compare two classical encodings in two records.
+\[
+\begin{array}{c|cc}
+H & \text{copies} & \text{parity (equiprobable choices)}\\ \hline
+0 & 00 & 00,\ 11\\
+1 & 11 & 01,\ 10
+\end{array}
+\]
+Both records together identify $H$ perfectly in either encoding.
+A reader with just the first record succeeds with probability one
+for copies and at best one half for parity. Thus joint decoding alone
+cannot certify agreement between independent readers of disjoint fragments.
+For quantum fragments one must also check off-diagonal entries of the
+reduced states to exclude other local measurements.
 
 \section{Operational model}
 Use two normalized pure apparatus branches $u,v$ over finite
@@ -171,6 +188,20 @@ decoder-certified theorems are restricted to adaptive quadrature
 strategies and their mixtures; for joint effects the substitution
 $T=4\delta(1-\delta)$ is immediate but is not a single declaration.
 Nothing here bounds arbitrarily correlated copies.
+
+\subsection*{Reading the bounds in one direction}
+Equal branch laws $(1/2,1/2)$ permit contributions $(1/2,1/2)$ or
+$(1/2,-1/2)$ under the pointwise compatibility condition.
+They give visibility one or zero at the same decoding error.
+Thus a loose ceiling gives no guarantee of a signal.
+Conversely a nonzero signal need not identify a phase when the gain is
+unknown. Both $(g,z)=(3/5,1)$ and $(-3/5,-1)$ yield the same product.
+
+For an error on the branch of at most $1/10$, the squared visibility
+is at most $9/25$. For opposite phases and target phase error at most
+$1/10$, the quadrature inequality therefore requires
+$64/25\le n\,36/25$. This rules out one copy. Establishing that
+two suffice would require a protocol and an upper bound on its error.
 
 \section{Why objectivity is a separate question}
 Let redundancy at error $\delta$ count disjoint fragments each
