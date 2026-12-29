@@ -69,3 +69,13 @@ def test_nondiagonal_full_and_rank_two():
         terms = threshold_certificate(cross, threshold)
         assert terms is not None
         assert cost(cross, terms) < threshold
+
+
+def test_strict_threshold_at_rational_nonattainment():
+    # A rank-one matrix with squared trace norm 3. No rational gate reaches
+    # that value, but rational factor certificates reach it exactly.
+    cross = ((g(1), g(1), g(1)), (g(),) * 3, (g(),) * 3)
+    assert threshold_certificate(cross, F(3), bits=(16,)) is None
+    terms = threshold_certificate(cross, F(301, 100), bits=(16,))
+    assert terms is not None
+    assert 3 <= cost(cross, terms) < F(301, 100)
