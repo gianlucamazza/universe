@@ -1,4 +1,8 @@
-# Recovery, objectivity and phase identifiability
+# What Remains After a Quantum Measurement?
+
+Recovery, objectivity and phase identifiability
+
+Reading edition, 29 December 2026. The current PDF uses pdfLaTeX with the shared style in the parent directory and a local vector figure. Retain the directory structure for local builds. The notes below record the earlier evidence review.
 
 Scoped inequalities and counterexamples, with pointers to machine-checked
 rational statements. Working manuscript for review, 28 December 2026.

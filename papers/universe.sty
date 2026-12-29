@@ -1,0 +1,10 @@
+\RequirePackage{lmodern,tikz}
+\definecolor{ink}{HTML}{15304D}
+\definecolor{sea}{HTML}{006F68}
+\definecolor{rust}{HTML}{A64119}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea}
+\newcommand{\seriesline}[1]{\par\noindent{\sffamily\small\bfseries\color{sea}UNIVERSE\quad / \quad #1\hfill RESEARCH DRAFT}\par
+{\color{sea}\hrule height 0.7pt}\medskip}
+\newcommand{\evidence}[2]{\href{https://github.com/gianlucamazza/universe/blob/7127f7570d11d158c7d4048f226e424cc87bc0f4/#1}{#2}}
+\newcommand{\panel}[2]{\par\medskip\noindent{\color{ink}\sffamily\bfseries #1}\par\nobreak\smallskip\noindent #2\par}
+\tikzset{every node/.style={font=\small\sffamily,text=ink}}

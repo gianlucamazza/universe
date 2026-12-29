@@ -1,4 +1,8 @@
-# Arithmetic attainment of the trace-norm bound over Gaussian rational unitaries
+# When Does a Quantum Optimum Exist?
+
+Arithmetic attainment of the trace-norm bound over Gaussian rational unitaries
+
+Reading edition, 29 December 2026. The current PDF uses pdfLaTeX with the shared style in the parent directory and a local vector figure. Retain the directory structure for local builds. The notes below record the earlier evidence review.
 
 Working manuscript for review, 28 December 2026. Revised after the independent AI audit; the formalization tables retain the historical evidence snapshot. The [human review packet](reviewer-packet.md) is not yet a completed review.
 
