@@ -1,12 +1,14 @@
-# External mathematical review request (draft)
+# External mathematical review request
 
-**First in the [dispatch order](../../plans/release-2.0-review.md). Status:** not sent; no specialist has accepted or completed a review. All
+**First in the [dispatch order](../../plans/release-2.0-review.md). Status:** a preliminary inquiry went to one specialist on 30 December 2026, with the candidate manuscript only. This packet has not been sent. No specialist has accepted or completed a review. All
 prior-art and adversarial reviews so far were AI-assisted. The repository and
 manuscript are working research, not a claim of discovery or priority.
 
 Candidate commit [`aa271e7cb2db`](https://github.com/gianlucamazza/universe/tree/aa271e7cb2dbeef5bbba3749be70fab65a4b4ae5). Tree, toolchain and file hashes are on the [review cover sheet](../../plans/release-2.0-review.md#candidate-for-review). Use that sheet for the report. Check the [manuscript](main.pdf), [formalization boundaries](README.md) and [strict-threshold proof](../../descent/Descent/CertificateCompleteness.lean). Run `python3 check_examples.py` from this directory. Return conflicts, verdicts per claim, references, counterexamples, required changes and any unexamined items.
 
-## Invitation (draft, not sent)
+## Invitation (template)
+
+The inquiry of 30 December 2026 used a shorter version of this text. The correspondence stays out of the repository.
 
 > Dear Professor,
 >

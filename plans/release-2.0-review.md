@@ -4,16 +4,16 @@
 
 ## Evidence register
 
-| Gate                                                                          | State                   | Evidence still needed                                                                                                     |
-| ----------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Internal promotion                                                            | Approved by delegation  | [Record](release-2.0-gates.md#internal-promotion-review-30-december-2026) of two AI-assisted readings, 30 December 2026   |
-| Scope #89–#93                                                                 | Adopted by delegation   | [Adopted scope](release-2.0-scope.md#adopted-scope), 30 December 2026                                                     |
-| [Arithmetic attainment](../papers/arithmetic-attainment/reviewer-packet.md)   | Draft, not sent         | Algebra specialist's report and disposition                                                                               |
-| [Minimum joint affinity](../papers/minimum-joint-affinity/reviewer-packet.md) | Draft, not sent         | Probability specialist's report and disposition                                                                           |
-| [Recovery and objectivity](../papers/recovery-objectivity/reviewer-packet.md) | Draft, not sent         | Quantum information specialist's report and disposition                                                                   |
-| Independent reproduction                                                      | Missing                 | Outside operator's clean checkout, logs and signed or attributable report                                                 |
-| Hosted checks                                                                 | Passed on the candidate | [Run 52726457361](https://github.com/gianlucamazza/universe/actions/runs/52726457361). Repeat on the final release commit |
-| Stable promotion                                                              | Blocked                 | Approved dedicated release PR and final verification                                                                      |
+| Gate                                                                          | State                                       | Evidence still needed                                                                                                     |
+| ----------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Internal promotion                                                            | Approved by delegation                      | [Record](release-2.0-gates.md#internal-promotion-review-30-december-2026) of two AI-assisted readings, 30 December 2026   |
+| Scope #89–#93                                                                 | Adopted by delegation                       | [Adopted scope](release-2.0-scope.md#adopted-scope), 30 December 2026                                                     |
+| [Arithmetic attainment](../papers/arithmetic-attainment/reviewer-packet.md)   | Inquiry sent 30 December 2026, no reply yet | Algebra specialist's report and disposition                                                                               |
+| [Minimum joint affinity](../papers/minimum-joint-affinity/reviewer-packet.md) | Draft, not sent                             | Probability specialist's report and disposition                                                                           |
+| [Recovery and objectivity](../papers/recovery-objectivity/reviewer-packet.md) | Draft, not sent                             | Quantum information specialist's report and disposition                                                                   |
+| Independent reproduction                                                      | Missing                                     | Outside operator's clean checkout, logs and signed or attributable report                                                 |
+| Hosted checks                                                                 | Passed on the candidate                     | [Run 52726457361](https://github.com/gianlucamazza/universe/actions/runs/52726457361). Repeat on the final release commit |
+| Stable promotion                                                              | Blocked                                     | Approved dedicated release PR and final verification                                                                      |
 
 ## Candidate for review
 
