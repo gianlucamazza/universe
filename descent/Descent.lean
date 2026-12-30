@@ -1,3 +1,4 @@
+import Descent.Line
 import Descent.Criterion
 import Descent.CertificateCompleteness
 import Descent.OddDimension

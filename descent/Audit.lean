@@ -28,3 +28,4 @@ auditDescent
 #print axioms Descent.nonattainment_of_checked_enclosure
 #print axioms Descent.balanced_factors
 #print axioms Descent.rational_factor_above
+#print axioms Descent.Line.root_mem
