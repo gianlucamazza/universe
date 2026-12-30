@@ -3,6 +3,7 @@ import Descent.Criterion
 import Descent.CertificateCompleteness
 import Descent.OddDimension
 import Descent.AttainmentContracts
+import Descent.Spectral
 
 namespace Descent
 open Universe.RationalRecovery Universe.VisibilityMaximum
