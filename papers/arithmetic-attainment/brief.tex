@@ -1,0 +1,26 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,hyperref}
+\input{../universe.sty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\raggedright
+\seriesline{01 / Guida in italiano}
+{\LARGE\sffamily\bfseries\color{ink} Si può migliorare per sempre?\par}
+\medskip Gianluca Mazza \quad 29 dicembre 2026\par\bigskip
+Un estremo superiore è il numero più piccolo che nessuna soluzione supera. Diventa un massimo quando almeno una soluzione lo raggiunge. Che cosa succede se possiamo usare solo frazioni?
+\panel{La regola del gioco}{Una porta è una matrice che conserva le lunghezze. Per una matrice fissata $C$ scegliamo una porta $U$ per rendere grande $|\operatorname{tr}(UC)|^2$. La traccia somma la diagonale. Se le parti reali e immaginarie sono frazioni, anche la traccia è della forma $x+iy$ con $x,y$ razionali.}
+\vfill\begin{center}\input{figure-it.tex}\end{center}\vfill
+\panel{Come leggere i numeri}{I due segni in alto riguardano due matrici diverse. La tabella mostra quattro porte per quella con limite $3/4$. Il parametro $p$ sceglie la porta. L'ultima frazione vale circa $0{,}74998$. Una lista finita di prove non può escludere che esista una porta ancora migliore.}
+\vfill
+\newpage\seriesline{01 / Guida in italiano}{\LARGE\sffamily\bfseries\color{ink} Perché proprio tre quarti?\par}
+\panel{Il caso raggiungibile}{Il valore $1/2$ si scrive come $(1/2)^2+(1/2)^2$. Il lavoro dimostra che per questo problema tale rappresentazione è sufficiente in ogni dimensione. La dimostrazione costruisce la porta a partire da una radice di matrice normalizzata.}
+\vfill
+\panel{Il caso impossibile}{Se $3/4=x^2+y^2$, raddoppiamo $x,y$ e scriviamoli con denominatore comune. Riducendo i fattori comuni otteniamo $a^2+b^2=3c^2$ con interi senza divisore comune e $c>0$.}
+\vfill
+\panel{La contraddizione}{Dividendo un quadrato per tre il resto può essere solo zero o uno. Per dare somma divisibile per tre entrambi i quadrati devono essere divisibili per tre. Quindi $a$ e $b$ sono multipli di tre. Anche $c$ lo è, contro la scelta iniziale.}
+\vfill
+\panel{La conclusione}{La densità delle porte ammesse permette di avvicinarsi quanto si vuole al limite. Ogni soluzione può essere migliorata, anche se il valore limite è razionale.}
+\vfill\evidence{descent/Descent/Criterion.lean}{Consulta il modulo Lean su GitHub}\hfill Universe / Serie di ricerca\end{document}

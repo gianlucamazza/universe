@@ -1,0 +1,26 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,hyperref}
+\input{../universe.sty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\raggedright
+\seriesline{02 / Guida in italiano}
+{\LARGE\sffamily\bfseries\color{ink} Dove rimane la traccia?\par}
+\medskip Gianluca Mazza \quad 29 dicembre 2026\par\bigskip
+Una persona registra il risultato di una misura. Un'altra lo copia. Se annulliamo il primo passaggio, la seconda persona conserva ancora la sua informazione.
+\panel{Leggere il circuito}{Le cifre indicano sistema, amico e copia. Il sistema ha ampiezze $3/5$ e $4/5$. Ogni freccia inverte la cifra di destinazione quando la sorgente vale uno. Ripetere la stessa operazione la annulla.}
+\vfill\begin{center}\input{figure-it.tex}\end{center}\vfill
+\panel{Un controllo concreto}{Dopo entrambe le copie, $111$ diventa $101$ annullando solo la prima operazione. L'ultimo bit continua a distinguere quel ramo da $000$. Invertendo prima la seconda e poi la prima otteniamo invece $100$. Ora gli ultimi due bit coincidono con quelli di $000$ e il sistema torna puro.}
+\vfill
+\newpage\seriesline{02 / Guida in italiano}{\LARGE\sffamily\bfseries\color{ink} Leggere insieme o separatamente\par}
+\panel{Un esempio con due buste}{Per comunicare zero scegliamo a caso $00$ o $11$. Per comunicare uno scegliamo $01$ o $10$. Mettiamo una cifra in ciascuna busta. Chi le apre entrambe distingue i casi confrontando le cifre. Chi ne apre una sola vede zero e uno con la stessa probabilità in entrambi i casi.}
+\vfill
+\panel{Un vincolo misurabile}{Con rami equiprobabili e registri compatibili che restano inaccessibili, un lettore con errore $e$ impone alla visibilità $V$ il vincolo $V^2\le4e(1-e)$. Se sbaglia al massimo una volta su dieci, la visibilità è al massimo $3/5$. Potrebbe anche essere zero.}
+\vfill
+\panel{Una fase nascosta}{Lo strumento restituisce il prodotto $gz$. Le coppie $(3/5,1)$ e $(-3/5,-1)$ danno entrambe $3/5$. Senza calibrare il guadagno non possiamo distinguere le due fasi da quel prodotto.}
+\vfill
+\panel{Da ricordare}{Il limite quantifica ciò che possiamo escludere. Per dimostrare che una certa precisione è ottenibile serve una procedura concreta.}
+\vfill\evidence{Universe/DecoderRobustness.lean}{Consulta il modulo Lean su GitHub}\hfill Universe / Serie di ricerca\end{document}
