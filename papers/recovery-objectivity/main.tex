@@ -5,31 +5,24 @@
 \usepackage[hidelinks]{hyperref}
 \def\UrlBreaks{\do\.\do\_\do\/}
 \newtheorem{proposition}{Proposition}
-\title{Recovery, Objectivity and Phase Identifiability\\
-\large Scoped inequalities and counterexamples, with pointers to
-machine-checked rational statements}
+\title{What Remains After a Quantum Measurement?\\
+\large Recovery, objectivity and phase identifiability in finite quantum systems}
 \author{Gianluca Mazza\\Independent research, Universe project}
-\date{28 December 2026 --- working draft}
+\date{29 December 2026}
+\input{../universe.sty}
 \begin{document}
 \setlength{\emergencystretch}{3em}
 \maketitle
+\seriesline{02  /  Measurement}
 \begin{abstract}
-We organize the Universe 2.0 finite model around three distinct
-operational questions: recovery of coherence through accessible gates,
-the presence of locally readable records, and discrimination of
-unknown phases. For equal branch priors a compatible inaccessible
-record bounds squared visibility by one minus its triangular
-information. A specified decoder of error $e$ consequently bounds
-squared visibility by $4e(1-e)$. In the fixed-gain fresh-copy adaptive
-quadrature model this gives a necessary sample inequality. Known
-examples of copied and parity-encoded records, restated as exact
-rational instances, rule out an unconditional identification of joint
-information with redundancy; zero or unknown gain rules out
-unconditional phase identifiability. We point to the Lean declarations
-that state restricted rational versions, say which links are proved
-only on paper, distinguish the maximum over complex gates from the
-supremum over Gaussian-rational gates, which need not be attained,
-and record the boundary of computational and certificate evidence.
+A pair of records can identify a branch even when either record
+alone is useless. We separate local readability, recovery of coherence
+and phase discrimination. With equal branch priors, a decoder of error
+$e$ on compatible inaccessible records bounds squared visibility by
+$4e(1-e)$. For fresh copies and a fixed gain this implies a necessary
+sample bound for adaptive quadrature measurements. Parity records and
+unknown gains show where the implications stop. We map each step to
+its rational Lean statement or to a separate argument on paper.
 \end{abstract}
 
 \subsection*{Who can read the branch?}
@@ -47,6 +40,16 @@ for copies and at best one half for parity. Thus joint decoding alone
 cannot certify agreement between independent readers of disjoint fragments.
 For quantum fragments one must also check off-diagonal entries of the
 reduced states to exclude other local measurements.
+
+\begin{figure}[htbp]
+\centering
+\input{figure.tex}
+\caption{A system with amplitudes $3/5,4/5$ writes a record to a friend
+who passes it to a second register. Each arrow is a controlled flip
+into a blank bit. Undoing only the first interaction leaves the copy
+intact. The reduced purity is $(9/25)^2+(16/25)^2=337/625$.
+Reversing both interactions in reverse order restores purity one.}
+\end{figure}
 
 \section{Operational model}
 Use two normalized pure apparatus branches $u,v$ over finite
@@ -353,6 +356,7 @@ AI assistance was used for drafting, searching literature and preparing
 regression checks. Mathematical ownership, review and submission
 decisions remain with the author. This is a working draft.
 
+\panel{Inspect the proof sources}{\evidence{Universe/DecoderRobustness.lean}{Decoder bounds} and \evidence{Universe/RecordSeparation.lean}{record separation}. Links point to the reading edition of the source tree. The evidence tables identify the original audit snapshots.}
 \begin{thebibliography}{9}
 \bibitem{Englert} B.-G. Englert. Fringe visibility and which-way
 information: an inequality. \emph{Phys. Rev. Lett.} 77 (1996), 2154.
