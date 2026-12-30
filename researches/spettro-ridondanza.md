@@ -567,3 +567,5 @@ La soglia qui riguarda l'errore binario, senza vincoli geometrici,
 dinamici o di non disturbo. Non si rivendica priorità scientifica.
 
 Con più qubit per osservatore si può classificare anche [quali gruppi leggono il ramo](accesso-registri.md).
+
+Per il confronto binario di due stati misti ridotti si vedano i [limiti razionali per una misura congiunta](effect-bracket.md).

@@ -97,7 +97,7 @@ La porta X ⊗ … ⊗ X è isometrica e raggiunge i tre valori. Per phase flip,
     (1 − p) ρ + p ZρZ
     (1 − 2p) ρ + 2p (P₀ρP₀ + P₁ρP₁)
 
-Sulla copia la prima lista dà all'indice la stessa legge (1 − p, p) nei due rami: non distingue nulla e il tetto è 1. La seconda dà (1 − 2p, 2p, 0) e (1 − 2p, 0, 2p): le leggi si sovrappongono solo sul primo operatore e il tetto è (1 − 2p)², quello vero. Il tetto dell'errore, 4e(1 − e) = 1 − 4p², è più largo: come per lo smorzamento, l'errore non basta e serve l'affinità.
+Sulla copia la prima lista dà all'indice la stessa legge (1 − p, p) nei due rami: non distingue nulla e il tetto è 1. La seconda dà (1 − 2p, 2p, 0) e (1 − 2p, 0, 2p): le leggi si sovrappongono solo sul primo operatore e il tetto è (1 − 2p)², quello vero. Il tetto dell'errore, 4e(1 − e) = 1 − 4p², è più largo per 0 < p < 1/2 e coincide agli estremi: come per lo smorzamento, l'errore non basta e serve l'affinità.
 
 ## Rumore correlato su due registri
 
@@ -150,7 +150,7 @@ La regola non usa r né r′. Se la verità è r z,
 
     P(errore) ≤ 4 (2 − r²) / (n r² |z − w|²)
 
-e lo stesso vale per l'altra ipotesi con r′. Con r ≥ r₀ > 0 l'errore è al più 8 / (n r₀² |z − w|²): bastano n ≥ 8 / (ε r₀² |z − w|²) prove per asse. Il limite necessario chiede n ≥ 4 (1 − 2ε)² / (V² |z − w|²): la dipendenza da V² |z − w|² è la stessa. Per r = 0 il limite è vuoto, come deve. Per un guadagno di segno ignoto la regola sbaglia: con g = −3/5 e quattro prove per asse sceglie la fase opposta più di una volta su due.
+e lo stesso vale per l'altra ipotesi con r′. Servono z ≠ w, n > 0 e il guadagno dell'ipotesi vera diverso da zero. Se r e r′ sono entrambi almeno r₀ > 0, l'errore è al più 8 / (n r₀² |z − w|²) sotto ciascuna ipotesi: bastano n ≥ 8 / (ε r₀² |z − w|²) prove per asse. Per uno stesso guadagno di modulo V > 0 sotto le due ipotesi, il limite necessario chiede N ≥ 4 (1 − 2ε)² / (V² |z − w|²) preparazioni in tutto, con N = 2n in questo disegno: la dipendenza da V² |z − w|² è la stessa. Per guadagni diversi questa formula non segue. Per r = 0 il limite è vuoto, come deve. Per un guadagno di segno ignoto la regola sbaglia: con g = −3/5 e quattro prove per asse sceglie la fase opposta più di una volta su due.
 
 ## Il rischio della fase
 
@@ -165,7 +165,7 @@ Resta, in forma quadrata, il maggiorante deterministico della nota precedente (`
 ## Ipotesi della consegna che non reggono
 
 - **Un solo tetto per ogni porta, che si specializza ai due tetti di lettura.** Falso. I tetti 4p(1 − p) e 1 − s² sono tetti di lettura per un registro non accessibile. Non limitano le porte: la porta X supera il primo. Sono dimostrati i due tetti distinti, entrambi come compatibilità, e il fatto che non si ordinano.
-- **Il tetto dell'errore dell'ambiente è stretto.** Falso in generale: per il phase flip dà 1 − 4p² contro (1 − 2p)². Stretta è l'affinità, che è razionale solo in casi particolari.
+- **Il tetto dell'errore dell'ambiente è stretto.** Falso in generale: per il phase flip con 0 < p < 1/2 dà 1 − 4p² contro (1 − 2p)². Nella rappresentazione `phaseSplit` l'affinità è 1 − 2p, razionale per ogni p razionale, e il suo quadrato è il massimo.
 - **Uno schema adattivo a due stadi per identificare senza guadagno.** La direzione scelta dal primo stadio non è razionale. È dimostrato di più sul lato necessario, per ogni strategia adattiva, e una regola a disegno fisso sul lato sufficiente. Nessuno schema a due stadi è costruito.
 
 ## Evidenza e limiti
@@ -212,3 +212,33 @@ Limiti:
 ## Che cosa è noto
 
 La forma di Kraus, la condizione di completezza, la differenza fra canali unitali e non unitali, i canali che rompono l'entanglement come misura e ripreparazione sono materiale da manuale: Nielsen e Chuang, _Quantum Computation and Quantum Information_, capitolo 8. Il limite sul recupero attraverso ciò che l'ambiente sa è la relazione standard fra informazione e disturbo, qui in una forma elementare con Cauchy–Schwarz. Che il rumore correlato tolga valore alla ridondanza è l'osservazione di base sui codici a ripetizione. I limiti sui campioni sono Hellinger e Markov. L'irrazionalità di √2 è classica. Il contributo è la versione esatta sui razionali di Gauss, in dimensione finita qualunque, e il collegamento formale con i tetti delle note precedenti. Non rivendichiamo priorità.
+
+## Recupero con accesso congiunto alle uscite
+
+Per #92 il [calcolo del recupero](../universe/channel_recovery.py) accetta
+operatori di Kraus quadrati su ℚ(i) con pesi razionali non negativi e verifica
+Σ wⱼ Kⱼ†Kⱼ = I. Le correlazioni tra registri sono ammesse. Fissiamo due
+vettori unitari u, v e rendiamo accessibili tutte le uscite del canale,
+escludendo l'ambiente che porta l'indice j. La porta U agisce su quelle
+uscite. Poniamo C = Σ wⱼ Kⱼ u v† Kⱼ†.
+
+Per ogni U unitaria razionale, tr(C U†) = Σ Cᵢⱼ conj(Uᵢⱼ).
+La coniugazione entrata per entrata è una biiezione delle unitarie razionali
+in sé. Quindi il problema del massimo di |tr(C U†)|² è esattamente il
+problema bilineare del [classificatore](../universe/attainment.py) applicato
+a C. Da un testimone W si ricava U = conj(W). Il codice verifica il
+certificato, l'isometria e il guadagno complesso nella convenzione del canale.
+
+In Lean, `Universe.ProductOptimum.polar_maximum` copre anche blocchi
+correlati se si esibiscono C = PG, P hermitiana positiva e le isometrie
+di G e G†. Il classificatore usa la convenzione bilineare e può produrre
+anche un certificato di mancato raggiungimento.
+
+Nei [test](../tests/test_channel_recovery.py) il flip comune con probabilità
+1/5 su due registri permette visibilità quadrata 1, mentre lo smorzamento
+comune con parametro 3/5 dà 9/25 sui medesimi rami. Il valore ottimo riguarda
+il recupero congiunto. Un vincolo di località o l'accesso a una purificazione
+cambierebbero il problema. Un esito indeciso a precisione limitata lascia
+aperta l'esistenza della porta, anche se il valore è raggiungibile. Questa
+riduzione non costituisce una verifica Lean dell'intera procedura e non
+identifica la fase quando il guadagno è sconosciuto.
