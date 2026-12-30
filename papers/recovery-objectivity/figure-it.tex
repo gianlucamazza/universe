@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\name/\state in {0/Sistema/0,4/Amico/0,8/Copia/0}{
+\draw[rounded corners,fill=sea!7,draw=sea] (\x-1.25,0) rectangle (\x+1.25,0.84);
+\node at (\x,.42) {\name};}
+\draw[->,thick,ink] (1.25,.42)--(2.75,.42) node[midway,above]{1};
+\draw[->,thick,ink] (5.25,.42)--(6.75,.42) node[midway,above]{2};
+\node[anchor=west] at (-1.25,-.55) {Annulla solo 1};
+\node at (4,-.55) {$000,\ 101$};
+\node[text=rust] at (8,-.55) {Purezza $337/625$};
+\node[anchor=west] at (-1.25,-1.2) {Annulla 2 e poi 1};
+\node at (4,-1.2) {$000,\ 100$};
+\node[text=sea] at (8,-1.2) {Purezza $1$};
+\end{tikzpicture}

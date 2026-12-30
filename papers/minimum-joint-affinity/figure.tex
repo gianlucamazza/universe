@@ -1,0 +1,18 @@
+\begin{tikzpicture}[x=18cm,y=3.3cm]
+\fill[sea!13] plot[domain=0:0.5,samples=101] (\x,{4*\x*(1-\x)})
+ -- plot[domain=0.5:0.166667,samples=81] (\x,{\x*(1-2*\x)})
+ -- plot[domain=0.166667:0,samples=41] (\x,{4*\x*\x}) -- cycle;
+\draw[ink,->] (0,0)--(.55,0) node[right]{$e$};
+\draw[ink,->] (0,0)--(0,1.12) node[above]{$B^2$};
+\draw[sea,thick] plot[domain=0:0.5,samples=101] (\x,{4*\x*(1-\x)});
+\draw[rust,thick] plot[domain=0:0.166667,samples=41] (\x,{4*\x*\x});
+\draw[rust,thick,dashed] plot[domain=0.166667:0.5,samples=81] (\x,{\x*(1-2*\x)});
+\draw[dotted] (.166667,0)--(.166667,.111111) node[below=10pt]{$1/6$};
+\fill[rust] (.166667,.111111) circle (2pt);
+\draw[ink,dashed] (.36,0) node[below]{$9/25$}--(.36,.9216);
+\foreach \y in {.1008,.9216}{\fill[ink] (.36,\y) circle (2pt);}
+\node at (.245,.48) {Feasible};
+\node at (.5,-.10) {$1/2$};
+\node[left] at (0,1){1};
+\node[left] at (0,0){0};
+\end{tikzpicture}

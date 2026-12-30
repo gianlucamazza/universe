@@ -113,3 +113,5 @@ esibita raggiunge t. Nessun arrotondamento è necessario.
 Prima di aggiungere una riga al certificato 2.0 occorre scegliere un punto
 comune, calcolarlo nei due motori e verificare la corrispondenza esatta.
 La prova generale e la regressione puntuale hanno verifiche distinte.
+
+La [nota sui campi generati](trace-fields.md) identifica il campo delle entrate della radice positiva a partire dalla sola traccia.

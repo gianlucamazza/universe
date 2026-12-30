@@ -4,33 +4,25 @@
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
-\title{The Minimum Joint Affinity of Two Binary Readers with
-Mirrored Errors\\
-\large A closed form at fixed individual error rates}
+\title{How Much Can Two Observers Know Together?\\
+\large Exact bounds on joint affinity under fixed mirrored binary errors}
 \author{Gianluca Mazza\\Independent research, Universe project}
-\date{28 December 2026 --- working draft}
+\date{29 December 2026}
+\input{../universe.sty}
 \begin{document}
 \setlength{\emergencystretch}{3em}
 \maketitle
+\seriesline{03  /  Correlation}
 \begin{abstract}
-Two binary readers of a binary hypothesis have mirrored individual
-error rates: the first errs with probability $a$ and the second with
-probability $b$ under either hypothesis, with $0\le a\le b\le 1/2$.
-No independence is assumed. We give a closed form for the least
-squared classical affinity between their two joint conditional laws:
-it is the smaller of $4ab$ and
-$a(1-2a)+2a\sqrt{(1-a-b)(b-a)}$.
-For equal errors $e$ it reduces
-to $\min(4e^2,e(1-2e))$, with a switch at $e=1/6$.
-The proof is elementary: the feasible set is a rectangle with two
-parameters, and the affinity is concave on it. This closed-form
-minimum is the only candidate contribution. For completeness we recall
-that the largest value is $4a(1-a)$, which is the standard
-data-processing bound, attained by a garbling of the better reader and
-known, and that every intermediate value occurs by continuity.
-We distinguish the real-valued result from a
-machine-checked rational witness formulation and from physical
-attainability of quantum visibility.
+Fix the error probabilities of two binary readers under each
+hypothesis at $0\le a\le b\le1/2$. How far apart can the joint laws be
+when the errors may be correlated? We minimize squared Bhattacharyya
+affinity by comparing four vertices of the feasible rectangle. For
+$a=b=e$ the minimum switches from $4e^2$ to $e(1-2e)$ at $e=1/6$.
+The known upper endpoint is $4a(1-a)$. We give the full range for unequal
+errors and distinguish the real calculation from rational witness bounds
+in Lean. The endpoints describe probability laws, without a claim of
+physical visibility attainment or priority.
 \end{abstract}
 
 \section{Setup}
@@ -57,6 +49,34 @@ B(P,Q)=\sum_{x,y}\sqrt{P(x,y)Q(x,y)}.
 \]
 We use the squared affinity $B^2$, not the unsquared affinity or the
 Bayes decision error.
+
+\subsection*{First compute the equal-error case}
+Set $a=b=e$. Each coordinate of the square $[0,e]^2$ specifies the
+probability of two simultaneous errors under one hypothesis.
+The concavity argument below applies to $B$ before squaring.
+Since $B$ is nonnegative, the same vertex minimizes $B^2$.
+Direct substitution gives
+\[
+\begin{array}{c|ccc}
+(t,u)&(0,0)&(0,e)\text{ or }(e,0)&(e,e)\\ \hline
+B^2&4e^2&e(1-2e)&4e(1-e).
+\end{array}
+\]
+The last entry dominates the first for $0\le e\le 1/2$.
+For positive $e$ the minimum changes from the first to the middle
+entry at $e=1/6$. At $e=9/25$ the smallest and largest squared
+affinities are $63/625$ and $576/625$ despite identical marginal
+errors. Independence would instead fix $t=u=e^2$.
+These extrema concern the laws of the readings. They do not by
+themselves construct quantum gates attaining either visibility.
+
+\begin{figure}[htbp]
+\centering
+\input{figure.tex}
+\caption{At each error rate the vertical slice of the shaded region gives
+all possible squared affinities. The lower boundary switches vertices
+at $1/6$. The example at $9/25$ shows how far the endpoints separate.}
+\end{figure}
 
 \section{The minimum and the range}
 \begin{theorem}\label{thm:range}
@@ -219,6 +239,7 @@ regression checks. Mathematical ownership, review and submission
 decisions remain with the author. This is a working draft, not a
 peer-reviewed result.
 
+\panel{Inspect the proof sources}{\evidence{Universe/TwoUnequalReaders.lean}{Lean witnesses for unequal errors}. Links point to the reading edition of the source tree. The evidence tables identify the original audit snapshots.}
 \begin{thebibliography}{9}
 \bibitem{Blackwell} D. Blackwell. Equivalent comparisons of experiments.
 \emph{Ann. Math. Statist.} 24 (1953), 265--272.

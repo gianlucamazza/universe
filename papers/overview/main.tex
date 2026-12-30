@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\input{../universe.sty}
+\title{Universe\\\large A machine-verified laboratory for quantum information}
+\author{Gianluca Mazza}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\seriesline{00  /  Overview}
+\begin{abstract}
+A measurement record can survive in a place we cannot control. We examine
+three questions about that record. Who can read the branch? How much
+interference can be recovered? Can a gate with exact Gaussian rational
+entries reach the best complex value? A reversible circuit, a parity
+encoding and two small matrices separate the answers. This overview
+connects three working manuscripts and identifies the scope of their
+machine-checked results. It introduces no additional priority claim.
+\end{abstract}
+\section{An experiment with one extra bit}
+Write the system first, a friend second and a copy last. Start from
+$(3|000\rangle+4|100\rangle)/5$. Two controlled flips, first from the system
+to the friend, then from the friend to the copy, give
+$(3|000\rangle+4|111\rangle)/5$. The friend and the copy agree on every
+computational basis reading. What happens when we try to undo the record?
+
+\begin{center}\input{figure.tex}\end{center}
+The two terms after the partial reversal have different last bits.
+Tracing out the records multiplies the cross term by $\langle0|1\rangle=0$.
+The reduced system has diagonal entries $9/25,16/25$ and purity
+$(9/25)^2+(16/25)^2=337/625$. In the second experiment the records coincide.
+The system is pure. Its diagonal entries have stayed the same throughout.
+The distinction is visible only to a measurement sensitive to coherence.
+
+\panel{Assumptions}{The model assigns squared amplitudes as weights.
+It derives correlations of apparatus readings within that model. It does
+not explain why one particular outcome occurs. Copying here refers to a
+basis label, never an arbitrary unknown quantum state.}
+\panel{Formal entry point}{\evidence{Universe/Observer.lean}{Observer},
+including \texttt{friend\_undone} and \texttt{copy\_irreversible}.
+The latter concerns the specific partial reversal above.}
+\newpage
+\seriesline{00  /  What can a reader infer?}
+\section{Joint and local records}
+Let the branch be a fair bit. In one encoding, the readers get either
+$00$ or $11$. In another, branch zero gives $00$ or $11$ with equal
+probability, and branch one gives $01$ or $10$ with equal probability.
+The pair always identifies the branch. A single bit in the second encoding
+has the same law under both hypotheses. For quantum fragments one must
+compare full reduced states to exclude measurements in other bases.
+
+\panel{Changing correlations}{Fix each reader's error at $e$ under
+either branch, with $0\le e\le1/2$. Let $t,u$ be the probabilities that
+both readers err, conditioned on branches zero and one respectively.
+In the order $00,01,10,11$, the two conditional laws are}
+\[
+P=(1-2e+t,e-t,e-t,t),\quad Q=(u,e-u,e-u,1-2e+u).
+\]
+Each of $t,u$ ranges independently over $[0,e]$. The affinity
+$A=\sum_j\sqrt{P_jQ_j}$ is concave in the pair of laws, since each
+geometric mean is concave. Hence a minimum occurs at a corner.
+Squaring after minimizing gives the candidates $4e^2$, $e(1-2e)$,
+and $4e(1-e)$. The last is largest and is also the global maximum:
+group outcomes by the first reader and apply Cauchy--Schwarz in each
+group to obtain $A\le 2\sqrt{e(1-e)}$. Continuity gives the full range.
+\[
+\boxed{\min\{4e^2,e(1-2e)\}\le A^2\le4e(1-e)}
+\]
+At $e=9/25$ the endpoints are $63/625$ and $576/625$. Independence
+would have specified a single point $t=u=e^2$. The lower envelope changes
+at $e=1/6$ because $4e^2=e(1-2e)$ there. This is a statement about
+conditional probability laws. A gate need not achieve an affinity bound.
+
+\panel{What to read next}{Paper III treats unequal errors and compares
+the real optimization with rational witnesses. See
+\evidence{Universe/TwoUnequalReaders.lean}{TwoUnequalReaders} and
+\evidence{Universe/RecordSeparation.lean}{RecordSeparation}.
+The distinction between joint information and local accessibility
+also appears in work on redundant information \cite{riedel}.}
+\newpage
+\seriesline{00  /  What can be restored?}
+\section{From decoding to phase discrimination}
+For normalized pure branches $u,v$ let $W$ act on the accessible part
+of the second branch. Write $g=\langle u|(W\otimes I)v\rangle$ and
+$V=|g|$. A nonzero cross matrix permits a nonzero signal. Equality of
+the hidden reduced states permits exact alignment. These conditions are
+different. With no nontrivial accessible subsystem and hidden states
+$|0\rangle$ and $(3|0\rangle+4|1\rangle)/5$, all allowed phases give
+$V=3/5$. The best available value is attained, yet recovery is incomplete.
+
+\panel{A bound without independence}{Take normalized finite laws $P,Q$
+on untouched records, equal priors, and contributions $h_j$ satisfying
+$g=\sum_j h_j$ and $|h_j|^2\le P_jQ_j$. Put
+$m_j=(P_j+Q_j)/2$ and $d_j=(P_j-Q_j)/(P_j+Q_j)$ on the positive mass
+outcomes. Let $s_j$ be $+1$ for a decoder choosing the first branch and
+$-1$ otherwise. For its average error $e$ and expectation under $m$,}
+\[
+1-2e=\mathbb E[sd],\qquad V\le\mathbb E[\sqrt{1-d^2}].
+\]
+The squared mean is bounded by the mean square in each expression.
+Since $s^2=1$, adding gives $(1-2e)^2+V^2\le1$.
+This fits the established visibility--distinguishability tradeoff
+\cite{englert}. Equal laws alone cannot force positive visibility:
+two equal contributions can cancel when one changes sign.
+
+\panel{Samples}{For a common adaptive quadrature strategy on $n$
+fresh copies at fixed gain and two unit phases $z,w$, Paper II gives
+the necessary bound $4(1-2\epsilon)^2\le n V^2 |z-w|^2$ on average
+phase decision error $\epsilon$. If $e\le1/10$, then $V^2\le9/25$.
+For opposite phases and $\epsilon\le1/10$ one needs $n\ge2$.
+This rules out one copy without constructing a successful two-copy test.
+An unknown complex gain can absorb the phase, making even the product
+$gz$ ambiguous as evidence about $z$.}
+
+\panel{Formal entry points}{\evidence{Universe/Recoverability.lean}{Recoverability.levels}
+and \evidence{Universe/DecoderRobustness.lean}{DecoderRobustness}.
+The displayed real-valued argument summarizes restricted finite statements.
+Collective measurements require separate hypotheses.}
+\newpage
+\seriesline{00  /  Does an optimum exist?}
+\section{Exact gates and the boundary of the model}
+Let $C$ be the transpose of the cross matrix, so the target is
+$|\operatorname{tr}(UC)|^2$. Its complex maximum is the squared trace
+norm $t$. The two-dimensional erasure bound has a prior treatment
+\cite{miatto}. Restrict $C,U$ to Gaussian rational entries. Density
+preserves the supremum. Attainment is equivalent to
+$t=x^2+y^2$ with rational $x,y$ \cite{one}. Indeed, an attaining trace
+would be $x+iy$. Conversely, for $t>0$ the positive root
+$R=\sqrt{C^\dagger C}/\sqrt t$ has trace one and rational Gaussian square.
+The descent lemma puts $R$ in the same field. Then $(x+iy)R$ and $C$
+have identical column Gram matrices. Extending the isometry yields a
+unitary $U$ taking the latter to the former. For $t=0$ all gates work.
+\[
+ C_1=\tfrac14\begin{pmatrix}1&1\\-1&1\end{pmatrix},\qquad
+ C_2=\tfrac14\begin{pmatrix}1+i&1\\-1&1-i\end{pmatrix}.
+\]
+Their Gram matrices are $I/8$ and $3I/16$. The first target $1/2$
+equals $(1/2)^2+(1/2)^2$. The second, $3/4$, would imply a primitive
+integer solution to $a^2+b^2=3c^2$ with $c>0$. Reduction modulo three
+forces both $a,b$ and then $c$ to be divisible by three.
+
+\panel{Evidence and limits}{\evidence{descent/Descent/Criterion.lean}{Descent.maximum\_iff}
+uses Mathlib. The core and Descent are audited separately.
+At revision \texttt{7127f75}, run \texttt{./verify.sh} in a clean clone.
+Shared Python and Lean values check finite examples. Neither these checks
+nor an AI-assisted literature search establishes priority. Specialist
+review of the descent lemma and two-reader minimum remains open.
+AI tools assisted with drafting, proofs and internal checks.}
+\small
+\begin{thebibliography}{4}
+\bibitem{riedel} C. J. Riedel, \href{https://arxiv.org/abs/1608.05377}{arXiv:1608.05377}.
+\bibitem{englert} B.-G. Englert, Phys. Rev. Lett. 77, 2154 (1996).
+\bibitem{miatto} F. M. Miatto et al., \href{https://arxiv.org/abs/1410.2313}{arXiv:1410.2313}.
+\bibitem{one} G. Mazza, \emph{When Does a Quantum Optimum Exist?},
+Universe I, working draft (2026). Companion drafts II and III treat
+record recovery and joint affinity, respectively.
+\end{thebibliography}
+\end{document}

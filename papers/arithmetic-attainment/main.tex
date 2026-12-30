@@ -32,30 +32,28 @@
 \newcommand{\tlean}[1]{\texttt{#1}}
 \emergencystretch=1.5em
 
-\title[Arithmetic attainment of the trace-norm bound]{Arithmetic attainment of the trace-norm bound\\ over Gaussian rational unitaries}
+\title[Arithmetic attainment]{When Does a Quantum Optimum Exist?\\
+\small An arithmetic criterion for exact attainment\\ over Gaussian rational unitaries}
 \author{Gianluca Mazza}
-\date{Review draft, 28 December 2026}
+\date{29 December 2026}
 
+\input{../universe.sty}
 \begin{document}
 
 \begin{abstract}
-For a complex square matrix $C$, the maximum of $\abs{\tr(UC)}^2$ over unitary $U$
-is $t=(\tr\sqrt{C^\dagger C})^2$. Suppose that $C$ has entries in $\Q(i)$ and that
-only unitaries with entries in $\Q(i)$ are allowed. The supremum is still $t$, but it
-need not be attained. We prove that it is attained if and only if $t$ is a sum of two
-rational squares, in every dimension and with no assumption on the rank of $C$; when
-the condition fails there is no maximum at all, although every strict lower
-threshold is exceeded. We also relate the criterion to exact certificates
-for diagonal and rank-one matrices. The main step is a descent lemma: a
-positive semidefinite matrix whose square and trace are defined over a subfield
-$F\subset\C$ is itself defined over $F$. We also show that for invertible $C$ of odd
-dimension a rational $t$ is always attained, while the obstruction occurs in every even
-dimension, and we state the criterion over any non-real subfield of $\C$ stable under
-conjugation. The descent lemma, and the
-criterion and the odd-dimensional case over $\Q(i)$, are formalized in Lean~4.
+Can the best possible squared gain be rational and still be out of
+reach? For a square matrix $C$ over $\Q(i)$, restrict the unitary $U$ in
+$\abs{\tr(UC)}^2$ to the same field. Its supremum remains the squared
+trace norm $t$. We prove that a maximum exists exactly when $t$ is a
+sum of two rational squares, in every dimension and at every rank.
+The key lemma recovers a positive semidefinite matrix over a subfield
+from membership of its square and trace in that field. For invertible
+matrices of odd dimension, rationality of $t$ suffices. We formalize the
+lemma and these Gaussian rational results in Lean~4.
 \end{abstract}
 
 \maketitle
+\seriesline{01  /  Arithmetic}
 
 \section{Introduction}
 
@@ -83,11 +81,56 @@ and the following are equivalent:
 \end{enumerate}
 \end{theorem}
 
+Two matrices illustrate why the square of the norm matters.
+In the recovery convention the cross matrix is $G$ and $C=G^{\mathsf T}$,
+so the entrywise pairing becomes $\tr(UC)$.
+
+\begin{example}\label{ex:two}
+Let
+\[
+  C=\frac14\begin{pmatrix}1+i&1\\-1&1-i\end{pmatrix},\qquad
+  C'=\frac14\begin{pmatrix}1&1\\-1&1\end{pmatrix}.
+\]
+Then $C^\dagger C=\frac3{16}I$ and $t(C)=(2\cdot\frac{\sqrt3}4)^2=\frac34$. Since $3$ is not a sum of two rational squares,
+the value $\frac34$ is approached but never attained over $\Q(i)$. For the second matrix
+$C'^\dagger C'=\frac18I$ and $t(C')=\frac12=(\frac12)^2+(\frac12)^2$, although $\tr\sqrt{C'^\dagger C'}=1/\sqrt2$ is
+irrational. With $c=\frac{1+i}2$ the matrix
+$U=4c\,C'^\dagger=\frac{1+i}2\bigl(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\bigr)$ is unitary and
+$\tr(UC')=c$.
+\end{example}
+
+To check the obstruction by hand, clear denominators in a hypothetical
+representation of $3/4$ after multiplying by four. This gives
+$a^2+b^2=3d^2$ in coprime integers with $d>0$. Squares modulo three
+are zero or one, so three divides both $a$ and $b$, and then $d$ as well.
+By contrast, the second gate above works even though the unsquared
+trace norm is irrational.
+
+\begin{figure}[htbp]
+\centering
+\input{figure.tex}
+\caption{Two paths to the trace bound. For the first matrix in
+Example~\ref{ex:two} take $U=\left(\begin{smallmatrix}x-iy&-z\\z&x+iy\end{smallmatrix}\right)$
+with $(x,y,z)=(2p,2p,1-2p^2)/(1+2p^2)$. The squared gain is
+$(x+y+z)^2/4$. The four samples approach the optimum as rational
+$p$ approaches $(\sqrt3-1)/2$. For the second matrix the displayed
+gate already attains its bound. The obstruction follows from arithmetic,
+not from the plot.}
+\end{figure}
+
 Condition (b) says that $t$ is either zero or a positive rational number that every prime
 $p\equiv 3 \pmod 4$ divides to an even power. One implication is immediate: if $U$ attains the supremum then
 $t=\abs{\tr(UC)}^2$ is the norm of an element of $\Q(i)$. The converse has to produce an
 exact maximizer from one number. It rests on the following lemma, which holds
 over every subfield of $\C$.
+
+Here is why trace enters the argument. For $t>0$ satisfying (b),
+normalize the positive root to $R=\sqrt{C^\dagger C}/\sqrt t$.
+Then $R^2=C^\dagger C/t$ has entries in $\Q(i)$ and $\tr R=1$.
+The lemma below puts $R$ itself in that field. If $|c|^2=t$ with
+$c\in\Q(i)$, then $cR$ and $C$ have identical column Gram matrices.
+Section~\ref{sec:criterion} turns this equality into the required gate,
+including when $C$ is singular.
 
 \begin{theorem}[Descent]\label{thm:descent}
 Let $F$ be a subfield of $\C$ and let $B\in\M_n(\C)$ be positive semidefinite. If
@@ -242,19 +285,7 @@ $UC=cR$. Therefore $\tr(UC)=c\tr R=c$ and $\abs{\tr(UC)}^2=t$.
 Theorem~\ref{thm:main} is the case $F=\Q(i)$. The proof is constructive once $R$ and $c$ are known: the unitary is a
 product of at most $n$ of the reflections in Lemma~\ref{lem:reflection}.
 
-\begin{example}\label{ex:two}
-Let
-\[
-  C=\frac14\begin{pmatrix}1+i&1\\-1&1-i\end{pmatrix},\qquad
-  C'=\frac14\begin{pmatrix}1&1\\-1&1\end{pmatrix}.
-\]
-Then $C^\dagger C=\frac3{16}I$ and $t(C)=(2\cdot\frac{\sqrt3}4)^2=\frac34$. Since $3$ is not a sum of two rational squares,
-the value $\frac34$ is approached but never attained over $\Q(i)$. For the second matrix
-$C'^\dagger C'=\frac18I$ and $t(C')=\frac12=(\frac12)^2+(\frac12)^2$, although $\tr\sqrt{C'^\dagger C'}=1/\sqrt2$ is
-irrational. With $c=\frac{1+i}2$ the matrix
-$U=4c\,C'^\dagger=\frac{1+i}2\bigl(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\bigr)$ is unitary and
-$\tr(UC')=c$.
-\end{example}
+
 
 \section{Maxima without Galois theory}\label{sec:maxima}
 
@@ -654,6 +685,7 @@ whether a result is known or significant. Specialist human review is pending.
 \subsection*{Use of AI tools}
 AI assistants were used in problem exploration, proof development, drafting and manuscript revision.
 
+\panel{Inspect the proof sources}{\evidence{descent/Descent/Criterion.lean}{Lean criterion} and \evidence{descent/Descent/Root.lean}{positive-root lemma}. Links point to the reading edition of the source tree. The evidence tables identify the original audit snapshots.}
 \begin{thebibliography}{99}
 
 \bibitem{RechtRe}

@@ -1,0 +1,26 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,hyperref}
+\input{../universe.sty}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\raggedright
+\seriesline{00 / Guida in italiano}
+{\LARGE\sffamily\bfseries\color{ink} Come si legge Universe?\par}
+\medskip Gianluca Mazza \quad 29 dicembre 2026\par\bigskip
+Una misura può lasciare più copie dello stesso dato. Universe studia quali operazioni servono per recuperare un segnale e quali domande restano senza risposta anche conoscendo tutti i numeri del modello.
+\panel{Una prova con tre bit}{La prima cifra rappresenta il sistema, la seconda un amico che lo misura e la terza chi copia la misura. Il sistema parte con ampiezze $3/5$ e $4/5$. Dopo i due passaggi le alternative sono $000$ e $111$. Invertiamo una o entrambe le operazioni.}
+\vfill\begin{center}\input{figure-it.tex}\end{center}\vfill
+\panel{Perché cambia la purezza?}{Se le ultime due cifre differiscono, ignorarle elimina il termine che collega le alternative. Restano i pesi $9/25$ e $16/25$. La somma dei loro quadrati dà $337/625$. Se invece le cifre dei registri coincidono, la coerenza iniziale ritorna. Le probabilità nella base di partenza rimangono identiche.}
+\vfill
+\newpage\seriesline{00 / Guida in italiano}{\LARGE\sffamily\bfseries\color{ink} Tre percorsi di lettura\par}
+\panel{I · Esiste una porta ottima?}{Il primo lavoro studia operazioni scritte con numeri complessi le cui parti sono frazioni. Mostra perché persino un limite razionale può sfuggire a tutte le operazioni ammesse. Il caso centrale è $3/4$.}
+\vfill
+\panel{II · Chi possiede il dato?}{Il secondo separa tre compiti. Riconoscere il ramo, recuperare l'interferenza e stimare una fase richiedono informazioni diverse. Sapere il prodotto di due numeri non basta a identificarne uno se l'altro è ignoto.}
+\vfill
+\panel{III · Quanto conta la correlazione?}{Il terzo tiene ferma la precisione di ciascun lettore. Cambiando quanto spesso sbagliano insieme si ottengono distribuzioni molto diverse. La soglia $1/6$ indica un cambio nella formula del minimo.}
+\vfill
+\panel{Cosa significa verificare}{Lean controlla proposizioni precise. Python ricostruisce esempi con frazioni esatte. La validità fisica delle ipotesi e l'originalità richiedono valutazioni ulteriori.}
+\vfill\evidence{Universe/Observer.lean}{Consulta il modulo Lean su GitHub}\hfill Universe / Serie di ricerca\end{document}

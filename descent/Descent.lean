@@ -1,7 +1,11 @@
+import Descent.Line
 import Descent.Criterion
 import Descent.CertificateCompleteness
+import Descent.Fields
 import Descent.OddDimension
 import Descent.AttainmentContracts
+import Descent.Spectral
+import Descent.RootFromCut
 
 namespace Descent
 open Universe.RationalRecovery Universe.VisibilityMaximum

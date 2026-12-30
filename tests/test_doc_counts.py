@@ -17,6 +17,7 @@ PATTERNS = (
 def _docs() -> list[Path]:
     return [
         ROOT / "README.md",
+        ROOT / "REFERENCE.md",
         *ROOT.glob("papers/*.md"),
         *ROOT.glob("researches/*.md"),
         ROOT / "universe/proofs.py",
