@@ -17,6 +17,7 @@ def _sources() -> list[Path]:
     return [
         *ROOT.glob("universe/**/*.py"),
         ROOT / "README.md",
+        ROOT / "REFERENCE.md",
         *ROOT.glob("papers/*.md"),
         *ROOT.glob("researches/*.md"),
         *ROOT.glob("plans/*.md"),
@@ -50,7 +51,7 @@ def test_cited_lean_names_exist():
 
 def test_every_research_note_is_reachable():
     linked = set(
-        re.findall(r"researches/([a-z\-]+\.md)", (ROOT / "README.md").read_text())
+        re.findall(r"researches/([a-z\-]+\.md)", (ROOT / "REFERENCE.md").read_text())
     )
     for note in ROOT.glob("researches/*.md"):
         linked.update(re.findall(r"\(([a-z\-]+\.md)\)", note.read_text()))
