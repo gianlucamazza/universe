@@ -382,7 +382,7 @@ NCOPIES = (
     "2.0: tre copie a maggioranza, somma errori 26/125, guadagno² sotto 11529/15625"
 )
 TIGHTNESS = (
-    "2.0: moduli diversi, una coppia a infedeltà 1/10, un'altra a 9/16 sotto 3/4"
+    "2.0: moduli diversi, infedeltà 1/10; su altra coppia guadagno² 9/16 sotto 3/4"
 )
 RECORDS = "2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25"
 KRAUS = "2.0: canali di Kraus, flip correlato a 16/25 e rotazione 49/50 contro 1/2"

@@ -17,10 +17,10 @@
 
 ## Decisions of 30 December 2026
 
-The maintainer delegated these decisions to a comparison between Claude and OpenAI Codex. Codex worked in a separate copy of the repository, which included the internal review text, and was not told Claude's conclusions. Neither tool counts as a reviewer in the register above.
+The maintainer delegated these decisions to a comparison between Claude and OpenAI Codex. Codex worked in a separate checkout that contained the earlier internal review text, so its reading was not blind. A second pass checked the corrections and asked for further ones. Neither tool counts as a reviewer in the register above.
 
 - **Promotion.** Codex accepted 36 of the 39 rows and rejected the wording of rows 102, 124 and 136. Claude flagged rows 102 and 103. All four labels were corrected. No value changed.
-- **Scope.** Adopted as proposed, with four changes. The higher-order dividend algebra is included. Phase recovery with an unrestricted unknown gain is withdrawn. Channel results state their own access conditions. The three-copy result claims one witness near its bound, not an approaching sequence.
+- **Scope.** Adopted as proposed, with four changes. The higher-order dividend algebra is included. Phase recovery with an unrestricted unknown gain is withdrawn, since a counterexample refutes it. Channel results state their own access conditions. The three-copy result claims one witness near its bound, not an approaching sequence.
 - **No RC6 tag for now.** A full commit SHA and its tree identify the review target. A tag would add a public release without adding evidence. Reconsider it after the first external report.
 - **First request.** Arithmetic attainment, then minimum joint affinity, then recovery and objectivity.
 

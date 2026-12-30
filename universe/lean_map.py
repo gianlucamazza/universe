@@ -168,7 +168,7 @@ LEAN: dict[str, tuple[str, ...]] = {
         "Universe.CollectiveCopies.joint_copies",
         "Universe.CollectiveCopies.povm_copies",
     ),
-    "2.0: moduli diversi, una coppia a infedeltà 1/10, un'altra a 9/16 sotto 3/4": (
+    "2.0: moduli diversi, infedeltà 1/10; su altra coppia guadagno² 9/16 sotto 3/4": (
         "Universe.ResearchPoints.tightness_point",
         "Universe.CollectiveTightness.joint_fidelity",
     ),

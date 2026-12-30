@@ -213,7 +213,7 @@ open Universe
 -- refs Universe.ResearchPoints.collective_point Universe.CollectiveMeasurements.collective_two
 -- claim 2.0: tre copie a maggioranza, somma errori 26/125, guadagno² sotto 11529/15625
 -- refs Universe.ResearchPoints.joint_copies_point Universe.CollectiveCopies.joint_copies Universe.CollectiveCopies.povm_copies
--- claim 2.0: moduli diversi, una coppia a infedeltà 1/10, un'altra a 9/16 sotto 3/4
+-- claim 2.0: moduli diversi, infedeltà 1/10; su altra coppia guadagno² 9/16 sotto 3/4
 -- refs Universe.ResearchPoints.tightness_point Universe.CollectiveTightness.joint_fidelity
 -- claim 2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25
 -- refs Universe.ResearchPoints.records_point Universe.NoiseRecords.damp_ceiling

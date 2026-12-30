@@ -66,6 +66,18 @@ def test_channel_is_read_once():
     assert verdict.value == 1 and terms.reads == 1
 
 
+def test_reject_scalars_with_their_own_arithmetic():
+    class Odd(type(g())):
+        def conj(self):
+            return self + self
+
+    odd = Odd(F(1), F(0))
+    with pytest.raises(TypeError):
+        classify_recovery([(F(1), ((odd, g()), (g(), odd)))], kc.KET0, kc.KET1)
+    with pytest.raises(TypeError):
+        classify_recovery([(F(1), kc.IDENTITY)], (odd, g()), kc.KET1)
+
+
 def test_low_precision_does_not_exclude_an_attained_optimum():
     terms = kc.flip_terms(F(1, 10**9))
     verdict, gate = classify_recovery(terms, kc.KET0, kc.KET1, bits=(16,))

@@ -150,7 +150,7 @@ La regola non usa r né r′. Se la verità è r z,
 
     P(errore) ≤ 4 (2 − r²) / (n r² |z − w|²)
 
-e lo stesso vale per l'altra ipotesi con r′. Servono z ≠ w, n > 0 e il guadagno dell'ipotesi vera diverso da zero. Se r e r′ sono entrambi almeno r₀ > 0, l'errore è al più 8 / (n r₀² |z − w|²) sotto ciascuna ipotesi: bastano n ≥ 8 / (ε r₀² |z − w|²) prove per asse. Il limite necessario chiede n ≥ 4 (1 − 2ε)² / (V² |z − w|²): la dipendenza da V² |z − w|² è la stessa. Per r = 0 il limite è vuoto, come deve. Per un guadagno di segno ignoto la regola sbaglia: con g = −3/5 e quattro prove per asse sceglie la fase opposta più di una volta su due.
+e lo stesso vale per l'altra ipotesi con r′. Servono z ≠ w, n > 0 e il guadagno dell'ipotesi vera diverso da zero. Se r e r′ sono entrambi almeno r₀ > 0, l'errore è al più 8 / (n r₀² |z − w|²) sotto ciascuna ipotesi: bastano n ≥ 8 / (ε r₀² |z − w|²) prove per asse. Per uno stesso guadagno di modulo V > 0 sotto le due ipotesi, il limite necessario chiede N ≥ 4 (1 − 2ε)² / (V² |z − w|²) preparazioni in tutto, con N = 2n in questo disegno: la dipendenza da V² |z − w|² è la stessa. Per guadagni diversi questa formula non segue. Per r = 0 il limite è vuoto, come deve. Per un guadagno di segno ignoto la regola sbaglia: con g = −3/5 e quattro prove per asse sceglie la fase opposta più di una volta su due.
 
 ## Il rischio della fase
 
@@ -165,7 +165,7 @@ Resta, in forma quadrata, il maggiorante deterministico della nota precedente (`
 ## Ipotesi della consegna che non reggono
 
 - **Un solo tetto per ogni porta, che si specializza ai due tetti di lettura.** Falso. I tetti 4p(1 − p) e 1 − s² sono tetti di lettura per un registro non accessibile. Non limitano le porte: la porta X supera il primo. Sono dimostrati i due tetti distinti, entrambi come compatibilità, e il fatto che non si ordinano.
-- **Il tetto dell'errore dell'ambiente è stretto.** Falso in generale: per il phase flip con 0 < p < 1/2 dà 1 − 4p² contro (1 − 2p)². Stretta è l'affinità, che è razionale solo in casi particolari.
+- **Il tetto dell'errore dell'ambiente è stretto.** Falso in generale: per il phase flip con 0 < p < 1/2 dà 1 − 4p² contro (1 − 2p)². Nella rappresentazione `phaseSplit` l'affinità è 1 − 2p, razionale per ogni p razionale, e il suo quadrato è il massimo.
 - **Uno schema adattivo a due stadi per identificare senza guadagno.** La direzione scelta dal primo stadio non è razionale. È dimostrato di più sul lato necessario, per ogni strategia adattiva, e una regola a disegno fisso sul lato sufficiente. Nessuno schema a due stadi è costruito.
 
 ## Evidenza e limiti
