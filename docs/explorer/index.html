@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universe Explorer · Il limite e la mossa</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1180px;padding:2rem 5%;font:1rem/1.5 system-ui;color:#123442;background:#f7f6ef}
+header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+header{border-top:2px solid;padding:1rem 0;font: bold .85rem monospace;letter-spacing:.1em}
+a{color:inherit;text-underline-offset:.25em}h1{font:normal clamp(2.5rem,5vw,4.7rem)/1 Georgia;margin:.55em 0 .2em;letter-spacing:-.045em}
+h2{font-size:1.12rem;margin:0 0 .65rem}nav{justify-content:start;margin:1.6rem 0}
+button,input{font:inherit;color:inherit;background:transparent;border:1px solid #8a9e9c;border-radius:6px;padding:.5rem .75rem}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#126559;color:white}
+main{display:grid;grid-template-columns:1fr 1.15fr;gap:1rem}section{padding:clamp(1rem,3vw,2rem);background:white;border-radius:16px;min-width:0}
+#answer{background:#123744;color:#fff}#kind{color:#86e6cf;font-weight:600}#value{font:2.6rem Georgia;overflow-wrap:anywhere;margin:.6em 0}
+#matrix{display:grid;grid-template-columns:1fr 1fr;gap:.85rem .5rem;margin:1.7rem 0;border-inline:2px solid;padding:.65rem}
+.cell{display:flex;gap:.3em;align-items:center;justify-content:center}input[type=number]{width:3.3em;padding:.35rem .1em;text-align:center;background:#f7f6ef}
+.wide{grid-column:1/-1}small{display:block;color:#465e64}code{overflow-wrap:anywhere;font-size:1rem}summary{cursor:pointer}details{margin-top:1.3rem}
+#bars{height:110px;display:flex;gap:1%;align-items:end;border-top:2px dashed #b86c28;margin-top:1.3rem}
+#bars span{flex:1;background:#7bbcb4;border-radius:4px 4px 0 0}#bars .active{background:#115a55}
+input[type=range]{width:100%;accent-color:#115a55}footer{margin-top:1.5rem}
+@media(max-width:850px){main{grid-template-columns:1fr}}@media(max-width:420px){body{padding:1rem 3%}.cell{font-size:.87rem}#matrix{padding:.35rem;gap:.6rem .2rem}}
+</style>
+<header><span>UNIVERSE / EXPLORER</span><a href="https://github.com/gianlucamazza/universe/blob/main/descent/Descent/Criterion.lean">Lean ↗</a></header>
+<h1>Si può raggiungere il limite?</h1>
+<p>Modifica la matrice C. Cerca una matrice unitaria U che renda massimo |tr(UC)|² usando solo frazioni per le parti reali e immaginarie.</p>
+<nav aria-label="Esempi"><button>Limite 3</button><button>Limite 2</button><button>Limite irrazionale</button><button>Rango pieno</button><button>Zero</button></nav>
+<main>
+<section><h2>01 · Matrice C</h2><small>Ogni casella rappresenta a + bi. Inserisci interi da −9 a 9.</small>
+<div id="matrix"></div><label class="line">Dividi tutto per <input id="scale" type="number" min="1" max="99" value="1"></label></section>
+<section id="answer" aria-live="polite"><h2>02 · Supremo esatto</h2><div id="value"></div><div id="kind"></div><p id="why"></p><code id="witness"></code></section>
+<section class="wide" id="chart"><div class="line"><h2>03 · Migliore mossa trovata finora</h2><strong id="score"></strong></div>
+<small>La linea indica il limite. Sposta il cursore per aumentare la precisione della ricerca. Le altezze sono arrotondate.</small>
+<div id="bars" aria-hidden="true"></div><input type="range" min="0" max="10" value="3" aria-label="Passo di approssimazione" id="step">
+<p id="gap"></p><code id="move"></code>
+<details><summary>Come leggere la mossa</summary><p>Dividi i quattro numeri per il denominatore indicato. Ottieni a, b, c, d. Le righe di U sono (a+bi, c+di) e (−c+di, a−bi). La somma dei quattro quadrati vale 1. Cerchiamo punti razionali sulla sfera con una proiezione stereografica. Un grafico apparentemente a contatto con la linea non certifica l’uguaglianza.</p></details></section>
+</main>
+<footer><details><summary>Perché basta controllare due quadrati?</summary><p>In dimensione due il quadrato della somma dei valori singolari è la somma dei moduli al quadrato delle entrate più due volte il modulo del determinante. Se U ha coefficienti in ℚ(i), il punteggio è sempre somma di due quadrati razionali. Il teorema dimostra anche il viceversa per il valore limite. Per un intero basta cercare quadrati interi, per il teorema dei due quadrati di Fermat. Dividere per un quadrato non cambia il verdetto.</p><p>Il laboratorio tratta matrici 2×2. Il criterio dimostrato in Lean vale in ogni dimensione finita. Il codice JavaScript è verificato su esempi e non è estratto da Lean.</p></details></footer>
+<script src="exact.js"></script><script src="view.js"></script></html>
