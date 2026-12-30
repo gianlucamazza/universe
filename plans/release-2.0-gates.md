@@ -4,7 +4,7 @@ This file tracks the checklist of [issue #94](https://github.com/gianlucamazza/u
 
 The tagged prerelease `v2.0.0-rc.2` has a certificate of 98 lines (82 from 1.0 and sixteen research claims) and 135 exact shared points (95 stable and 40 `research.*`). The prerelease `v2.0.0-rc.3` has 113 lines and 177 points: the 98 lines and the 135 points of the tag, unchanged in name and value, and the fifteen claims and 42 keys listed below. The prerelease `v2.0.0-rc.4` has the same certificate and the same points as `v2.0.0-rc.3`. The prerelease `v2.0.0-rc.5` has 137 lines and 201 points: those of `v2.0.0-rc.3`, unchanged in name and value, and the twenty-four instances of the two sections titled "Unreleased coverage" below, which keep their titles from before the tag.
 
-The [candidate scope register](release-2.0-scope.md) assesses each open research item. The [review register](release-2.0-review.md) tracks external evidence and defines the fresh-clone procedure. RC6 is a proposed review target.
+The [candidate scope register](release-2.0-scope.md) assesses each open research item. The [review register](release-2.0-review.md) tracks external evidence and defines the fresh-clone procedure. It names the commit that reviewers should use. There is no RC6 tag.
 
 ## Internal promotion review, 30 December 2026
 

@@ -1,19 +1,36 @@
 # Review and reproduction of the next Universe 2.0 candidate
 
-**No frozen RC6, no external reports, no release approval.** The [scope proposal](release-2.0-scope.md) identifies which claims to check. [Issue #94](https://github.com/gianlucamazza/universe/issues/94) remains open. Use this record alongside the [release gates](release-2.0-gates.md).
+**Candidate commit fixed, no external reports, no release approval, no RC6 tag.** The [adopted scope](release-2.0-scope.md) identifies which claims to check. [Issue #94](https://github.com/gianlucamazza/universe/issues/94) remains open. Use this record alongside the [release gates](release-2.0-gates.md).
 
 ## Evidence register
 
-| Gate                                                                          | State                  | Evidence still needed                                                                                                   |
-| ----------------------------------------------------------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Internal promotion                                                            | Approved by delegation | [Record](release-2.0-gates.md#internal-promotion-review-30-december-2026) of two AI-assisted readings, 30 December 2026 |
-| Scope #89–#93                                                                 | Adopted by delegation  | [Adopted scope](release-2.0-scope.md#adopted-scope), 30 December 2026                                                   |
-| [Arithmetic attainment](../papers/arithmetic-attainment/reviewer-packet.md)   | Draft, not sent        | Algebra specialist's report and disposition                                                                             |
-| [Minimum joint affinity](../papers/minimum-joint-affinity/reviewer-packet.md) | Draft, not sent        | Probability specialist's report and disposition                                                                         |
-| [Recovery and objectivity](../papers/recovery-objectivity/reviewer-packet.md) | Draft, not sent        | Quantum information specialist's report and disposition                                                                 |
-| Independent reproduction                                                      | Missing                | Outside operator's clean checkout, logs and signed or attributable report                                               |
-| Hosted checks                                                                 | Pending                | Workflow URL and result on the final revision                                                                           |
-| Stable promotion                                                              | Blocked                | Approved dedicated release PR and final verification                                                                    |
+| Gate                                                                          | State                   | Evidence still needed                                                                                                     |
+| ----------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| Internal promotion                                                            | Approved by delegation  | [Record](release-2.0-gates.md#internal-promotion-review-30-december-2026) of two AI-assisted readings, 30 December 2026   |
+| Scope #89–#93                                                                 | Adopted by delegation   | [Adopted scope](release-2.0-scope.md#adopted-scope), 30 December 2026                                                     |
+| [Arithmetic attainment](../papers/arithmetic-attainment/reviewer-packet.md)   | Draft, not sent         | Algebra specialist's report and disposition                                                                               |
+| [Minimum joint affinity](../papers/minimum-joint-affinity/reviewer-packet.md) | Draft, not sent         | Probability specialist's report and disposition                                                                           |
+| [Recovery and objectivity](../papers/recovery-objectivity/reviewer-packet.md) | Draft, not sent         | Quantum information specialist's report and disposition                                                                   |
+| Independent reproduction                                                      | Missing                 | Outside operator's clean checkout, logs and signed or attributable report                                                 |
+| Hosted checks                                                                 | Passed on the candidate | [Run 52726457361](https://github.com/gianlucamazza/universe/actions/runs/52726457361). Repeat on the final release commit |
+| Stable promotion                                                              | Blocked                 | Approved dedicated release PR and final verification                                                                      |
+
+## Candidate for review
+
+Reviewers use this commit, not the tip of `main`. The change that records it comes later and touches notes only.
+
+| Item                                  | Value                                                                                                                                 |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Commit                                | [`aa271e7cb2dbeef5bbba3749be70fab65a4b4ae5`](https://github.com/gianlucamazza/universe/tree/aa271e7cb2dbeef5bbba3749be70fab65a4b4ae5) |
+| Tree                                  | `f9ce84d2a90f6d240a1c9646ab54a30a5925ff2b`                                                                                            |
+| Lean                                  | `leanprover/lean4:v4.34.1`                                                                                                            |
+| Mathlib                               | `d13f23b723b8a846827a245b89c10fc7d3f11612`                                                                                            |
+| Evidence TSV, SHA-256                 | `0863d7cb8d35be8e7df92699b9c9bdaceba9a8e5ec3770bbcca92050227e0421`                                                                    |
+| Arithmetic attainment PDF, SHA-256    | `a63e3d5fb900ff49889278914a6aa9d38fa51269023dd8cb912b75ff620c156d`                                                                    |
+| Minimum joint affinity PDF, SHA-256   | `24bcf1eb32ca40c09fd94ac48719d0cb8d0c8e7b0d0f4c0152f32e720ac15c28`                                                                    |
+| Recovery and objectivity PDF, SHA-256 | `ebcd29e3177eafd1ddaf8b707e914b2dc86587dcb18e5140e5572c2ed06d6ed2`                                                                    |
+
+The project ran `verify.sh` on it on 30 December 2026, on Linux x86_64, each stage in a clean clone. Python 3.11.17 and 3.14.10 passed 1740 tests each. The axiom audits covered 10343 `Universe` and 120 `Descent` theorems. The [hosted checks](https://github.com/gianlucamazza/universe/actions/runs/52726457361) passed on the same commit. Neither run is an outside reproduction.
 
 ## Decisions of 30 December 2026
 

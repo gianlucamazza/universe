@@ -1,6 +1,6 @@
 # Request for review of the minimum joint affinity
 
-**Draft, not sent.** No acceptance or human report recorded. The [cover sheet](../../plans/release-2.0-review.md) must identify the exact candidate before dispatch.
+**Draft, not sent.** No acceptance or human report recorded. Candidate commit [`aa271e7cb2db`](https://github.com/gianlucamazza/universe/tree/aa271e7cb2dbeef5bbba3749be70fab65a4b4ae5). Tree, toolchain and file hashes are on the [review cover sheet](../../plans/release-2.0-review.md#candidate-for-review).
 
 We seek a specialist in probability, coupling and optimization. Please assess the proposed closed-form minimum for two binary readers with mirrored conditional errors. Evaluate the mathematical result and its formalization separately.
 

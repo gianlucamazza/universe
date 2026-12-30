@@ -4,7 +4,18 @@
 prior-art and adversarial reviews so far were AI-assisted. The repository and
 manuscript are working research, not a claim of discovery or priority.
 
-Use the [review cover sheet](../../plans/release-2.0-review.md) for the candidate SHA and report. Check the [manuscript](main.pdf), [formalization boundaries](README.md) and [strict-threshold proof](../../descent/Descent/CertificateCompleteness.lean). Run `python3 check_examples.py` from this directory. Return conflicts, verdicts per claim, references, counterexamples, required changes and any unexamined items.
+Candidate commit [`aa271e7cb2db`](https://github.com/gianlucamazza/universe/tree/aa271e7cb2dbeef5bbba3749be70fab65a4b4ae5). Tree, toolchain and file hashes are on the [review cover sheet](../../plans/release-2.0-review.md#candidate-for-review). Use that sheet for the report. Check the [manuscript](main.pdf), [formalization boundaries](README.md) and [strict-threshold proof](../../descent/Descent/CertificateCompleteness.lean). Run `python3 check_examples.py` from this directory. Return conflicts, verdicts per claim, references, counterexamples, required changes and any unexamined items.
+
+## Invitation (draft, not sent)
+
+> Dear Professor,
+>
+> I am Gianluca Mazza, an independent software engineer. I have a short working manuscript on when the trace-norm bound max |tr(UC)| is attained by a unitary with entries in ℚ(i), for C with entries in ℚ(i). The proposed answer is that the squared trace norm must be a sum of two rational squares. The proof rests on a descent lemma for positive square roots, and both are formalized in Lean with Mathlib.
+>
+> Could you tell me whether the lemma or the criterion is already known, and whether the argument has a gap? The two-page statement below is enough to start. The work was prepared with AI assistance and no specialist has reviewed it yet.
+>
+> Best regards,
+> Gianluca Mazza
 
 ## Two-page review target
 
