@@ -211,9 +211,9 @@ open Universe
 -- refs Universe.ResearchPoints.polar_point Universe.VisibilityPolar.certified_optimum
 -- claim 2.0: due copie, effetto collettivo a errore 11/16 e limite 25/256 raggiunto
 -- refs Universe.ResearchPoints.collective_point Universe.CollectiveMeasurements.collective_two
--- claim 2.0: tre copie a maggioranza, errore 26/125 sotto il limite 11529/15625
+-- claim 2.0: tre copie a maggioranza, somma errori 26/125, guadagno² sotto 11529/15625
 -- refs Universe.ResearchPoints.joint_copies_point Universe.CollectiveCopies.joint_copies Universe.CollectiveCopies.povm_copies
--- claim 2.0: moduli diversi, infedeltà certificata 1/10 e guadagno 9/16 sotto 3/4
+-- claim 2.0: moduli diversi, una coppia a infedeltà 1/10, un'altra a 9/16 sotto 3/4
 -- refs Universe.ResearchPoints.tightness_point Universe.CollectiveTightness.joint_fidelity
 -- claim 2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25
 -- refs Universe.ResearchPoints.records_point Universe.NoiseRecords.damp_ceiling
@@ -256,7 +256,7 @@ open Universe
 -- refs Universe.BatchPoints.majority_point Universe.CollectiveCommuting.majority_points
 -- claim 2.0: probabilità di ++ nello stato correlato
 -- refs Universe.BatchPoints.overlap_point Universe.CollectiveCorrelated.entangled_overlap
--- claim 2.0: trasposta parziale sul singoletto
+-- claim 2.0: trasposta parziale dello stato di Bell, forma −1 sul singoletto
 -- refs Universe.BatchPoints.bell_point Universe.CompletePositivity.transpose_bell
 -- claim 2.0: inversione comune di tre registri
 -- refs Universe.BatchPoints.flip_point Universe.CorrelatedRecords.flip_sharp_point
@@ -280,8 +280,8 @@ open Universe
 -- refs Universe.BatchPoints.harmonic_point Universe.CollectiveHarmonic.joint_harmonic_samples
 -- claim 2.0: elemento di Choi del canale third
 -- refs Universe.BatchPoints.choi_point Universe.ChoiKraus.choi_iff
--- claim 2.0: porta non prodotto su due canali halved
--- refs Universe.BatchPoints.product_point Universe.ProductOptimum.product_upper
+-- claim 2.0: due canali halved, 9/16 raggiunto ma non da prodotti razionali
+-- refs Universe.BatchPoints.product_point Universe.ProductOptimum.product_upper Universe.ProductOptimum.halved_pair
 -- claim 2.0: rischio a due stadi con la regola largest
 -- refs Universe.BatchPoints.gain_point Universe.TwoStageGain.two_stage_risk
 
@@ -2504,6 +2504,17 @@ contract Universe.ProductOptimum.product_upper :
         ∀ (W : KrausChannels.Mat (Bool × Bool)),
           KrausChannels.Isometry CompletePositivity.both W →
             ProductOptimum.value2 W (ProductOptimum.kron C1 C2) ≤ t1 * t2
+
+contract Universe.ProductOptimum.halved_pair :
+  (∀ (W : KrausChannels.Mat (Bool × Bool)),
+      KrausChannels.Isometry CompletePositivity.both W →
+        ProductOptimum.value2 W (ProductOptimum.kron ChannelOptimum.halvedBlock ChannelOptimum.halvedBlock) ≤ 9 / 16) ∧
+    KrausChannels.Isometry CompletePositivity.both ProductOptimum.halvedGate ∧
+      ProductOptimum.value2 ProductOptimum.halvedGate (ProductOptimum.kron ChannelOptimum.halvedBlock ChannelOptimum.halvedBlock) = 9 / 16 ∧
+        ∀ (U1 U2 : NoiseChannels.Op),
+          KrausChannels.Isometry KrausChannels.bits U1 →
+            KrausChannels.Isometry KrausChannels.bits U2 →
+              ProductOptimum.value2 (ProductOptimum.kron U1 U2) (ProductOptimum.kron ChannelOptimum.halvedBlock ChannelOptimum.halvedBlock) < 9 / 16
 
 contract Universe.TwoStageGain.two_stage_risk :
   ∀ (V : Rat) (z : Ring.Gauss),

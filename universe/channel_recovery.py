@@ -18,6 +18,9 @@ def classify_recovery(
     The verdict uses the matrix classifier's bilinear convention. The returned
     channel gate uses tr(C U†). A missing gate may mean UNDETERMINED.
     """
+    # Validate and apply one snapshot: the caller's containers are read only here.
+    terms = tuple((w, tuple(tuple(row) for row in k)) for w, k in terms)
+    u, v = tuple(u), tuple(v)
     n = kc.check_channel(terms)
     for branch in (u, v):
         kc.check_vector(branch, n)

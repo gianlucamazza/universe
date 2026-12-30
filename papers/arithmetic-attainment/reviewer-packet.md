@@ -1,6 +1,6 @@
 # External mathematical review request (draft)
 
-**Status:** not sent; no specialist has accepted or completed a review. All
+**First in the [dispatch order](../../plans/release-2.0-review.md). Status:** not sent; no specialist has accepted or completed a review. All
 prior-art and adversarial reviews so far were AI-assisted. The repository and
 manuscript are working research, not a claim of discovery or priority.
 

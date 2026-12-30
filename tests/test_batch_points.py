@@ -4,6 +4,7 @@ from fractions import Fraction as F
 from pathlib import Path
 
 import pytest
+from rc5_labels import corrected
 
 from universe import batch_points as batch
 from universe.points import points
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_rc4_preserved():
-    old = (ROOT / "tests/data/certificate-rc4.txt").read_text().splitlines()
+    old = corrected((ROOT / "tests/data/certificate-rc4.txt").read_text()).splitlines()
     current = [f"{r.section}: {r.name}" for r in prove()]
     assert len(old) == 113 and current[:113] == old
     assert current[113:] == [f"Ricerca 2.0: {v[0]}" for v in batch.CLAIMS.values()]
@@ -26,7 +27,7 @@ def test_rc4_preserved():
 def test_rc4b_preserved():
     # The 127 lines and 191 points of the tree before the ten modules added
     # after RC4: same names, same order of lines, same values.
-    old = (ROOT / "tests/data/certificate-rc4b.txt").read_text().splitlines()
+    old = corrected((ROOT / "tests/data/certificate-rc4b.txt").read_text()).splitlines()
     current = [f"{r.section}: {r.name}" for r in prove()]
     assert len(old) == 127 and current[:127] == old
     assert len(batch.AFTER_RC4) == 10

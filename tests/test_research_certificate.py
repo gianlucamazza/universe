@@ -378,8 +378,12 @@ POLAR = "2.0: certificato polare, tetto 576/625 raggiunto e 3/4 non è una norma
 COLLECTIVE = (
     "2.0: due copie, effetto collettivo a errore 11/16 e limite 25/256 raggiunto"
 )
-NCOPIES = "2.0: tre copie a maggioranza, errore 26/125 sotto il limite 11529/15625"
-TIGHTNESS = "2.0: moduli diversi, infedeltà certificata 1/10 e guadagno 9/16 sotto 3/4"
+NCOPIES = (
+    "2.0: tre copie a maggioranza, somma errori 26/125, guadagno² sotto 11529/15625"
+)
+TIGHTNESS = (
+    "2.0: moduli diversi, una coppia a infedeltà 1/10, un'altra a 9/16 sotto 3/4"
+)
 RECORDS = "2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25"
 KRAUS = "2.0: canali di Kraus, flip correlato a 16/25 e rotazione 49/50 contro 1/2"
 ADAPTIVE = "2.0: guadagno ignoto, il rischio della direzione scalata va da 9/5 a 41/50"

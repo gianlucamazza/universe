@@ -3,6 +3,8 @@
 from fractions import Fraction
 from pathlib import Path
 
+from rc5_labels import corrected
+
 from universe.batch_points import CLAIMS
 from universe.certificate.evidence import point_links
 from universe.lean_map import LEAN
@@ -12,7 +14,7 @@ DATA = ROOT / "tests/data"
 
 
 def _snapshot(version):
-    lines = (DATA / f"certificate-{version}.txt").read_text().splitlines()
+    lines = corrected((DATA / f"certificate-{version}.txt").read_text()).splitlines()
     points = {}
     for row in (DATA / f"points-{version}.txt").read_text().splitlines():
         key, real, imag = row.split()
@@ -56,7 +58,8 @@ def test_promotions_match_release_tables():
         for suffix, result, value in rows:
             point = f"Universe.BatchPoints.{suffix}_point"
             label, target = CLAIMS[suffix]
-            assert LEAN[label] == (point, f"Universe.{result}")
+            general = [f"Universe.{name}" for name in result.split("`, `")]
+            assert LEAN[label] == (point, *general)
             (key,) = links[point]
             assert after[key] == (Fraction(value), 0)
             assert target == Fraction(value)

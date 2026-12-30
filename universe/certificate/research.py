@@ -58,10 +58,10 @@ RESEARCH_LINES = {
         "2.0: due copie, effetto collettivo a errore 11/16 e limite 25/256 raggiunto"
     ),
     "joint_copies_point": (
-        "2.0: tre copie a maggioranza, errore 26/125 sotto il limite 11529/15625"
+        "2.0: tre copie a maggioranza, somma errori 26/125, guadagno² sotto 11529/15625"
     ),
     "tightness_point": (
-        "2.0: moduli diversi, infedeltà certificata 1/10 e guadagno 9/16 sotto 3/4"
+        "2.0: moduli diversi, una coppia a infedeltà 1/10, un'altra a 9/16 sotto 3/4"
     ),
     "records_point": (
         "2.0: rumore su due registri, masse 9/100 e 144/625, smorzamento a 16/25"

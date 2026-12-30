@@ -46,7 +46,7 @@ LEAN: dict[str, tuple[str, ...]] = {
         "Universe.BatchPoints.overlap_point",
         "Universe.CollectiveCorrelated.entangled_overlap",
     ),
-    "2.0: trasposta parziale sul singoletto": (
+    "2.0: trasposta parziale dello stato di Bell, forma −1 sul singoletto": (
         "Universe.BatchPoints.bell_point",
         "Universe.CompletePositivity.transpose_bell",
     ),
@@ -94,9 +94,10 @@ LEAN: dict[str, tuple[str, ...]] = {
         "Universe.BatchPoints.choi_point",
         "Universe.ChoiKraus.choi_iff",
     ),
-    "2.0: porta non prodotto su due canali halved": (
+    "2.0: due canali halved, 9/16 raggiunto ma non da prodotti razionali": (
         "Universe.BatchPoints.product_point",
         "Universe.ProductOptimum.product_upper",
+        "Universe.ProductOptimum.halved_pair",
     ),
     "2.0: rischio a due stadi con la regola largest": (
         "Universe.BatchPoints.gain_point",
@@ -162,12 +163,12 @@ LEAN: dict[str, tuple[str, ...]] = {
         "Universe.ResearchPoints.collective_point",
         "Universe.CollectiveMeasurements.collective_two",
     ),
-    "2.0: tre copie a maggioranza, errore 26/125 sotto il limite 11529/15625": (
+    "2.0: tre copie a maggioranza, somma errori 26/125, guadagno² sotto 11529/15625": (
         "Universe.ResearchPoints.joint_copies_point",
         "Universe.CollectiveCopies.joint_copies",
         "Universe.CollectiveCopies.povm_copies",
     ),
-    "2.0: moduli diversi, infedeltà certificata 1/10 e guadagno 9/16 sotto 3/4": (
+    "2.0: moduli diversi, una coppia a infedeltà 1/10, un'altra a 9/16 sotto 3/4": (
         "Universe.ResearchPoints.tightness_point",
         "Universe.CollectiveTightness.joint_fidelity",
     ),

@@ -1,4 +1,6 @@
-"""Checked bounds on max Re Tr(D E) for a Hermitian difference D.
+"""Checked bounds on sup Re Tr(D E) over effects, for a Hermitian difference D.
+
+Complex effects attain the supremum. Effects over ℚ(i) need not.
 
 The generator uses rational Newton steps on D². Replay only needs an effect
 and a signed rank-one expansion, the inputs to Universe.SpectralCut.cut_bracket.

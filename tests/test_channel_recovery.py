@@ -52,6 +52,20 @@ def test_reject_invalid_channels_and_branches():
         classify_recovery(HALVED, kc.KET0, (g(), g()))
 
 
+def test_channel_is_read_once():
+    # A container that changes after validation must not change the channel.
+    class Changing(list):
+        reads = 0
+
+        def __iter__(self):
+            self.reads += 1
+            return iter([(F(1 if self.reads < 3 else 2), kc.IDENTITY)])
+
+    terms = Changing([(F(1), kc.IDENTITY)])
+    verdict, _ = classify_recovery(terms, kc.KET0, kc.KET1)
+    assert verdict.value == 1 and terms.reads == 1
+
+
 def test_low_precision_does_not_exclude_an_attained_optimum():
     terms = kc.flip_terms(F(1, 10**9))
     verdict, gate = classify_recovery(terms, kc.KET0, kc.KET1, bits=(16,))

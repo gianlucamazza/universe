@@ -107,7 +107,10 @@ CLAIMS = {
     "fidelity": ("2.0: fedeltà certificata a 5/4", F("9/10")),
     "majority": ("2.0: voto di maggioranza su cinque copie", F("2763/3125")),
     "overlap": ("2.0: probabilità di ++ nello stato correlato", F("4/5")),
-    "bell": ("2.0: trasposta parziale sul singoletto", F("-1")),
+    "bell": (
+        "2.0: trasposta parziale dello stato di Bell, forma −1 sul singoletto",
+        F("-1"),
+    ),
     "flip": ("2.0: inversione comune di tre registri", F("16/25")),
     "channel": ("2.0: norma di Frobenius al quadrato dopo halved", F("1/2")),
     "risk": ("2.0: rischio direzionale a scala 1/2", F("61/100")),
@@ -119,7 +122,10 @@ CLAIMS = {
     "separation": ("2.0: scarto fra ottimo locale ed effetto congiunto", F("9/872")),
     "harmonic": ("2.0: infedeltà armonica a 3/5", F("9/82")),
     "choi": ("2.0: elemento di Choi del canale third", F("1/3")),
-    "product": ("2.0: porta non prodotto su due canali halved", F("9/16")),
+    "product": (
+        "2.0: due canali halved, 9/16 raggiunto ma non da prodotti razionali",
+        F("9/16"),
+    ),
     "gain": ("2.0: rischio a due stadi con la regola largest", F("321/125")),
 }
 
