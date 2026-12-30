@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="it">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Universe — Quaderni di informazione quantistica</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 1120px;
+      padding: 0 5%;
+      background: #faf9f4;
+      color: #15304d;
+      font:
+        17px/1.53 system-ui,
+        sans-serif;
+    }
+    header,
+    footer,
+    .links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    header,
+    footer {
+      padding: 22px 0;
+      font-size: 14px;
+    }
+    header {
+      border-bottom: 1px solid;
+    }
+    b,
+    small {
+      font:
+        600 13px/1.6 ui-monospace,
+        monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: #006f68;
+    }
+    h1,
+    h2 {
+      font:
+        normal clamp(37px, 5vw, 63px)/1.07 Georgia,
+        serif;
+      letter-spacing: -0.03em;
+      margin: 18px 0;
+    }
+    h2 {
+      font-size: clamp(28px, 3.8vw, 40px);
+    }
+    article {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 6%;
+      padding: 42px 0;
+      border-bottom: 1px solid #aeb9bb;
+    }
+    article:first-child {
+      grid-template-columns: 1.55fr 1fr;
+      padding: 62px 0;
+    }
+    p {
+      max-width: 62ch;
+      margin: 12px 0 24px;
+    }
+    a {
+      color: #00665f;
+      text-underline-offset: 4px;
+      font-weight: 600;
+    }
+    a:hover,
+    a:focus {
+      color: #9e3814;
+    }
+    .links {
+      justify-content: start;
+      font-size: 15px;
+    }
+    .links a:first-child {
+      background: #005e58;
+      color: white;
+      padding: 10px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+    }
+    figure {
+      margin: auto;
+      width: 100%;
+      text-align: center;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      font-size: 14px;
+    }
+    aside {
+      font:
+        36px Georgia,
+        serif;
+      color: #006f68;
+      padding-top: 24px;
+    }
+    aside small {
+      display: block;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 720px) {
+      article,
+      article:first-child {
+        display: block;
+        padding: 28px 0;
+      }
+      figure {
+        max-width: 300px;
+        margin-top: 24px;
+      }
+      aside {
+        font-size: 27px;
+        padding: 0 0 8px;
+      }
+      h1 {
+        font-size: 40px;
+      }
+    }
+  </style>
+  <header>
+    <b>Universe / Ricerca</b><span>Gianluca Mazza · 29 dicembre 2026</span>
+  </header>
+  <main>
+    <article>
+      <div>
+        <small>00 / Quadro generale</small>
+        <h1>Che cosa resta di una misura?</h1>
+        <p>
+          Un amico registra un risultato. Un secondo osservatore lo copia. Puoi
+          invertire la prima operazione, ma la copia resta. Partiamo da tre bit
+          per capire chi può leggere il dato e quando si può ripristinare lo
+          stato iniziale.
+        </p>
+        <div class="links">
+          <a href="overview/brief.pdf">Inizia in italiano · 2 pagine</a
+          ><a href="overview/main.pdf" lang="en">Overview · PDF</a>
+        </div>
+      </div>
+      <figure>
+        <svg
+          viewBox="0 0 310 235"
+          role="img"
+          aria-label="Due alternative, 000 e 111. Annullando solo la prima interazione si ottengono 000 e 101. Invertendo entrambe si ottengono 000 e 100."
+        >
+          <g fill="none" stroke="#006f68" stroke-width="2">
+            <path d="M155 51V78H76V121M155 78H234V121" />
+            <rect x="91" y="12" width="128" height="39" rx="6" />
+            <rect x="13" y="121" width="126" height="40" rx="6" />
+            <rect x="171" y="121" width="126" height="40" rx="6" />
+          </g>
+          <g text-anchor="middle" fill="#15304d" font-size="16">
+            <g font-family="monospace">
+              <text x="155" y="37">000 · 111</text>
+              <text x="76" y="147">000 · 101</text>
+              <text x="234" y="147">000 · 100</text>
+            </g>
+            <g font-size="13">
+              <text
+                x="76"
+                y="103"
+                stroke="#faf9f4"
+                stroke-width="6"
+                paint-order="stroke"
+              >
+                Annulla 1
+              </text>
+              <text
+                x="234"
+                y="103"
+                stroke="#faf9f4"
+                stroke-width="6"
+                paint-order="stroke"
+              >
+                Annulla 2 e 1
+              </text>
+            </g>
+            <text x="76" y="192" fill="#a64119">337/625</text>
+            <text x="234" y="192" fill="#006f68">1</text>
+            <text x="155" y="223" font-size="13">Purezza del sistema</text>
+          </g>
+        </svg>
+        <figcaption>Sistema · amico · copia</figcaption>
+      </figure>
+    </article>
+    <article>
+      <aside><small>01 / Aritmetica</small>½ oppure ¾</aside>
+      <div>
+        <h2>Si può migliorare per sempre?</h2>
+        <p>
+          Due matrici hanno limiti razionali. Solo uno dei due limiti è
+          raggiungibile con porte su ℚ(i). Il criterio si riduce a una somma di
+          due quadrati razionali.
+        </p>
+        <div class="links">
+          <a href="arithmetic-attainment/brief.pdf">Guida italiana · 2 pagine</a
+          ><a href="arithmetic-attainment/main.pdf">Paper in inglese · PDF</a
+          ><a href="arithmetic-attainment/main.tex">LaTeX</a>
+        </div>
+      </div>
+    </article>
+    <article>
+      <aside><small>02 / Misura</small>V² ≤ 4e(1−e)</aside>
+      <div>
+        <h2>Chi può leggere il dato?</h2>
+        <p>
+          Due lettori insieme possono ricostruire il dato anche quando ciascuno,
+          da solo, non sa nulla. Vediamo quali vincoli impone un errore di
+          lettura <i>e</i> sulla visibilità <i>V</i>.
+        </p>
+        <div class="links">
+          <a href="recovery-objectivity/brief.pdf">Guida italiana · 2 pagine</a
+          ><a href="recovery-objectivity/main.pdf">Paper in inglese · PDF</a
+          ><a href="recovery-objectivity/main.tex">LaTeX</a>
+        </div>
+      </div>
+    </article>
+    <article>
+      <aside><small>03 / Correlazione</small>e = 1/6</aside>
+      <div>
+        <h2>Quando cambia il minimo?</h2>
+        <p>
+          A parità di precisione individuale, quanto conta sbagliare insieme?
+          Quattro vertici descrivono il minimo e spiegano il cambio di formula.
+        </p>
+        <div class="links">
+          <a href="minimum-joint-affinity/brief.pdf"
+            >Guida italiana · 2 pagine</a
+          ><a href="minimum-joint-affinity/main.pdf">Paper in inglese · PDF</a
+          ><a href="minimum-joint-affinity/main.tex">LaTeX</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer>
+    <span>Bozze di ricerca · Revisione scientifica indipendente aperta</span
+    ><a
+      href="https://github.com/gianlucamazza/universe/tree/7127f7570d11d158c7d4048f226e424cc87bc0f4"
+      >Prove Lean e test Python</a
+    >
+  </footer>
+</html>
