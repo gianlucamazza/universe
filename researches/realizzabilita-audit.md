@@ -202,3 +202,5 @@ manca.
 Questa nota non rivendica novità. Riordina risultati già presenti, aggiunge la
 costruzione condizionale degli stati e registra un controllo. Il teorema dei quattro
 quadrati è di Lagrange e l'identità è di Eulero.
+
+La [riduzione a due tagli spettrali](root-from-cut.md) ricava il lemma di discesa anche quando il quadrato è singolare.
