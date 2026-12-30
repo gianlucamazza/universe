@@ -19,8 +19,9 @@ dyadic rationals; the approximation is only a guess. The enclosure of ``t``
 uses the monotonicity of the square root: positive ``Y`` and ``X`` with
 ``Y^2 <= A <= X^2`` have ``tr Y <= tr sqrt(A) <= tr X``. If ``N A`` has
 Gaussian integer entries then ``N t`` is an algebraic integer, so a rational
-``t`` is a multiple of ``1/N``. These two steps are written here and are not
-Lean theorems.
+``t`` is a multiple of ``1/N``. The mathematical steps are formalized in
+``Descent.trace_square_enclosure`` and ``Descent.rational_optimum_grid``.
+The Python implementation is checked separately.
 """
 
 from __future__ import annotations
@@ -330,18 +331,28 @@ def classify(cross: Matrix, bits: tuple[int, ...] = DEFAULT_BITS) -> Verdict:
     step = _denominator(gram)
     lower, upper = Fraction(0), _trace(gram) * n
     reason = "the square root could not be approximated"
-    evidence: list[RootEnclosure] = []
+    best_lower: Matrix | None = None
+    best_upper: Matrix | None = None
     for precision in sorted(bits):
         found = _enclosure(gram, precision)
         if found is None:
             continue
-        evidence.append(found)
         lo, hi = found.verify(gram)
         x = found.upper_matrix
-        lower, upper = max(lower, lo), min(upper, hi)
+        # Both PSD inequalities use the same Gram matrix. Keep the two
+        # tightest endpoints even when they came from different precisions.
+        if lo >= lower:
+            lower, best_lower = lo, found.lower_matrix
+        if hi <= upper:
+            upper, best_upper = hi, x
         first, last = ceil(lower * step), floor(upper * step)
         if first > last:
-            proof = IrrationalityWitness(step, tuple(evidence))
+            # Both initial endpoints are on the grid, so exclusion requires
+            # two improved endpoints. Replay one pair as in the Lean theorem.
+            if best_lower is None or best_upper is None:
+                raise ArithmeticError("grid exclusion without two checked bounds")
+            pair = RootEnclosure(best_lower, best_upper)
+            proof = IrrationalityWitness(step, (pair,))
             if proof.verify(cross) != (lower, upper):
                 raise ArithmeticError("irrationality witness does not replay")
             return Verdict(

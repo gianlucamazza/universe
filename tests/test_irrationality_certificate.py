@@ -46,3 +46,30 @@ def test_irrationality_singular_fractional_gram():
     assert witness.verify(cross) == (v.lower, v.upper)
     with pytest.raises(ValueError):
         replace(witness, enclosures=()).verify(cross)
+
+
+def test_cross_precision_witness_is_one_replayable_pair(monkeypatch):
+    """Neither interval excludes the grid alone. Their intersection does."""
+    from universe import attainment as a
+
+    cross = diag(g(1), g(1, 1))
+    first = a.RootEnclosure(diag(g(1), g(F(7, 5))), diag(g(1), g(2)))
+    second = a.RootEnclosure(identity(2), diag(g(1), g(F(10, 7))))
+    for enclosure in (first, second):
+        with pytest.raises(ValueError, match="rational candidate"):
+            a.IrrationalityWitness(1, (enclosure,)).verify(cross)
+
+    expected = (F(144, 25), F(289, 49))
+    for pair in ((first, second), (second, first)):
+        assert a.IrrationalityWitness(1, pair).verify(cross) == expected
+        monkeypatch.setattr(
+            a, "_enclosure", lambda gram, bits, pair=pair: pair[bits // 16 - 1]
+        )
+        result = classify(cross, bits=(16, 32))
+        assert result.status is Status.SUPREMUM_ONLY
+        proof = result.irrationality
+        assert proof is not None
+        assert proof.enclosures == (
+            a.RootEnclosure(first.lower_matrix, second.upper_matrix),
+        )
+        assert proof.verify(cross) == expected
