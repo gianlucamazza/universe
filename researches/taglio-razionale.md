@@ -128,3 +128,5 @@ automatica nel certificato 2.0.
 
 Il [criterio polare](massimo-razionale.md) si estende a dimensione arbitraria.
 I [certificati Python](polare-razionale.md) richiedono la radice normalizzata.
+
+Per distinguere il criterio aritmetico dai risultati classici sulle radici matriciali si veda il [confronto bibliografico](spectral-prior-art.md).
